@@ -45,6 +45,20 @@ PDFs vem do campo `papel` do cadastro (`'carta'` em en-US, en-CA e es-MX; sem o 
   (`palavraDeEnderecoValida` em `idiomas.js`, a mesma regra do `slug` dos artigos; ver `src/ajuda/LEIAME.md`,
   "Endereço na escrita do idioma"). O `npm run idiomas` recusa palavra fora da regra.
 
+## Páginas de campanha (só num idioma)
+
+`CAMPANHAS` em `idiomas.js` (hoje `{ black: 'pt-BR' }`): endereço curto e fixo, sem idioma no começo (`/black`, o link
+do botão dos fluxos do Instagram, que não sabe o idioma de quem abre), num idioma só, porque a oferta é de um país
+(a Black Friday é só do Brasil). O site não leva esse endereço para o idioma do navegador; a página pronta é
+`dist/black/index.html`, com `noindex` e fora do sitemap e do `llms.txt`.
+
+- Os textos ficam só no pt-BR, nas chaves `<nome>.*` (`black.*`). O `npm run idiomas` não pede essas chaves nos outros
+  idiomas (não entram em "a traduzir" nem no pacote do `exportar`) e acusa erro se alguém escrever em outro idioma.
+- Idioma novo não ganha a página. Uma campanha de outro país entra com o idioma dela no `CAMPANHAS` (e as chaves
+  nascem no pt-BR, a referência, como todas).
+- O servidor precisa de uma regra para o endereço sem barra (`/black`), no `hospedagem/.htaccess`; `/black/` abre
+  sem regra nenhuma, como `/pt-br/`.
+
 ## Incluir um idioma
 
 1. Em `registro.js`, acrescente a entrada (o comentário no topo explica cada campo).

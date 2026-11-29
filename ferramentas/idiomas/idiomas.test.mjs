@@ -77,3 +77,14 @@ test('plurais de um idioma ainda não cadastrado (árabe do Egito, esloveno)', (
     assert.match(r.saida, /precisa de: zero, one, two, few, many, other/);
     assert.match(r.saida, /sl-SI \(não cadastrado\): one \(1, 101, 201…\), two \(2, 102, 202…\), few/);
 });
+
+test('texto de campanha só do Brasil (black.*): não é pedido nos outros idiomas e, escrito em outro, é erro', () => {
+    const r = rodar();
+    assert.equal(r.codigo, 0, r.saida);
+    // Os textos de hoje estão completos: nenhum idioma fica com os da campanha "a traduzir".
+    const pendentes = [...r.pendencias.matchAll(/^## (\S+) .* — (\d+) a traduzir$/gm)].filter((m) => m[2] !== '0').map((m) => m[1]);
+    assert.deepEqual(pendentes, []);
+    const errado = rodar((t) => { t['en-US'].black = { titulo: 'Black Friday' }; });
+    assert.equal(errado.codigo, 1);
+    assert.match(errado.saida, /en-US\.json: black\.titulo é texto da campanha "black", que só existe em pt-BR/);
+});

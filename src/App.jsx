@@ -12,6 +12,7 @@ import SuportePagina from './components/conta/SuportePagina';
 import ModelosPagina from './components/modelos/ModelosPagina.jsx';
 import ModeloPagina from './components/modelos/ModeloPagina.jsx';
 import Atendimento from './components/atendimento/Atendimento.jsx';
+import BlackPagina from './components/campanhas/BlackPagina.jsx';
 import AvisoCookies from './components/AvisoCookies';
 import {
   analisarCaminho, caminhoDoAntigo, caminhoInicio, consultaQueSegue, idioma, secaoDaAncora,
@@ -67,6 +68,21 @@ function Pagina({ codigo, lido }) {
   return <AjudaPagina key={codigo} codigo={codigo} tipo={lido.pagina === 'ajuda' ? 'inicio' : lido.pagina} modulo={lido.modulo} slug={lido.slug} />;
 }
 
+// Páginas de campanha (CAMPANHAS em src/i18n/idiomas.js): sem a barra do topo, o rodapé e o atendimento do site. Uma
+// página de um assunto só, que leva cada aparelho ao lugar certo (o link do botão dos fluxos do Instagram).
+const PAGINAS_DE_CAMPANHA = { black: BlackPagina };
+
+function Campanha({ codigo, nome }) {
+  const { i18n } = useTranslation();
+  const PaginaDaCampanha = PAGINAS_DE_CAMPANHA[nome];
+  return (
+    <ProvedorDeRota codigo={codigo}>
+      <AvisoCookies />
+      {i18n.language === codigo && <PaginaDaCampanha />}
+    </ProvedorDeRota>
+  );
+}
+
 // O idioma do endereço manda: troca os textos do site, o lang/dir da página e a fonte da escrita.
 function useIdiomaDoEndereco(codigo) {
   const { i18n } = useTranslation();
@@ -90,6 +106,7 @@ function Site() {
     return <Navigate to={comConsulta(destinoSemIdioma(lido, hash), consultaQueSegue(lido, search))} replace />;
   }
   if (lido.canonico) return <Navigate to={`${comConsulta(lido.canonico, search)}${hash}`} replace />;
+  if (lido.pagina === 'campanha') return <Campanha codigo={codigo} nome={lido.campanha} />;
 
   return (
     <ProvedorDeRota codigo={codigo}>

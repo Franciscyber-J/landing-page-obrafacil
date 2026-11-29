@@ -1,0 +1,326 @@
+/* /black (Black Friday prorrogada): página curta, sem a barra do topo nem o rodapé do site, com a cabeça em painel
+   azul (como a volta do pagamento) e as três opções em cartões de vidro. Cores só dos tokens
+   (src/styles/design-tokens.css): claro e escuro. Celular de 390 px sem rolagem para o lado. */
+.pagina {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* Luzes azul e laranja do fundo (decorativas), como nas páginas da conta. */
+.brilho {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(720px 520px at 100% 12%, var(--luz-azul), transparent 70%),
+    radial-gradient(640px 520px at 0% 80%, var(--luz-laranja), transparent 70%);
+}
+
+.conteudo {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px var(--margem) 64px;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Logotipo numa chapa branca (o logotipo é escuro: no tema escuro precisa do fundo claro), como na barra do topo. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 14px;
+  border-radius: var(--pilula);
+  background: #ffffff;
+  box-shadow: var(--sombra);
+}
+
+.logo img {
+  height: 26px;
+  width: auto;
+}
+
+/* ── Cabeça ─────────────────────────────────────────────────────────────── */
+.cabeca {
+  padding: 40px var(--respiro-painel) 36px;
+  border-radius: var(--raio-xg);
+  color: var(--painel-texto);
+  background:
+    radial-gradient(560px 360px at 100% 0%, rgba(31, 111, 209, 0.5), transparent 70%),
+    radial-gradient(440px 320px at 0% 100%, rgba(242, 138, 31, 0.32), transparent 70%),
+    var(--painel);
+  box-shadow: var(--sombra-forte);
+}
+
+.sobretitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--pilula);
+  background: var(--painel-vidro);
+  border: 1px solid var(--painel-linha);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--painel-texto);
+}
+
+.sobretitulo svg {
+  color: #ffb35c;
+  flex-shrink: 0;
+}
+
+.titulo {
+  max-width: 20ch;
+  margin-top: 20px;
+  font-size: clamp(2.1rem, 5.4vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.texto {
+  max-width: 60ch;
+  margin-top: 16px;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--painel-texto-2);
+}
+
+.texto strong {
+  color: var(--painel-texto);
+}
+
+/* Aviso "Abrindo a App Store…" (só no celular, quando a página leva à loja). Vazio no resto: sem espaço. */
+.abrindo:empty {
+  display: none;
+}
+
+.abrindo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: var(--vao-blocos);
+  padding: 14px 20px;
+  border-radius: var(--raio);
+  background: var(--vidro-forte);
+  border: 1px solid var(--laranja);
+  color: var(--texto-2);
+  line-height: 1.45;
+}
+
+.abrindo strong {
+  color: var(--texto);
+}
+
+/* ── Opções ─────────────────────────────────────────────────────────────── */
+.escolha {
+  margin-top: 40px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--vao-blocos);
+  /* Cada cartão na altura do próprio conteúdo: o do computador (com o código) é mais alto, e esticar os outros
+     deixava um vazio grande entre o texto e o botão. */
+  align-items: start;
+  margin-top: 20px;
+}
+
+.opcao {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--respiro-cartao-g);
+  border-radius: var(--raio-g);
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  box-shadow: var(--sombra);
+}
+
+.reconhecida {
+  border: 2px solid var(--laranja);
+}
+
+.selo {
+  align-self: flex-start;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  border-radius: var(--pilula);
+  background: var(--laranja);
+  color: var(--sobre-laranja);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.opcaoTitulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.opcaoIcone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--pilula);
+  background: var(--fundo-2);
+  color: var(--laranja-texto);
+}
+
+.opcaoTexto {
+  margin-top: 14px;
+  margin-bottom: 20px;
+  color: var(--texto-2);
+  line-height: 1.6;
+}
+
+.opcaoTexto strong,
+.lista strong {
+  color: var(--texto);
+}
+
+/* Botões que podem quebrar a linha (celular de 360 px). O da opção ocupa a largura do cartão. */
+.botao {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.botaoOpcao {
+  width: 100%;
+}
+
+/* Código da Stripe: um toque seleciona tudo (para copiar à mão). */
+.codigoBloco {
+  margin-bottom: 20px;
+}
+
+.codigoRotulo {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--texto-2);
+}
+
+.codigoLinha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vao-botoes);
+  margin-top: 8px;
+}
+
+.codigo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 18px;
+  border-radius: var(--raio-p);
+  border: 2px dashed var(--laranja);
+  background: var(--superficie);
+  color: var(--texto);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  user-select: all;
+  -webkit-user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.codigoAviso {
+  min-height: 1.45em;
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  color: var(--texto-2);
+  line-height: 1.45;
+}
+
+.jaTemConta {
+  margin-top: 16px;
+  font-size: 0.9375rem;
+  color: var(--texto-2);
+  line-height: 1.5;
+}
+
+.jaTemConta a,
+.rodape a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--azul-vivo);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── Como funciona ──────────────────────────────────────────────────────── */
+.regras {
+  margin-top: 40px;
+  padding: var(--respiro-cartao-g);
+  border-radius: var(--raio-g);
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+}
+
+.regrasTitulo {
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vao-lista);
+  margin-top: 16px;
+  padding-inline-start: 1.2em;
+  list-style: disc;
+  color: var(--texto-2);
+  line-height: 1.6;
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 28px;
+}
+
+@media (max-width: 900px) {
+  .opcoes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cabeca {
+    padding: 30px var(--respiro-painel) 28px;
+    border-radius: var(--raio-g);
+  }
+
+  .texto {
+    font-size: 1.0625rem;
+  }
+
+  .escolha {
+    margin-top: 32px;
+  }
+}

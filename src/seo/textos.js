@@ -27,6 +27,7 @@ export function tituloDaPagina(t, pagina, dados = {}) {
         case 'modelo': return dados.modelo?.tipo === 'diario'
             ? t('modelos.diario.metaTitulo')
             : t('modelos.checklist.metaTitulo', { nome: dados.modelo?.nome ?? '' });
+        case 'campanha': return t(`${pagina.campanha}.metaTitulo`);
         default: return NOME;
     }
 }
@@ -47,6 +48,7 @@ export function descricaoDaPagina(t, pagina, dados = {}) {
         case 'modelo': return dados.modelo?.tipo === 'diario'
             ? t('modelos.diario.metaDescricao')
             : t('modelos.checklist.metaDescricao', { nome: dados.modelo?.nome ?? '' });
+        case 'campanha': return t(`${pagina.campanha}.metaDescricao`);
         default: return t('seo.inicio.descricao');
     }
 }

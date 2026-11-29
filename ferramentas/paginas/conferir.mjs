@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { IDIOMAS } from '../../src/i18n/idiomas.js';
+import { CAMPANHAS, IDIOMAS, caminhoCampanha } from '../../src/i18n/idiomas.js';
 import { SITE } from '../../src/seo/paginas.js';
 import { ROBOS, SITEMAP_DE_IDIOMA } from '../../src/seo/sitemap.js';
 
@@ -275,6 +275,23 @@ export function conferirLinks(paginas) {
     return problemas;
 }
 
+// Arquivo da página de campanha (/black) dentro de dist/: uma pasta com index.html, que o servidor entrega em /black/
+// sem regra nenhuma e em /black pela regra do .htaccess.
+export function arquivoDaCampanha(nome) {
+    return `${nome}/index.html`;
+}
+
+// Página de campanha: as mesmas regras das outras páginas prontas, no idioma da campanha, e sempre com noindex (fora
+// do Google e do sitemap: a oferta muda).
+export function conferirCampanha(html, nome) {
+    const url = `${SITE}${caminhoCampanha(nome)}`;
+    const problemas = conferirPagina(html, url);
+    const p = lerPagina(html);
+    if (p.lang !== CAMPANHAS[nome]) problemas.push(`<html lang> ${p.lang}, mas a campanha é só de ${CAMPANHAS[nome]}`);
+    if (!p.noindex) problemas.push('sem noindex (página de campanha não vai para o Google)');
+    return problemas;
+}
+
 // Tudo o que o build gravou. Devolve a lista de problemas (vazia = tudo certo) e quantas páginas conferiu.
 export function conferirDist(dist) {
     const problemas = [];
@@ -291,6 +308,17 @@ export function conferirDist(dist) {
             for (const p of conferirPagina(html, url)) problemas.push(`${relativo}: ${p}`);
             paginas.set(url, lerPagina(html));
         }
+    }
+    for (const nome of Object.keys(CAMPANHAS)) {
+        const relativo = arquivoDaCampanha(nome);
+        const arquivo = path.join(dist, ...relativo.split('/'));
+        if (!fs.existsSync(arquivo)) {
+            problemas.push(`sem a página da campanha ${nome} (${relativo})`);
+            continue;
+        }
+        const html = fs.readFileSync(arquivo, 'utf8');
+        for (const p of conferirCampanha(html, nome)) problemas.push(`${relativo}: ${p}`);
+        paginas.set(`${SITE}${caminhoCampanha(nome)}`, lerPagina(html));
     }
     const { problemas: doSitemap, entradas } = conferirSitemaps(dist);
     problemas.push(...doSitemap);

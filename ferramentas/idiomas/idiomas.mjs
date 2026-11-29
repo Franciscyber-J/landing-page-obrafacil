@@ -28,8 +28,16 @@ const ARQUIVO_PENDENCIAS = path.join(PASTA_TEXTOS, 'PENDENCIAS.md');
 const PASTA_BANDEIRAS = path.join(RAIZ, 'node_modules', 'flag-icons', 'flags', '4x3');
 
 const importar = (rel) => import(pathToFileURL(path.join(RAIZ, rel)).href);
-const { IDIOMAS, REFERENCIA, INTERNACIONAL, SECOES, cadeia, idioma, palavraDeEnderecoValida } = await importar('src/i18n/idiomas.js');
+const { IDIOMAS, REFERENCIA, INTERNACIONAL, SECOES, CAMPANHAS, cadeia, idioma, palavraDeEnderecoValida } = await importar('src/i18n/idiomas.js');
 const { APPLE_PRICES } = await importar('src/i18n/pricing.js');
+
+// Textos das páginas de campanha (CAMPANHAS em src/i18n/idiomas.js: /black é só do Brasil): ficam só no idioma da
+// campanha. Não são pedidos nos outros idiomas (não entram como "a traduzir") e, escritos em outro idioma, são erro
+// (a oferta não existe lá). Hoje toda campanha é do pt-BR, o idioma de referência, onde toda chave nasce.
+function idiomaDaChave(chave) {
+    const nome = chave.split('.')[0];
+    return Object.hasOwn(CAMPANHAS, nome) ? CAMPANHAS[nome] : null;
+}
 
 const CATEGORIAS = ['zero', 'one', 'two', 'few', 'many', 'other'];
 const SUFIXO_PLURAL = new RegExp(`^(.*)_(${CATEGORIAS.join('|')})$`);
@@ -170,12 +178,14 @@ function pluraisDaReferencia(ref) {
     return plurais;
 }
 
-// Chaves que o idioma precisa ter: as do pt-BR, trocando cada plural pelas categorias do idioma.
+// Chaves que o idioma precisa ter: as do pt-BR, trocando cada plural pelas categorias do idioma (sem as das
+// campanhas de outro idioma, que nem entram no pacote para tradução).
 function chavesNecessarias(ref, plurais, codigo) {
     const cats = categoriasDe(codigo);
     const lista = [];
     const feitos = new Set();
     for (const chave of ref.keys()) {
+        if ((idiomaDaChave(chave) ?? codigo) !== codigo) continue;
         const m = chave.match(SUFIXO_PLURAL);
         if (m && plurais.has(m[1])) {
             if (feitos.has(m[1])) continue;
@@ -348,6 +358,11 @@ function conferir() {
         const aceitas = new Set(necessarias);
         const cats = categoriasDe(i.codigo);
         for (const [chave, valor] of proprio) {
+            const dono = idiomaDaChave(chave);
+            if (dono && dono !== i.codigo) {
+                erros.push(`${nomeArq}: ${chave} é texto da campanha "${chave.split('.')[0]}", que só existe em ${dono} (CAMPANHAS, src/i18n/idiomas.js): apague daqui`);
+                continue;
+            }
             const m = chave.match(SUFIXO_PLURAL);
             const ehPlural = m && plurais.has(m[1]);
             if (!aceitas.has(chave) && !(ehPlural && (m[2] === 'zero' || cats.includes(m[2])))) {

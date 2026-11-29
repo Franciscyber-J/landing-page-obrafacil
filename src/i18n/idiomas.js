@@ -171,6 +171,18 @@ export const PAGINAS_ANTIGAS = {
     suporte: { pagina: 'suporte' },
 };
 
+// Páginas de campanha: endereço curto e fixo, sem idioma no começo (o link do botão dos fluxos do Instagram, que
+// não sabe o idioma de quem abre), num idioma só, fora do Google (noindex) e do sitemap. Cada uma existe só no
+// idioma do país da oferta: a Black Friday é só do Brasil. O texto fica nas chaves "<nome>.*" do pt-BR, que o
+// "npm run idiomas" não pede nos outros idiomas (CHAVES_SO_DO_PT_BR, ferramentas/idiomas/idiomas.mjs).
+// O .htaccess precisa entregar a página pronta do endereço (dist/<nome>/index.html).
+export const CAMPANHAS = { black: 'pt-BR' };
+
+export function caminhoCampanha(nome) {
+    if (!Object.hasOwn(CAMPANHAS, nome)) throw new Error(`Campanha desconhecida: ${nome}`);
+    return `/${nome}`;
+}
+
 // Palavra de endereço na escrita do idioma (o slug dos artigos, o nome do assunto e as palavras do cadastro, como
 // "ajuda"/"help"): letras (minúsculas onde a escrita tem maiúscula), as marcas da escrita (vogais do hindi e do
 // tailandês, dakuten do japonês...) e números, com hífen só entre as palavras; sem espaço, pontuação nem barra;
@@ -249,6 +261,14 @@ export function analisarCaminho(pathname) {
     if (antigo && segs.length === 1) return { tipo: 'antigo', codigo: null, pagina: 'legal', documento: antigo };
     const paginaAntiga = Object.hasOwn(PAGINAS_ANTIGAS, primeiro) ? PAGINAS_ANTIGAS[primeiro] : null;
     if (paginaAntiga && segs.length === 1) return { tipo: 'antigo', codigo: null, ...paginaAntiga };
+    // Campanha (/black): página do idioma dela, sem ir para o idioma do navegador. /BLACK vai para /black; com ou
+    // sem a barra no fim é a mesma página (o servidor entrega as duas).
+    if (Object.hasOwn(CAMPANHAS, primeiro) && segs.length === 1) {
+        return {
+            tipo: 'pagina', codigo: CAMPANHAS[primeiro], pagina: 'campanha', campanha: primeiro,
+            canonico: segs[0] !== primeiro ? caminhoCampanha(primeiro) : null,
+        };
+    }
 
     if (segs[0].toLowerCase() === 'ajuda' && !idioma(segs[0])) {
         const resto = segs.slice(1);

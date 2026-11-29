@@ -11,8 +11,12 @@ export function useMontado() {
     return useSyncExternalStore(semMudanca, () => true, () => false);
 }
 
+// 'android', 'ios' ou 'outro' (src/comecar.js). 'outro' no build e no primeiro desenho; o de verdade logo depois.
+export function useAparelho() {
+    return useSyncExternalStore(semMudanca, () => aparelho(), () => 'outro');
+}
+
 // Link "Começar grátis" ({ href, 'data-conversao' }): loja do celular ou cadastro no computador (src/comecar.js).
 export function useLinkComecar(codigo) {
-    const tipo = useSyncExternalStore(semMudanca, () => aparelho(), () => 'outro');
-    return linkDoAparelho(codigo, tipo);
+    return linkDoAparelho(codigo, useAparelho());
 }

@@ -652,5 +652,49 @@
             "texto": "Os modelos são de referência, de uso geral, e não substituem o projeto, as normas técnicas aplicáveis nem a avaliação profissional. Conferir e adaptar cada item ao projeto e às normas, e responder tecnicamente pela execução e pela liberação dos serviços, cabe ao responsável técnico da obra (engenheiro ou arquiteto habilitado). O uso dos modelos não dispensa essa revisão.",
             "pdf": "Modelo de referência, de uso geral. Não substitui o projeto, as normas técnicas aplicáveis nem a revisão do responsável técnico da obra (engenheiro ou arquiteto habilitado), que responde pela execução e pela liberação dos serviços."
         }
+    },
+    "black": {
+        "metaTitulo": "Black Friday prorrogada: 50% no 1º mês do PRO · ObraFácil",
+        "metaDescricao": "Metade do preço no primeiro mês do ObraFácil PRO mensal, para quem assina o PRO pela primeira vez no Brasil. Escolha o seu aparelho e siga o passo certo.",
+        "logoAlt": "ObraFácil: página inicial",
+        "sobretitulo": "Black Friday prorrogada",
+        "titulo": "**50%** no primeiro mês do ObraFácil PRO",
+        "texto": "Metade do preço no **primeiro mês do PRO mensal**, para quem assina o PRO pela primeira vez, no Brasil. Do segundo mês em diante, o preço normal.",
+        "abrindo": {
+            "ios": "Abrindo a App Store com o desconto…",
+            "android": "Abrindo o Google Play…",
+            "seNaoAbrir": "Se não abrir sozinho, toque no botão abaixo."
+        },
+        "escolha": "Escolha o seu aparelho",
+        "reconhecido": "O seu aparelho",
+        "ios": {
+            "titulo": "iPhone e iPad",
+            "texto": "O link já leva o código **BLACK50**: a App Store mostra a oferta e você confirma com o seu Apple ID. Depois, é só abrir o ObraFácil.",
+            "botao": "Abrir na App Store"
+        },
+        "android": {
+            "titulo": "Android",
+            "texto": "Instale o ObraFácil e assine o **PRO mensal** pelo app. O desconto aparece sozinho na tela de pagamento do Google, sem código.",
+            "botao": "Abrir no Google Play"
+        },
+        "computador": {
+            "titulo": "Computador",
+            "texto": "Crie a sua conta e assine o **PRO mensal** no navegador. Na tela de pagamento, clique em **Adicionar código promocional** e cole este código:",
+            "codigoRotulo": "Código promocional",
+            "copiar": "Copiar código",
+            "copiado": "Código copiado. Agora é só colar na tela de pagamento.",
+            "naoCopiou": "Não deu para copiar sozinho: selecione o código e copie.",
+            "botao": "Assinar o PRO mensal",
+            "jaTemConta": "Já tem conta grátis? Entre nela e assine o PRO mensal com o mesmo código.",
+            "entrar": "Entrar na minha conta"
+        },
+        "regrasTitulo": "Como funciona",
+        "regras": [
+            "**50% só no primeiro mês** do PRO mensal. Depois, o preço normal, renovado todo mês até você cancelar.",
+            "Só para quem **assina o PRO pela primeira vez**. Quem já foi PRO antes não recebe o desconto.",
+            "Só no **Brasil**. A cobrança é feita pela loja do celular (App Store ou Google Play) ou, no computador, pela Stripe.",
+            "Você cancela quando quiser: no celular, pela assinatura da loja; no computador, pelo próprio ObraFácil."
+        ],
+        "conhecer": "Conhecer o ObraFácil"
     }
 }

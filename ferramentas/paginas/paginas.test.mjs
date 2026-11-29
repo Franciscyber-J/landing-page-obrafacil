@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, absoluto, arquivoDaPagina } from '../../src/seo/paginas.js';
 import { spawnSync } from 'node:child_process';
 import os from 'node:os';
-import { conferirDist, conferirIndiceDeSitemaps, conferirLinks, conferirLlms, conferirPagina, conferirRobots, conferirSitemap, conferirSitemaps, enderecoDoArquivo, enderecoDoLink, lerPagina } from './conferir.mjs';
+import { arquivoDaCampanha, conferirCampanha, conferirDist, conferirIndiceDeSitemaps, conferirLinks, conferirLlms, conferirPagina, conferirRobots, conferirSitemap, conferirSitemaps, enderecoDoArquivo, enderecoDoLink, lerPagina } from './conferir.mjs';
 import { conferirFontes, lerAjuda } from './fontes.mjs';
 import { IDIOMAS } from '../../src/i18n/idiomas.js';
 import { IDIOMAS_AJUDA } from '../../src/ajuda/idiomas.js';
@@ -36,6 +36,20 @@ test('pega canonical errado ou relativo, JSON-LD quebrado, título genérico e p
     assert.match(conferirPagina(pagina({ corpo: '<main><h1>Oi</h1></main>' }), URL_ARTIGO).join(), /pouco texto/);
     assert.match(conferirPagina(pagina({ corpo: `<main><p>${TEXTO}</p></main>` }), URL_ARTIGO).join(), /sem <h1>/);
     assert.match(conferirPagina(pagina({ lang: 'fr' }), URL_ARTIGO).join(), /lang/);
+});
+
+test('página de campanha (/black): só em pt-BR, com noindex e o canonical sem idioma', () => {
+    const url = `${SITE}/black`;
+    const campanha = ({ lang = 'pt-BR', noindex = true } = {}) => `<!doctype html><html lang="${lang}" dir="ltr"><head><title>Black Friday prorrogada · ObraFácil</title><meta name="description" content="50% no 1º mês." />
+    <link rel="canonical" href="${url}" data-idiomas data-build />
+    <link rel="alternate" hreflang="${lang}" href="${url}" data-idiomas data-build />
+    <link rel="alternate" hreflang="x-default" href="${url}" data-idiomas data-build />
+    ${noindex ? '<meta name="robots" content="noindex, follow" data-build />' : ''}
+    <script type="application/ld+json" data-build>{"@context":"https://schema.org","@graph":[]}</script></head><body><div id="root" data-pronta><main><h1>50%</h1><p>${TEXTO}</p></main></div></body></html>`;
+    assert.equal(arquivoDaCampanha('black'), 'black/index.html');
+    assert.deepEqual(conferirCampanha(campanha(), 'black'), []);
+    assert.match(conferirCampanha(campanha({ noindex: false }), 'black').join(), /sem noindex/);
+    assert.match(conferirCampanha(campanha({ lang: 'en-US' }), 'black').join(), /só de pt-BR/);
 });
 
 test('sitemap: pega endereço repetido, hreflang que não volta e & sem escape', () => {

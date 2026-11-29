@@ -19,7 +19,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { COMPRAS, DOCUMENTOS_LEGAIS, IDIOMAS, palavraDeEnderecoValida } from '../../src/i18n/idiomas.js';
+import { CAMPANHAS, COMPRAS, DOCUMENTOS_LEGAIS, IDIOMAS, palavraDeEnderecoValida } from '../../src/i18n/idiomas.js';
 import { idiomaDoConteudo } from '../../src/ajuda/idiomas.js';
 import { slugDoModulo } from '../../src/ajuda/enderecos.js';
 import { conferirEnderecosAntigos } from '../../src/ajuda/antigos.js';
@@ -32,7 +32,7 @@ import { gerarLlms } from '../../src/seo/llms.js';
 import { caminhoDoModelo, modelosDoIdioma, problemasDoIdioma } from '../../src/modelos/modelos.js';
 import { gerarPdfs } from '../modelos/pdf.mjs';
 import { conferirFontes, lerAjuda, lerLegal } from './fontes.mjs';
-import { conferirDist } from './conferir.mjs';
+import { arquivoDaCampanha, conferirDist } from './conferir.mjs';
 import { ORIGEM } from './origem.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -246,6 +246,12 @@ async function principal() {
         }
     }
 
+    // Páginas de campanha (/black): só no idioma delas, fora do sitemap (noindex). O arquivo é <nome>/index.html:
+    // o servidor entrega /black/ sem regra nenhuma (como /pt-br/) e /black pela regra do .htaccess.
+    for (const [campanha, codigo] of Object.entries(CAMPANHAS)) {
+        paginas.push({ pagina: { tipo: 'campanha', codigo, campanha }, arquivo: arquivoDaCampanha(campanha) });
+    }
+
     if (artigosDoSiteFaltando.length) {
         for (const problema of [...new Set(artigosDoSiteFaltando)]) console.error(`ERRO: ${problema}`);
         throw new Error('artigos da Central que o site aponta não estão publicados (lista acima; nada foi gravado)');
@@ -276,7 +282,7 @@ async function principal() {
     // ---------- Gravação ----------
     const gravados = new Set();
     for (const p of paginas) {
-        const arquivo = arquivoDaPagina(p.cabeca.caminho);
+        const arquivo = p.arquivo ?? arquivoDaPagina(p.cabeca.caminho);
         if (gravados.has(arquivo)) throw new Error(`Duas páginas no mesmo arquivo: ${arquivo}`);
         gravados.add(arquivo);
         let html;
