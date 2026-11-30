@@ -9,7 +9,7 @@ import {
     visitante, whatsappValido,
 } from './grupos.js';
 import { lerResposta, linkPermitido } from './resposta.js';
-import { REPETIDA_MS, TEXTO_MAXIMO, criarConversa, textoParaEnviar } from './conversa.js';
+import { ACOMPANHAR, REPETIDA_MS, TEXTO_MAXIMO, criarConversa, proximaPergunta, textoParaEnviar } from './conversa.js';
 import { criarServidorSimulado } from './simulado.js';
 import { IDIOMAS } from '../i18n/registro.js';
 
@@ -296,4 +296,98 @@ test('servidor: App Check antes do login e da function; renovação automática 
     assert.ok(corpo.indexOf('getToken(appCheck') < corpo.indexOf('signInAnonymously('), 'token do App Check antes do login');
     assert.doesNotMatch(fonte, /preparar\(\) \{|s\.preparar/, 'nada acontece ao escrever');
     assert.match(fonte, /comPrazo\(preparar\(opcoes\), PRAZO_DA_PREPARACAO_MS\)/, 'reCAPTCHA que não carrega não prende a conversa');
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Equipe (29/11/2026): conversa assumida por uma pessoa da equipe pelo painel; a resposta chega pelo acompanhamento.
+// ---------------------------------------------------------------------------------------------------------------
+function relogioFalso() {
+    const fila = [];
+    let seq = 0;
+    return {
+        fila,
+        setTimeout: (f, ms) => { const id = ++seq; fila.push({ id, f, ms }); return id; },
+        clearTimeout: (id) => { const i = fila.findIndex((x) => x.id === id); if (i >= 0) fila.splice(i, 1); },
+        // Roda a próxima pergunta agendada (e espera ela terminar).
+        async rodar() { const x = fila.shift(); assert.ok(x, 'nada agendado'); await x.f(); return x.ms; },
+    };
+}
+
+test('intervalo das perguntas: 8 s com a equipe; sem ela, 15 s, depois 30 s, e para em 10 minutos', () => {
+    assert.equal(proximaPergunta({ equipe: true, desdeAtividadeMs: 60 * 60_000 }), ACOMPANHAR.comEquipeMs);
+    assert.equal(proximaPergunta({ equipe: false, desdeAtividadeMs: 0 }), ACOMPANHAR.inicioMs);
+    assert.equal(proximaPergunta({ equipe: false, desdeAtividadeMs: 3 * 60_000 }), ACOMPANHAR.depoisMs);
+    assert.equal(proximaPergunta({ equipe: false, desdeAtividadeMs: 10 * 60_000 }), null);
+});
+
+test('equipe: aceita sem resposta do Max; a resposta da equipe chega pelo acompanhamento, uma vez só', async () => {
+    let agora = 1_000_000;
+    const relogio = relogioFalso();
+    const simulado = criarServidorSimulado({ espera: 1, agora: () => agora });
+    const perguntas = [];
+    const servidor = { enviar: (e) => simulado.enviar(e), novidades: (e) => { perguntas.push(e); return simulado.novidades(e); } };
+    const c = criarConversa({ servidor, idioma: 'pt-BR', agora: () => agora, relogio, visivel: () => true });
+    assert.deepEqual(await c.enviar('quero falar com a equipe'), { enviado: true });
+    assert.equal(c.estado().equipe, true);
+    assert.equal(c.estado().esperando, false);
+    assert.deepEqual(c.estado().mensagens.map((m) => m.autor), ['pessoa'], 'o Max não responde');
+    assert.equal(await relogio.rodar(), ACOMPANHAR.comEquipeMs);
+    assert.deepEqual(c.estado().mensagens.map((m) => m.autor), ['pessoa', 'equipe']);
+    assert.match(c.estado().mensagens[1].texto, /equipe do ObraFácil/);
+    // Começa um pouco antes da hora do servidor: a mesma resposta volta e não se repete na tela.
+    assert.equal(perguntas[0].desde_ms, 1_000_000 - ACOMPANHAR.sobraMs);
+    await relogio.rodar();
+    assert.equal(c.estado().mensagens.length, 2);
+    c.parar();
+    assert.equal(relogio.fila.length, 0);
+});
+
+test('sem a equipe, a página pergunta por 10 minutos depois da resposta do Max e para; escondida, não pergunta', async () => {
+    let agora = 0;
+    let visivel = true;
+    const relogio = relogioFalso();
+    const simulado = criarServidorSimulado({ espera: 1, agora: () => agora });
+    let perguntas = 0;
+    const servidor = { enviar: (e) => simulado.enviar(e), novidades: (e) => { perguntas++; return simulado.novidades(e); } };
+    const c = criarConversa({ servidor, idioma: 'pt-BR', agora: () => agora, relogio, visivel: () => visivel });
+    await c.enviar('Quanto custa o PRO?');
+    assert.deepEqual(c.estado().mensagens.map((m) => m.autor), ['pessoa', 'max']);
+    visivel = false;
+    agora += ACOMPANHAR.inicioMs;
+    await relogio.rodar();
+    assert.equal(perguntas, 0, 'página escondida não pergunta');
+    visivel = true;
+    while (relogio.fila.length) {
+        agora += relogio.fila[0].ms;
+        await relogio.rodar();
+    }
+    assert.ok(perguntas > 0 && perguntas <= 30, `${perguntas} perguntas em 10 minutos`);
+    assert.ok(agora >= ACOMPANHAR.paraDepoisMs && agora < ACOMPANHAR.paraDepoisMs + ACOMPANHAR.depoisMs);
+    // Sem novidades() (servidor antigo), não acompanha.
+    const r2 = relogioFalso();
+    const sem = criarConversa({ servidor: { enviar: (e) => simulado.enviar(e) }, idioma: 'pt-BR', relogio: r2, visivel: () => true });
+    await sem.enviar('oi de novo');
+    assert.equal(r2.fila.length, 0);
+});
+
+test('falha na pergunta pelas respostas da equipe não muda nada na tela e tenta de novo', async () => {
+    const relogio = relogioFalso();
+    const simulado = criarServidorSimulado({ espera: 1 });
+    const servidor = { enviar: (e) => simulado.enviar(e), novidades: async () => { throw Object.assign(new Error('x'), { code: 'functions/unavailable' }); } };
+    const c = criarConversa({ servidor, idioma: 'pt-BR', relogio, visivel: () => true });
+    await c.enviar('oi');
+    const antes = c.estado();
+    await relogio.rodar();
+    assert.equal(c.estado(), antes);
+    assert.equal(relogio.fila.length, 1, 'a próxima pergunta continua marcada');
+});
+
+test('textos da equipe nos 29 idiomas', () => {
+    for (const { codigo } of IDIOMAS) {
+        const base = JSON.parse(readFileSync(new URL(`../i18n/textos/${codigo}.json`, import.meta.url), 'utf8'));
+        const temBase = base.atendimento?.nomeEquipe !== undefined;
+        if (!temBase) continue; // variante: herda da base (só o que muda fica no arquivo)
+        assert.ok(base.atendimento.nomeEquipe.includes('ObraFácil'), codigo);
+        assert.ok(base.atendimento.equipeAtendendo.length > 20, codigo);
+    }
 });

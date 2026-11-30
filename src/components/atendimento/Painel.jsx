@@ -4,6 +4,8 @@
 // Acessibilidade: janela não modal (a página continua usável), com título, Esc fecha e o foco volta para quem abriu;
 // as mensagens novas são lidas pelo leitor de tela (role="log"), o "Max está digitando" e os avisos também.
 // Segurança: a resposta do Max é texto (src/atendimento/resposta.js); nada vira HTML; só links da lista fechada.
+// Equipe (29/11/2026): com a conversa assumida por uma pessoa da equipe, aparece o aviso acima do campo e a resposta
+// dela chega com o nome da equipe (src/atendimento/conversa.js pergunta enquanto a página está aberta e visível).
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -38,9 +40,14 @@ function pegarConversa(codigo) {
         conversa = criarConversa({
             idioma: codigo,
             // O país do visitante no momento do envio (o cálculo pode terminar depois de o painel abrir).
-            servidor: { enviar: async (entrada) => (await servidorPronto()).enviar({ ...entrada, pais: paisDoVisitante() }) },
+            servidor: {
+                enviar: async (entrada) => (await servidorPronto()).enviar({ ...entrada, pais: paisDoVisitante() }),
+                novidades: async (entrada) => (await servidorPronto()).novidades(entrada),
+            },
             aoMudar: () => ouvintes.forEach((ouvir) => ouvir()),
         });
+        // Voltou para a aba: pergunta logo pela resposta da equipe (se estiver acompanhando).
+        if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => conversa.voltouAVer());
     }
     return conversa;
 }
@@ -96,7 +103,7 @@ export default function Painel({ codigo }) {
     const { t } = useTranslation();
     const { grupo, whatsapp } = useAtendimento(codigo);
     const c = pegarConversa(codigo);
-    const { mensagens, esperando, erro, motivo } = useSyncExternalStore(assinar, c.estado, c.estado);
+    const { mensagens, esperando, erro, motivo, equipe } = useSyncExternalStore(assinar, c.estado, c.estado);
     const [texto, setTexto] = useState('');
     const campo = useRef(null);
     const lista = useRef(null);
@@ -113,7 +120,7 @@ export default function Painel({ codigo }) {
     useEffect(() => {
         const el = lista.current;
         if (el) el.scrollTop = el.scrollHeight;
-    }, [mensagens.length, esperando, erro, motivo]);
+    }, [mensagens.length, esperando, erro, motivo, equipe]);
 
     // O campo cresce com o texto, até um limite (depois rola por dentro).
     useEffect(() => {
@@ -172,6 +179,8 @@ export default function Painel({ codigo }) {
     };
     const aviso = motivo ? avisos[motivo] : erro ? avisos[erro] : null;
     const nomeMax = t('atendimento.nomeMax');
+    const nomeEquipe = t('atendimento.nomeEquipe');
+    const nomeDe = (autor) => (autor === 'max' ? nomeMax : autor === 'equipe' ? nomeEquipe : t('atendimento.voce'));
     const usados = texto.length;
 
     return (
@@ -211,8 +220,9 @@ export default function Painel({ codigo }) {
             <div ref={lista} className={styles.mensagens} role="log" aria-live="polite" aria-relevant="additions" tabIndex={0} aria-label={t('atendimento.historico')}>
                 <Mensagem autor="max" nome={nomeMax}><p>{t('atendimento.boasVindas')}</p></Mensagem>
                 {mensagens.map((m) => (
-                    <Mensagem key={m.id} autor={m.autor} nome={m.autor === 'max' ? nomeMax : t('atendimento.voce')}>
-                        {m.autor === 'max' ? <TextoDoMax texto={m.texto} /> : <p className={styles.textoPessoa}>{m.texto}</p>}
+                    <Mensagem key={m.id} autor={m.autor} nome={nomeDe(m.autor)}>
+                        {m.autor === 'equipe' && <p className={styles.nomeEquipe} aria-hidden="true">{nomeEquipe}</p>}
+                        {m.autor === 'pessoa' ? <p className={styles.textoPessoa}>{m.texto}</p> : <TextoDoMax texto={m.texto} />}
                     </Mensagem>
                 ))}
                 {esperando && (
@@ -222,6 +232,8 @@ export default function Painel({ codigo }) {
                 )}
             </div>
             <p className="somente-leitor" role="status">{esperando ? t('atendimento.digitando') : ''}</p>
+
+            {equipe && <p className={styles.equipe} role="status">{t('atendimento.equipeAtendendo')}</p>}
 
             <div className={styles.alertaLugar} role="alert">
                 {aviso && (

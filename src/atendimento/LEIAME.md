@@ -41,6 +41,14 @@ dos fusos nem dos grupos é baixado (só o número do WhatsApp). O site nunca ch
   HTML; endereço vira link só se for do site, do app ou da página do ObraFácil nas lojas, sempre https.
 - As mensagens ficam só na memória da página (recarregar começa outra conversa na tela; o servidor guarda a conversa
   por 90 dias). Nada da conversa vai para o localStorage, o console ou o analytics.
+- **Equipe (decisão do Francis, 29/11/2026):** o atendimento é 100% pela IA, mas uma pessoa da equipe pode assumir a
+  conversa pelo painel do app (Agência de IA > Max > Conversas). Assumida, o `maxChatSite` aceita a mensagem com
+  `equipe: true` e sem resposta (o Max fica calado), e o painel mostra o aviso `atendimento.equipeAtendendo`. A
+  resposta da pessoa chega pela function `maxChatSiteNovas` (mesmo login anônimo e App Check), com o nome
+  `atendimento.nomeEquipe`. A página pergunta só enquanto está aberta e visível: a cada 8 s com a equipe; sem ela, a
+  cada 15 s nos 2 primeiros minutos depois da última mensagem, a cada 30 s até 10 minutos, e para
+  (`conversa.js`, `ACOMPANHAR`). Fechou ou recarregou a página, a resposta não aparece (o visitante não tem conta nem
+  notificação). Custo: 1 leitura no servidor por pergunta sem novidade.
 
 ## Testar sem a function publicada
 

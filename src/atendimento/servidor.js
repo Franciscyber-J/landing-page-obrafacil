@@ -13,6 +13,9 @@
 //   2. Login anônimo (guardado pelo próprio Firebase no navegador, para o limite diário e a conversa seguirem a mesma
 //      pessoa).
 //   3. A function maxChatSite, com o token do App Check e o do login.
+// Depois de uma mensagem aceita, a conversa pergunta pelas respostas da equipe (conversa assumida pelo painel) pela
+// function maxChatSiteNovas, com o mesmo login e o mesmo token do App Check (guardado: não gasta avaliação nova do
+// reCAPTCHA enquanto vale). Sem login (nenhuma mensagem enviada), não pergunta.
 
 import { initializeApp } from 'firebase/app';
 import { ReCaptchaEnterpriseProvider, getToken, initializeAppCheck } from 'firebase/app-check';
@@ -25,6 +28,9 @@ import { REGIAO, SITE_NO_FIREBASE, conversaLigada } from './configuracao.js';
 // A resposta do Max pode levar alguns segundos (a IA pensa e consulta a Central). O site espera até o tempo máximo da
 // function (timeoutSeconds: 180 em maxChatSite), mais a folga da rede: desistir antes deixaria a resposta "ocupada".
 const TEMPO_MAXIMO_MS = 185_000;
+
+// A pergunta pelas respostas da equipe é curta (maxChatSiteNovas: timeoutSeconds 20).
+const TEMPO_DAS_NOVIDADES_MS = 25_000;
 
 // Prazo do App Check e do login anônimo juntos. O reCAPTCHA que não carrega (bloqueador, rede) deixaria o token
 // esperando para sempre; passado o prazo, a mensagem volta para o campo com o aviso de erro.
@@ -55,8 +61,10 @@ function iniciar() {
         });
         // Sem o "popupRedirectResolver" do getAuth: o site não abre janela de login (menos código e nenhum iframe).
         const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence, inMemoryPersistence] });
-        const chamar = httpsCallable(getFunctions(app, REGIAO), 'maxChatSite', { timeout: TEMPO_MAXIMO_MS });
-        return { appCheck, auth, chamar };
+        const funcoes = getFunctions(app, REGIAO);
+        const chamar = httpsCallable(funcoes, 'maxChatSite', { timeout: TEMPO_MAXIMO_MS });
+        const novas = httpsCallable(funcoes, 'maxChatSiteNovas', { timeout: TEMPO_DAS_NOVIDADES_MS });
+        return { appCheck, auth, chamar, novas };
     })();
     return pronto.catch((erro) => {
         pronto = null;
@@ -110,6 +118,15 @@ export function criarServidor() {
                 const { data } = await (await prontoParaChamar({ novo: true }))(entrada);
                 return data;
             }
+        },
+        // As respostas da equipe desde desde_ms (hora do servidor). Só com o login já feito pelo envio.
+        async novidades({ desde_ms }) {
+            if (semInternet()) throw Object.assign(new Error('sem internet'), { semInternet: true });
+            const { auth, novas } = await iniciar();
+            await auth.authStateReady();
+            if (!auth.currentUser) return { equipe: false, mensagens: [], agora_ms: desde_ms };
+            const { data } = await novas({ desde_ms });
+            return data;
         },
     };
 }
