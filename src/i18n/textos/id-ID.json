@@ -27,8 +27,8 @@
             "recursos": "Fitur",
             "papeis": "Siapa melakukan apa di proyek",
             "planos": "Paket dan harga",
-            "precosPorIdioma": "Harga PRO dalam setiap bahasa dan mata uang situs",
-            "precoLinha": "{{mensal}} per bulan atau {{anual}} per tahun",
+            "precosPorIdioma": "Harga Satu Proyek dan PRO di setiap bahasa dan mata uang situs",
+            "precoLinha": "Satu Proyek: {{ouMensal}} per bulan atau {{ouAnual}} per tahun. PRO: {{mensal}} per bulan atau {{anual}} per tahun",
             "paginas": "Halaman utama",
             "idiomas": "Situs dan aplikasi tersedia dalam bahasa-bahasa ini",
             "todosArtigos": "Semua artikel Pusat Bantuan"
@@ -55,7 +55,7 @@
         "subtitulo": "Jadwal, laporan harian, keuangan, tim, dan pengadaan di ponsel serta komputer Anda. Dan klien Anda memantau progres lewat portal tanpa perlu terus menelepon Anda.",
         "comecar": "Mulai gratis",
         "verPlanos": "Lihat paket",
-        "semCartao": "Paket gratis tanpa batas waktu dan tanpa kartu kredit.",
+        "semCartao": "Mulai gratis, tanpa kartu. 30 hari untuk mencoba semuanya.",
         "camposRotulo": "Bagian proyek dalam aplikasi",
         "campos": {
             "cronograma": {
@@ -99,7 +99,7 @@
             "desc": "Untuk memulai dan mengenal aplikasi.",
             "cta": "Mulai gratis",
             "itens": [
-                "1 proyek aktif Anda dalam satu waktu",
+                "1 proyek untuk dicoba langsung di lapangan",
                 "7 laporan PDF per bulan dengan watermark",
                 "250 MB untuk foto dan dokumen",
                 "Daftar periksa: total 3, dengan 27 templat siap pakai",
@@ -130,12 +130,30 @@
         },
         "renovacao": "Pembaruan otomatis. Batalkan kapan saja di tempat Anda berlangganan.",
         "lojas": "Saat berlangganan di ponsel, harga dan penagihan mengikuti ketentuan Google Play atau App Store.",
-        "addons": "Khusus PRO: +20 GB penyimpanan (langganan terpisah) dan Akses Klien untuk membuka lebih banyak fitur di portal (biaya sekali bayar per proyek).",
+        "addons": "Di paket berbayar: +20 GB penyimpanan (langganan terpisah) dan Akses Klien untuk membuka lebih banyak fitur di portal (biaya sekali bayar per proyek).",
         "selo": "Nilai terbaik",
-        "gratisPreco": "Gratis selamanya"
+        "gratisPreco": "30 hari untuk mencoba",
+        "obraUnica": {
+            "nome": "Satu Proyek",
+            "nomeMensal": "Satu Proyek bulanan",
+            "nomeAnual": "Satu Proyek tahunan",
+            "desc": "Untuk yang mengerjakan satu proyek dalam satu waktu.",
+            "itens": [
+                "Semua fitur PRO, untuk 1 proyek aktif",
+                "Laporan PDF tanpa batas, dengan logo Anda",
+                "10 GB untuk foto dan file",
+                "Undangan tanpa batas di proyek",
+                "Akses Klien tersedia untuk proyek"
+            ],
+            "itensAnual": [
+                "Harga tetap selama 12 bulan"
+            ],
+            "ctaMensal": "Berlangganan Satu Proyek bulanan",
+            "ctaAnual": "Berlangganan Satu Proyek tahunan"
+        }
     },
     "popup": {
-        "faixa": "Paket gratis tanpa batas waktu",
+        "faixa": "Mulai gratis, tanpa kartu",
         "title": "Sebelum keluar, coba di proyek Anda berikutnya",
         "texto": "Buat akun gratis tanpa kartu kredit. Tambahkan proyek dan lihat jadwal, laporan harian foto, serta keuangan bekerja dengan klien yang memantau lewat portal.",
         "cta": "Mulai gratis",
@@ -186,7 +204,7 @@
         "q9": "Dapatkah saya membatalkan langganan PRO atau ruang penyimpanan tambahan?",
         "a9": "Ya, kapan saja dan di platform yang sama tempat Anda berlangganan. Tidak akan ada tagihan perpanjangan berikutnya dan akses Anda tetap aktif hingga akhir periode yang telah dibayar.",
         "q10": "Apa yang terjadi jika pembayaran perpanjangan gagal?",
-        "a10": "Akun akan otomatis kembali ke paket gratis. Tidak ada data yang dihapus; jika Anda melebihi batas paket gratis, hanya pengunggahan file baru yang akan dibatasi hingga Anda mengosongkan ruang atau berlangganan kembali.",
+        "a10": "Paket berbayar berakhir pada akhir periode yang sudah dibayar. Jika 30 hari paket gratis sudah lewat, akun menjadi hanya baca: Anda tetap melihat semuanya, dapat meminta salinan data, dan tidak ada yang dihapus. Untuk membuat dan mengedit lagi, cukup berlangganan kembali.",
         "q11": "Apakah aplikasi ini punya daftar periksa mutu pekerjaan?",
         "a11": "Ya. Dengan Daftar periksa mutu, Anda memeriksa setiap pekerjaan butir demi butir dengan foto, mencatat ketidaksesuaian beserta tindakan perbaikan dan pemeriksaan ulang, lalu menyetujui pekerjaan dengan tanda tangan. Di ponsel tetap jalan tanpa sinyal: catatan Anda terkirim saat koneksi kembali. Di paket gratis, Anda membuat total 3 daftar periksa dengan 27 templat siap pakai untuk mencoba fiturnya; di PRO, daftar periksa tanpa batas dan Anda bisa membuat templat perusahaan sendiri. Templat siap pakai adalah contoh untuk diperiksa dan disesuaikan: tidak menggantikan penanggung jawab teknis resmi dan tidak menyatakan kepatuhan pada standar atau program mutu apa pun.",
         "mais": "Belum menemukan jawaban yang Anda cari?",
@@ -319,7 +337,7 @@
         "conversaAviso": "Contoh percakapan dengan klien",
         "pontos": [
             "Klien Anda masuk dengan akun mereka sendiri melalui undangan yang Anda kirimkan.",
-            "Ingin berbagi lebih banyak? Dengan Akses Klien (di paket PRO, biaya satu kali per proyek), Anda memilih apa yang dapat mereka lihat dan unduh: foto, keuangan lengkap, jadwal rinci, dan membuka laporan kejadian.",
+            "Ingin berbagi lebih banyak? Dengan Akses Klien (di paket Satu Proyek dan PRO, biaya satu kali per proyek), Anda memilih apa yang dapat mereka lihat dan unduh: foto, keuangan lengkap, jadwal rinci, dan membuka laporan kejadian.",
             "Pada proyek yang selesai 70% atau lebih, saat akses berakhir klien masih memiliki waktu 15 hari untuk mengunduh apa yang telah dibagikan."
         ],
         "telaPortal": "Portal Klien dengan pembaruan proyek terbaru",
@@ -355,7 +373,7 @@
             },
             "marca": {
                 "titulo": "Laporan dengan merek Anda",
-                "texto": "Pada paket PRO, semua file PDF menyertakan logo dan catatan kaki resmi perusahaan Anda."
+                "texto": "Pada paket Satu Proyek dan PRO, semua file PDF menyertakan logo dan catatan kaki resmi perusahaan Anda."
             },
             "offline": {
                 "titulo": "Tanpa sinyal di lokasi",
@@ -393,7 +411,7 @@
     },
     "chamada": {
         "titulo": "Siap mengelola **proyek Anda** dengan lebih rapi?",
-        "texto": "Paket gratis tidak memiliki batas waktu. Berlangganan PRO kapan pun Anda membutuhkan kapasitas lebih besar.",
+        "texto": "Mulai gratis, tanpa kartu, dan kenali aplikasinya selama 30 hari. Setelah itu, pilih Satu Proyek atau PRO.",
         "acao": "Mulai gratis",
         "duvida": "Ada pertanyaan? Hubungi kami langsung di WhatsApp.",
         "whatsapp": "Kirim pesan di WhatsApp"

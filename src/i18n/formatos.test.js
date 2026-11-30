@@ -8,7 +8,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { IDIOMAS } from './idiomas.js';
 import { anoNoIdioma, formatarData, formatarNumero, localeDoIntl, partesDoNumero } from './formatos.js';
-import { APPLE_PRICES, CURRENCY_SYMBOLS, casasNaTela, getPricing, precosDoIdioma } from './pricing.js';
+import { APPLE_PRICES, CURRENCY_SYMBOLS, OBRA_UNICA_PRICES, casasNaTela, getPricing, moedaDoIdioma, precosDoIdioma } from './pricing.js';
 
 const ORIENTAIS = /[٠-٩۰-۹]/;
 const DATA = Date.UTC(2027, 5, 9, 15, 0); // 9/6/2027, 12h em São Paulo
@@ -40,7 +40,7 @@ test('os 8 idiomas de antes: números, datas e preços iguais aos do Intl sem na
     assert.equal(getPricing('pt-BR').monthlyEquiv, '74,92');
     assert.equal(getPricing('en-US').annual, '129.99');
     assert.equal(getPricing('es-ES').monthly, '17,99');
-    assert.deepEqual(precosDoIdioma('pt-BR'), { moeda: 'BRL', mensal: '99.90', anual: '899.00' });
+    assert.deepEqual(precosDoIdioma('pt-BR'), { moeda: 'BRL', mensal: '99.90', anual: '899.00', obraUnicaMensal: '49.90', obraUnicaAnual: '449.00' });
 });
 
 test('árabe sempre com 0-9: ar-SA não sai com ٠-٩', () => {
@@ -52,6 +52,7 @@ test('árabe sempre com 0-9: ar-SA não sai com ٠-٩', () => {
             formatarData(codigo, DATA, POR_EXTENSO),
             anoNoIdioma(codigo, new Date(2027, 5, 9)),
             ...Object.values(getPricing(codigo)),
+            ...Object.values(getPricing(codigo).obraUnica),
             ...partesDoNumero(codigo, 1, { style: 'currency', currency: 'SAR' }).map((p) => p.value),
         ];
         for (const texto of textos) assert.ok(!ORIENTAIS.test(String(texto)), `${codigo}: ${texto}`);
@@ -86,13 +87,14 @@ test('rupia, florim e dólar de Taiwan sem centavos na tela', () => {
     assert.equal(getPricing('hu-HU').annual, '59 990');
     assert.equal(getPricing('zh-TW').monthly, '490');
     assert.equal(getPricing('zh-TW').annual, '3,990');
-    assert.deepEqual(precosDoIdioma('id-ID'), { moeda: 'IDR', mensal: '249000', anual: '1999000' });
+    assert.deepEqual(precosDoIdioma('id-ID'), { moeda: 'IDR', mensal: '249000', anual: '1999000', obraUnicaMensal: '129000', obraUnicaAnual: '999000' });
 
     // A tabela está em centésimos (como no Stripe) e os preços dessas moedas são inteiros: tirar os centavos
     // da tela nunca arredonda um preço.
     for (const moeda of ['idr', 'huf', 'twd']) {
         for (const plano of ['monthly', 'annual']) {
             assert.equal(APPLE_PRICES[plano][moeda] % 100, 0, `${moeda} ${plano}`);
+            assert.equal(OBRA_UNICA_PRICES[plano][moeda] % 100, 0, `Obra Única ${moeda} ${plano}`);
         }
     }
 });
@@ -123,4 +125,23 @@ test('leu romeno como "lei", depois do número', () => {
     assert.equal(p.monthly, '79,99');
     const partes = partesDoNumero('ro-RO', 1, { style: 'currency', currency: 'RON' });
     assert.ok(partes.findIndex((x) => x.type === 'currency') > partes.findIndex((x) => x.type === 'integer'));
+});
+
+test('Obra Única: preço em toda moeda do site, abaixo do PRO, e o anual mais barato que 12 meses', () => {
+    for (const { codigo } of IDIOMAS) {
+        const moeda = moedaDoIdioma(codigo);
+        for (const plano of ['monthly', 'annual']) {
+            const ou = OBRA_UNICA_PRICES[plano][moeda];
+            assert.ok(Number.isInteger(ou) && ou > 0, `${codigo} ${moeda} ${plano}`);
+            assert.ok(ou < APPLE_PRICES[plano][moeda], `${codigo}: o Obra Única ${plano} tem de custar menos que o PRO`);
+        }
+        assert.ok(OBRA_UNICA_PRICES.annual[moeda] < OBRA_UNICA_PRICES.monthly[moeda] * 12, `${codigo}: anual`);
+    }
+    // Tabela C.1 do plano (gestao_obras, docs/versao_2_0_3/plano-bloqueio-30-dias.md).
+    assert.equal(getPricing('pt-BR').obraUnica.monthly, '49,90');
+    assert.equal(getPricing('pt-BR').obraUnica.annual, '449,00');
+    assert.equal(getPricing('en-US').obraUnica.monthly, '7.99');
+    assert.equal(getPricing('ja-JP').obraUnica.annual, '10,000');
+    assert.equal(getPricing('hu-HU').obraUnica.monthly, '3490');
+    assert.equal(getPricing('zh-TW').obraUnica.annual, '1,990');
 });

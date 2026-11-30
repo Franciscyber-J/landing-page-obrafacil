@@ -7,6 +7,9 @@ export const cadastro = (codigo) => comIdioma('/cadastro', codigo);
 export const login = (codigo) => comIdioma('/login', codigo);
 export const assinarMensal = (codigo) => comIdioma('/cadastro?checkout=true', codigo);
 export const assinarAnual = (codigo) => comIdioma('/cadastro?checkout=anual', codigo);
+// Obra Única (2.0.3): o cadastro do app lê checkout=obra_unica e checkout=obra_unica_anual e abre a compra dele.
+export const assinarObraUnicaMensal = (codigo) => comIdioma('/cadastro?checkout=obra_unica', codigo);
+export const assinarObraUnicaAnual = (codigo) => comIdioma('/cadastro?checkout=obra_unica_anual', codigo);
 export const WINDOWS = 'https://appobrafacil.expertbr.com/download/Instalador_ObraFacil_Windows.exe';
 // Número do WhatsApp do suporte. O site lê também o documento configuracoes/suporte_publico (src/atendimento/estado.js): se o
 // Francis trocar o número no painel, o site segue o novo sem versão nova; este é o que vale até a leitura.

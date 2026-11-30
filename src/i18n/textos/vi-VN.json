@@ -27,8 +27,8 @@
             "recursos": "Tính năng",
             "papeis": "Phân vai tại công trình",
             "planos": "Gói dịch vụ và giá cả",
-            "precosPorIdioma": "Giá gói PRO theo từng ngôn ngữ và tiền tệ trên trang web",
-            "precoLinha": "{{mensal}} mỗi tháng hoặc {{anual}} mỗi năm",
+            "precosPorIdioma": "Giá gói Một Công Trình và PRO theo từng ngôn ngữ và tiền tệ của website",
+            "precoLinha": "Một Công Trình: {{ouMensal}} mỗi tháng hoặc {{ouAnual}} mỗi năm. PRO: {{mensal}} mỗi tháng hoặc {{anual}} mỗi năm",
             "paginas": "Các trang chính",
             "idiomas": "Trang web và ứng dụng hỗ trợ các ngôn ngữ này",
             "todosArtigos": "Tất cả bài viết trong Trung tâm trợ giúp"
@@ -55,7 +55,7 @@
         "subtitulo": "Tiến độ, nhật ký công trình, tài chính, đội ngũ và vật tư ngay trên điện thoại và máy tính của bạn. Và khách hàng theo dõi tiến độ qua cổng thông tin mà không cần phải gọi điện liên tục.",
         "comecar": "Bắt đầu miễn phí",
         "verPlanos": "Xem các gói",
-        "semCartao": "Gói miễn phí không giới hạn thời gian và không cần thẻ tín dụng.",
+        "semCartao": "Bắt đầu miễn phí, không cần thẻ. 30 ngày để trải nghiệm mọi thứ.",
         "camposRotulo": "Các phần của công trình trong ứng dụng",
         "campos": {
             "cronograma": {
@@ -99,7 +99,7 @@
             "desc": "Để bắt đầu và làm quen với ứng dụng.",
             "cta": "Bắt đầu miễn phí",
             "itens": [
-                "1 công trình đang hoạt động tại một thời điểm",
+                "1 công trình để dùng thử thực tế",
                 "7 báo cáo PDF mỗi tháng có hình mờ",
                 "250 MB dung lượng cho ảnh và tài liệu",
                 "Phiếu kiểm tra: tổng cộng 3 phiếu, với 27 mẫu có sẵn",
@@ -130,12 +130,30 @@
         },
         "renovacao": "Tự động gia hạn. Hủy bất cứ lúc nào tại nơi bạn đã đăng ký.",
         "lojas": "Khi đăng ký trên điện thoại, giá và quy trình thanh toán tuân theo quy định của Google Play hoặc App Store.",
-        "addons": "Chỉ dành cho gói PRO: +20 GB dung lượng lưu trữ (gói đăng ký riêng) và Truy cập khách hàng để mở thêm tính năng trên cổng thông tin (phí một lần cho mỗi công trình).",
+        "addons": "Ở các gói trả phí: +20 GB dung lượng lưu trữ (gói đăng ký riêng) và Truy cập khách hàng để mở thêm tính năng trên cổng thông tin (phí một lần cho mỗi công trình).",
         "selo": "Lựa chọn tốt nhất",
-        "gratisPreco": "Miễn phí mãi mãi"
+        "gratisPreco": "30 ngày để trải nghiệm",
+        "obraUnica": {
+            "nome": "Một Công Trình",
+            "nomeMensal": "Một Công Trình theo tháng",
+            "nomeAnual": "Một Công Trình theo năm",
+            "desc": "Dành cho người làm một công trình mỗi lúc.",
+            "itens": [
+                "Mọi tính năng PRO cho 1 công trình đang hoạt động",
+                "Báo cáo PDF không giới hạn, có logo của bạn",
+                "10 GB cho ảnh và tệp",
+                "Mời không giới hạn vào công trình",
+                "Có Truy cập khách hàng cho công trình"
+            ],
+            "itensAnual": [
+                "Giá cố định 12 tháng"
+            ],
+            "ctaMensal": "Đăng ký Một Công Trình theo tháng",
+            "ctaAnual": "Đăng ký Một Công Trình theo năm"
+        }
     },
     "popup": {
-        "faixa": "Gói miễn phí không giới hạn thời gian",
+        "faixa": "Bắt đầu miễn phí, không cần thẻ",
         "title": "Trước khi rời đi, hãy thử nghiệm trên công trình tiếp theo của bạn",
         "texto": "Tạo tài khoản miễn phí không cần thẻ tín dụng. Thêm một công trình và trải nghiệm tiến độ, nhật ký ảnh và tài chính hoạt động đồng bộ với cổng khách hàng.",
         "cta": "Bắt đầu miễn phí",
@@ -186,7 +204,7 @@
         "q9": "Tôi có thể hủy gói PRO hoặc gói mở rộng dung lượng không?",
         "a9": "Có, bất cứ lúc nào, tại chính nơi bạn đã đăng ký. Kỳ gia hạn tiếp theo sẽ không bị tính phí và quyền truy cập vẫn duy trì đến hết thời hạn đã thanh toán.",
         "q10": "Điều gì xảy ra nếu không thanh toán gia hạn?",
-        "a10": "Tài khoản sẽ quay về gói miễn phí. Không có gì bị xóa; nếu vượt quá giới hạn của gói miễn phí, việc tải lên tệp mới sẽ tạm dừng cho đến khi bạn giải phóng dung lượng hoặc đăng ký lại.",
+        "a10": "Gói trả phí kết thúc vào cuối kỳ đã thanh toán. Nếu 30 ngày của gói miễn phí đã qua, tài khoản chuyển sang chỉ xem: bạn vẫn xem được mọi thứ, có thể yêu cầu bản sao dữ liệu và không có gì bị xóa. Để tạo và chỉnh sửa lại, bạn chỉ cần đăng ký lại.",
         "q11": "Ứng dụng có phiếu kiểm tra chất lượng công việc không?",
         "a11": "Có. Với Phiếu kiểm tra chất lượng, bạn kiểm tra từng công việc theo từng mục, kèm ảnh, ghi nhận điểm không đạt cùng biện pháp khắc phục và kiểm tra lại, rồi nghiệm thu kèm chữ ký. Trên điện thoại, mất sóng vẫn dùng được: dữ liệu sẽ được gửi khi có kết nối lại. Ở gói miễn phí, bạn lập tổng cộng 3 phiếu với 27 mẫu có sẵn để dùng thử; với gói PRO, phiếu kiểm tra không giới hạn và bạn tạo được mẫu riêng của công ty. Các mẫu có sẵn là ví dụ để bạn xem lại và điều chỉnh: chúng không thay thế kỹ sư chịu trách nhiệm kỹ thuật cho công trình và không chứng nhận việc tuân thủ bất kỳ tiêu chuẩn hay chương trình chất lượng nào.",
         "mais": "Bạn chưa tìm thấy nội dung mình cần?",
@@ -319,7 +337,7 @@
         "conversaAviso": "Ví dụ về cuộc trò chuyện với khách hàng",
         "pontos": [
             "Khách hàng đăng nhập bằng tài khoản riêng thông qua lời mời bạn gửi.",
-            "Bạn muốn chia sẻ nhiều hơn? Với Truy cập khách hàng (trong gói PRO, phí một lần cho mỗi công trình), bạn chọn nội dung họ có thể xem và tải xuống: ảnh, tài chính chi tiết, bảng tiến độ và báo cáo sự cố.",
+            "Bạn muốn chia sẻ nhiều hơn? Với Truy cập khách hàng (trong gói Một Công Trình và PRO, phí một lần cho mỗi công trình), bạn chọn nội dung họ có thể xem và tải xuống: ảnh, tài chính chi tiết, bảng tiến độ và báo cáo sự cố.",
             "Đối với công trình đạt từ 70% trở lên, khi hết hạn truy cập khách hàng vẫn có 15 ngày để tải xuống các tệp đã được chia sẻ."
         ],
         "telaPortal": "Cổng khách hàng với các cập nhật mới nhất về công trình",
@@ -355,7 +373,7 @@
             },
             "marca": {
                 "titulo": "Báo cáo gắn thương hiệu của bạn",
-                "texto": "Trong gói PRO, tất cả các tệp PDF đều có logo và chân trang chính thức của công ty bạn."
+                "texto": "Trong gói Một Công Trình và PRO, tất cả các tệp PDF đều có logo và chân trang chính thức của công ty bạn."
             },
             "offline": {
                 "titulo": "Không có sóng tại công trình",
@@ -393,7 +411,7 @@
     },
     "chamada": {
         "titulo": "Bắt đầu với **công trình tiếp theo** của bạn",
-        "texto": "Gói miễn phí không giới hạn thời gian. Đăng ký PRO bất cứ khi nào bạn cần thêm dung lượng.",
+        "texto": "Bắt đầu miễn phí, không cần thẻ, và làm quen với ứng dụng trong 30 ngày. Sau đó chọn Một Công Trình hoặc PRO.",
         "acao": "Bắt đầu miễn phí",
         "duvida": "Bạn có thắc mắc? Hãy nhắn tin trực tiếp cho chúng tôi qua WhatsApp.",
         "whatsapp": "Gửi tin nhắn qua WhatsApp"

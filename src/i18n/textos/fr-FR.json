@@ -27,8 +27,8 @@
             "recursos": "Fonctionnalités",
             "papeis": "Qui fait quoi sur un chantier",
             "planos": "Offres et tarifs",
-            "precosPorIdioma": "Prix PRO dans chaque langue et devise du site",
-            "precoLinha": "{{mensal}} par mois ou {{anual}} par an",
+            "precosPorIdioma": "Prix de Chantier Unique et de PRO dans chaque langue et devise du site",
+            "precoLinha": "Chantier Unique : {{ouMensal}} par mois ou {{ouAnual}} par an. PRO : {{mensal}} par mois ou {{anual}} par an",
             "paginas": "Pages principales",
             "idiomas": "Le site et l'application sont disponibles dans ces langues",
             "todosArtigos": "Tous les articles du Centre d'aide"
@@ -55,7 +55,7 @@
         "subtitulo": "Planning, journal de chantier, finances, équipe et achats sur votre téléphone et votre ordinateur. Et votre client suit le chantier sur le portail, sans avoir besoin de vous appeler.",
         "comecar": "Commencer gratuitement",
         "verPlanos": "Voir les offres",
-        "semCartao": "Offre gratuite sans limite de temps et sans carte bancaire.",
+        "semCartao": "Commencez gratuitement, sans carte. 30 jours pour tout découvrir.",
         "camposRotulo": "Parties du chantier dans l'application",
         "campos": {
             "cronograma": {
@@ -99,7 +99,7 @@
             "desc": "Pour démarrer et découvrir l'application.",
             "cta": "Commencer gratuitement",
             "itens": [
-                "1 chantier à vous à la fois",
+                "1 chantier pour tester en conditions réelles",
                 "7 rapports PDF par mois avec filigrane",
                 "250 Mo pour photos et fichiers",
                 "Fiches de contrôle : 3 au total, avec les 27 modèles prêts",
@@ -130,12 +130,30 @@
         },
         "renovacao": "Renouvellement automatique. Résiliez quand vous voulez, au même endroit où vous avez souscrit.",
         "lojas": "En vous abonnant sur mobile, le prix et la facturation sont ceux de Google Play ou de l'App Store.",
-        "addons": "Réservé au PRO : +20 Go de stockage (abonnement séparé) et l'Accès client, qui débloque plus de fonctionnalités sur le portail (forfait unique par chantier).",
+        "addons": "Avec les offres payantes : +20 Go de stockage (abonnement séparé) et l'Accès client, qui ouvre plus de fonctions sur le portail (forfait unique par chantier).",
         "selo": "Meilleure offre",
-        "gratisPreco": "Gratuit pour toujours"
+        "gratisPreco": "30 jours pour découvrir",
+        "obraUnica": {
+            "nome": "Chantier Unique",
+            "nomeMensal": "Chantier Unique mensuel",
+            "nomeAnual": "Chantier Unique annuel",
+            "desc": "Pour ceux qui mènent un chantier à la fois.",
+            "itens": [
+                "Tout PRO, sur 1 chantier actif",
+                "Rapports PDF illimités, avec votre logo",
+                "10 Go pour les photos et les fichiers",
+                "Invitations illimitées sur le chantier",
+                "Accès client disponible pour le chantier"
+            ],
+            "itensAnual": [
+                "Prix bloqué pendant 12 mois"
+            ],
+            "ctaMensal": "S'abonner à Chantier Unique mensuel",
+            "ctaAnual": "S'abonner à Chantier Unique annuel"
+        }
     },
     "popup": {
-        "faixa": "Offre gratuite sans limite de temps",
+        "faixa": "Commencez gratuitement, sans carte",
         "title": "Avant de partir, testez sur votre prochain chantier",
         "texto": "Créez votre compte gratuit, sans carte bancaire. Ajoutez un chantier et voyez le planning, le journal avec photos et les finances fonctionner, avec votre client qui suit tout sur le portail.",
         "cta": "Commencer gratuitement",
@@ -186,7 +204,7 @@
         "q9": "Puis-je résilier l'abonnement PRO ou l'extension de stockage ?",
         "a9": "Oui, à tout moment et au même endroit où vous avez souscrit. Aucun nouveau prélèvement de renouvellement n'aura lieu et votre accès reste actif jusqu'à la fin de la période déjà réglée.",
         "q10": "Que se passe-t-il en cas d'échec du paiement de renouvellement ?",
-        "a10": "Le compte repasse automatiquement à l'offre gratuite. Aucune donnée n'est supprimée ; si vous dépassez la limite de l'offre gratuite, seul l'envoi de nouveaux fichiers est bloqué jusqu'à ce que vous libériez de l'espace ou renouveliez votre abonnement.",
+        "a10": "L'offre payante prend fin au terme de la période déjà payée. Si les 30 jours de l'offre gratuite sont écoulés, le compte passe en lecture seule : vous voyez toujours tout, vous pouvez demander la copie de vos données et rien n'est supprimé. Pour créer et modifier à nouveau, il suffit de vous réabonner.",
         "q11": "L'application permet-elle de faire des fiches de contrôle qualité ?",
         "a11": "Oui. Avec les Fiches de contrôle qualité, vous vérifiez chaque ouvrage point par point, avec photo, vous consignez la non-conformité avec une action corrective et une contre-visite, puis vous validez les travaux avec signature. Sur mobile, elles fonctionnent même sans réseau : vos saisies partent dès que la connexion revient. Avec l'offre gratuite, vous créez 3 fiches au total avec les 27 modèles prêts, pour découvrir la fonction ; avec PRO, les fiches sont illimitées et vous créez les modèles de votre entreprise. Les modèles prêts sont des exemples à vérifier et à adapter : ils ne remplacent pas le responsable technique qualifié et ne certifient le respect d'aucune norme ni d'aucun référentiel qualité.",
         "mais": "Vous n'avez pas trouvé votre réponse ?",
@@ -323,7 +341,7 @@
         "conversaAviso": "Exemple d'échange avec le client",
         "pontos": [
             "Votre client se connecte avec son propre compte, à partir de l'invitation que vous lui envoyez.",
-            "Vous souhaitez partager davantage ? Avec l'Accès client (sur l'offre PRO, forfait unique par chantier), vous choisissez ce qu'il peut consulter et télécharger : photos, finances complètes, planning détaillé et ouverture d'incidents.",
+            "Vous souhaitez partager davantage ? Avec l'Accès client (sur les offres Chantier Unique et PRO, forfait unique par chantier), vous choisissez ce qu'il peut consulter et télécharger : photos, finances complètes, planning détaillé et ouverture d'incidents.",
             "Sur les chantiers achevés à 70 % ou plus, lorsque l'accès prend fin, le client dispose encore de 15 jours pour télécharger les éléments partagés."
         ],
         "telaPortal": "Portail client avec les dernières actualités du chantier",
@@ -359,7 +377,7 @@
             },
             "marca": {
                 "titulo": "Rapports à votre marque",
-                "texto": "Avec l'offre PRO, vos PDF intègrent le logo et le pied de page de votre entreprise."
+                "texto": "Avec les offres Chantier Unique et PRO, vos PDF intègrent le logo et le pied de page de votre entreprise."
             },
             "offline": {
                 "titulo": "Sans internet sur le chantier",
@@ -397,7 +415,7 @@
     },
     "chamada": {
         "titulo": "Prêt à organiser **votre chantier** ?",
-        "texto": "L'offre gratuite n'a pas de limite de temps. Passez à l'offre PRO quand vous avez besoin de plus.",
+        "texto": "Commencez gratuitement, sans carte, et prenez 30 jours pour découvrir l'application. Ensuite, choisissez Chantier Unique ou PRO.",
         "acao": "Commencer gratuitement",
         "duvida": "Une question ? Discutez avec nous sur WhatsApp.",
         "whatsapp": "Écrivez-nous sur WhatsApp"

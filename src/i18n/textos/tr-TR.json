@@ -27,8 +27,8 @@
             "recursos": "Özellikler",
             "papeis": "Şantiyede kim ne yapar",
             "planos": "Planlar ve fiyatlar",
-            "precosPorIdioma": "Sitedeki her dil ve para biriminde PRO fiyatı",
-            "precoLinha": "Aylık {{mensal}} veya yıllık {{anual}}",
+            "precosPorIdioma": "Sitenin her dilinde ve para biriminde Tek Şantiye ve PRO fiyatları",
+            "precoLinha": "Tek Şantiye: aylık {{ouMensal}} veya yıllık {{ouAnual}}. PRO: aylık {{mensal}} veya yıllık {{anual}}",
             "paginas": "Ana sayfalar",
             "idiomas": "Site ve uygulama bu dillerde mevcuttur",
             "todosArtigos": "Tüm Yardım Merkezi makaleleri"
@@ -55,7 +55,7 @@
         "subtitulo": "İş programı, şantiye günlüğü, finans, ekip ve satın alma telefonunuzda ve bilgisayarınızda. Müşteriniz ise sizi her gün aramak zorunda kalmadan portal üzerinden şantiyeyi takip eder.",
         "comecar": "Ücretsiz başla",
         "verPlanos": "Planları gör",
-        "semCartao": "Süre sınırı olmayan ve kredi kartı gerektirmeyen ücretsiz plan.",
+        "semCartao": "Ücretsiz başlayın, kart gerekmez. Her şeyi tanımak için 30 gün.",
         "camposRotulo": "Uygulamadaki şantiye bölümleri",
         "campos": {
             "cronograma": {
@@ -99,7 +99,7 @@
             "desc": "Başlamak ve uygulamayı keşfetmek için.",
             "cta": "Ücretsiz başla",
             "itens": [
-                "Aynı anda 1 aktif şantiye",
+                "Sahada denemek için 1 şantiye",
                 "Ayda filigranlı 7 PDF raporu",
                 "Fotoğraflar ve dosyalar için 250 MB",
                 "Kontrol listeleri: 27 hazır şablonla toplam 3",
@@ -130,12 +130,30 @@
         },
         "renovacao": "Otomatik yenilenir. İstediğiniz zaman abone olduğunuz yerden iptal edebilirsiniz.",
         "lojas": "Telefondan abone olduğunuzda fiyat ve faturalandırma Google Play veya App Store üzerinden yapılır.",
-        "addons": "Yalnızca PRO'da: +20 GB depolama alanı (ayrı abonelik) ve portalda daha fazlasını açan Müşteri Erişimi (şantiye başına tek seferlik ücret).",
+        "addons": "Ücretli planlarda: +20 GB depolama alanı (ayrı abonelik) ve portalda daha fazlasını açan Müşteri Erişimi (şantiye başına tek seferlik ücret).",
         "selo": "En iyi fiyat",
-        "gratisPreco": "Sonsuza dek ücretsiz"
+        "gratisPreco": "Tanımak için 30 gün",
+        "obraUnica": {
+            "nome": "Tek Şantiye",
+            "nomeMensal": "Tek Şantiye aylık",
+            "nomeAnual": "Tek Şantiye yıllık",
+            "desc": "Aynı anda tek şantiye yürütenler için.",
+            "itens": [
+                "1 etkin şantiye için PRO'nun her şeyi",
+                "Logonuzla sınırsız PDF rapor",
+                "Fotoğraf ve dosyalar için 10 GB",
+                "Şantiyeye sınırsız davet",
+                "Şantiye için Müşteri Erişimi"
+            ],
+            "itensAnual": [
+                "12 ay sabit fiyat"
+            ],
+            "ctaMensal": "Aylık Tek Şantiye'ye abone ol",
+            "ctaAnual": "Yıllık Tek Şantiye'ye abone ol"
+        }
     },
     "popup": {
-        "faixa": "Zaman sınırlaması olmayan ücretsiz plan",
+        "faixa": "Ücretsiz başlayın, kart gerekmez",
         "title": "Ayrılmadan önce bir sonraki şantiyenizde deneyin",
         "texto": "Kredi kartı gerekmeden ücretsiz hesabınızı açın. Bir şantiye ekleyin; iş programını, fotoğraflı günlüğü ve finansmanı müşterinizin takibiyle birlikte hemen görün.",
         "cta": "Ücretsiz başla",
@@ -186,7 +204,7 @@
         "q9": "PRO aboneliğini veya ek depolama alanını iptal edebilir miyim?",
         "a9": "Evet, dilediğiniz zaman ve abone olduğunuz aynı platform üzerinden iptal edebilirsiniz. Yeni bir yenileme ücreti alınmaz ve erişiminiz önceden ödenen sürenin sonuna kadar aktif kalır.",
         "q10": "Yenileme ödemesi başarısız olursa ne olur?",
-        "a10": "Hesap otomatik olarak ücretsiz plana döner. Hiçbir veri silinmez; ücretsiz plan sınırlarını aşıyorsanız, yer açana veya yeniden abone olana kadar yalnızca yeni dosya yüklemeleri engellenir.",
+        "a10": "Ücretli plan, ödenmiş dönemin sonunda sona erer. Ücretsiz planın 30 günü dolmuşsa hesap salt okunur olur: her şeyi görmeye devam edersiniz, verilerinizin kopyasını isteyebilirsiniz ve hiçbir şey silinmez. Yeniden oluşturmak ve düzenlemek için tekrar abone olmanız yeterlidir.",
         "q11": "Uygulamada kalite kontrol listesi var mı?",
         "a11": "Evet. Kalite kontrol listeleriyle her imalatı madde madde, fotoğrafla kontrol eder, uygunsuzluğu düzeltici faaliyet ve yeniden kontrolle kaydeder, işi imzayla onaylarsınız. Telefonda çekmeyen yerde bile çalışır; girdikleriniz bağlantı gelince gönderilir. Ücretsiz planda özelliği tanımak için 27 hazır şablonla toplam 3 kontrol listesi uygularsınız; PRO’da kontrol listeleri sınırsızdır ve firmanızın şablonlarını oluşturursunuz. Hazır şablonlar kontrol edip uyarlamanız için örnektir: yetkili şantiye şefinin ya da fenni mesulün yerine geçmez ve herhangi bir standarda ya da kalite programına uygunluğu belgelemez.",
         "mais": "Cevabınızı bulamadınız mı?",
@@ -321,7 +339,7 @@
         "conversaAviso": "Müşteriyle örnek yazışma",
         "pontos": [
             "Müşteriniz gönderdiğiniz davet bağlantısıyla kendi hesabıyla giriş yapar.",
-            "Daha fazlasını paylaşmak ister misiniz? Müşteri Erişimi ile (PRO planda, şantiye başına tek ücret) neleri görebileceğini ve indirebileceğini seçersiniz: fotoğraflar, finans, detaylı iş programı ve sorun bildirme.",
+            "Daha fazlasını paylaşmak ister misiniz? Müşteri Erişimi ile (Tek Şantiye ve PRO planlarında, şantiye başına tek ücret) neleri görebileceğini ve indirebileceğini seçersiniz: fotoğraflar, finans, detaylı iş programı ve sorun bildirme.",
             "%70 veya üzeri tamamlanmış şantiyelerde erişim sona erdiğinde müşterinin paylaşılanları indirmek için 15 günlük ek süresi kalır."
         ],
         "telaPortal": "En son şantiye güncellemeleriyle Müşteri Portalı",
@@ -357,7 +375,7 @@
             },
             "marca": {
                 "titulo": "Kendi markanızla raporlar",
-                "texto": "PRO planda PDF raporları şirketinizin logosu ve kurumsal altbilgisiyle çıkar."
+                "texto": "Tek Şantiye ve PRO planlarında PDF raporları şirketinizin logosu ve kurumsal altbilgisiyle çıkar."
             },
             "offline": {
                 "titulo": "Şantiyede internet olmadığında",
@@ -395,7 +413,7 @@
     },
     "chamada": {
         "titulo": "**Şantiyenizi** profesyonelce yönetmeye hazır mısınız?",
-        "texto": "Ücretsiz planın süre sınırı yoktur. Daha fazlasına ihtiyaç duyduğunuzda PRO plana geçebilirsiniz.",
+        "texto": "Kart olmadan ücretsiz başlayın ve uygulamayı 30 gün boyunca tanıyın. Sonra Tek Şantiye veya PRO'yu seçin.",
         "acao": "Ücretsiz başla",
         "duvida": "Sorunuz mu var? WhatsApp üzerinden bize yazın.",
         "whatsapp": "WhatsApp'tan yazın"

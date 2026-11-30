@@ -27,8 +27,8 @@
             "recursos": "Features",
             "papeis": "Who does what on a project",
             "planos": "Plans and pricing",
-            "precosPorIdioma": "PRO price in each site language and currency",
-            "precoLinha": "{{mensal}} per month or {{anual}} per year",
+            "precosPorIdioma": "Single Project and PRO prices in each language and currency of the site",
+            "precoLinha": "Single Project: {{ouMensal}} a month or {{ouAnual}} a year. PRO: {{mensal}} a month or {{anual}} a year",
             "paginas": "Main pages",
             "idiomas": "The site and the app are available in these languages",
             "todosArtigos": "All Help Center articles"
@@ -55,7 +55,7 @@
         "subtitulo": "Schedule, daily reports, finances, team and purchases on your phone and computer. And your client follows the project in the portal, without having to call you.",
         "comecar": "Start free",
         "verPlanos": "See the plans",
-        "semCartao": "Free plan with no time limit and no credit card.",
+        "semCartao": "Start free, no card. 30 days to try everything.",
         "camposRotulo": "Parts of the project in the app",
         "campos": {
             "cronograma": {
@@ -99,7 +99,7 @@
             "desc": "To get started and get to know the app.",
             "cta": "Start free",
             "itens": [
-                "1 project of your own at a time",
+                "1 project to try in real work",
                 "7 PDF reports a month, watermarked",
                 "250 MB for photos and files",
                 "Quality checklists: 3 in total, with the 27 ready-made templates",
@@ -130,12 +130,30 @@
         },
         "renovacao": "Renews automatically. Cancel anytime, in the same place you subscribed.",
         "lojas": "When you subscribe on your phone, the price and billing are those of Google Play or the App Store.",
-        "addons": "PRO only: +20 GB of storage (a separate subscription) and Client Access, which unlocks more in the portal (a one-time fee per project).",
+        "addons": "On the paid plans: +20 GB of storage (separate subscription) and Client Access, which unlocks more in the portal (one-time fee per project).",
         "selo": "Best value",
-        "gratisPreco": "Free forever"
+        "gratisPreco": "30 days to try it out",
+        "obraUnica": {
+            "nome": "Single Project",
+            "nomeMensal": "Single Project monthly",
+            "nomeAnual": "Single Project annual",
+            "desc": "For anyone running one project at a time.",
+            "itens": [
+                "Everything in PRO, for 1 active project",
+                "Unlimited PDF reports with your logo",
+                "10 GB for photos and files",
+                "Unlimited invitations to the project",
+                "Client Access available for the project"
+            ],
+            "itensAnual": [
+                "Price locked for 12 months"
+            ],
+            "ctaMensal": "Subscribe to Single Project monthly",
+            "ctaAnual": "Subscribe to Single Project annual"
+        }
     },
     "popup": {
-        "faixa": "Free plan, no time limit",
+        "faixa": "Start free, no card",
         "title": "Before you go, try it on your next project",
         "texto": "Create your free account, no credit card needed. Add a project and see the schedule, the daily report with photos and the finances at work, with your client following along in the portal.",
         "cta": "Start free",
@@ -186,7 +204,7 @@
         "q9": "Can I cancel PRO or the storage expansion?",
         "a9": "Yes, at any time, in the same place you subscribed. The next renewal is not charged and access continues until the end of the paid period.",
         "q10": "What if a renewal is not paid?",
-        "a10": "The account goes back to the free plan. Nothing is deleted; if you are over the free plan limit, only uploading new files is blocked until you free up space or subscribe again.",
+        "a10": "The paid plan ends at the end of the period already paid. If the 30 days of the free plan have passed, the account becomes read-only: you can still see everything, request a copy of your data, and nothing is deleted. To create and edit again, just subscribe again.",
         "q11": "Does the app have quality inspection checklists?",
         "a11": "Yes. With Quality checklists you inspect each piece of work item by item, with photos, log any nonconformance with a corrective action and reinspection, and approve the work with a signature. On your phone it works even with no signal: what you record syncs when you're back online. On the free plan, you can start 3 checklists in total with the 27 ready-made templates, so you can try it out; on PRO, checklists are unlimited and you can create your company's own templates. The ready-made templates are examples to review and adapt: they don't replace the qualified professional responsible for the works, and they don't certify compliance with any code or quality program.",
         "mais": "Didn’t find your answer?",
@@ -321,7 +339,7 @@
         "conversaAviso": "Sample conversation",
         "pontos": [
             "Your client signs in with their own account, from the invitation you send.",
-            "Want to share more? With Client Access (on PRO, a one-time fee per project), you choose what they can see and download: photos, full finances, the detailed schedule and opening issues.",
+            "Want to share more? With Client Access (on Single Project and PRO, a one-time fee per project), you choose what they can see and download: photos, full finances, the detailed schedule and opening issues.",
             "On projects 70% complete or more, when access ends the client still has 15 days to download what was shared."
         ],
         "telaPortal": "Client Portal with the latest project updates",
@@ -357,7 +375,7 @@
             },
             "marca": {
                 "titulo": "Reports with your brand",
-                "texto": "On PRO, PDFs carry your company’s logo and footer."
+                "texto": "On Single Project and PRO, PDFs carry your company’s logo and footer."
             },
             "offline": {
                 "titulo": "No signal on site",
@@ -395,7 +413,7 @@
     },
     "chamada": {
         "titulo": "Start with your **next project**",
-        "texto": "The free plan has no time limit. Subscribe to PRO when you need more.",
+        "texto": "Start free, no card, and take 30 days to try it out. Then choose Single Project or PRO.",
         "acao": "Start free",
         "duvida": "Questions? Talk to us on WhatsApp.",
         "whatsapp": "Message us on WhatsApp"

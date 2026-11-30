@@ -103,8 +103,12 @@ test('dados estruturados: aplicativo com os preços reais do país, perguntas fr
         assert.equal(app.applicationCategory, 'BusinessApplication');
         assert.equal(app.operatingSystem, 'Android, iOS, Windows, Web');
         const precos = precosDoIdioma(codigo);
-        assert.deepEqual(app.offers.map((o) => [o.price, o.priceCurrency]), [['0', precos.moeda], [precos.mensal, precos.moeda], [precos.anual, precos.moeda]]);
-        assert.match(app.offers[1].price, /^\d+(\.\d{2})?$/);
+        assert.deepEqual(app.offers.map((o) => [o.price, o.priceCurrency]), [
+            ['0', precos.moeda],
+            [precos.obraUnicaMensal, precos.moeda], [precos.obraUnicaAnual, precos.moeda],
+            [precos.mensal, precos.moeda], [precos.anual, precos.moeda],
+        ]);
+        assert.ok(app.offers.slice(1).every((o) => /^\d+(\.\d{2})?$/.test(o.price)));
         const faq = grafo.find((n) => n['@type'] === 'FAQPage');
         assert.equal(faq.mainEntity.length, PERGUNTAS.length);
         assert.ok(faq.mainEntity.every((q) => q.name && q.acceptedAnswer.text));
@@ -194,7 +198,8 @@ test('llms.txt: título, resumo, inglês e português, preços de cada idioma e 
     for (const { codigo, nome } of IDIOMAS) {
         const { moeda } = precosDoIdioma(codigo);
         const linha = texto.split('\n').find((l) => l.startsWith(`- [${nome}](`) && l.includes('#'));
-        assert.ok(linha && (linha.match(new RegExp(moeda, 'g')) ?? []).length === 2, `${codigo}: ${linha}`);
+        // Obra Única e PRO, mensal e anual: quatro preços com o código da moeda.
+        assert.ok(linha && (linha.match(new RegExp(moeda, 'g')) ?? []).length === 4, `${codigo}: ${linha}`);
     }
     assert.ok(texto.includes(`${SITE}/pt-br/ajuda/criar-rdo`) && texto.includes(`${SITE}/en-us/help/create-daily-report`));
     assert.doesNotMatch(texto, /\{\{|\*\*\*/);

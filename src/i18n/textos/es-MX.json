@@ -83,7 +83,7 @@
     "pricing": {
         "gratis": {
             "itens": [
-                "1 obra propia a la vez",
+                "1 obra para probarlo en la práctica",
                 "7 reportes PDF al mes, con marca de agua",
                 "250 MB para fotos y archivos",
                 "Checklists: 3 en total, con las 27 plantillas listas",
@@ -104,7 +104,25 @@
             "equivale": "Equivale a {{simbolo}}{{valor}} al mes"
         },
         "lojas": "Si te suscribes desde el celular, el precio y el cobro son los de Google Play o la App Store.",
-        "economia": "Ahorra {{simbolo}}{{valor}}"
+        "economia": "Ahorra {{simbolo}}{{valor}}",
+        "obraUnica": {
+            "nome": "Obra Única",
+            "nomeMensal": "Obra Única mensual",
+            "nomeAnual": "Obra Única anual",
+            "desc": "Para quien lleva una obra a la vez.",
+            "itens": [
+                "Todo lo de PRO, en 1 obra activa",
+                "Reportes PDF ilimitados, con tu logotipo",
+                "10 GB para fotos y archivos",
+                "Invitaciones sin límite en la obra",
+                "Acceso Cliente disponible para la obra"
+            ],
+            "itensAnual": [
+                "Precio fijo por 12 meses"
+            ],
+            "ctaMensal": "Suscribirme a Obra Única mensual",
+            "ctaAnual": "Suscribirme a Obra Única anual"
+        }
     },
     "faq": {
         "q2": "¿Puedo usarlo en la computadora y en el celular?",

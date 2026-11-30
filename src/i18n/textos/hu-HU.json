@@ -27,8 +27,8 @@
             "recursos": "Funkciók",
             "papeis": "Szerepkörök és jogosultságok az építkezésen",
             "planos": "Csomagok és árak",
-            "precosPorIdioma": "A PRO csomag árai a webhely minden nyelvén és pénznemében",
-            "precoLinha": "{{mensal}} havonta vagy {{anual}} évente",
+            "precosPorIdioma": "Az Egy projekt és a PRO ára az oldal minden nyelvén és pénznemében",
+            "precoLinha": "Egy projekt: havi {{ouMensal}} vagy évi {{ouAnual}}. PRO: havi {{mensal}} vagy évi {{anual}}",
             "paginas": "Fő oldalak",
             "idiomas": "A webhely és az alkalmazás a következő nyelveken érhető el",
             "todosArtigos": "A Súgóközpont összes útmutatója"
@@ -55,7 +55,7 @@
         "subtitulo": "Ütemterv, építési napló, költségkövetés, csapat és beszerzés a mobilodon és gépeden. A megrendelő pedig a portálon látja az előrehaladást anélkül, hogy állandóan telefonálnia kellene.",
         "comecar": "Kezdj ingyen",
         "verPlanos": "Csomagok megtekintése",
-        "semCartao": "Ingyenes csomag időkorlát és bankkártya nélkül.",
+        "semCartao": "Kezdd ingyen, kártya nélkül. 30 nap, hogy mindent kipróbálj.",
         "camposRotulo": "A projekt területei az alkalmazásban",
         "campos": {
             "cronograma": {
@@ -99,7 +99,7 @@
             "desc": "A kezdetekhez és a rendszer megismeréséhez.",
             "cta": "Kezdj ingyen",
             "itens": [
-                "1 aktív saját projekt egyidejűleg",
+                "1 projekt a gyakorlati kipróbáláshoz",
                 "Havi 7 PDF jelentés vízjellel",
                 "250 MB tárhely fotóknak és fájloknak",
                 "Ellenőrzőlisták: összesen 3, a 27 kész sablonnal",
@@ -130,12 +130,30 @@
         },
         "renovacao": "Automatikus megújulás. Bármikor lemondhatod azon a felületen, ahol előfizettél.",
         "lojas": "Mobiltelefonos előfizetés esetén az árakra és a számlázásra a Google Play vagy az App Store szabályai vonatkoznak.",
-        "addons": "Kizárólag PRO előfizetőknek: +20 GB extra tárhely (külön előfizetés) és Ügyfél-hozzáférés a portál további funkcióinak feloldásához (projektenkénti egyszeri díj).",
+        "addons": "A fizetős csomagokban: +20 GB extra tárhely (külön előfizetés) és Ügyfél-hozzáférés a portál további funkcióinak feloldásához (projektenkénti egyszeri díj).",
         "selo": "Legjobb ajánlat",
-        "gratisPreco": "Örökre ingyenes"
+        "gratisPreco": "30 nap a megismerésre",
+        "obraUnica": {
+            "nome": "Egy projekt",
+            "nomeMensal": "Egy projekt havi",
+            "nomeAnual": "Egy projekt éves",
+            "desc": "Annak, aki egyszerre egy projektet visz.",
+            "itens": [
+                "A PRO minden funkciója 1 aktív projekthez",
+                "Korlátlan PDF-jelentés a logóddal",
+                "10 GB fotókhoz és fájlokhoz",
+                "Korlátlan meghívó a projektbe",
+                "Ügyfél-hozzáférés a projekthez"
+            ],
+            "itensAnual": [
+                "12 hónapig rögzített ár"
+            ],
+            "ctaMensal": "Előfizetés az Egy projekt havi csomagra",
+            "ctaAnual": "Előfizetés az Egy projekt éves csomagra"
+        }
     },
     "popup": {
-        "faixa": "Ingyenes csomag időkorlát nélkül",
+        "faixa": "Kezdd ingyen, kártya nélkül",
         "title": "Próbáld ki az alkalmazást a következő projekteden, mielőtt továbblépnél",
         "texto": "Hozz létre egy ingyenes fiókot bankkártya megadása nélkül. Hozz létre egy projektet, és nézd meg a gyakorlatban az ütemtervet, a napló fotódokumentációját és a pénzügyeket, miközben a megrendelő a portálon követi a munkát.",
         "cta": "Kezdj ingyen",
@@ -186,7 +204,7 @@
         "q9": "Lemondhatom a PRO csomagot vagy a tárhelybővítést?",
         "a9": "Igen, bármikor és ugyanott, ahol előfizettél rá. További megújulási díj nem kerül felszámításra, és a hozzáférésed az előre kifizetett időszak végéig aktív marad.",
         "q10": "Mi történik, ha a megújítási fizetés sikertelen?",
-        "a10": "A fiók visszatér az ingyenes csomagra. Semmilyen adat nem törlődik; ha túlléped az ingyenes csomag korlátait, csak az új fájlok feltöltése zárolódik mindaddig, amíg helyet nem szabadítasz fel vagy újra elő nem fizetsz.",
+        "a10": "A fizetős csomag a már kifizetett időszak végén megszűnik. Ha az ingyenes csomag 30 napja már letelt, a fiók csak olvasható lesz: továbbra is mindent látsz, kérheted az adataid másolatát, és semmit sem törlünk. Ha újra létrehoznál és szerkesztenél, egyszerűen fizess elő újra.",
         "q11": "Van az alkalmazásban ellenőrzőlista a munkák minőségének ellenőrzéséhez?",
         "a11": "Igen. A Minőségi ellenőrzőlistákkal minden munkát pontról pontra, fotóval ellenőrzöl, a nemmegfelelőséget helyesbítő intézkedéssel és újraellenőrzéssel rögzíted, majd aláírással átveszed a munkát. Telefonon térerő nélkül is működik: amit rögzítesz, elküldi, amint visszajön a kapcsolat. Az ingyenes csomagban a 27 kész sablonnal összesen 3 ellenőrzőlistát indíthatsz, hogy megismerd a funkciót; PRO-ban korlátlan az ellenőrzőlisták száma, és a céged saját sablonjait is elkészítheted. A kész sablonok példák, amelyeket átnézel és a sajátodra szabsz: nem helyettesítik a felelős műszaki vezetőt, és nem igazolják semmilyen szabvány vagy minőségügyi program teljesítését.",
         "mais": "Nem találtad meg a választ a kérdésedre?",
@@ -321,7 +339,7 @@
         "conversaAviso": "Példa ügyfélkommunikációra",
         "pontos": [
             "A megrendelő a saját fiókjával jelentkezik be az általad küldött meghívóval.",
-            "Több információt szeretnél megosztani? Az Ügyfél-hozzáféréssel (a PRO csomagban, projektenkénti egyszeri díj) te döntöd el, mit láthat és tölthet le a megrendelő: fotókat, teljes pénzügyi adatokat, részletes ütemtervet és eseményeket.",
+            "Több információt szeretnél megosztani? Az Ügyfél-hozzáféréssel (az Egy projekt és a PRO csomagban, projektenkénti egyszeri díj) te döntöd el, mit láthat és tölthet le a megrendelő: fotókat, teljes pénzügyi adatokat, részletes ütemtervet és eseményeket.",
             "A legalább 70%-os készültségű projekteknél a megrendelőnek a hozzáférés lejárta után még 15 napja van a megosztott fájlok letöltésére."
         ],
         "telaPortal": "Ügyfélportál az építkezés legfrissebb adataival",
@@ -357,7 +375,7 @@
             },
             "marca": {
                 "titulo": "Jelentések a saját márkáddal",
-                "texto": "A PRO csomagban minden generált PDF a céged logóját és hivatalos láblécét tartalmazza."
+                "texto": "Az Egy projekt és a PRO csomagban minden generált PDF a céged logóját és hivatalos láblécét tartalmazza."
             },
             "offline": {
                 "titulo": "Munkavégzés térerő nélkül a helyszínen",
@@ -395,7 +413,7 @@
     },
     "chamada": {
         "titulo": "Kezdd el a **következő projekteden**",
-        "texto": "Az ingyenes csomagnak nincs időkorlátja. Bármikor átválthatsz PRO-ra, amint nagyobb kapacitásra van szükséged.",
+        "texto": "Kezdd ingyen, kártya nélkül, és ismerd meg az alkalmazást 30 nap alatt. Utána válaszd az Egy projekt vagy a PRO csomagot.",
         "acao": "Kezdj ingyen",
         "duvida": "Kérdésed van? Írj nekünk közvetlenül a WhatsAppon.",
         "whatsapp": "Üzenet küldése WhatsAppon"

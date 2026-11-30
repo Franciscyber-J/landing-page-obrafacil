@@ -64,12 +64,18 @@ function secaoDoIdioma(t, codigo, indice, modelos) {
 
     titulo(t('seo.llms.planos'));
     s.push(`- **${limpo(t('pricing.gratis.nome'))}** (${limpo(t('pricing.gratisPreco'))}): ${limpo(t('pricing.gratis.desc'))} ${lista(t('pricing.gratis.itens', { returnObjects: true })).map(limpo).join('; ')}.`);
+    s.push(`- **${limpo(t('pricing.obraUnica.nome'))}**: ${limpo(t('pricing.obraUnica.desc'))} ${lista(t('pricing.obraUnica.itens', { returnObjects: true })).map(limpo).join('; ')}.`);
     s.push(`- **PRO**: ${limpo(t('pricing.pro.desc'))} ${lista(t('pricing.pro.itens', { returnObjects: true })).map(limpo).join('; ')}.`);
     s.push(`- ${limpo(t('pricing.renovacao'))}`, `- ${limpo(t('pricing.lojas'))}`, `- ${limpo(t('pricing.addons'))}`);
     s.push('', `${limpo(t('seo.llms.precosPorIdioma'))}:`, '');
     for (const i of IDIOMAS) {
         const p = precosDoIdioma(i.codigo);
-        const linha = t('seo.llms.precoLinha', { mensal: preco(i.codigo, p.mensal, p.moeda), anual: preco(i.codigo, p.anual, p.moeda) });
+        const linha = t('seo.llms.precoLinha', {
+            mensal: preco(i.codigo, p.mensal, p.moeda),
+            anual: preco(i.codigo, p.anual, p.moeda),
+            ouMensal: preco(i.codigo, p.obraUnicaMensal, p.moeda),
+            ouAnual: preco(i.codigo, p.obraUnicaAnual, p.moeda),
+        });
         s.push(`- [${i.nome}](${absoluto(caminhoInicio(i.codigo, 'precos'))}): ${limpo(linha)}`);
     }
 

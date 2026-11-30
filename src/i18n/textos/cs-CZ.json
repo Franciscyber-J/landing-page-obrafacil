@@ -27,8 +27,8 @@
             "recursos": "Funkce",
             "papeis": "Kdo co dělá na stavbě",
             "planos": "Plány a ceny",
-            "precosPorIdioma": "Ceny plánu PRO ve všech jazycích a měnách webu",
-            "precoLinha": "{{mensal}} měsíčně nebo {{anual}} ročně",
+            "precosPorIdioma": "Ceny plánů Jedna stavba a PRO v každém jazyce a měně webu",
+            "precoLinha": "Jedna stavba: {{ouMensal}} měsíčně nebo {{ouAnual}} ročně. PRO: {{mensal}} měsíčně nebo {{anual}} ročně",
             "paginas": "Hlavní stránky",
             "idiomas": "Web i aplikace jsou k dispozici v těchto jazycích",
             "todosArtigos": "Všechny články v Centru nápovědy"
@@ -55,7 +55,7 @@
         "subtitulo": "Harmonogram, stavební deník, finance, tým a nákupy v telefonu i počítači. A investor sleduje stavbu v portálu, aniž by vám musel neustále volat.",
         "comecar": "Začít zdarma",
         "verPlanos": "Zobrazit plány",
-        "semCartao": "Bezplatný plán bez časového omezení a bez platební karty.",
+        "semCartao": "Začněte zdarma, bez karty. 30 dní na vyzkoušení všeho.",
         "camposRotulo": "Oblasti stavby v aplikaci",
         "campos": {
             "cronograma": {
@@ -99,7 +99,7 @@
             "desc": "Pro začátek a seznámení se s aplikací.",
             "cta": "Začít zdarma",
             "itens": [
-                "1 vaše aktivní stavba současně",
+                "1 stavba na vyzkoušení v praxi",
                 "7 PDF reportů měsíčně s vodoznakem",
                 "250 MB pro fotografie a soubory",
                 "Kontrolní listy: celkem 3, s 27 hotovými šablonami",
@@ -130,12 +130,30 @@
         },
         "renovacao": "Automatické obnovení. Zrušit můžete kdykoliv tam, kde jste předplatné sjednali.",
         "lojas": "Při sjednání na telefonu se ceny a platby řídí podmínkami Google Play nebo App Store.",
-        "addons": "Pouze pro PRO: +20 GB úložiště (samostatné předplatné) a Klientský přístup pro odemknutí dalších funkcí portálu (jednorázový poplatek za stavbu).",
+        "addons": "V placených plánech: +20 GB úložiště (samostatné předplatné) a Klientský přístup pro odemknutí dalších funkcí portálu (jednorázový poplatek za stavbu).",
         "selo": "Nejvýhodnější",
-        "gratisPreco": "Navždy zdarma"
+        "gratisPreco": "30 dní na vyzkoušení",
+        "obraUnica": {
+            "nome": "Jedna stavba",
+            "nomeMensal": "Jedna stavba měsíčně",
+            "nomeAnual": "Jedna stavba ročně",
+            "desc": "Pro ty, kdo vedou jednu stavbu po druhé.",
+            "itens": [
+                "Vše z PRO pro 1 aktivní stavbu",
+                "Neomezené reporty PDF s vaším logem",
+                "10 GB na fotky a soubory",
+                "Neomezené pozvánky na stavbu",
+                "Klientský přístup dostupný pro stavbu"
+            ],
+            "itensAnual": [
+                "Cena pevná na 12 měsíců"
+            ],
+            "ctaMensal": "Předplatit Jedna stavba měsíčně",
+            "ctaAnual": "Předplatit Jedna stavba ročně"
+        }
     },
     "popup": {
-        "faixa": "Bezplatný plán bez časového omezení",
+        "faixa": "Začněte zdarma, bez karty",
         "title": "Vyzkoušejte aplikaci na své další stavbě, než odejdete",
         "texto": "Vytvořte si bezplatný účet bez platební karty. Přidejte stavbu a podívejte se, jak funguje harmonogram, fotodokumentace deníku i finance, zatímco investor sleduje postup na portálu.",
         "cta": "Začít zdarma",
@@ -186,7 +204,7 @@
         "q9": "Mohu plán PRO nebo rozšíření úložiště zrušit?",
         "a9": "Ano, kdykoliv a na stejném místě, kde jste si jej předplatili. Další obnovení již nebude účtováno a přístup zůstane aktivní až do konce předplaceného období.",
         "q10": "Co se stane, když se platba za obnovení nezdaří?",
-        "a10": "Účet se vrátí na bezplatný plán. Žádná data se nemažou; pokud překročíte limit bezplatného plánu, zablokuje se pouze nahrávání nových souborů, dokud neuvolníte místo nebo si plán znovu nepředplatíte.",
+        "a10": "Placený plán skončí na konci již zaplaceného období. Pokud už uplynulo 30 dní bezplatného plánu, účet přejde do režimu jen pro čtení: dál vidíte vše, můžete si vyžádat kopii svých dat a nic se nemaže. Chcete-li znovu vytvářet a upravovat, stačí si znovu předplatit.",
         "q11": "Umí aplikace kontrolní listy pro kontrolu kvality prací?",
         "a11": "Ano. V Kontrolních listech kvality kontrolujete každou práci bod po bodu s fotkou, zapisujete neshody s nápravným opatřením a opakovanou kontrolou a práci převezmete s podpisem. V mobilu funguje i bez signálu: zápisy se odešlou, jakmile se připojení obnoví. V bezplatném plánu založíte celkem 3 kontrolní listy s 27 hotovými šablonami, abyste funkci poznali; v PRO jsou kontrolní listy bez omezení a vytvoříte si šablony své firmy. Hotové šablony jsou příklady ke kontrole a úpravě: nenahrazují autorizovanou osobu odpovědnou za vedení stavby a nepotvrzují splnění žádné normy ani programu kvality.",
         "mais": "Nenašli jste odpověď na to, co hledáte?",
@@ -325,7 +343,7 @@
         "conversaAviso": "Příklad komunikace s klientem",
         "pontos": [
             "Klient se přihlašuje vlastním účtem prostřednictvím pozvánky, kterou mu zašlete.",
-            "Chcete sdílet více informací? S funkcí Klientský přístup (v plánu PRO, jednorázový poplatek za stavbu) sami určíte, co může klient prohlížet a stahovat: fotky, kompletní finance, detailní harmonogram a záznamy o událostech.",
+            "Chcete sdílet více informací? S funkcí Klientský přístup (v plánech Jedna stavba a PRO, jednorázový poplatek za stavbu) sami určíte, co může klient prohlížet a stahovat: fotky, kompletní finance, detailní harmonogram a záznamy o událostech.",
             "U staveb dokončených ze 70 % a více má klient po vypršení přístupu ještě 15 dní na stažení nasdílených souborů."
         ],
         "telaPortal": "Klientský portál s nejnovějšími aktualitami ze stavby",
@@ -361,7 +379,7 @@
             },
             "marca": {
                 "titulo": "Reporty s vaší firemní identitou",
-                "texto": "V plánu PRO obsahují všechny generované PDF soubory logo a oficiální zápatí vaší společnosti."
+                "texto": "V plánech Jedna stavba a PRO obsahují všechny generované PDF soubory logo a oficiální zápatí vaší společnosti."
             },
             "offline": {
                 "titulo": "Práce bez signálu na stavbě",
@@ -399,7 +417,7 @@
     },
     "chamada": {
         "titulo": "Začněte na své **další stavbě**",
-        "texto": "Bezplatný plán není časově omezen. Na PRO můžete přejít kdykoliv, jakmile budete potřebovat větší kapacitu.",
+        "texto": "Začněte zdarma, bez karty, a během 30 dní aplikaci poznejte. Pak si vyberte Jedna stavba nebo PRO.",
         "acao": "Začít zdarma",
         "duvida": "Máte dotazy? Napište nám přímo přes WhatsApp.",
         "whatsapp": "Poslat zprávu přes WhatsApp"

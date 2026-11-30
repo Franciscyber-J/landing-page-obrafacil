@@ -111,7 +111,7 @@
         "msg3": "Olá, tudo bem. Vou pedir ao encarregado para enviar.",
         "pontos": [
             "O cliente entra com a própria conta, pelo convite que lhe envia.",
-            "Quer disponibilizar mais? Com o Acesso Cliente (no PRO, taxa única por obra), liga o que ele pode ver e transferir: fotografias, finanças completas, cronograma detalhado e abrir ocorrências.",
+            "Quer disponibilizar mais? Com o Acesso Cliente (no Obra Única e no PRO, taxa única por obra), liga o que ele pode ver e transferir: fotografias, finanças completas, cronograma detalhado e abrir ocorrências.",
             "Em obra com 70 % ou mais, quando o acesso termina o cliente ainda tem 15 dias para transferir o que estava disponível."
         ],
         "telaAcesso": "Ecrã em que o gestor escolhe o que o cliente pode ver"
@@ -142,7 +142,7 @@
                 "texto": "Registe as compras com fatura e controle os materiais e ferramentas de cada obra."
             },
             "marca": {
-                "texto": "No PRO, os PDF saem com o logótipo e o rodapé da sua empresa."
+                "texto": "No Obra Única e no PRO, os PDF saem com o logótipo e o rodapé da sua empresa."
             },
             "offline": {
                 "titulo": "Sem rede no estaleiro",
@@ -170,7 +170,7 @@
         "tela": "Diário de obra com a lista da equipa e a presença de cada um"
     },
     "chamada": {
-        "texto": "O plano grátis não tem prazo. Subscreva o PRO quando precisar de mais.",
+        "texto": "Comece grátis, sem cartão, e use 30 dias para conhecer. Depois, escolha o Obra Única ou o PRO.",
         "duvida": "Ficou com dúvidas? Fale connosco no WhatsApp."
     },
     "pricing": {
@@ -178,7 +178,7 @@
         "gratis": {
             "desc": "Para começar e conhecer a aplicação.",
             "itens": [
-                "1 obra sua de cada vez",
+                "1 obra para testar na prática",
                 "7 relatórios PDF por mês, com marca de água",
                 "250 MB para fotografias e ficheiros",
                 "Checklists: 3 no total, com os 27 modelos prontos",
@@ -202,7 +202,25 @@
         },
         "renovacao": "Renovação automática. Cancele quando quiser, no mesmo local onde subscreveu.",
         "lojas": "Ao subscrever pelo telemóvel, o preço e a cobrança são os da Google Play ou da App Store.",
-        "addons": "Só no PRO: +20 GB de armazenamento (subscrição à parte) e o Acesso Cliente, que disponibiliza mais recursos no portal (taxa única por obra)."
+        "addons": "Nos planos pagos: +20 GB de armazenamento (subscrição à parte) e o Acesso Cliente, que disponibiliza mais recursos no portal (taxa única por obra).",
+        "obraUnica": {
+            "nome": "Obra Única",
+            "nomeMensal": "Obra Única mensal",
+            "nomeAnual": "Obra Única anual",
+            "desc": "Para quem gere uma obra de cada vez.",
+            "itens": [
+                "Tudo do PRO, em 1 obra ativa",
+                "Relatórios PDF ilimitados, com o seu logótipo",
+                "10 GB para fotografias e ficheiros",
+                "Convites sem limite na obra",
+                "Acesso Cliente disponível para a obra"
+            ],
+            "itensAnual": [
+                "Preço fixo durante 12 meses"
+            ],
+            "ctaMensal": "Subscrever o Obra Única mensal",
+            "ctaAnual": "Subscrever o Obra Única anual"
+        }
     },
     "faq": {
         "a1": "Não. O cliente acompanha a obra pelo portal sem pagar nada. Se quiser disponibilizar mais, como transferir fotografias e ver as finanças completas, o Acesso Cliente é uma taxa única por obra, paga por si no PRO.",
@@ -216,7 +234,7 @@
         "q8": "Posso eliminar a minha conta?",
         "a8": "Sim, em Perfil > Eliminar conta. A conta fica suspensa durante 30 dias (pode voltar atrás) e depois as suas obras e dados são apagados. Alguns registos, como os de pagamento e da aceitação dos Termos, ficam guardados pelo prazo da Política de Privacidade.",
         "a9": "Sim, a qualquer momento, no mesmo local onde subscreveu. A renovação seguinte não é cobrada e o acesso mantém-se até ao fim do período pago.",
-        "a10": "A conta volta ao plano grátis. Nada é apagado; se passar do limite do plano grátis, só o envio de ficheiros novos fica bloqueado até libertar espaço ou voltar a subscrever.",
+        "a10": "O plano pago termina no fim do período já pago. Se os 30 dias do plano gratuito já tiverem passado, a conta fica só de leitura: continua a ver tudo, pode pedir a cópia dos seus dados e nada é eliminado. Para voltar a criar e editar, basta subscrever de novo.",
         "q11": "A aplicação tem fichas de inspeção (checklists de qualidade)?",
         "a11": "Sim. Nas Checklists de qualidade verifica cada trabalho item a item, com fotografia, regista a não conformidade com ação corretiva e reinspeção e aprova o trabalho com assinatura. No telemóvel, funciona mesmo sem rede: o que regista é enviado quando a ligação volta. No plano gratuito, aplica 3 checklists no total com os 27 modelos prontos, para conhecer a funcionalidade; no PRO, as checklists são ilimitadas e pode criar os modelos da sua empresa. Os modelos prontos são exemplos para verificar e adaptar: não substituem o técnico habilitado responsável pela obra nem certificam o cumprimento de normas ou de programas de qualidade.",
         "mais": "Não encontrou a sua resposta?",

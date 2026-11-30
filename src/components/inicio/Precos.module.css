@@ -53,7 +53,7 @@
 
 .grade {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.1fr);
   gap: var(--vao-blocos);
   align-items: stretch;
 }
@@ -65,6 +65,11 @@
   border-radius: var(--raio-g);
   background: var(--vidro);
   border: 1px solid var(--vidro-borda);
+}
+
+/* Obra Única: o mesmo vidro do grátis, com a borda azul para se separar dele sem competir com o PRO. */
+.obraUnica {
+  border: 2px solid var(--azul);
 }
 
 .pro {
@@ -204,6 +209,15 @@
   width: 100%;
 }
 
+/* Nomes de plano longos em alguns idiomas ("Előfizetés az Egy projekt havi csomagra"): o botão quebra a linha em vez
+   de passar da borda do cartão no celular (o .acao global não quebra). */
+.grade .botao {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  padding-block: 12px;
+}
+
 .notas {
   margin-top: 22px;
   display: grid;
@@ -243,12 +257,19 @@
   }
 }
 
-@media (max-width: 860px) {
+/* Três cartões lado a lado só com largura para eles; abaixo disso, um embaixo do outro: PRO, Obra Única e grátis. */
+@media (max-width: 1080px) {
   .grade {
     grid-template-columns: 1fr;
+    max-width: 640px;
+    margin-inline: auto;
   }
 
   .pro {
+    order: -2;
+  }
+
+  .obraUnica {
     order: -1;
   }
 }
