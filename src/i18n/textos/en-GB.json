@@ -29,7 +29,8 @@
         "vazioTitulo": "Our guides are on their way",
         "vazioTexto": "Help Centre articles will appear here soon. In the meantime, support can answer your questions on WhatsApp.",
         "naoEncontradoTexto": "This address doesn't lead to an article. It may have been renamed; try the Help Centre search.",
-        "voltarCentral": "Back to the Help Centre"
+        "voltarCentral": "Back to the Help Centre",
+        "avisoPrograma": "This programme runs in set periods. If it doesn't show up in your ObraFácil app, sign-ups are closed right now."
     },
     "nav": {
         "ajuda": "Help Centre"

@@ -265,7 +265,8 @@
         "appTitulo": "Faça junto com o app",
         "appTexto": "Abra o ObraFácil em outra aba e siga os passos enquanto lê.",
         "appBotao": "Abrir o ObraFácil",
-        "tambemEm": "Também em"
+        "tambemEm": "Também em",
+        "avisoPrograma": "Este programa é aberto em períodos. Se ele não aparecer no seu ObraFácil, as inscrições estão fechadas no momento."
     },
     "footer": {
         "ctaTitle": "Pronto para organizar a sua próxima obra?",

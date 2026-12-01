@@ -263,7 +263,8 @@
         "appTitulo": "Uygulamayla birlikte uygulayın",
         "appTexto": "ObraFácil'i başka bir sekmede açın ve okurken adımları aynı anda uygulayın.",
         "appBotao": "ObraFácil'i aç",
-        "tambemEm": "Ayrıca şu dilde mevcut:"
+        "tambemEm": "Ayrıca şu dilde mevcut:",
+        "avisoPrograma": "Bu program belirli dönemlerde açılır. ObraFácil uygulamanızda görünmüyorsa, başvurular şu anda kapalıdır."
     },
     "footer": {
         "ctaTitle": "Bir sonraki şantiyenizi organize etmeye hazır mısınız?",

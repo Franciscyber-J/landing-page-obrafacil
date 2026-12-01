@@ -261,7 +261,8 @@
         "appTitulo": "Thực hành trực tiếp trong ứng dụng",
         "appTexto": "Mở ObraFácil ở tab khác và làm theo các bước trong khi đọc.",
         "appBotao": "Mở ObraFácil",
-        "tambemEm": "Cũng có sẵn bằng"
+        "tambemEm": "Cũng có sẵn bằng",
+        "avisoPrograma": "Chương trình này chỉ mở theo từng đợt. Nếu bạn không thấy chương trình trong ứng dụng ObraFácil, nghĩa là hiện đang tạm ngừng đăng ký."
     },
     "footer": {
         "ctaTitle": "Bạn đã sẵn sàng quản lý công trình tiếp theo của mình bài bản hơn?",

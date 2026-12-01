@@ -267,7 +267,8 @@
         "appTitulo": "Vyzkoušejte si to rovnou v aplikaci",
         "appTexto": "Otevřete si ObraFácil v jiné záložce a postupujte podle návodu během čtení.",
         "appBotao": "Otevřít ObraFácil",
-        "tambemEm": "K dispozici také v jazyce:"
+        "tambemEm": "K dispozici také v jazyce:",
+        "avisoPrograma": "Tento program je otevřený jen v určitých obdobích. Pokud se vám v aplikaci ObraFácil nezobrazuje, přihlášky jsou momentálně uzavřené."
     },
     "footer": {
         "ctaTitle": "Jste připraveni udělat si pořádek na své další stavbě?",

@@ -263,7 +263,8 @@
         "appTitulo": "Follow along in the app",
         "appTexto": "Open ObraFácil in another tab and follow the steps as you read.",
         "appBotao": "Open ObraFácil",
-        "tambemEm": "Also available in"
+        "tambemEm": "Also available in",
+        "avisoPrograma": "This program runs in set periods. If it doesn't show up in your ObraFácil app, sign-ups are closed right now."
     },
     "footer": {
         "ctaTitle": "Ready to organize your next project?",

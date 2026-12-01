@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { carregarArtigo, conferirIndice, indiceGuardado } from '../../ajuda/dados.js';
 import { prepararBusca } from '../../ajuda/busca.js';
-import { indiceDoSite } from '../../ajuda/programas.js';
 import { idiomaDoConteudo } from '../../ajuda/idiomas.js';
 import { acharModulo, criarRotas, slugDoModulo } from '../../ajuda/enderecos.js';
 import { caminhoAjuda, caminhoArtigo, caminhoAssunto } from '../../i18n/idiomas.js';
@@ -47,10 +46,7 @@ function useIndice(idioma) {
     if (estado.chave === chave && !(estado.tipo === 'erro' && guardado)) atual = estado;
     else if (guardado) atual = { tipo: 'pronto', indice: guardado };
     else atual = { tipo: 'carregando', indice: null };
-    // Sem os artigos dos programas desligados (src/ajuda/programas.js), venha o índice do build, do navegador ou do
-    // Firestore: fora da lista, dos assuntos, da busca e do endereço.
-    const indice = useMemo(() => indiceDoSite(atual.indice), [atual.indice]);
-    return { ...atual, indice, tentarDeNovo: () => setTentativa((n) => n + 1) };
+    return { ...atual, tentarDeNovo: () => setTentativa((n) => n + 1) };
 }
 
 // Artigo inteiro (passos, prints, slugs de todos os idiomas). Baixado de novo só quando o hash muda.

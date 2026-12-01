@@ -263,7 +263,8 @@
         "appTitulo": "Próbáld ki azonnal az alkalmazásban",
         "appTexto": "Nyisd meg az ObraFácilt egy másik lapon, és kövesd az útmutatót olvasás közben.",
         "appBotao": "ObraFácil megnyitása",
-        "tambemEm": "Elérhető még ezen a nyelven:"
+        "tambemEm": "Elérhető még ezen a nyelven:",
+        "avisoPrograma": "Ez a program időszakosan indul. Ha nem látod az ObraFácil alkalmazásban, a jelentkezés most éppen szünetel."
     },
     "footer": {
         "ctaTitle": "Készen állsz rendet tenni a következő projekteden?",

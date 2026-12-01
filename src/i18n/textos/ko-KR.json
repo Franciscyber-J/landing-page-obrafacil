@@ -261,7 +261,8 @@
         "appTitulo": "앱에서 바로 따라하기",
         "appTexto": "새 탭에서 ObraFácil을 열고 글을 읽으며 직접 조작해 보세요.",
         "appBotao": "ObraFácil 열기",
-        "tambemEm": "다른 언어로 보기:"
+        "tambemEm": "다른 언어로 보기:",
+        "avisoPrograma": "이 프로그램은 정해진 기간에만 열립니다. ObraFácil 앱에 보이지 않는다면 지금은 신청이 마감된 상태입니다."
     },
     "footer": {
         "ctaTitle": "다음 현장을 더욱 체계적으로 관리할 준비가 되셨나요?",

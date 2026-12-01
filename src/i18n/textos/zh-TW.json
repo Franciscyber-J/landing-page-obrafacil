@@ -261,7 +261,8 @@
         "appTitulo": "直接在 App 中同步跟著操作",
         "appTexto": "在另一個分頁中開啟 ObraFácil，邊閱讀說明邊跟著步驟進行實際操作。",
         "appBotao": "開啟 ObraFácil",
-        "tambemEm": "亦提供其他語言版本："
+        "tambemEm": "亦提供其他語言版本：",
+        "avisoPrograma": "這項計畫僅在特定期間開放。如果您的 ObraFácil App 中沒有顯示，表示目前暫停報名。"
     },
     "footer": {
         "ctaTitle": "準備好讓下一項工程的管理更加井然有序了嗎？",

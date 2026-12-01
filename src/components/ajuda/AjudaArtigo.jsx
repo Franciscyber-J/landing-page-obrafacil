@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ExternalLink, Smartphone, Users, ListOrdered } from 'lucide-react';
+import { ExternalLink, Smartphone, Users, ListOrdered, CalendarClock } from 'lucide-react';
 import { printDoPasso } from '../../ajuda/dados.js';
 import { idiomaDoConteudo } from '../../ajuda/idiomas.js';
 import { artigoRetirado } from '../../ajuda/antigos.js';
+import { ehArtigoDePrograma } from '../../ajuda/programas.js';
 import { IDIOMAS, caminhoArtigo } from '../../i18n/idiomas.js';
 import AjudaBusca from './AjudaBusca.jsx';
 import IconeModulo from './IconeModulo.jsx';
@@ -84,6 +85,14 @@ export default function AjudaArtigo({ codigo, idioma, indice, preparado, rotas, 
                 )}
                 <h1 className={styles.tituloArtigo}>{conteudo.titulo}</h1>
                 <p className={styles.resumoArtigo}>{conteudo.resumo}</p>
+                {/* Programa do app (Primeiros passos, Desafio do assinante): abre em períodos; no app o artigo só aparece
+                    com o programa ligado, no site fica sempre, com este aviso (decisão do Francis, 01/12/2026). */}
+                {ehArtigoDePrograma(entrada, doc) && (
+                    <p className={styles.avisoPrograma} role="note">
+                        <CalendarClock size={18} aria-hidden="true" />
+                        <span>{t('ajuda.avisoPrograma')}</span>
+                    </p>
+                )}
                 <div className={styles.etiquetas}>
                     <span className={styles.etiqueta}><Users size={15} aria-hidden="true" />{t('ajuda.paraPublico', { lista: listaDePublico(doc.publico ?? [], t) })}</span>
                     <span className={styles.etiqueta}><ListOrdered size={15} aria-hidden="true" />{t('ajuda.passos', { count: passos.length })}</span>

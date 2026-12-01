@@ -265,7 +265,8 @@
         "appTitulo": "Pratiquez dans l'application",
         "appTexto": "Ouvrez ObraFácil dans un autre onglet et suivez les étapes au fil de votre lecture.",
         "appBotao": "Ouvrir ObraFácil",
-        "tambemEm": "Également disponible en"
+        "tambemEm": "Également disponible en",
+        "avisoPrograma": "Ce programme est ouvert par périodes. S'il n'apparaît pas dans votre application ObraFácil, les inscriptions sont fermées pour le moment."
     },
     "footer": {
         "ctaTitle": "Prêt à organiser votre prochain chantier ?",

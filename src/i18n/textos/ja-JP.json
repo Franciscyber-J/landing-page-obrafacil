@@ -261,7 +261,8 @@
         "appTitulo": "アプリ画面で実際に確認する",
         "appTexto": "別タブでObraFácilを開き、手順に沿って操作をお試しいただけます。",
         "appBotao": "ObraFácilを開く",
-        "tambemEm": "他の言語で表示："
+        "tambemEm": "他の言語で表示：",
+        "avisoPrograma": "このプログラムは期間限定で開催されます。ObraFácilアプリに表示されていない場合は、現在受付を停止しています。"
     },
     "footer": {
         "ctaTitle": "現場管理をもっとスマートに始めませんか？",

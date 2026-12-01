@@ -44,13 +44,11 @@ Artigo de ferramenta só do Brasil (CUB, cronograma automático; regra no public
 e pré-requisitos de cada idioma já vêm sem ele.
 
 Artigo de programa do app (Primeiros passos, Desafio do assinante; gestao_obras `central-programas-ligados`,
-01/12/2026) só aparece com o programa ligado. O item do índice traz o `requer` com `programa_gratis_ligado` ou
-`programa_assinante_ligado`, e `src/ajuda/programas.js` tira o artigo do programa desligado no build (sem página
-pronta, fora do `sitemap.xml`, do `llms.txt` e do índice do build) e no navegador (lista, assuntos, busca e endereço).
-O ligado/desligado fica em `programas_config/{programa}`, que só quem tem login lê: o site não tem leitura pública e
-segura dele e trata todo programa como desligado (`PROGRAMAS_LIGADOS_NO_SITE` vazio). Para o artigo do programa ligado
-aparecer aqui é preciso a cópia pública do estado (proposta em `gestao_obras/docs/PUBLICACAO_PENDENTE.md`, seção
-`central-programas-ligados`); com ela, o artigo volta no próximo build.
+01/12/2026). No app, no Max e na IA dos chamados ele só aparece com o programa ligado. **No site ele fica sempre**
+(decisão do Francis, 01/12/2026, 09h42), com o aviso `ajuda.avisoPrograma` no alto ("Este programa é aberto em
+períodos. Se ele não aparecer no seu ObraFácil, as inscrições estão fechadas no momento."), nos 29 idiomas. O item do
+índice traz o `requer` com `programa_gratis_ligado` ou `programa_assinante_ligado`, e `src/ajuda/programas.js`
+(`ehArtigoDePrograma`) só decide se o aviso aparece. O site não lê `programas_config` (só com login) e não gasta leitura.
 
 ### Endereços que mudaram
 

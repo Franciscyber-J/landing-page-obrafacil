@@ -265,7 +265,8 @@
         "appTitulo": "Hazlo a la vez en la aplicación",
         "appTexto": "Abre ObraFácil en otra pestaña y sigue los pasos mientras lees.",
         "appBotao": "Abrir ObraFácil",
-        "tambemEm": "También en"
+        "tambemEm": "También en",
+        "avisoPrograma": "Este programa se abre por temporadas. Si no te aparece en ObraFácil, las inscripciones están cerradas en este momento."
     },
     "footer": {
         "ctaTitle": "¿Listo para organizar tu próxima obra?",

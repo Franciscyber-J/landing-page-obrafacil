@@ -860,6 +860,29 @@
     color: var(--text-secondary);
 }
 
+/* Aviso dos artigos de programa (src/ajuda/programas.js): o programa abre em períodos. Mesmas cores da Central, nos
+   dois temas; o texto quebra em quantas linhas precisar (390 px sem rolar para o lado). */
+.avisoPrograma {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: var(--raio);
+    border: var(--borda) solid var(--aj-linha);
+    background: var(--aj-vidro);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.avisoPrograma svg {
+    flex: none;
+    margin-top: 2px;
+    color: var(--aj-icone);
+}
+
 .etiquetas {
     display: flex;
     flex-wrap: wrap;

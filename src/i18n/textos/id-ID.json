@@ -261,7 +261,8 @@
         "appTitulo": "Ikuti langsung di aplikasi",
         "appTexto": "Buka ObraFácil di tab lain dan ikuti langkah-langkahnya sambil membaca.",
         "appBotao": "Buka ObraFácil",
-        "tambemEm": "Juga tersedia dalam"
+        "tambemEm": "Juga tersedia dalam",
+        "avisoPrograma": "Program ini dibuka pada periode tertentu. Jika tidak muncul di aplikasi ObraFácil Anda, pendaftaran sedang ditutup."
     },
     "footer": {
         "ctaTitle": "Siap merapikan manajemen proyek Anda berikutnya?",

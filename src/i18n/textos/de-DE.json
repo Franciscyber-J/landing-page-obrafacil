@@ -263,7 +263,8 @@
         "appTitulo": "Direkt in der App mitmachen",
         "appTexto": "Öffnen Sie ObraFácil in einem weiteren Tab und führen Sie die Schritte parallel aus.",
         "appBotao": "ObraFácil öffnen",
-        "tambemEm": "Auch verfügbar auf"
+        "tambemEm": "Auch verfügbar auf",
+        "avisoPrograma": "Dieses Programm läuft nur in bestimmten Zeiträumen. Wenn es in Ihrer ObraFácil-App nicht erscheint, ist die Anmeldung gerade geschlossen."
     },
     "footer": {
         "ctaTitle": "Bereit, Ihr nächstes Projekt zu organisieren?",

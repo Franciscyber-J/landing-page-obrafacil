@@ -267,7 +267,8 @@
         "appTitulo": "Wykonaj to w aplikacji",
         "appTexto": "Otwórz ObraFácil w nowej karcie i wykonuj kroki na bieżąco podczas czytania.",
         "appBotao": "Otwórz ObraFácil",
-        "tambemEm": "Dostępne również w języku:"
+        "tambemEm": "Dostępne również w języku:",
+        "avisoPrograma": "Ten program jest otwierany okresowo. Jeśli nie widzisz go w aplikacji ObraFácil, zapisy są w tej chwili zamknięte."
     },
     "footer": {
         "ctaTitle": "Gotowy uporządkować swoją kolejną budowę?",
