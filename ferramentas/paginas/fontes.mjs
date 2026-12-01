@@ -10,6 +10,7 @@ import {
 } from '../../src/ajuda/formato.js';
 import { DOCUMENTOS, PROJETO, lerCampos, textoNaCadeia, versoesDoDocumento } from '../../src/legal/firestore.js';
 import { cadeia } from '../../src/i18n/idiomas.js';
+import { ajudaDoSite } from '../../src/ajuda/programas.js';
 import { compararVersoes, versaoValida } from '../../src/legal/escolha.js';
 
 const BASE = `https://firestore.googleapis.com/v1/projects/${PROJETO}/databases/(default)/documents`;
@@ -104,10 +105,12 @@ async function ajudaLocal(pasta) {
     return saida;
 }
 
+// Sem os artigos dos programas desligados (src/ajuda/programas.js): o artigo de programa desligado não ganha página
+// pronta, nem entra no sitemap.xml, no llms.txt ou no índice do build.
 export async function lerAjuda({ local = null } = {}) {
     const ajuda = local ? await ajudaLocal(local) : await ajudaDoFirestore();
     if (!Object.keys(ajuda.indices).length) throw new Error('nenhum índice da Central publicado');
-    return ajuda;
+    return ajudaDoSite(ajuda);
 }
 
 // ---------- Termos e Política ----------

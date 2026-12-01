@@ -43,6 +43,15 @@ Artigo de ferramenta só do Brasil (CUB, cronograma automático; regra no public
 índice do pt-BR: nos outros idiomas ele não tem página, não aparece na busca nem no "Também em", e os relacionados
 e pré-requisitos de cada idioma já vêm sem ele.
 
+Artigo de programa do app (Primeiros passos, Desafio do assinante; gestao_obras `central-programas-ligados`,
+01/12/2026) só aparece com o programa ligado. O item do índice traz o `requer` com `programa_gratis_ligado` ou
+`programa_assinante_ligado`, e `src/ajuda/programas.js` tira o artigo do programa desligado no build (sem página
+pronta, fora do `sitemap.xml`, do `llms.txt` e do índice do build) e no navegador (lista, assuntos, busca e endereço).
+O ligado/desligado fica em `programas_config/{programa}`, que só quem tem login lê: o site não tem leitura pública e
+segura dele e trata todo programa como desligado (`PROGRAMAS_LIGADOS_NO_SITE` vazio). Para o artigo do programa ligado
+aparecer aqui é preciso a cópia pública do estado (proposta em `gestao_obras/docs/PUBLICACAO_PENDENTE.md`, seção
+`central-programas-ligados`); com ela, o artigo volta no próximo build.
+
 ### Endereços que mudaram
 
 Endereço da Central que já esteve no ar e deixou de existir fica em `src/ajuda/antigos.js`:
