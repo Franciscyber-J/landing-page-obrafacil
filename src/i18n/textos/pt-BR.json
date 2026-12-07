@@ -717,5 +717,13 @@
             "Você cancela quando quiser: no celular, pela assinatura da loja; no computador, pelo próprio ObraFácil."
         ],
         "conhecer": "Conhecer o ObraFácil"
+    },
+    "naoEncontrado": {
+        "metaTitulo": "Página não encontrada · ObraFácil",
+        "metaDescricao": "Este endereço não existe no site do ObraFácil. Vá para a página inicial ou procure o que precisa na Central de Ajuda.",
+        "sobretitulo": "Erro 404",
+        "titulo": "Página **não encontrada**",
+        "texto": "O endereço que você abriu não existe ou mudou de lugar. Comece pela página inicial ou procure o que precisa na Central de Ajuda.",
+        "inicio": "Ir para a página inicial"
     }
 }

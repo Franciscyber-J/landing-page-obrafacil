@@ -668,5 +668,13 @@
             "texto": "A sablonok általános célú segédanyagok. Nem helyettesítik a terveket, a vonatkozó jogszabályokat és műszaki szabványokat, sem a szakember értékelését. Minden pont ellenőrzése és hozzáigazítása a tervekhez és az előírásokhoz, valamint a kivitelezésért és a munkák átvételéért viselt műszaki felelősség a felelős műszaki vezető és a műszaki ellenőr (jogosultsággal rendelkező szakember) feladata. A sablonok használata nem váltja ki ezt az ellenőrzést.",
             "pdf": "Általános célú segédsablon. Nem helyettesíti a terveket, a vonatkozó előírásokat, sem a kivitelezésért és az átvételért felelős műszaki vezető és műszaki ellenőr (jogosultsággal rendelkező szakember) ellenőrzését."
         }
+    },
+    "naoEncontrado": {
+        "metaTitulo": "Az oldal nem található · ObraFácil",
+        "metaDescricao": "Ez a cím nem létezik az ObraFácil weboldalán. Lépj a kezdőlapra, vagy keresd meg a Súgóközpontban, amire szükséged van.",
+        "sobretitulo": "404-es hiba",
+        "titulo": "Az oldal **nem található**",
+        "texto": "A megnyitott cím nem létezik, vagy máshová került. Kezdd a kezdőlapon, vagy keresd meg a Súgóközpontban, amire szükséged van.",
+        "inicio": "Ugrás a kezdőlapra"
     }
 }

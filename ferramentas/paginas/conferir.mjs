@@ -6,8 +6,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { CAMPANHAS, IDIOMAS, caminhoCampanha } from '../../src/i18n/idiomas.js';
-import { SITE } from '../../src/seo/paginas.js';
+import { CAMPANHAS, IDIOMAS, caminhoAjuda, caminhoCampanha, caminhoInicio } from '../../src/i18n/idiomas.js';
+import { SITE, arquivoDoNaoEncontrado } from '../../src/seo/paginas.js';
+import { lerHtaccessDoIdioma } from './servidor.mjs';
 import { ROBOS, SITEMAP_DE_IDIOMA } from '../../src/seo/sitemap.js';
 
 const decodificar = (texto) => texto
@@ -292,6 +293,49 @@ export function conferirCampanha(html, nome) {
     return problemas;
 }
 
+// Página "não encontrada" (404) de um idioma: no idioma certo, com noindex, sem canonical nem hreflang (não é uma
+// página do site), com título, texto e os links para o início e a Central do idioma, e os dados que dizem ao site
+// que é ela (src/naoEncontrado.js).
+export function conferirNaoEncontrado(html, codigo) {
+    const p = lerPagina(html);
+    const problemas = [];
+    if (p.lang !== codigo) problemas.push(`<html lang> ${p.lang}, esperado ${codigo}`);
+    if (!p.noindex) problemas.push('sem noindex');
+    if (p.canonicais.length) problemas.push('com canonical (a página "não encontrada" não tem endereço próprio)');
+    if (p.alternativos.length) problemas.push('com hreflang');
+    if (!p.titulo || p.titulo === 'ObraFácil') problemas.push('sem título próprio');
+    if (!p.descricao) problemas.push('sem descrição');
+    if (!p.h1) problemas.push('sem <h1>');
+    if (!html.includes('<div id="root" data-pronta>')) problemas.push('sem o conteúdo pronto');
+    if (!html.includes(`"naoEncontrado":{"codigo":"${codigo}"}`)) problemas.push('sem os dados da página "não encontrada"');
+    for (const caminho of [caminhoInicio(codigo), caminhoAjuda(codigo)]) {
+        if (!p.links.includes(enderecoDoLink(caminho))) problemas.push(`sem o link para ${caminho}`);
+    }
+    return { problemas, pagina: p };
+}
+
+// .htaccess de uma pasta de idioma (ferramentas/paginas/servidor.mjs): 404 com a página do idioma, 301 só para página
+// pronta, nenhuma regra num endereço que é página. paginas: Map(endereço absoluto → página lida).
+export function conferirHtaccessDoIdioma(texto, codigo, paginas, existe) {
+    const problemas = [];
+    const h = lerHtaccessDoIdioma(texto);
+    const absolutoDe = (caminho) => enderecoDoLink(caminho);
+    if (h.erro404 !== `/${arquivoDoNaoEncontrado(codigo)}`) problemas.push(`ErrorDocument 404 ${h.erro404 ?? 'ausente'}`);
+    else if (!existe(arquivoDoNaoEncontrado(codigo))) problemas.push(`${arquivoDoNaoEncontrado(codigo)} não existe`);
+    for (const linha of h.desconhecidas) problemas.push(`linha inesperada: ${linha}`);
+    const prefixo = `/${codigo.toLowerCase()}/`;
+    for (const [antigo, novo] of h.redirecionar) {
+        if (!antigo.startsWith(prefixo)) problemas.push(`301 de ${antigo}, fora da pasta do idioma`);
+        if (paginas.has(absolutoDe(antigo))) problemas.push(`301 de ${antigo}, que é uma página pronta`);
+        if (!paginas.has(absolutoDe(novo))) problemas.push(`301 de ${antigo} para ${novo}, que não tem página pronta`);
+    }
+    for (const antigo of h.removidos) {
+        if (!antigo.startsWith(prefixo)) problemas.push(`410 de ${antigo}, fora da pasta do idioma`);
+        if (paginas.has(absolutoDe(antigo))) problemas.push(`410 de ${antigo}, que é uma página pronta`);
+    }
+    return problemas;
+}
+
 // Tudo o que o build gravou. Devolve a lista de problemas (vazia = tudo certo) e quantas páginas conferiu.
 export function conferirDist(dist) {
     const problemas = [];
@@ -319,6 +363,27 @@ export function conferirDist(dist) {
         const html = fs.readFileSync(arquivo, 'utf8');
         for (const p of conferirCampanha(html, nome)) problemas.push(`${relativo}: ${p}`);
         paginas.set(`${SITE}${caminhoCampanha(nome)}`, lerPagina(html));
+    }
+    // Página "não encontrada" e .htaccess de cada idioma (o servidor responde 404 com ela).
+    for (const idioma of IDIOMAS) {
+        const relativo = arquivoDoNaoEncontrado(idioma.codigo);
+        const arquivo = path.join(dist, ...relativo.split('/'));
+        if (!fs.existsSync(arquivo)) {
+            problemas.push(`sem a página "não encontrada" de ${idioma.codigo} (${relativo})`);
+        } else {
+            const { problemas: daPagina, pagina } = conferirNaoEncontrado(fs.readFileSync(arquivo, 'utf8'), idioma.codigo);
+            for (const p of daPagina) problemas.push(`${relativo}: ${p}`);
+            for (const link of pagina.links) if (!paginas.has(link)) problemas.push(`${relativo}: link para ${decodeURI(link)}, que não tem página pronta`);
+        }
+        const htaccess = path.join(dist, idioma.codigo.toLowerCase(), '.htaccess');
+        if (!fs.existsSync(htaccess)) {
+            problemas.push(`sem o .htaccess da pasta de ${idioma.codigo}`);
+            continue;
+        }
+        const existe = (rel) => fs.existsSync(path.join(dist, ...rel.split('/')));
+        for (const p of conferirHtaccessDoIdioma(fs.readFileSync(htaccess, 'utf8'), idioma.codigo, paginas, existe)) {
+            problemas.push(`${idioma.codigo.toLowerCase()}/.htaccess: ${p}`);
+        }
     }
     const { problemas: doSitemap, entradas } = conferirSitemaps(dist);
     problemas.push(...doSitemap);

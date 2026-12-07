@@ -673,5 +673,13 @@
             "texto": "I modelli sono di riferimento e di uso generale: non sostituiscono il progetto, le norme tecniche applicabili né la valutazione del professionista. Verificare e adattare ogni voce al progetto e alle norme, e rispondere tecnicamente dell'esecuzione e dell'approvazione delle lavorazioni, spetta al direttore dei lavori (ingegnere, architetto o geometra abilitato). L'uso dei modelli non sostituisce questa verifica.",
             "pdf": "Modello di riferimento di uso generale. Non sostituisce il progetto, le norme applicabili né la verifica del direttore dei lavori (ingegnere, architetto o geometra abilitato), che risponde dell'esecuzione e dell'approvazione delle lavorazioni."
         }
+    },
+    "naoEncontrado": {
+        "metaTitulo": "Pagina non trovata · ObraFácil",
+        "metaDescricao": "Questo indirizzo non esiste sul sito di ObraFácil. Vai alla home page o cerca ciò che ti serve nel Centro assistenza.",
+        "sobretitulo": "Errore 404",
+        "titulo": "Pagina **non trovata**",
+        "texto": "L'indirizzo che hai aperto non esiste o è stato spostato. Riparti dalla home page o cerca ciò che ti serve nel Centro assistenza.",
+        "inicio": "Vai alla home page"
     }
 }

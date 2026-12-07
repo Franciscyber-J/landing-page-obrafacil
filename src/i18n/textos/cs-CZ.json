@@ -678,5 +678,13 @@
             "texto": "Šablony jsou obecné a slouží jako vodítko. Nenahrazují projektovou dokumentaci, platné předpisy a technické normy ani odborné posouzení. Zkontrolovat a přizpůsobit každý bod projektu a předpisům a nést technickou odpovědnost za provedení a převzetí prací je úkolem stavbyvedoucího nebo technického dozoru stavebníka (autorizovaný inženýr či technik). Použití šablon tuto kontrolu nenahrazuje.",
             "pdf": "Obecná šablona pro orientaci. Nenahrazuje projektovou dokumentaci, platné předpisy ani kontrolu stavbyvedoucího nebo technického dozoru (autorizovaný inženýr či technik), který odpovídá za provedení a převzetí prací."
         }
+    },
+    "naoEncontrado": {
+        "metaTitulo": "Stránka nenalezena · ObraFácil",
+        "metaDescricao": "Tato adresa na webu ObraFácil neexistuje. Přejděte na úvodní stránku nebo najděte, co potřebujete, v Centru nápovědy.",
+        "sobretitulo": "Chyba 404",
+        "titulo": "Stránka **nenalezena**",
+        "texto": "Adresa, kterou jste otevřeli, neexistuje nebo byla přesunuta. Začněte na úvodní stránce nebo najděte, co potřebujete, v Centru nápovědy.",
+        "inicio": "Přejít na úvodní stránku"
     }
 }

@@ -171,14 +171,16 @@ export function gerarBloco() {
     l.push('RewriteCond %1.html -f');
     l.push('RewriteRule ^([a-z]{2}-[a-z]{2}/.+)$ /$1.html [L]');
     l.push('');
-    l.push('# 9) Os outros endereços do site abrem o index.html e o site desenha a página no navegador (artigo publicado');
-    l.push('#    depois do último build, endereço com o nome antigo de um artigo...). Arquivos de verdade são servidos');
-    l.push('#    direto. Pasta com index.html só quando pedida com a barra (/pt-br/ → pt-br/index.html); pedida sem a');
-    l.push('#    barra (pasta velha de um build antigo, com a barra automática desligada), abre o site, sem 404 nem vaivém.');
-    l.push('RewriteCond %{REQUEST_FILENAME} !-f');
-    l.push('RewriteCond %{REQUEST_URI} !/$ [OR]');
-    l.push('RewriteCond %{REQUEST_FILENAME}/index.html !-f');
-    l.push('RewriteRule ^(ajuda(/.*)?|[a-z]{2}(-[a-z]{2})?(/.*)?)$ /index.html [L,NC]');
+    l.push('# 9) Endereço que não é página pronta nem arquivo: 404 de verdade, com a página "não encontrada" do idioma');
+    l.push('#    (noindex; ErrorDocument 404 do .htaccess de cada pasta de idioma, gerado no build com as páginas, e o da');
+    l.push('#    raiz, em inglês, para os endereços sem idioma). Antes, esses endereços abriam o site vazio com 200 e o');
+    l.push('#    Google os marcava como "soft 404" e cópia. O site, ao abrir a página "não encontrada", ainda leva ao lugar');
+    l.push('#    certo quem chegou por um endereço que ele conhece e o servidor não (artigo publicado depois do último build,');
+    l.push('#    palavra de outro idioma): src/naoEncontrado.js. O endereço antigo de artigo da Central (o id) tem 301 no');
+    l.push('#    .htaccess da pasta do idioma. Pasta sem página (/pt-br/ajuda/assunto) daria 403 (sem lista de pastas):');
+    l.push('#    também 404. O resto não precisa de regra: o arquivo que não existe já é 404.');
+    l.push('RewriteCond %{REQUEST_FILENAME} -d');
+    l.push('RewriteRule ^[a-z]{2}-[a-z]{2}/.+$ - [R=404,L]');
     l.push(FIM);
     return l.join('\n');
 }

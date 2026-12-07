@@ -673,5 +673,13 @@
             "texto": "Ces modèles sont des références d'usage général. Ils ne remplacent ni le projet et les pièces du marché, ni les normes et règles de l'art applicables, ni l'appréciation d'un professionnel. Vérifier et adapter chaque point au projet et aux règles applicables, et assumer la responsabilité technique de l'exécution et de la validation des travaux, revient au responsable technique du chantier (maître d'œuvre, architecte ou ingénieur qualifié). L'utilisation des modèles ne dispense pas de cette vérification.",
             "pdf": "Modèle de référence d'usage général. Il ne remplace ni le projet, ni les règles applicables, ni la vérification du responsable technique du chantier (maître d'œuvre, architecte ou ingénieur qualifié), qui répond de l'exécution et de la validation des travaux."
         }
+    },
+    "naoEncontrado": {
+        "metaTitulo": "Page introuvable · ObraFácil",
+        "metaDescricao": "Cette adresse n'existe pas sur le site d'ObraFácil. Rendez-vous sur la page d'accueil ou cherchez ce qu'il vous faut dans le Centre d'aide.",
+        "sobretitulo": "Erreur 404",
+        "titulo": "Page **introuvable**",
+        "texto": "L'adresse que vous avez ouverte n'existe pas ou a été déplacée. Repartez de la page d'accueil ou cherchez ce qu'il vous faut dans le Centre d'aide.",
+        "inicio": "Aller à la page d'accueil"
     }
 }

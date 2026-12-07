@@ -673,5 +673,13 @@
             "texto": "Las plantillas son de referencia y de uso general, y no sustituyen al proyecto, a las normas técnicas aplicables ni a la valoración profesional. Revisar y adaptar cada punto al proyecto y a la normativa, y responder técnicamente de la ejecución y de la aprobación de los trabajos, corresponde a la dirección facultativa de la obra (arquitecto, arquitecto técnico o ingeniero competente). El uso de las plantillas no exime de esa revisión.",
             "pdf": "Plantilla de referencia de uso general. No sustituye al proyecto, a la normativa aplicable ni a la revisión de la dirección facultativa de la obra (arquitecto, arquitecto técnico o ingeniero competente), que responde de la ejecución y de la aprobación de los trabajos."
         }
+    },
+    "naoEncontrado": {
+        "metaTitulo": "Página no encontrada · ObraFácil",
+        "metaDescricao": "Esta dirección no existe en la web de ObraFácil. Ve a la página de inicio o busca lo que necesitas en el Centro de Ayuda.",
+        "sobretitulo": "Error 404",
+        "titulo": "Página **no encontrada**",
+        "texto": "La dirección que has abierto no existe o ha cambiado de sitio. Empieza por la página de inicio o busca lo que necesitas en el Centro de Ayuda.",
+        "inicio": "Ir a la página de inicio"
     }
 }

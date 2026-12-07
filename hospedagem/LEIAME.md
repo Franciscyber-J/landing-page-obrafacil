@@ -2,7 +2,8 @@
 
 A pasta `public_html/appobrafacil` tem só o **site**: o conteúdo de `dist/` que o `npm run build` gera (páginas
 prontas de cada idioma, `index.html`, `assets/`, imagens, `fontes/`, `robots.txt`, `sitemap.xml` e os
-`sitemap-<idioma>.xml`, `llms.txt`), mais a pasta
+`sitemap-<idioma>.xml`, `llms.txt`, a página "não encontrada" de cada idioma em `404/` e o `.htaccess` de cada pasta de
+idioma), mais a pasta
 `download/` (instalador do Windows, enviado à parte) e o `.htaccess` desta pasta. O WordPress foi desligado: as
 páginas que ele servia estão no site, em cada idioma, e os endereços antigos levam a elas.
 
@@ -10,6 +11,9 @@ páginas que ele servia estão no site, em cada idioma, e os endereços antigos 
 | --- | --- |
 | `.htaccess` | `public_html/appobrafacil/.htaccess` (substitui o atual inteiro) |
 | `verificar.mjs` | não vai para o servidor: roda no computador e confere o site no ar |
+
+O `.htaccess` de cada pasta de idioma (`pt-br/.htaccess`, `ja-jp/.htaccess`...) não fica aqui: o build grava em
+`dist/` junto com as páginas e ele vai no zip (ver "Endereço que não existe", abaixo).
 
 ## Páginas prontas (Google e buscadores com IA)
 
@@ -28,8 +32,56 @@ sem desenhar de novo.
 | `/pt-br/ajuda/criar-rdo` | `pt-br/ajuda/criar-rdo.html` |
 | `/pt-br/termos-de-uso` | `pt-br/termos-de-uso.html` |
 
-O `.htaccess` entrega o `.html` sem mudar o endereço. Endereço que não tem página pronta (artigo publicado depois
-do último build, nome antigo de um artigo) abre o `index.html` e o site desenha a página no navegador, como antes.
+O `.htaccess` entrega o `.html` sem mudar o endereço. Endereço que não tem página pronta responde 404 (abaixo).
+
+## Endereço que não existe: 404 de verdade (07/12/2026)
+
+O Search Console listava centenas de endereços com "Erro soft 404" e "Cópia, o Google e o usuário selecionaram uma
+página canônica diferente": todo endereço que não existia dentro de um idioma respondia **200** com o `index.html`
+vazio (título "ObraFácil", sem canonical, sem texto). Muitos eram endereços antigos da Central: o caminho do idioma com
+o id do artigo em português (`/fr-fr/aide/pagamentos-e-reembolso`, `/zh-tw/說明/cancelar-assinatura`), de antes de os
+endereços serem traduzidos. Agora:
+
+| Pedido | Resposta |
+| --- | --- |
+| Página pronta ou arquivo | 200, como antes |
+| Artigo da Central pelo id, no idioma (`/es-es/ayuda/abrir-chamado`) | **301** para o endereço do artigo no idioma (`/es-es/ayuda/abrir-ticket-de-soporte`), com o `?utm_...` |
+| Assunto da Central pelo id (`/fr-fr/aide/sujet/primeiros-passos`) | **301** para o endereço do assunto no idioma |
+| Artigo publicado em outro idioma e não neste, pelo id (`/fr-fr/aide/estimativa-cub`) | **410**, com o site no corpo (leva ao início da Central), como os do CUB de `src/ajuda/antigos.js` |
+| Qualquer outro endereço de um idioma (`/pt-br/nao-existe`, `/pt-br/ajuda/assunto`) | **404** com a página "não encontrada" do idioma |
+| Endereço sem idioma que não existe (`/qualquer-coisa`, `/zz-zz/x`) | **404** com a página "não encontrada" em inglês; o site, ao abrir, mostra no idioma da pessoa |
+
+Como funciona:
+
+- **Página "não encontrada"** de cada idioma, gravada pelo build em `404/<idioma>.html` (fora das pastas dos idiomas:
+  dentro delas a regra das páginas prontas a entregaria com 200 em `/pt-br/404`). Texto nativo nos 29 idiomas (chaves
+  `naoEncontrado.*`), `noindex`, sem canonical nem hreflang, com os links para o início e a Central do idioma
+  (`src/components/PaginaNaoEncontrada.jsx`).
+- **`.htaccess` de cada pasta de idioma** (`dist/<idioma>/.htaccess`, gerado por `ferramentas/paginas/servidor.mjs` a
+  partir dos artigos publicados que o build lê): `ErrorDocument 404 /404/<idioma>.html`, um `Redirect 301` por artigo
+  e assunto cujo id é diferente do endereço no idioma (~200 por idioma, ~5.900 nos 29) e um `Redirect gone` (410) por
+  artigo que não existe no idioma. Não tem regra do `mod_rewrite` (uma regra de reescrita ali faria o servidor
+  ignorar as da raiz naquela pasta): as regras da raiz rodam antes e só o que nenhuma delas atende chega a ele.
+  Por que ali e não na raiz: o Apache lê o `.htaccess` a cada pedido; com os 5.900 endereços na raiz, todo pedido do
+  site (imagens e scripts também) leria uns 800 KB. Na pasta do idioma, só os pedidos daquele idioma leem o dele
+  (de 6 a 80 KB), e o `Redirect` compara texto, sem montar expressão regular. E como vai no zip com as páginas, as
+  regras nunca ficam diferentes das páginas publicadas. O build confere: 301 só para página pronta, nenhuma regra num
+  endereço que é página nem no começo do endereço de uma página.
+- **Na raiz** (`hospedagem/.htaccess`): `ErrorDocument 404 /404/en-us.html` (endereços sem idioma) e, no bloco gerado,
+  a regra 9: pasta sem página dentro de um idioma responde 404 (sem ela, 403). Nada mais abre o `index.html` com 200.
+  Os cabeçalhos do `.html` (sem cache e a política de conteúdo) são `Header always`, para valer também no 404 e no 410.
+- **No navegador** (`src/naoEncontrado.js`): a página "não encontrada" é hidratada igual ao HTML e, depois de abrir,
+  leva ao lugar certo quem chegou por um endereço que o site conhece e o servidor não: palavra de outro idioma ou
+  outra grafia (`/en-us/ajuda` → `/en-us/help`) e artigo ou assunto da Central publicado depois do último build (a
+  página aparece ali mesmo, lida da Central como antes). O Google recebe o 404 até o próximo build trazer a página.
+
+Fica de fora, de propósito: os artigos em en-GB, en-AU e en-CA continuam aparecendo em "Cópia, o Google e o usuário
+selecionaram uma página canônica diferente". O texto deles é quase igual ao do en-US e o Google guarda um só; o
+canonical (cada página aponta para si) e o hreflang (as 29 versões) estão certos, e pelo hreflang ele mostra a cada
+país o endereço dele. É escolha do Google, não erro do site (conferido em 07/12/2026).
+
+Testado num Apache 2.4.58 com o `.htaccess` da raiz e os das pastas (o verificador inteiro passou contra essa cópia).
+A Hostinger usa LiteSpeed, que lê os mesmos arquivos; o verificador confere no ar o que ele responde de verdade.
 
 ## Um endereço só para cada página
 
@@ -72,8 +124,8 @@ de pagamento e do Perfil têm `noindex` (não vão para o Google nem para o site
 
 As regras de endereço (idiomas, antigos, barra no fim, páginas prontas e o site) ficam no bloco
 `ENDEREÇOS POR IDIOMA` do `.htaccess`, gerado por `npm run htaccess` a partir de `src/i18n/registro.js` e de
-`ferramentas/hospedagem/htaccess.mjs`. Pasta velha de um build antigo pedida sem barra abre o site (sem 404 nem
-vaivém de redirecionamento). Idioma novo: rode `npm run htaccess` e envie o `.htaccess` (o `npm test` avisa se o bloco
+`ferramentas/hospedagem/htaccess.mjs`. Pasta sem página pedida sem barra responde 404 com a página
+"não encontrada" (sem vaivém de redirecionamento). Idioma novo: rode `npm run htaccess` e envie o `.htaccess` (o `npm test` avisa se o bloco
 estiver desatualizado).
 
 ## Central de Ajuda: endereços que mudaram na 2.0 (02/11/2026)
@@ -107,7 +159,8 @@ Gerados no build, na raiz do site:
 
 ## O que o `.htaccess` faz
 
-- **Páginas prontas** entregues sem o `.html` e sem barra no fim; o resto do site abre o `index.html`.
+- **Páginas prontas** entregues sem o `.html` e sem barra no fim; endereço que não existe responde 404 com a página
+  "não encontrada" do idioma (tabela acima).
 - **Um endereço só por página** e **endereços antigos** (tabelas acima).
 - **Cabeçalhos de segurança** em tudo: HTTPS obrigatório no navegador (HSTS), proibição de abrir o site dentro de
   outro site, `nosniff`, política de referência e de permissões; esconde a versão do PHP.
@@ -138,10 +191,13 @@ Passo a passo completo na skill `publicar-site` (`.claude/skills/publicar-site/S
 2. Envie o zip do `npm run pacote` e extraia **por cima** do que está lá, sem apagar as pastas dos idiomas antes
    (apagar antes deixa o site minutos sem páginas prontas, e o Google lê o site vazio). Depois apague só os arquivos
    listados em `site_obrafacil_<data>_<commit>_apagar.txt` (gravado ao lado do zip; quase sempre "Nada a apagar").
+   O zip traz também o `.htaccess` de cada pasta de idioma e a pasta `404/` (não apagar).
 3. **Por último**, suba o `.htaccess` desta pasta, substituindo o atual.
 4. No computador, na pasta `landing_page`: `node hospedagem/verificar.mjs`. Tem que terminar com "Tudo certo.".
 
 Se o site der erro 500 depois do passo 2: suba de volta o backup do passo 1 e mande a mensagem de erro para o Claude.
+Se der erro 500 só dentro de um idioma (o `.htaccess` da pasta dele), o resto do site continua: mande a mensagem para o
+Claude.
 
 O `.htaccess` foi testado num Apache 2.4 com as mesmas regras. A Hostinger usa LiteSpeed, que lê o mesmo arquivo;
 o verificador confere no ar o que o LiteSpeed responde de verdade.

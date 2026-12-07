@@ -57,13 +57,20 @@ fim ele confere todas as páginas (e que cada PDF apontado existe) e para com er
   publicados (gestao_obras, publicador). Publique os artigos antes e rode o build de novo.
 - `ERRO: assunto renomeado ...` ou `ERRO: artigo retirado ...` = a lista dos endereços que mudaram
   (`src/ajuda/antigos.js`) não bate com o que foi publicado. Não publique: mande a mensagem para o Claude.
+- A linha `Servidor: página "não encontrada" (404) e .htaccess em 29 idioma(s); N endereço(s) antigo(s) da Central com
+  301 e M com 410` diz que saíram a página 404 de cada idioma (`404/`) e o `.htaccess` de cada pasta de idioma (o 404 e
+  os endereços antigos da Central pelo id; `hospedagem/LEIAME.md`, "Endereço que não existe"). `ERRO: ... endereço
+  antigo ... não foi gravado` = um id de artigo bate com uma página ou o artigo não teve página: não publique, mande a
+  mensagem para o Claude.
 - O `gerar_site.bat` precisa rodar `npm run build` (e não `vite build` direto); senão as páginas prontas, os
   sitemaps, o robots.txt e o llms.txt não são gerados.
 
 O `npm run pacote` confere o `dist` de novo e grava `D:\Projetos\pacotes_site\site_obrafacil_<data>_<commit>.zip`
 com **o conteúdo** de `dist` (não a pasta): as pastas dos 29 idiomas, `dados/`, `assets/`, `bandeiras/`, `telas/`,
 `fontes/`, `email/`, `index.html`, imagens, `tema.js`, `tag-google.js`, `robots.txt`, `sitemap.xml`, os
-`sitemap-<idioma>.xml` e `llms.txt`. O `.htaccess` e a pasta `dist-ssr` não vão no zip. Tem que terminar com
+`sitemap-<idioma>.xml`, `llms.txt`, a pasta `404/` (a página "não encontrada" de cada idioma) e o `.htaccess` de cada
+pasta de idioma (gerados no build, vão junto com as páginas). O `.htaccess` da raiz e a pasta `dist-ssr` não vão no
+zip (o pacote recusa um `dist` sem o `.htaccess` de alguma pasta de idioma). Tem que terminar com
 `Pacote pronto: ...` e `zip relido e conferido arquivo por arquivo`. Ele recusa: pasta dentro do projeto, `dist` de
 teste, `dist` de outro commit, branch diferente da `main` e mudança não gravada no código.
 
@@ -85,7 +92,8 @@ HTML (decisão de 11/2026, na arrumação do Search Console).
    lista as páginas que estão no servidor e não existem mais no site (artigo que saiu da Central, endereço que mudou
    de nome), comparando com o site no ar e com o pacote anterior. Quase sempre diz "Nada a apagar". Se listar
    arquivos, apague só esses, um por um. Nunca apagar `download/` (instalador do Windows), `email/`, `fontes/`
-   (versões antigas do app baixam as fontes dos PDFs de lá), `assets/`, `dados/` nem o `.htaccess`.
+   (versões antigas do app baixam as fontes dos PDFs de lá), `assets/`, `dados/`, `404/`, nem o `.htaccess` da raiz ou
+   o de qualquer pasta de idioma.
 4. **Por último**, só se `hospedagem/.htaccess` mudou: enviar o `.htaccess` novo, substituindo o atual. Se der erro
    500, suba de volta o `.htaccess` do passo 1.
 
@@ -100,7 +108,10 @@ node hospedagem/verificar.mjs
 ```
 
 Tem que terminar com "Tudo certo." (inclui os 29 idiomas, a direção da escrita do árabe e do hebraico, os sitemaps
-de cada idioma, os 301 e os 410 da Central e o instalador do Windows). Depois, no navegador: `/` leva ao idioma certo, a troca de idioma mantém a
+de cada idioma, os 301 e os 410 da Central, o 404 com a página "não encontrada" de cada idioma, os 301 dos endereços
+antigos da Central pelo id e o instalador do Windows). Se só as conferências do 404 ou dos 301 pelo id falharem (o
+LiteSpeed da Hostinger lendo diferente o `.htaccess` das pastas dos idiomas), o resto do site está no ar: mande o
+resultado para o Claude antes de qualquer outra coisa. Depois, no navegador: `/` leva ao idioma certo, a troca de idioma mantém a
 página, a Central abre um artigo, `/termos-de-uso/` abre os Termos no idioma do navegador, e o console (F12) não
 mostra erro (avisos de `Content-Security-Policy-Report-Only` são anotados para a decisão de ativar a CSP).
 Modelos grátis: `/pt-br/modelos-gratis` abre a lista, um modelo abre com os itens, o botão "Baixar o PDF" baixa a
@@ -118,7 +129,9 @@ não precisa validar.
    → Enviar. Em alguns minutos o status fica "Processado com sucesso", com o número de páginas encontradas.
 2. **Páginas** (Indexação) → abrir o motivo "Cópia, o Google e o usuário selecionaram uma página canônica
    diferente" → **Validar correção**. A validação leva dias ou semanas; o Search Console avisa por e-mail.
-   Faça o mesmo em "Erro soft 404". "Página com redirecionamento" é normal e esperado para `/`, `/termos-de-uso/`,
+   Faça o mesmo em "Erro soft 404" (desde a `site-404-de-verdade`, endereço que não existe responde 404 e o endereço
+   antigo de artigo pelo id responde 301: os dois motivos devem ir esvaziando; a lista "Não encontrada (404)" cresce, e
+   isso é o esperado). "Página com redirecionamento" é normal e esperado para `/`, `/termos-de-uso/`,
    `/perfil` etc.: não precisa validar. O que é esperado nessa lista de "cópia" e **não é erro**: os artigos em
    en-GB, en-AU e en-CA (o texto é quase igual ao en-US; o Google guarda um só e, pelo hreflang, mostra a cada país o
    endereço dele). A validação desse motivo pode terminar em "Falha" só por causa deles.

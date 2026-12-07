@@ -45,9 +45,24 @@ export function cabecaDaPagina({ t, pagina, dados = {} }) {
     };
 }
 
+// Cabeça da página "não encontrada" (404) do idioma: título, descrição e noindex. Sem canonical, hreflang, Open Graph
+// nem dados estruturados: ela não é uma página do site, é a resposta do servidor para um endereço que não existe.
+export function cabecaDoNaoEncontrado({ t, codigo }) {
+    const pagina = { tipo: 'nao-encontrado', codigo };
+    return {
+        codigo,
+        direcao: idioma(codigo)?.direcao ?? 'ltr',
+        semEndereco: true,
+        titulo: tituloDaPagina(t, pagina),
+        descricao: descricaoDaPagina(t, pagina),
+        indexavel: false,
+    };
+}
+
 // As etiquetas que entram antes de </head> (título e descrição são trocados no próprio modelo).
 export function etiquetasDaCabeca(c) {
     const e = escaparHtml;
+    if (c.semEndereco) return ['<meta name="robots" content="noindex, follow" data-build />'];
     const linhas = [`<link rel="canonical" href="${e(c.url)}" data-idiomas data-build />`];
     for (const a of c.alternativos) {
         linhas.push(`<link rel="alternate" hreflang="${e(a.hreflang)}" href="${e(a.href)}" data-idiomas data-build />`);

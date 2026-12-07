@@ -12,7 +12,9 @@
 //
 // Recusa: dist/ que não veio de um "npm run build" completo, dist de teste (conteúdo de pasta local ou sem o
 // Firestore), pasta de destino dentro do projeto, e a branch diferente da main (para testar: --fora-da-main).
-// O .htaccess não entra no zip: ele vai por último, à parte (skill publicar-site).
+// O .htaccess da raiz não entra no zip: ele vai por último, à parte (skill publicar-site). O .htaccess de cada pasta
+// de idioma (dist/<idioma>/.htaccess: a página "não encontrada" e os endereços antigos da Central, gerado pelo build
+// com as páginas) entra, para chegar ao servidor junto com as páginas que ele aponta.
 //
 // Junto do zip sai <nome do zip>_apagar.txt: as páginas que estão no servidor e não existem mais neste pacote
 // (artigo que saiu da Central, endereço que mudou de nome). O zip é extraído POR CIMA do que está no servidor, sem
@@ -33,6 +35,7 @@ import { ORIGEM, RAIZ } from '../paginas/origem.mjs';
 import { conferirDist, conferirIndiceDeSitemaps, lerSitemap } from '../paginas/conferir.mjs';
 import { SITE, arquivoDaPagina } from '../../src/seo/paginas.js';
 import { SITEMAP_DE_IDIOMA } from '../../src/seo/sitemap.js';
+import { IDIOMAS } from '../../src/i18n/idiomas.js';
 
 const DIST = path.join(RAIZ, 'dist');
 
@@ -356,7 +359,9 @@ async function principal() {
     const dia = origem.geradoEm.slice(0, 10);
     const destino = path.join(path.resolve(pasta), `site_obrafacil_${dia}_${(commit ?? 'sem-git').slice(0, 7)}.zip`);
     const itens = listar(DIST);
-    if (itens.some((i) => i.nome === '.htaccess')) throw new Error('dist/.htaccess não devia existir: o .htaccess vai à parte, por último');
+    if (itens.some((i) => i.nome === '.htaccess')) throw new Error('dist/.htaccess não devia existir: o .htaccess da raiz vai à parte, por último');
+    const semRegras = IDIOMAS.filter((i) => !itens.some((x) => x.nome === `${i.codigo.toLowerCase()}/.htaccess`)).map((i) => i.codigo);
+    if (semRegras.length) throw new Error(`dist sem o .htaccess das pastas de ${semRegras.join(', ')}: rode npm run build de novo`);
     console.log(`Gravando ${itens.filter((i) => !i.pasta).length} arquivo(s) e ${itens.filter((i) => i.pasta).length} pasta(s)...`);
     const resumo = gravarZip(itens, destino);
     const problemas = conferirZip(destino, itens);

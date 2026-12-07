@@ -668,5 +668,13 @@
             "texto": "Die Vorlagen sind allgemeine Orientierungshilfen. Sie ersetzen weder die Planung und Leistungsbeschreibung noch die geltenden technischen Regeln und Normen noch die fachliche Beurteilung. Jeden Prüfpunkt an das Bauvorhaben und die geltenden Regeln anzupassen und die Verantwortung für Ausführung und Freigabe der Leistungen zu tragen, ist Aufgabe der verantwortlichen Bauleitung (Bauleiter, Architekt oder Ingenieur mit entsprechender Qualifikation). Die Nutzung der Vorlagen ersetzt diese Prüfung nicht.",
             "pdf": "Allgemeine Vorlage zur Orientierung. Sie ersetzt weder die Planung noch die geltenden Regeln noch die Prüfung durch die verantwortliche Bauleitung (Bauleiter, Architekt oder Ingenieur), die für Ausführung und Freigabe verantwortlich ist."
         }
+    },
+    "naoEncontrado": {
+        "metaTitulo": "Seite nicht gefunden · ObraFácil",
+        "metaDescricao": "Diese Adresse gibt es auf der Website von ObraFácil nicht. Gehen Sie zur Startseite oder finden Sie im Hilfe-Center, was Sie brauchen.",
+        "sobretitulo": "Fehler 404",
+        "titulo": "Seite **nicht gefunden**",
+        "texto": "Die aufgerufene Adresse existiert nicht oder wurde verschoben. Beginnen Sie auf der Startseite oder suchen Sie im Hilfe-Center nach dem, was Sie brauchen.",
+        "inicio": "Zur Startseite"
     }
 }

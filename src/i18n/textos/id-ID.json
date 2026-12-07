@@ -663,5 +663,13 @@
             "texto": "Templat ini bersifat acuan untuk penggunaan umum dan tidak menggantikan dokumen perencanaan, standar teknis yang berlaku, maupun penilaian tenaga ahli. Memeriksa dan menyesuaikan tiap butir dengan perencanaan dan standar, serta bertanggung jawab secara teknis atas pelaksanaan dan persetujuan pekerjaan, adalah tugas penanggung jawab teknis proyek (insinyur atau arsitek bersertifikat). Penggunaan templat tidak menggantikan pemeriksaan tersebut.",
             "pdf": "Templat acuan untuk penggunaan umum. Tidak menggantikan dokumen perencanaan, standar yang berlaku, maupun pemeriksaan penanggung jawab teknis proyek (insinyur atau arsitek bersertifikat) yang bertanggung jawab atas pelaksanaan dan persetujuan pekerjaan."
         }
+    },
+    "naoEncontrado": {
+        "metaTitulo": "Halaman tidak ditemukan · ObraFácil",
+        "metaDescricao": "Alamat ini tidak ada di situs ObraFácil. Buka beranda atau cari yang Anda perlukan di Pusat Bantuan.",
+        "sobretitulo": "Error 404",
+        "titulo": "Halaman **tidak ditemukan**",
+        "texto": "Alamat yang Anda buka tidak ada atau sudah dipindahkan. Mulai dari beranda atau cari yang Anda perlukan di Pusat Bantuan.",
+        "inicio": "Ke beranda"
     }
 }

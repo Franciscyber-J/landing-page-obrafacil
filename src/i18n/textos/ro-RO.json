@@ -673,5 +673,13 @@
             "texto": "Modelele au caracter de referință și sunt de uz general. Nu înlocuiesc proiectul, normativele și standardele tehnice aplicabile și nici evaluarea unui specialist. Verificarea și adaptarea fiecărui punct la proiect și la normative, precum și răspunderea tehnică pentru execuția și recepția lucrărilor, revin responsabilului tehnic cu execuția și dirigintelui de șantier (specialiști autorizați). Folosirea modelelor nu înlocuiește această verificare.",
             "pdf": "Model de referință, de uz general. Nu înlocuiește proiectul, normativele aplicabile și nici verificarea responsabilului tehnic cu execuția și a dirigintelui de șantier (specialiști autorizați), care răspund de execuția și recepția lucrărilor."
         }
+    },
+    "naoEncontrado": {
+        "metaTitulo": "Pagina nu a fost găsită · ObraFácil",
+        "metaDescricao": "Această adresă nu există pe site-ul ObraFácil. Accesați pagina de pornire sau căutați ce vă trebuie în Centrul de ajutor.",
+        "sobretitulo": "Eroare 404",
+        "titulo": "Pagina **nu a fost găsită**",
+        "texto": "Adresa pe care ați deschis-o nu există sau a fost mutată. Începeți de la pagina de pornire sau căutați ce vă trebuie în Centrul de ajutor.",
+        "inicio": "Mergeți la pagina de pornire"
     }
 }

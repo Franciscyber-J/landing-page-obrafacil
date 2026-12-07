@@ -31,8 +31,22 @@ export function idiomaPreferido() {
     return idioma(escolhido)?.codigo ?? escolhido;
 }
 
-// Idioma com que o site abre: o do endereço; sem idioma no endereço, o preferido.
+// Idioma da página pronta aberta (o <html lang> que o build gravou), ou null se a página não veio pronta. É sempre o
+// do endereço, menos na página "não encontrada" do servidor (404) num endereço sem idioma (/qualquer-coisa), que vem
+// em inglês: o primeiro desenho tem de sair no idioma do HTML para a hidratação não mudar nada.
+function idiomaDaPaginaPronta() {
+    try {
+        if (!document.getElementById('root')?.hasAttribute('data-pronta')) return null;
+        return idioma(document.documentElement.lang)?.codigo ?? null;
+    } catch {
+        return null;
+    }
+}
+
+// Idioma com que o site abre: o da página pronta; senão, o do endereço; sem idioma no endereço, o preferido.
 export function idiomaInicial() {
+    const pronta = idiomaDaPaginaPronta();
+    if (pronta) return pronta;
     const lido = analisarCaminho(window.location.pathname);
     if (lido.tipo === 'pagina') return lido.codigo;
     if (lido.tipo === 'antigo' && lido.codigo) return lido.codigo;

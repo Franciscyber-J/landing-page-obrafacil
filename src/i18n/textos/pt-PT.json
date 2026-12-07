@@ -432,5 +432,9 @@
             "texto": "Os modelos são de referência, de uso geral, e não substituem o projeto, as normas técnicas aplicáveis nem a avaliação profissional. Verificar e adaptar cada item ao projeto e às normas, e responder tecnicamente pela execução e pela aprovação dos trabalhos, cabe ao diretor de obra (engenheiro, engenheiro técnico ou arquiteto habilitado). A utilização dos modelos não dispensa essa revisão.",
             "pdf": "Modelo de referência, de uso geral. Não substitui o projeto, as normas técnicas aplicáveis nem a revisão do diretor de obra (engenheiro, engenheiro técnico ou arquiteto habilitado), que responde pela execução e pela aprovação dos trabalhos."
         }
+    },
+    "naoEncontrado": {
+        "metaDescricao": "Este endereço não existe no site do ObraFácil. Vá para a página inicial ou procure o que precisa no Centro de Ajuda.",
+        "texto": "O endereço que abriu não existe ou mudou de sítio. Comece pela página inicial ou procure o que precisa no Centro de Ajuda."
     }
 }

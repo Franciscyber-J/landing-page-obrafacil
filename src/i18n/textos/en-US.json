@@ -668,5 +668,13 @@
             "texto": "These templates are general-purpose references. They don't replace the project drawings and specifications, the applicable codes and standards, or professional judgment. Checking and adapting each item to the project and the applicable requirements, and taking responsibility for the work and its approval, rests with the licensed professional responsible for the project (a licensed engineer or architect). Using these templates doesn't replace that review.",
             "pdf": "General-purpose reference template. It doesn't replace the project documents, the applicable codes or the review of the licensed professional responsible for the project (licensed engineer or architect), who is accountable for the work and its approval."
         }
+    },
+    "naoEncontrado": {
+        "metaTitulo": "Page not found · ObraFácil",
+        "metaDescricao": "This address doesn't exist on the ObraFácil website. Go to the home page or find what you need in the Help Center.",
+        "sobretitulo": "Error 404",
+        "titulo": "Page **not found**",
+        "texto": "The address you opened doesn't exist or has moved. Start from the home page or find what you need in the Help Center.",
+        "inicio": "Go to the home page"
     }
 }

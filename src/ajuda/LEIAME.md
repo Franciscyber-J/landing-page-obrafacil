@@ -58,6 +58,9 @@ Endereço da Central que já esteve no ar e deixou de existir fica em `src/ajuda
 | --- | --- | --- |
 | Assunto com nome novo (ex.: `/en-us/help/topic/calculators-and-estimates`) | 301 para o endereço novo (`.../calculators`) | `acharModulo` acha pelo nome antigo e troca o endereço |
 | Artigo que saiu do idioma (ex.: `/en-us/help/cub-cost-estimate`) | 410 (removido de vez), com o site no corpo | leva ao início da Central do idioma |
+| Artigo ou assunto pelo id (ex.: `/fr-fr/aide/pagamentos-e-reembolso`, o endereço de antes da tradução) | 301 para o endereço do idioma (`.htaccess` da pasta do idioma, gerado no build a partir dos artigos publicados: `ferramentas/paginas/servidor.mjs`) | troca pelo endereço certo |
+| Artigo publicado em outro idioma e não neste, pelo id | 410, pelo mesmo `.htaccess` da pasta | leva ao início da Central do idioma |
+| Endereço da Central que não existe | 404 com a página "não encontrada" do idioma (`noindex`) | confere a Central (artigo publicado depois do build) e, se não achar, fica a página |
 
 Por que 410 e não 301 para o início da Central: o artigo não tem equivalente no idioma (a ferramenta não existe fora
 do Brasil). Um 301 para uma página que não fala do mesmo assunto o Google trata como "soft 404" e demora a tirar do
@@ -75,8 +78,9 @@ O build grava cada página da Central (início, assuntos e artigos) em cada idio
 (`ferramentas/paginas/gerar.mjs`), para o Google e os buscadores com IA, e põe tudo no `sitemap.xml` com a data da
 publicação de cada artigo no Firestore. O índice de cada idioma vai junto em `dados/ajuda/<idioma>.<código>.json`:
 a página pronta o lê antes de ligar os botões (a busca funciona na hora) e depois confere o Firestore como sempre.
-Artigo publicado depois do último build não tem página pronta: o `.htaccess` devolve o `index.html` e o site
-desenha o artigo no navegador. Por isso, depois de publicar artigos novos, vale gerar e publicar o site de novo
+Artigo publicado depois do último build não tem página pronta: o servidor responde 404 com a página "não encontrada"
+do idioma e o site, ao abrir, confere a Central e mostra o artigo ali mesmo (`src/naoEncontrado.js`); o Google só o
+recebe (com 200) no próximo build. Por isso, depois de publicar artigos novos, gere e publique o site de novo
 (skill `publicar-site`).
 
 Regras que mantêm o Google lendo certo (achados no Search Console em 11/11/2026):
@@ -94,8 +98,8 @@ Regras que mantêm o Google lendo certo (achados no Search Console em 11/11/2026
   não tem página pronta.
 - **O build confere todos os links** entre páginas prontas (`conferirLinks`, em `ferramentas/paginas/conferir.mjs`):
   link para endereço sem página pronta para o build.
-- Endereço pelo id continua funcionando para as pessoas (o site troca pelo endereço certo no navegador), mas não
-  pode aparecer em link nem em sitemap.
+- Endereço pelo id continua funcionando: o servidor responde 301 para o endereço do idioma (`.htaccess` da pasta do
+  idioma, gerado no build). Mesmo assim, não pode aparecer em link nem em sitemap.
 
 ## De onde vem o conteúdo
 

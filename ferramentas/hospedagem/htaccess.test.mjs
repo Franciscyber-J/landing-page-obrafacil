@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { IDIOMAS, INTERNACIONAL, PAGINAS_ANTIGAS, escolherIdioma } from '../../src/i18n/idiomas.js';
 import { ARQUIVO, blocoAtual, gerarBloco, regrasDoNavegador, regrasDosAntigos } from './htaccess.mjs';
+import { arquivoDoNaoEncontrado } from '../../src/seo/paginas.js';
 import {
     ARTIGOS_RETIRADOS, ASSUNTOS_RENOMEADOS, caminhoDoAssuntoAntigo, caminhoDoAssuntoNovo, caminhosDoArtigoRetirado,
 } from '../../src/ajuda/antigos.js';
@@ -62,9 +63,10 @@ test('.htaccess sem o WordPress e com as regras das páginas prontas, na ordem c
     assert.match(htaccess, /DirectorySlash Off/);
     assert.match(htaccess, /Options -Indexes -MultiViews/);
     assert.match(htaccess, /RewriteCond %1\.html -f\nRewriteRule \^\(\[a-z\]\{2\}-\[a-z\]\{2\}\/\.\+\)\$ \/\$1\.html \[L\]/);
-    // Pasta velha sem barra abre o site; /pt-br/ (com barra) continua no pt-br/index.html.
-    assert.ok(htaccess.includes('RewriteCond %{REQUEST_FILENAME} !-f\nRewriteCond %{REQUEST_URI} !/$ [OR]\nRewriteCond %{REQUEST_FILENAME}/index.html !-f\nRewriteRule ^(ajuda(/.*)?|'));
-    const ordem = ['index\\.html[\\s?]', '# >>> ENDEREÇOS POR IDIOMA', 'RewriteRule ^([a-z]{2}-[a-z]{2}/.+)/$', 'RewriteCond %1.html -f', 'RewriteRule ^(ajuda(/.*)?|', '# <<< ENDEREÇOS POR IDIOMA'];
+    // Endereço que não existe: 404 (nada mais abre o site vazio com 200). Pasta sem página também (senão, 403).
+    assert.doesNotMatch(htaccess, /\/index\.html \[L/);
+    assert.ok(htaccess.includes('RewriteCond %{REQUEST_FILENAME} -d\nRewriteRule ^[a-z]{2}-[a-z]{2}/.+$ - [R=404,L]'));
+    const ordem = ['index\\.html[\\s?]', '# >>> ENDEREÇOS POR IDIOMA', 'RewriteRule ^([a-z]{2}-[a-z]{2}/.+)/$', 'RewriteCond %1.html -f', 'RewriteCond %{REQUEST_FILENAME} -d', '# <<< ENDEREÇOS POR IDIOMA'];
     const posicoes = ordem.map((t) => htaccess.indexOf(t));
     assert.ok(posicoes.every((p) => p >= 0), JSON.stringify(posicoes));
     assert.deepEqual([...posicoes].sort((a, b) => a - b), posicoes);
@@ -128,4 +130,13 @@ test('Central: regras dos endereços antigos depois da barra no fim e antes das 
     const ultima = bloco.indexOf(regrasDosAntigos().at(-1));
     assert.ok(barra >= 0 && barra < primeira && ultima < prontas, JSON.stringify({ barra, primeira, ultima, prontas }));
     assert.match(htaccess, /^ErrorDocument 410 \/index\.html$/m);
+});
+
+test('404: a raiz responde com a página "não encontrada" em inglês; o .html dela recebe os cabeçalhos também no 404', () => {
+    assert.match(htaccess, new RegExp(`^ErrorDocument 404 /${arquivoDoNaoEncontrado(INTERNACIONAL).replace(/\./g, '\\.')}$`, 'm'));
+    // "Header set" só vale para respostas 2xx: no .html, sempre "always" (404 e 410 também saem sem cache e com a CSP).
+    const html = htaccess.slice(htaccess.indexOf('<FilesMatch "\\.html$">'), htaccess.indexOf('</FilesMatch>', htaccess.indexOf('<FilesMatch "\\.html$">')));
+    assert.match(html, /Header always set Cache-Control "no-cache"/);
+    assert.match(html, /Header always set Content-Security-Policy-Report-Only /);
+    assert.doesNotMatch(html, /^\s*Header set /m);
 });

@@ -678,5 +678,13 @@
             "texto": "Wzory mają charakter pomocniczy i ogólny. Nie zastępują projektu, obowiązujących przepisów i norm technicznych ani oceny fachowca. Sprawdzenie i dostosowanie każdego punktu do projektu i przepisów oraz odpowiedzialność za wykonanie i odbiór robót należą do kierownika budowy lub inspektora nadzoru (osoby z uprawnieniami budowlanymi). Korzystanie ze wzorów nie zwalnia z tej weryfikacji.",
             "pdf": "Wzór pomocniczy do ogólnego użytku. Nie zastępuje projektu, obowiązujących przepisów ani weryfikacji przez kierownika budowy lub inspektora nadzoru (osobę z uprawnieniami budowlanymi), który odpowiada za wykonanie i odbiór robót."
         }
+    },
+    "naoEncontrado": {
+        "metaTitulo": "Nie znaleziono strony · ObraFácil",
+        "metaDescricao": "Ten adres nie istnieje w serwisie ObraFácil. Przejdź na stronę główną albo znajdź to, czego potrzebujesz, w Centrum pomocy.",
+        "sobretitulo": "Błąd 404",
+        "titulo": "**Nie znaleziono** strony",
+        "texto": "Otwarty adres nie istnieje albo został przeniesiony. Zacznij od strony głównej albo poszukaj tego, czego potrzebujesz, w Centrum pomocy.",
+        "inicio": "Przejdź na stronę główną"
     }
 }

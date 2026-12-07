@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, MemoryRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Navbar from './components/Navbar';
@@ -14,13 +14,17 @@ import ModeloPagina from './components/modelos/ModeloPagina.jsx';
 import Atendimento from './components/atendimento/Atendimento.jsx';
 import BlackPagina from './components/campanhas/BlackPagina.jsx';
 import AvisoCookies from './components/AvisoCookies';
+import PaginaNaoEncontrada from './components/PaginaNaoEncontrada.jsx';
 import {
   analisarCaminho, caminhoDoAntigo, caminhoInicio, consultaQueSegue, idioma, secaoDaAncora,
 } from './i18n/idiomas.js';
 import { idiomaPreferido } from './i18n/preferencia.js';
 import { Alternativos, ProvedorDeRota } from './i18n/RotaDoIdioma.jsx';
 import { encerrarChegada } from './movimento/index.js';
-import useCabecaDaPagina from './components/conta/useCabecaDaPagina.js';
+import { dadosIniciais } from './dadosIniciais.js';
+import { conferirIndice } from './ajuda/dados.js';
+import { enderecoNaCentral, idiomaDoNaoEncontrado, mesmoCaminho, primeiroPasso } from './naoEncontrado.js';
+import { useMontado } from './useNavegador.js';
 // Fonte da escrita do idioma (japonês, árabe, hindi...), só no idioma que precisa: src/fontes/escritas.js.
 import { usarEscritaDoIdioma } from 'virtual:fontes-das-escritas';
 
@@ -48,17 +52,10 @@ function destinoSemIdioma(lido, hash) {
   return caminhoDoAntigo(lido, lido.codigo ?? idiomaPreferido());
 }
 
-// Endereço com idioma que não é página do site: vai para a página inicial do idioma, como sempre, e enquanto isso
-// a página fica marcada como noindex (o Google não guarda o endereço inexistente).
-function Inexistente({ para }) {
-  useCabecaDaPagina({ semIndexar: true });
-  return <Navigate to={para} replace />;
-}
-
 function Pagina({ codigo, lido }) {
   // key: a página inicial nasce de novo em cada idioma (as animações de título guardam o texto que dividiram)
   if (lido.pagina === 'inicio') return <Home key={codigo} />;
-  if (lido.pagina === 'nao-encontrado') return <Inexistente para={caminhoInicio(codigo)} />;
+  if (lido.pagina === 'nao-encontrado') return <PaginaNaoEncontrada codigo={codigo} />;
   if (lido.pagina === 'legal') return <LegalPagina key={`${codigo}:${lido.documento}`} codigo={codigo} documento={lido.documento} />;
   if (lido.pagina === 'pagamento') return <PagamentoPagina codigo={codigo} compra={lido.compra} />;
   if (lido.pagina === 'perfil') return <PerfilPagina codigo={codigo} />;
@@ -95,13 +92,81 @@ function useIdiomaDoEndereco(codigo) {
   }, [codigo, i18n]);
 }
 
-function Site() {
+// Barra do topo, rodapé, atendimento e o hreflang/canonical em volta da página. A página "não encontrada" vai sem o
+// canonical e o hreflang (Alternativos): ela não é uma página do site, é a resposta para um endereço que não existe.
+function Moldura({ codigo, comAlternativos = true, chamadaNoRodape = true, children }) {
   const { i18n } = useTranslation();
+  return (
+    <ProvedorDeRota codigo={codigo}>
+      <ScrollToTop />
+      {comAlternativos && <Alternativos />}
+      <AvisoCookies />
+      <Navbar />
+      {/* Só depois de os textos do idioma chegarem: a página não nasce com os textos do idioma anterior. */}
+      {i18n.language === codigo && children}
+      <Footer comChamada={chamadaNoRodape} />
+      <Atendimento />
+    </ProvedorDeRota>
+  );
+}
+
+// A página "não encontrada" que o servidor entregou (404) neste endereço (src/naoEncontrado.js). O primeiro desenho é
+// sempre ela, igual ao HTML do servidor. Depois de abrir, o site confere se o endereço leva a alguma página que o
+// servidor ainda não conhece: outra grafia vai para o endereço certo; artigo ou assunto da Central publicado depois do
+// último build (ou pedido pelo id ou pelo nome antigo) aparece, pela Central do idioma. Senão, fica a página.
+function NaoEncontradoDoServidor({ codigo }) {
+  const { pathname, search, hash } = useLocation();
+  const montado = useMontado();
+  const [achado, setAchado] = useState({ caminho: null, destino: null });
+  // Só depois de abrir: o primeiro desenho é sempre a página que veio do servidor.
+  const passo = montado ? primeiroPasso(pathname, idiomaPreferido()) : null;
+  const idiomaDaCentral = passo?.central ?? null;
+
+  useEffect(() => {
+    if (!idiomaDaCentral) return undefined;
+    let vivo = true;
+    // Só o índice do idioma (o guardado no navegador, conferido pelo cabeçalho): o artigo, se aparecer, a página da
+    // Central baixa como sempre. Sem internet ou sem nada publicado, fica a página "não encontrada".
+    conferirIndice(idiomaDaCentral, null)
+      .then((indice) => {
+        const destino = enderecoNaCentral({ indice, lido: analisarCaminho(pathname) });
+        if (vivo && destino) setAchado({ caminho: pathname, destino });
+      })
+      .catch(() => {});
+    return () => { vivo = false; };
+  }, [pathname, idiomaDaCentral]);
+
+  const destino = passo?.ir ?? (achado.caminho === pathname ? achado.destino : null);
+  const lido = analisarCaminho(pathname);
+  if (destino && !mesmoCaminho(destino, pathname)) {
+    return <Navigate to={`${comConsulta(destino, consultaQueSegue(lido, search))}${hash}`} replace />;
+  }
+  if (destino) {
+    return (
+      <Moldura codigo={lido.codigo}>
+        <Pagina codigo={lido.codigo} lido={lido} />
+      </Moldura>
+    );
+  }
+  return (
+    <Moldura codigo={codigo} comAlternativos={false}>
+      <PaginaNaoEncontrada codigo={codigo} />
+    </Moldura>
+  );
+}
+
+function Site() {
   const { pathname, search, hash } = useLocation();
   const lido = analisarCaminho(pathname);
-  const codigo = lido.tipo === 'pagina' ? lido.codigo : null;
+  const montado = useMontado();
+  // Página "não encontrada" do servidor neste endereço: no primeiro desenho, no idioma em que ela veio (o do HTML);
+  // depois, no idioma do endereço ou, sem idioma no endereço (/qualquer-coisa), no idioma da pessoa.
+  const doServidor = idiomaDoNaoEncontrado(dadosIniciais(), pathname);
+  let codigo = lido.tipo === 'pagina' ? lido.codigo : null;
+  if (doServidor) codigo = montado ? (codigo ?? idiomaPreferido()) : doServidor;
   useIdiomaDoEndereco(codigo ?? idiomaPreferido());
 
+  if (doServidor) return <NaoEncontradoDoServidor codigo={codigo} />;
   if (lido.tipo !== 'pagina') {
     return <Navigate to={comConsulta(destinoSemIdioma(lido, hash), consultaQueSegue(lido, search))} replace />;
   }
@@ -109,17 +174,14 @@ function Site() {
   if (lido.pagina === 'campanha') return <Campanha codigo={codigo} nome={lido.campanha} />;
 
   return (
-    <ProvedorDeRota codigo={codigo}>
-      <ScrollToTop />
-      <Alternativos />
-      <AvisoCookies />
-      <Navbar />
-      {/* Só depois de os textos do idioma chegarem: a página não nasce com os textos do idioma anterior. */}
-      {i18n.language === codigo && <Pagina codigo={codigo} lido={lido} />}
-      {/* A chamada "Começar grátis" do rodapé não aparece para quem já é cliente (volta do pagamento e Perfil). */}
-      <Footer comChamada={!['inicio', 'pagamento', 'perfil'].includes(lido.pagina)} />
-      <Atendimento />
-    </ProvedorDeRota>
+    // A chamada "Começar grátis" do rodapé não aparece para quem já é cliente (volta do pagamento e Perfil).
+    <Moldura
+      codigo={codigo}
+      comAlternativos={lido.pagina !== 'nao-encontrado'}
+      chamadaNoRodape={!['inicio', 'pagamento', 'perfil'].includes(lido.pagina)}
+    >
+      <Pagina codigo={codigo} lido={lido} />
+    </Moldura>
   );
 }
 

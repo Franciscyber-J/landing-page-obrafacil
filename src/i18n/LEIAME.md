@@ -112,7 +112,8 @@ Tudo sai do cadastro: páginas prontas, `hreflang`, sitemap, `llms.txt` e dados 
 idioma) entram sozinhos no próximo build. Falta só:
 
 1. Traduzir as chaves `seo.*` como as outras (são textos de busca: escrever com as palavras do país, não traduzir
-   ao pé da letra).
+   ao pé da letra) e as `naoEncontrado.*` (a página 404 do idioma; a pasta `404/` e o `.htaccess` da pasta do idioma
+   saem sozinhos no build).
 2. `npm run htaccess` e enviar o `hospedagem/.htaccess` novo: a raiz e os endereços antigos passam a levar ao idioma
    novo quem tem o navegador nele (o `npm test` avisa se esquecer).
 3. Depois de publicar, o sitemap no Search Console é o mesmo (`/sitemap.xml`): não precisa enviar de novo.
@@ -153,8 +154,10 @@ hindi ou tailandês, a Noto Sans da escrita (normal e negrito), e confere o SHA-
 
 ## Hospedagem
 
-O `.htaccess` (`hospedagem/.htaccess`) entrega as páginas prontas e o `index.html` para
-`/<idioma de 2 letras>-<região de 2 letras>/...`, por isso o código do idioma tem sempre esse formato. A raiz `/` e
+O `.htaccess` (`hospedagem/.htaccess`) entrega as páginas prontas de
+`/<idioma de 2 letras>-<região de 2 letras>/...`, por isso o código do idioma tem sempre esse formato. Endereço do
+idioma que não existe responde 404 com a página "não encontrada" do idioma (chaves `naoEncontrado.*`, `404/<idioma>.html`
+e o `.htaccess` da pasta do idioma, os dois gerados pelo build: idioma novo entra sozinho; ver `hospedagem/LEIAME.md`). A raiz `/` e
 os endereços antigos escolhem o idioma pelo navegador com a mesma regra de `escolherIdioma` (bloco gerado por
 `npm run htaccess`); o idioma escolhido no menu vale para a navegação dentro do site. As bandeiras são servidas pelo próprio site
 (`/bandeiras/<país>.svg`, copiadas do pacote `flag-icons` no build), sem CDN de terceiros.

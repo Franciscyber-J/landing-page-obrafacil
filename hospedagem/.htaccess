@@ -16,6 +16,10 @@ Options -Indexes -MultiViews
 # Endereço removido de vez (410: artigo da Central que saiu de um idioma, regra 7 do bloco ENDEREÇOS POR IDIOMA):
 # o Google recebe o 410 e tira o endereço do índice; quem abre vê o site, que leva ao início da Central do idioma.
 ErrorDocument 410 /index.html
+# Endereço que não existe (404): a página "não encontrada" (noindex), com o status 404. Esta é a dos endereços sem
+# idioma (/qualquer-coisa), em inglês, como a raiz para quem não tem idioma conhecido; o site, ao abrir, mostra no
+# idioma da pessoa. Cada pasta de idioma tem a sua (dist/<idioma>/.htaccess, gerado pelo build com as páginas).
+ErrorDocument 404 /404/en-us.html
 # Sem a barra automática nas pastas: /pt-br/ajuda é a página pronta pt-br/ajuda.html, mesmo existindo a pasta
 # pt-br/ajuda/ (a dos artigos). A página inicial do idioma (/pt-br → /pt-br/) tem regra própria, abaixo.
 <IfModule mod_dir.c>
@@ -41,8 +45,10 @@ AddDefaultCharset UTF-8
 
     # Páginas do site (o index.html e as páginas prontas de cada idioma): sempre conferir se há versão nova
     # (os arquivos de assets/ têm o nome mudado a cada build, então podem ficar em cache).
+    # "always": também na página "não encontrada" (404) e no site entregue com o 410, que não são respostas de sucesso
+    # (o "Header set" só vale para as respostas 2xx).
     <FilesMatch "\.html$">
-        Header set Cache-Control "no-cache"
+        Header always set Cache-Control "no-cache"
         # Política de conteúdo do site em modo de TESTE (só avisa no console,
         # não bloqueia). Depois de conferido no navegador, troque
         # "Content-Security-Policy-Report-Only" por "Content-Security-Policy".
@@ -56,7 +62,7 @@ AddDefaultCharset UTF-8
         #   frame-src www.google.com/recaptcha/ e recaptcha.google.com/recaptcha/: o quadro invisível do reCAPTCHA.
         # Os grupos de países e o número do WhatsApp vêm do firestore.googleapis.com, já liberado para a Central; as
         # conversas do reCAPTCHA com o Google saem de dentro do quadro dele (www.google.com, já liberado).
-        Header set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://firestore.googleapis.com https://firebasestorage.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://us-central1-gestao-obras-app-8342c.cloudfunctions.net https://content-firebaseappcheck.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.doubleclick.net https://*.googleadservices.com https://*.google.com https://pagead2.googlesyndication.com; frame-src https://td.doubleclick.net https://bid.g.doubleclick.net https://www.googletagmanager.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+        Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://firestore.googleapis.com https://firebasestorage.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://us-central1-gestao-obras-app-8342c.cloudfunctions.net https://content-firebaseappcheck.googleapis.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.doubleclick.net https://*.googleadservices.com https://*.google.com https://pagead2.googlesyndication.com; frame-src https://td.doubleclick.net https://bid.g.doubleclick.net https://www.googletagmanager.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
     </FilesMatch>
 
     # robots.txt, sitemap.xml (índice), os sitemaps de cada idioma (sitemap-pt-br.xml...) e llms.txt mudam a cada
@@ -996,13 +1002,15 @@ RewriteCond %{REQUEST_FILENAME} ^(.*?)/?$
 RewriteCond %1.html -f
 RewriteRule ^([a-z]{2}-[a-z]{2}/.+)$ /$1.html [L]
 
-# 9) Os outros endereços do site abrem o index.html e o site desenha a página no navegador (artigo publicado
-#    depois do último build, endereço com o nome antigo de um artigo...). Arquivos de verdade são servidos
-#    direto. Pasta com index.html só quando pedida com a barra (/pt-br/ → pt-br/index.html); pedida sem a
-#    barra (pasta velha de um build antigo, com a barra automática desligada), abre o site, sem 404 nem vaivém.
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_URI} !/$ [OR]
-RewriteCond %{REQUEST_FILENAME}/index.html !-f
-RewriteRule ^(ajuda(/.*)?|[a-z]{2}(-[a-z]{2})?(/.*)?)$ /index.html [L,NC]
+# 9) Endereço que não é página pronta nem arquivo: 404 de verdade, com a página "não encontrada" do idioma
+#    (noindex; ErrorDocument 404 do .htaccess de cada pasta de idioma, gerado no build com as páginas, e o da
+#    raiz, em inglês, para os endereços sem idioma). Antes, esses endereços abriam o site vazio com 200 e o
+#    Google os marcava como "soft 404" e cópia. O site, ao abrir a página "não encontrada", ainda leva ao lugar
+#    certo quem chegou por um endereço que ele conhece e o servidor não (artigo publicado depois do último build,
+#    palavra de outro idioma): src/naoEncontrado.js. O endereço antigo de artigo da Central (o id) tem 301 no
+#    .htaccess da pasta do idioma. Pasta sem página (/pt-br/ajuda/assunto) daria 403 (sem lista de pastas):
+#    também 404. O resto não precisa de regra: o arquivo que não existe já é 404.
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^[a-z]{2}-[a-z]{2}/.+$ - [R=404,L]
 # <<< ENDEREÇOS POR IDIOMA
 </IfModule>

@@ -5,7 +5,11 @@
 //   node hospedagem/verificar.mjs https://outro-endereco.exemplo   (para testar outra cópia)
 // Sai com código 1 se alguma conferência falhar.
 
-import { IDIOMAS, caminhoAjuda, caminhoInicio, caminhoLegal, caminhoPagamento, caminhoPerfil } from '../src/i18n/idiomas.js';
+import {
+  IDIOMAS, caminhoAjuda, caminhoArtigo, caminhoAssunto, caminhoInicio, caminhoLegal, caminhoPagamento, caminhoPerfil,
+} from '../src/i18n/idiomas.js';
+import { idiomaDoConteudo } from '../src/ajuda/idiomas.js';
+import { slugDoModulo } from '../src/ajuda/enderecos.js';
 import {
   ARTIGOS_RETIRADOS, ASSUNTOS_RENOMEADOS, caminhoDoAssuntoAntigo, caminhoDoAssuntoNovo, caminhosDoArtigoRetirado,
 } from '../src/ajuda/antigos.js';
@@ -152,8 +156,111 @@ for (const { codigo, direcao = 'ltr' } of IDIOMAS) {
 }
 await paginaPronta('volta do pagamento (noindex)', '/pt-br/pagamento-confirmado/pro', { semIndexar: true });
 await paginaPronta('Perfil (noindex)', '/en-us/profile', { semIndexar: true });
-await abre('artigo publicado depois do build abre o site', '/pt-br/ajuda/artigo-publicado-depois-do-build', CASCA);
 await abre('bandeira do menu de idiomas', '/bandeiras/br.svg', '<svg');
+
+// Endereço que não existe: 404 de verdade, com a página "não encontrada" do idioma (noindex, sem canonical, texto no
+// HTML) e sem cache (hospedagem/.htaccess e o .htaccess de cada pasta de idioma, gerado no build).
+async function naoEncontrado(nome, caminho, codigo) {
+  try {
+    const r = await pedir(caminho);
+    const problemas = [];
+    if (r.status !== 404) problemas.push(`HTTP ${r.status}`);
+    if (!r.corpo.includes(PRONTA)) problemas.push('sem o conteúdo pronto');
+    const lang = /<html lang="([^"]+)"/.exec(r.corpo)?.[1] ?? null;
+    if (lang !== codigo) problemas.push(`lang ${lang}, esperado ${codigo}`);
+    if (!r.corpo.includes(`"naoEncontrado":{"codigo":"${codigo}"}`)) problemas.push('não é a página "não encontrada"');
+    if (!/<meta name="robots" content="noindex/.test(r.corpo)) problemas.push('sem noindex');
+    if (canonical(r.corpo)) problemas.push('com canonical');
+    if (!/no-cache/.test(r.cabecalhos.get('cache-control') ?? '')) problemas.push(`Cache-Control ${r.cabecalhos.get('cache-control') ?? 'ausente'}`);
+    linha(!problemas.length, `${nome.padEnd(44)} ${decodeURI(caminho)}  (${problemas.join(', ') || `404, página do ${codigo}`})`);
+  } catch (e) {
+    linha(false, `${nome.padEnd(44)} ${caminho}  (erro: ${e.message})`);
+  }
+}
+
+console.log('\nEndereço que não existe: 404 com a página "não encontrada" do idioma (antes: 200 com o site vazio, "soft 404")');
+await naoEncontrado('página que não existe', '/pt-br/nao-existe-xyz', 'pt-BR');
+await naoEncontrado('artigo publicado depois do build', '/pt-br/ajuda/artigo-publicado-depois-do-build', 'pt-BR');
+await naoEncontrado('pasta sem página (antes 403 ou 200)', '/pt-br/ajuda/assunto', 'pt-BR');
+await naoEncontrado('assunto que não existe', encodeURI(caminhoAssunto('en-US', 'assunto-que-nao-existe')), 'en-US');
+for (const { codigo } of IDIOMAS) {
+  await naoEncontrado(`artigo que não existe ${codigo}`, encodeURI(caminhoArtigo(codigo, 'endereco-que-nao-existe')), codigo);
+}
+await naoEncontrado('endereço sem idioma (página em inglês)', '/endereco-que-nao-existe', 'en-US');
+await naoEncontrado('idioma que o site não tem', '/zz-zz/qualquer', 'en-US');
+{
+  const r = await pedir('/dados/ajuda/pt-BR.000000000000.json');
+  linha(r.status === 404, `índice antigo da Central                      /dados/ajuda/pt-BR.000000000000.json  (HTTP ${r.status}; esperado 404)`);
+}
+
+// Índice publicado da Central de um idioma (o mesmo arquivo que a página pronta lê), pela página da Central.
+const indicesNoAr = new Map();
+async function indiceNoAr(codigo) {
+  if (indicesNoAr.has(codigo)) return indicesNoAr.get(codigo);
+  let indice = null;
+  try {
+    const pagina = await pedir(encodeURI(caminhoAjuda(codigo)));
+    const endereco = /"indice":"(\/dados\/ajuda\/[^"]+\.json)"/.exec(pagina.corpo ?? '')?.[1] ?? null;
+    if (endereco) {
+      const r = await pedir(endereco);
+      if (r.status === 200) indice = JSON.parse(r.corpo);
+    }
+  } catch {
+    indice = null;
+  }
+  indicesNoAr.set(codigo, indice);
+  return indice;
+}
+
+console.log('\nCentral: endereço antigo de artigo ou assunto (o id) → 301 para o endereço do idioma; artigo que não existe no idioma → 410');
+// Os casos do Search Console (07/12/2026) e, em cada idioma, artigos e um assunto pelo id. Conferido contra o índice
+// publicado (o mesmo do build): o destino é o endereço do artigo naquele idioma, e ele abre como página pronta.
+const DO_SEARCH_CONSOLE = [
+  ['es-ES', 'abrir-chamado'], ['pt-PT', 'cancelar-assinatura'], ['fr-FR', 'pagamentos-e-reembolso'],
+  ['zh-TW', 'cancelar-assinatura'], ['he-IL', 'cancelar-assinatura'], ['ar-SA', 'abrir-chamado'], ['el-GR', 'cartao-do-plano'],
+];
+const idsNoAr = new Set();
+for (const { codigo } of IDIOMAS) {
+  const indice = await indiceNoAr(codigo);
+  if (!indice) {
+    linha(false, `índice da Central de ${codigo} não lido (a página ${caminhoAjuda(codigo)} não aponta o arquivo)`);
+    continue;
+  }
+  for (const a of indice.artigos) idsNoAr.add(a.id);
+  const pedidos = DO_SEARCH_CONSOLE.filter(([c]) => c === codigo).map(([, id]) => id);
+  pedidos.push(...indice.artigos.filter((a) => a.id !== a.slug).slice(0, 2).map((a) => a.id));
+  for (const id of [...new Set(pedidos)]) {
+    const entrada = indice.artigos.find((a) => a.id === id);
+    if (!entrada) {
+      linha(false, `artigo ${id} não está no índice de ${codigo}`);
+      continue;
+    }
+    if (entrada.slug === id) continue;
+    const novo = encodeURI(caminhoArtigo(codigo, entrada.slug));
+    await redireciona(`artigo pelo id ${codigo}`, encodeURI(caminhoArtigo(codigo, id)), 301, novo);
+    await paginaPronta(`  destino abre ${codigo}`, novo);
+  }
+  const modulo = indice.modulos.find((m) => slugDoModulo(m, idiomaDoConteudo(codigo)) !== m.id);
+  if (modulo) {
+    await redireciona(`assunto pelo id ${codigo}`, encodeURI(caminhoAssunto(codigo, modulo.id)), 301, encodeURI(caminhoAssunto(codigo, slugDoModulo(modulo, idiomaDoConteudo(codigo)))));
+  }
+}
+{
+  // A consulta (?utm_...) segue no 301.
+  const indice = await indiceNoAr('fr-FR');
+  const entrada = indice?.artigos.find((a) => a.id !== a.slug);
+  if (entrada) {
+    await redireciona('artigo pelo id mantém o ?utm_', `${encodeURI(caminhoArtigo('fr-FR', entrada.id))}?utm_source=verificacao`, 301, `${encodeURI(caminhoArtigo('fr-FR', entrada.slug))}?utm_source=verificacao`);
+  }
+}
+// Artigo publicado em algum idioma que não existe neste (ferramenta só do Brasil): 410 pelo id, com o site no corpo.
+for (const { codigo } of IDIOMAS) {
+  const indice = await indiceNoAr(codigo);
+  if (!indice) continue;
+  const doIdioma = new Set(indice.artigos.map((a) => a.id));
+  const ausente = [...idsNoAr].find((id) => !doIdioma.has(id));
+  if (ausente) await removido(`não existe em ${codigo}: ${ausente}`, encodeURI(caminhoArtigo(codigo, ausente)));
+}
 
 console.log('\nArquivos que não podem sair do ar');
 for (const [nome, caminho, tipo, metodo] of [
@@ -226,13 +333,18 @@ for (const a of ASSUNTOS_RENOMEADOS) {
 for (const a of ARTIGOS_RETIRADOS) {
   for (const c of caminhosDoArtigoRetirado(a)) await removido(`só no pt-BR: ${a.id} (${a.idioma})`, encodeURI(c));
 }
-// No pt-BR os artigos continuam (pelo id, o site leva ao endereço do artigo): nada de 410 ali.
-for (const id of [...new Set(ARTIGOS_RETIRADOS.map((a) => a.id))]) {
-  try {
-    const r = await pedir(`/pt-br/ajuda/${id}`);
-    linha(r.status === 200, `${`continua no pt-BR: ${id}`.padEnd(44)} /pt-br/ajuda/${id}  (HTTP ${r.status}; esperado 200)`);
-  } catch (e) {
-    linha(false, `continua no pt-BR: ${id}  (erro: ${e.message})`);
+// No pt-BR os artigos continuam: pelo id, a página pronta (id igual ao endereço) ou 301 para o endereço do artigo.
+{
+  const indice = await indiceNoAr('pt-BR');
+  for (const id of [...new Set(ARTIGOS_RETIRADOS.map((a) => a.id))]) {
+    const entrada = indice?.artigos.find((a) => a.id === id);
+    if (!entrada) {
+      linha(false, `continua no pt-BR: ${id}  (não está no índice do pt-BR)`);
+    } else if (entrada.slug === id) {
+      await paginaPronta(`continua no pt-BR: ${id}`, `/pt-br/ajuda/${id}`);
+    } else {
+      await redireciona(`continua no pt-BR: ${id}`, `/pt-br/ajuda/${id}`, 301, encodeURI(caminhoArtigo('pt-BR', entrada.slug)));
+    }
   }
 }
 
@@ -302,7 +414,7 @@ const CABECALHOS = [
   ['referrer-policy', /strict-origin-when-cross-origin/],
   ['permissions-policy', /camera=\(\)/],
 ];
-for (const [pagina, caminho] of [['início', '/pt-br/'], ['artigo', '/pt-br/ajuda/criar-rdo'], ['Termos', '/pt-br/termos-de-uso'], ['site no navegador', '/pt-br/ajuda/artigo-publicado-depois-do-build']]) {
+for (const [pagina, caminho] of [['início', '/pt-br/'], ['artigo', '/pt-br/ajuda/criar-rdo'], ['Termos', '/pt-br/termos-de-uso'], ['não encontrada (404)', '/pt-br/ajuda/artigo-publicado-depois-do-build']]) {
   const r = await pedir(caminho);
   for (const [nome, regra] of CABECALHOS) {
     const valor = r.cabecalhos.get(nome);

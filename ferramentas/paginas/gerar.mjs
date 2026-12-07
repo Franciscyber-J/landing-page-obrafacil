@@ -6,7 +6,9 @@
 // artigos), Termos, Política, Suporte, Perfil, volta do pagamento e os modelos grátis (a lista e cada modelo, com o PDF
 // de cada um em modelos-pdf/, ferramentas/modelos/pdf.mjs). Robôs (Google, buscadores com IA) e
 // navegadores sem JavaScript leem tudo; o site, ao abrir, "hidrata" a página (liga os botões) sem redesenhar.
-// Grava também sitemap.xml, robots.txt, llms.txt e o índice da Central de cada idioma em dados/ajuda/.
+// Grava também sitemap.xml, robots.txt, llms.txt, o índice da Central de cada idioma em dados/ajuda/, a página
+// "não encontrada" de cada idioma (404/<idioma>.html) e o .htaccess de cada pasta de idioma (404 e endereços antigos
+// da Central, ferramentas/paginas/servidor.mjs).
 //
 // O conteúdo da Central e dos Termos vem do Firestore (leitura pública, sem chave).
 //
@@ -25,8 +27,10 @@ import { slugDoModulo } from '../../src/ajuda/enderecos.js';
 import { conferirEnderecosAntigos } from '../../src/ajuda/antigos.js';
 import { enderecosDosArtigosDoSite } from '../../src/ajuda/artigosDoSite.js';
 import { lerTexto, tituloDoTexto } from '../../src/legal/markdown.js';
-import { absoluto, arquivoDaPagina, indexavel } from '../../src/seo/paginas.js';
-import { cabecaDaPagina, montarPagina } from '../../src/seo/cabeca.js';
+import {
+    absoluto, arquivoDaPagina, arquivoDoNaoEncontrado, caminhoDoDesenhoNaoEncontrado, indexavel,
+} from '../../src/seo/paginas.js';
+import { cabecaDaPagina, cabecaDoNaoEncontrado, montarPagina } from '../../src/seo/cabeca.js';
 import { arquivoDoSitemap, gerarIndiceDeSitemaps, gerarRobots, gerarSitemap } from '../../src/seo/sitemap.js';
 import { gerarLlms } from '../../src/seo/llms.js';
 import { caminhoDoModelo, modelosDoIdioma, problemasDoIdioma } from '../../src/modelos/modelos.js';
@@ -34,6 +38,7 @@ import { gerarPdfs } from '../modelos/pdf.mjs';
 import { conferirFontes, lerAjuda, lerLegal } from './fontes.mjs';
 import { arquivoDaCampanha, conferirDist } from './conferir.mjs';
 import { ORIGEM } from './origem.mjs';
+import { htaccessDoIdioma, regrasDaCentral } from './servidor.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIST = path.join(RAIZ, 'dist');
@@ -279,6 +284,24 @@ async function principal() {
         }
     }
 
+    // ---------- .htaccess de cada pasta de idioma (ferramentas/paginas/servidor.mjs) ----------
+    // 404 com a página "não encontrada" do idioma, 301 dos endereços antigos da Central (o id) e 410 do artigo que não
+    // existe no idioma. Conferido contra as páginas que vão ser gravadas: nada de 301 para endereço sem página nem
+    // de regra que tire uma página do ar.
+    const caminhos = existentesPorCaminho(paginas);
+    const ids = new Set(Object.values(ajuda?.indices ?? {}).flatMap((indice) => indice.artigos.map((a) => a.id)));
+    const htaccessDosIdiomas = [];
+    const problemasDoServidor = [];
+    for (const { codigo } of IDIOMAS) {
+        const regras = regrasDaCentral({ codigo, indice: ajuda?.indices[idiomaDoConteudo(codigo)] ?? null, ids, caminhos });
+        problemasDoServidor.push(...regras.problemas);
+        htaccessDosIdiomas.push({ codigo, regras, texto: htaccessDoIdioma(codigo, regras) });
+    }
+    if (problemasDoServidor.length) {
+        for (const problema of problemasDoServidor) console.error(`ERRO: ${problema}`);
+        throw new Error('endereços antigos da Central que não dá para levar ao lugar certo (lista acima; nada foi gravado)');
+    }
+
     // ---------- Gravação ----------
     const gravados = new Set();
     for (const p of paginas) {
@@ -295,6 +318,34 @@ async function principal() {
         fs.mkdirSync(path.dirname(destino), { recursive: true });
         fs.writeFileSync(destino, montarPagina(modelo, { cabeca: p.cabeca, html, dadosIniciais: p.dados ?? null }));
     }
+    // Página "não encontrada" de cada idioma: desenhada num endereço que não existe (/pt-br/404), com os dados que
+    // dizem ao site que é ela (src/naoEncontrado.js), fora das pastas dos idiomas (404/pt-br.html).
+    fs.rmSync(path.join(DIST, '404'), { recursive: true, force: true });
+    for (const { codigo } of IDIOMAS) {
+        const caminho = caminhoDoDesenhoNaoEncontrado(codigo);
+        let html;
+        try {
+            html = renderizar({ caminho, codigo, dados: { naoEncontrado: { codigo, caminho } } });
+        } catch (erro) {
+            throw new Error(`Não foi possível desenhar a página "não encontrada" de ${codigo}: ${erro.message}`, { cause: erro });
+        }
+        const arquivo = arquivoDoNaoEncontrado(codigo);
+        if (gravados.has(arquivo)) throw new Error(`Duas páginas no mesmo arquivo: ${arquivo}`);
+        gravados.add(arquivo);
+        const destino = path.join(DIST, ...arquivo.split('/'));
+        fs.mkdirSync(path.dirname(destino), { recursive: true });
+        const cabeca = cabecaDoNaoEncontrado({ t: tradutor(codigo), codigo });
+        fs.writeFileSync(destino, montarPagina(modelo, { cabeca, html, dadosIniciais: { naoEncontrado: { codigo } } }));
+    }
+    for (const { codigo, texto } of htaccessDosIdiomas) {
+        const pasta = path.join(DIST, codigo.toLowerCase());
+        fs.mkdirSync(pasta, { recursive: true });
+        fs.writeFileSync(path.join(pasta, '.htaccess'), texto);
+    }
+    const redirecionados = htaccessDosIdiomas.reduce((n, h) => n + h.regras.redirecionar.length, 0);
+    const removidosAqui = htaccessDosIdiomas.reduce((n, h) => n + h.regras.removidos.length, 0);
+    console.log(`Servidor: página "não encontrada" (404) e .htaccess em ${htaccessDosIdiomas.length} idioma(s); ${redirecionados} endereço(s) antigo(s) da Central com 301 e ${removidosAqui} com 410.`);
+
     for (const { endereco, indice } of Object.values(indicesGravados)) {
         const destino = path.join(DIST, ...endereco.split('/').filter(Boolean));
         fs.mkdirSync(path.dirname(destino), { recursive: true });

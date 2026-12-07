@@ -95,6 +95,9 @@ async function iniciar() {
       await esperar(ESPERAS[tentativa])
     }
   }
+  // Página "não encontrada" do servidor (404): ela vale para o endereço em que o servidor a entregou, o aberto agora
+  // (src/naoEncontrado.js). Navegando para outro endereço, o site volta a desenhar as páginas como sempre.
+  if (dados.naoEncontrado) dados.naoEncontrado = { ...dados.naoEncontrado, caminho: window.location.pathname }
   definirDadosIniciais(dados)
   marcarChegadaPronta(jaPintou())
   hydrateRoot(raiz, arvore)

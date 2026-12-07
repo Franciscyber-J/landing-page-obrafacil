@@ -10,9 +10,11 @@
 //   modelos    (a página com todos os modelos grátis)
 //   modelo     + modelo ({ id, slugs: { <idioma do site>: slug } }: um checklist ou o diário de obra, src/modelos)
 //   campanha   + campanha (nome em CAMPANHAS, src/i18n/idiomas.js: /black), só no idioma da campanha
+//   nao-encontrado (a página "não encontrada" do idioma: o servidor a entrega com o status 404 em qualquer endereço
+//               que não existe; não tem endereço próprio, canonical nem hreflang)
 
 import {
-    CAMPANHAS, IDIOMAS, INTERNACIONAL, caminhoAjuda, caminhoArtigo, caminhoAssunto, caminhoCampanha, caminhoInicio,
+    CAMPANHAS, IDIOMAS, INTERNACIONAL, idioma, caminhoAjuda, caminhoArtigo, caminhoAssunto, caminhoCampanha, caminhoInicio,
     caminhoLegal, caminhoModelo, caminhoModelos, caminhoPagamento, caminhoPerfil, caminhoSuporte,
 } from '../i18n/idiomas.js';
 import { idiomaDoConteudo } from '../ajuda/idiomas.js';
@@ -28,7 +30,7 @@ export function absoluto(caminho) {
 
 // Páginas que não vão para o Google: a volta do pagamento e o Perfil (servem a quem já é cliente) e as de campanha
 // (link dos anúncios e do Instagram, com oferta que muda).
-const SEM_INDEXAR = new Set(['perfil', 'pagamento', 'campanha']);
+const SEM_INDEXAR = new Set(['perfil', 'pagamento', 'campanha', 'nao-encontrado']);
 
 export function indexavel(pagina) {
     return !SEM_INDEXAR.has(pagina.tipo);
@@ -55,6 +57,8 @@ export function caminhoDaPagina(pagina, codigo = pagina.codigo) {
         }
         // Só no idioma da campanha (a oferta é de um país): nos outros não existe.
         case 'campanha': return CAMPANHAS[pagina.campanha] === codigo ? caminhoCampanha(pagina.campanha) : null;
+        // Sem endereço: é a resposta do servidor (404) para os endereços que não existem.
+        case 'nao-encontrado': return null;
         default: throw new Error(`Tipo de página desconhecido: ${pagina.tipo}`);
     }
 }
@@ -79,4 +83,22 @@ export function arquivoDaPagina(caminho) {
     if (caminho.endsWith('/')) return [...partes, 'index.html'].join('/');
     const nome = partes.pop();
     return [...partes, `${nome}.html`].join('/');
+}
+
+// Página "não encontrada" de cada idioma (404). O arquivo fica fora das pastas dos idiomas (404/pt-br.html): dentro
+// delas, a regra das páginas prontas do .htaccess a entregaria com 200 num endereço como /pt-br/404. O servidor a
+// usa como ErrorDocument 404 (o .htaccess de cada pasta de idioma, gerado no build, e o da raiz para os endereços
+// sem idioma), sempre com o status 404.
+export function arquivoDoNaoEncontrado(codigo) {
+    const i = idioma(codigo);
+    if (!i) throw new Error(`Idioma desconhecido: ${codigo}`);
+    return `404/${i.prefixo}.html`;
+}
+
+// Endereço com que o build desenha a página "não encontrada" (o servidor nunca o entrega: /pt-br/404 não existe).
+// Qualquer endereço do idioma que o site não conhece serve; este fica fixo para o build sair sempre igual.
+export function caminhoDoDesenhoNaoEncontrado(codigo) {
+    const i = idioma(codigo);
+    if (!i) throw new Error(`Idioma desconhecido: ${codigo}`);
+    return `/${i.prefixo}/404`;
 }
