@@ -27,8 +27,8 @@
             "recursos": "Functies",
             "papeis": "Wie wat doet op de bouwplaats",
             "planos": "Abonnementen en prijzen",
-            "precosPorIdioma": "PRO-prijzen in elke taal en valuta van de website",
-            "precoLinha": "{{mensal}} per maand of {{anual}} per jaar",
+            "precosPorIdioma": "Prijzen van Eén Project en PRO in elke taal en valuta van de website",
+            "precoLinha": "Eén Project: {{ouMensal}} per maand of {{ouAnual}} per jaar. PRO: {{mensal}} per maand of {{anual}} per jaar",
             "paginas": "Belangrijkste pagina's",
             "idiomas": "De website en app zijn beschikbaar in deze talen",
             "todosArtigos": "Alle artikelen in het Helpcentrum"
@@ -55,7 +55,7 @@
         "subtitulo": "Planning, bouwdagboek, financiën, team en inkoop op je telefoon en computer. En je klant volgt het project via het portaal, zonder steeds te hoeven bellen.",
         "comecar": "Gratis starten",
         "verPlanos": "Bekijk abonnementen",
-        "semCartao": "Gratis abonnement zonder tijdslimiet en zonder creditcard.",
+        "semCartao": "Gratis starten, zonder creditcard. 30 dagen om alles te ontdekken.",
         "camposRotulo": "Onderdelen van het project in de app",
         "campos": {
             "cronograma": {
@@ -99,7 +99,7 @@
             "desc": "Om te starten en de app te leren kennen.",
             "cta": "Gratis starten",
             "itens": [
-                "1 actief project tegelijk van jezelf",
+                "1 project om in de praktijk te testen",
                 "7 PDF-rapporten per maand met watermerk",
                 "250 MB voor foto's en bestanden",
                 "Checklists: in totaal 3, met de 27 kant-en-klare sjablonen",
@@ -130,12 +130,30 @@
         },
         "renovacao": "Automatische verlenging. Altijd opzegbaar waar je je hebt geabonneerd.",
         "lojas": "Bij een abonnement via je telefoon lopen prijzen en facturatie volgens de voorwaarden van Google Play of de App Store.",
-        "addons": "Alleen voor PRO: +20 GB opslagruimte (apart abonnement) en Klanttoegang om meer functies in het portaal te ontgrendelen (eenmalige vergoeding per project).",
+        "addons": "Bij de betaalde abonnementen: +20 GB opslag (apart abonnement) en Klanttoegang, die meer opent in het portaal (eenmalige vergoeding per project).",
         "selo": "Beste keuze",
-        "gratisPreco": "Voor altijd gratis"
+        "gratisPreco": "30 dagen om te ontdekken",
+        "obraUnica": {
+            "nome": "Eén Project",
+            "nomeMensal": "Eén Project maandelijks",
+            "nomeAnual": "Eén Project jaarlijks",
+            "desc": "Voor wie één project tegelijk uitvoert.",
+            "itens": [
+                "Alles van PRO, voor 1 actief project",
+                "Onbeperkt PDF-rapporten met je logo",
+                "10 GB voor foto's en bestanden",
+                "Onbeperkt uitnodigingen voor het project",
+                "Klanttoegang beschikbaar voor het project"
+            ],
+            "itensAnual": [
+                "Prijs 12 maanden vast"
+            ],
+            "ctaMensal": "Abonneer op Eén Project maandelijks",
+            "ctaAnual": "Abonneer op Eén Project jaarlijks"
+        }
     },
     "popup": {
-        "faixa": "Gratis abonnement zonder tijdslimiet",
+        "faixa": "Gratis starten, zonder creditcard",
         "title": "Probeer het op je volgende project voordat je weggaat",
         "texto": "Maak een gratis account aan zonder creditcard. Voeg een project toe en zie hoe de planning, dagrapporten met foto's en financiën samenwerken terwijl de klant meekijkt via het portaal.",
         "cta": "Gratis starten",
@@ -186,7 +204,7 @@
         "q9": "Kan ik PRO of de opslaguitbreiding opzeggen?",
         "a9": "Ja, op elk gewenst moment, op dezelfde plek waar je je hebt geabonneerd. De volgende verlenging wordt niet in rekening gebracht en je toegang blijft actief tot het einde van de betaalde periode.",
         "q10": "En als de verlenging niet wordt betaald?",
-        "a10": "Het account keert terug naar het gratis abonnement. Er wordt niets gewist; als je de limiet van het gratis abonnement overschrijdt, wordt alleen het uploaden van nieuwe bestanden geblokkeerd totdat je ruimte vrijmaakt of je opnieuw abonneert.",
+        "a10": "Het betaalde abonnement eindigt aan het einde van de al betaalde periode. Zijn de 30 dagen van het gratis abonnement voorbij, dan wordt het account alleen-lezen: je ziet nog steeds alles, je kunt een kopie van je gegevens opvragen en er wordt niets verwijderd. Wil je weer aanmaken en bewerken, neem dan opnieuw een abonnement.",
         "q11": "Heeft de app checklists voor de kwaliteitscontrole van het werk?",
         "a11": "Ja. Met de Kwaliteitschecklists controleer je elk onderdeel punt voor punt, met foto, leg je afwijkingen vast met een corrigerende maatregel en hercontrole en geef je het werk vrij met je handtekening. Op je telefoon werkt het ook zonder bereik: wat je invult, wordt verstuurd zodra er weer verbinding is. Met het gratis abonnement maak je in totaal 3 checklists aan met de 27 kant-en-klare sjablonen, om het uit te proberen; met PRO zijn checklists onbeperkt en maak je de sjablonen van je eigen bedrijf. De kant-en-klare sjablonen zijn voorbeelden om te controleren en aan te passen: ze vervangen niet de technisch verantwoordelijke voor het bouwproject en tonen niet aan dat aan een norm of kwaliteitsprogramma wordt voldaan.",
         "mais": "Heb je niet gevonden wat je zocht?",
@@ -322,7 +340,7 @@
         "conversaAviso": "Voorbeeld van een gesprek met een klant",
         "pontos": [
             "Je klant logt in met een eigen account via de uitnodiging die jij verstuurt.",
-            "Wil je meer delen? Met Klanttoegang (in het PRO-abonnement, eenmalige vergoeding per project) kies je wat ze kunnen bekijken en downloaden: foto's, volledige financiën, gedetailleerde planning en incidentrapporten.",
+            "Wil je meer delen? Met Klanttoegang (in de abonnementen Eén Project en PRO, eenmalige vergoeding per project) kies je wat ze kunnen bekijken en downloaden: foto's, volledige financiën, gedetailleerde planning en incidentrapporten.",
             "Bij projecten die voor 70% of meer voltooid zijn, heeft de klant bij afloop van de toegang nog 15 dagen om te downloaden wat was vrijgegeven."
         ],
         "telaPortal": "Klantportaal met de nieuwste projectupdates",
@@ -358,7 +376,7 @@
             },
             "marca": {
                 "titulo": "Rapporten met jouw huisstijl",
-                "texto": "In het PRO-abonnement bevatten alle PDF-bestanden het logo en de officiële voettekst van jouw bedrijf."
+                "texto": "In de abonnementen Eén Project en PRO bevatten alle PDF-bestanden het logo en de officiële voettekst van jouw bedrijf."
             },
             "offline": {
                 "titulo": "Geen bereik op de bouwplaats",
@@ -396,7 +414,7 @@
     },
     "chamada": {
         "titulo": "Begin met je **volgende project**",
-        "texto": "Het gratis abonnement heeft geen tijdslimiet. Neem een PRO-abonnement wanneer je meer capaciteit nodig hebt.",
+        "texto": "Start gratis, zonder creditcard, en neem 30 dagen om de app te leren kennen. Kies daarna Eén Project of PRO.",
         "acao": "Gratis starten",
         "duvida": "Heb je vragen? Neem direct contact met ons op via WhatsApp.",
         "whatsapp": "Stuur een bericht via WhatsApp"

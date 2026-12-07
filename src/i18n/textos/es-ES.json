@@ -27,8 +27,8 @@
             "recursos": "Funciones",
             "papeis": "Quién hace qué en la obra",
             "planos": "Planes y precios",
-            "precosPorIdioma": "Precio del PRO en cada idioma y moneda del sitio",
-            "precoLinha": "{{mensal}} al mes o {{anual}} al año",
+            "precosPorIdioma": "Precios de Obra Única y PRO en cada idioma y moneda del sitio",
+            "precoLinha": "Obra Única: {{ouMensal}} al mes o {{ouAnual}} al año. PRO: {{mensal}} al mes o {{anual}} al año",
             "paginas": "Páginas principales",
             "idiomas": "El sitio y la app están en estos idiomas",
             "todosArtigos": "Todos los artículos del Centro de Ayuda"
@@ -55,7 +55,7 @@
         "subtitulo": "Cronograma, parte diario, finanzas, equipo y compras en el móvil y en el ordenador. Y tu cliente sigue la obra en el portal, sin tener que llamarte.",
         "comecar": "Empezar gratis",
         "verPlanos": "Ver los planes",
-        "semCartao": "Plan gratuito sin plazo y sin tarjeta de crédito.",
+        "semCartao": "Empieza gratis, sin tarjeta. 30 días para conocerlo todo.",
         "camposRotulo": "Partes de la obra en la app",
         "campos": {
             "cronograma": {
@@ -99,7 +99,7 @@
             "desc": "Para empezar y conocer la app.",
             "cta": "Empezar gratis",
             "itens": [
-                "1 obra propia a la vez",
+                "1 obra para probarlo en la práctica",
                 "7 informes PDF al mes, con marca de agua",
                 "250 MB para fotos y archivos",
                 "Checklists: 3 en total, con las 27 plantillas listas",
@@ -130,12 +130,30 @@
         },
         "renovacao": "Renovación automática. Cancela cuando quieras, en el mismo lugar donde te suscribiste.",
         "lojas": "Si te suscribes desde el móvil, el precio y el cobro son los de Google Play o la App Store.",
-        "addons": "Solo en PRO: +20 GB de almacenamiento (suscripción aparte) y el Acceso Cliente, que habilita más funciones en el portal (tarifa única por obra).",
+        "addons": "En los planes de pago: +20 GB de almacenamiento (suscripción aparte) y el Acceso Cliente, que desbloquea más funciones en el portal (tarifa única por obra).",
         "selo": "Mejor precio",
-        "gratisPreco": "Gratis para siempre"
+        "gratisPreco": "30 días para conocerlo",
+        "obraUnica": {
+            "nome": "Obra Única",
+            "nomeMensal": "Obra Única mensual",
+            "nomeAnual": "Obra Única anual",
+            "desc": "Para quien lleva una obra cada vez.",
+            "itens": [
+                "Todo lo de PRO, en 1 obra activa",
+                "Informes PDF ilimitados, con tu logotipo",
+                "10 GB para fotos y archivos",
+                "Invitaciones sin límite en la obra",
+                "Acceso Cliente disponible para la obra"
+            ],
+            "itensAnual": [
+                "Precio fijo durante 12 meses"
+            ],
+            "ctaMensal": "Suscribirme a Obra Única mensual",
+            "ctaAnual": "Suscribirme a Obra Única anual"
+        }
     },
     "popup": {
-        "faixa": "Plan gratuito, sin plazo",
+        "faixa": "Empieza gratis, sin tarjeta",
         "title": "Antes de irte, pruébalo en tu próxima obra",
         "texto": "Crea tu cuenta gratis, sin tarjeta de crédito. Registra una obra y mira el cronograma, el parte diario con fotos y las finanzas funcionando, con tu cliente siguiéndolo todo en el portal.",
         "cta": "Empezar gratis",
@@ -186,7 +204,7 @@
         "q9": "¿Puedo cancelar PRO o la ampliación de almacenamiento?",
         "a9": "Sí, en cualquier momento, en el mismo lugar donde te suscribiste. La siguiente renovación no se cobra y el acceso sigue hasta el final del periodo pagado.",
         "q10": "¿Y si la renovación no se paga?",
-        "a10": "La cuenta vuelve al plan gratuito. No se elimina nada; si superas el límite del plan gratuito, solo se bloquea la subida de archivos nuevos hasta que liberes espacio o te vuelvas a suscribir.",
+        "a10": "El plan de pago termina al final del periodo ya pagado. Si ya pasaron los 30 días del plan gratuito, la cuenta queda en solo lectura: sigues viéndolo todo, puedes pedir la copia de tus datos y no se borra nada. Para volver a crear y editar, solo tienes que suscribirte de nuevo.",
         "q11": "¿La app tiene checklists de calidad para revisar los trabajos?",
         "a11": "Sí. En los Checklists de calidad revisas cada trabajo punto por punto, con foto, registras la no conformidad con acción correctiva y reinspección, y apruebas el trabajo con firma. En el móvil funciona incluso sin cobertura: lo que marcas se envía cuando vuelve la conexión. En el plan gratuito aplicas 3 checklists en total con las 27 plantillas listas, para conocer la función; en el PRO, los checklists son ilimitados y puedes crear las plantillas de tu empresa. Las plantillas listas son ejemplos para revisar y adaptar: no sustituyen al técnico competente responsable de la obra ni certifican el cumplimiento de ninguna norma ni programa de calidad.",
         "mais": "¿No encuentras tu respuesta?",
@@ -324,7 +342,7 @@
         "conversaAviso": "Conversación de ejemplo",
         "pontos": [
             "El cliente entra con su propia cuenta, desde la invitación que le envías.",
-            "¿Quieres darle más? Con el Acceso Cliente (en PRO, tarifa única por obra), activas lo que puede ver y descargar: fotos, finanzas completas, cronograma detallado y abrir incidencias.",
+            "¿Quieres darle más? Con el Acceso Cliente (en Obra Única y PRO, tarifa única por obra), activas lo que puede ver y descargar: fotos, finanzas completas, cronograma detallado y abrir incidencias.",
             "En obras con un 70 % o más, cuando termina el acceso el cliente todavía tiene 15 días para descargar lo que tenía disponible."
         ],
         "telaPortal": "Portal del Cliente con las novedades de la obra",
@@ -360,7 +378,7 @@
             },
             "marca": {
                 "titulo": "Informes con tu marca",
-                "texto": "En PRO, los PDF llevan el logotipo y el pie de página de tu empresa."
+                "texto": "En Obra Única y PRO, los PDF llevan el logotipo y el pie de página de tu empresa."
             },
             "offline": {
                 "titulo": "Sin cobertura en la obra",
@@ -398,7 +416,7 @@
     },
     "chamada": {
         "titulo": "Empieza por tu **próxima obra**",
-        "texto": "El plan gratuito no tiene plazo. Suscríbete a PRO cuando necesites más.",
+        "texto": "Empieza gratis, sin tarjeta, y usa 30 días para conocerlo. Después, elige Obra Única o PRO.",
         "acao": "Empezar gratis",
         "duvida": "¿Tienes dudas? Escríbenos por WhatsApp.",
         "whatsapp": "Escribir por WhatsApp"

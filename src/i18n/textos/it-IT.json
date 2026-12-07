@@ -27,8 +27,8 @@
             "recursos": "Funzionalità",
             "papeis": "Chi fa cosa nel cantiere",
             "planos": "Piani e prezzi",
-            "precosPorIdioma": "Prezzo PRO in ogni lingua e valuta del sito",
-            "precoLinha": "{{mensal}} al mese o {{anual}} all'anno",
+            "precosPorIdioma": "Prezzi di Cantiere Unico e PRO in ogni lingua e valuta del sito",
+            "precoLinha": "Cantiere Unico: {{ouMensal}} al mese o {{ouAnual}} all'anno. PRO: {{mensal}} al mese o {{anual}} all'anno",
             "paginas": "Pagine principali",
             "idiomas": "Il sito e l'app sono disponibili in queste lingue",
             "todosArtigos": "Tutti gli articoli del Centro assistenza"
@@ -55,7 +55,7 @@
         "subtitulo": "Cronoprogramma, giornale dei lavori, contabilità, squadra e acquisti sul tuo smartphone e PC. E il tuo committente segue i lavori dal portale, senza doverti chiamare ogni giorno.",
         "comecar": "Inizia gratis",
         "verPlanos": "Vedi i piani",
-        "semCartao": "Piano gratuito senza limiti di tempo e senza carta di credito.",
+        "semCartao": "Inizia gratis, senza carta. 30 giorni per scoprire tutto.",
         "camposRotulo": "Sezioni del cantiere nell'app",
         "campos": {
             "cronograma": {
@@ -99,7 +99,7 @@
             "desc": "Per iniziare e scoprire tutte le funzioni dell'app.",
             "cta": "Inizia gratis",
             "itens": [
-                "1 cantiere tuo attivo alla volta",
+                "1 cantiere per provarlo sul campo",
                 "7 report PDF al mese con filigrana",
                 "250 MB per foto e documenti",
                 "Checklist: 3 in tutto, con i 27 modelli pronti",
@@ -130,12 +130,30 @@
         },
         "renovacao": "Rinnovo automatico. Disdici quando vuoi, direttamente dallo stesso store in cui ti sei abbonato.",
         "lojas": "Se ti abboni da smartphone, il prezzo e la fatturazione sono gestiti da Google Play o App Store.",
-        "addons": "Solo con PRO: +20 GB di spazio (abbonamento a parte) e l'Accesso Cliente per sbloccare più funzioni nel portale (costo una tantum per cantiere).",
+        "addons": "Con i piani a pagamento: +20 GB di spazio (abbonamento a parte) e l'Accesso Cliente, che sblocca più funzioni nel portale (quota una tantum per cantiere).",
         "selo": "Miglior valore",
-        "gratisPreco": "Gratis per sempre"
+        "gratisPreco": "30 giorni per scoprirlo",
+        "obraUnica": {
+            "nome": "Cantiere Unico",
+            "nomeMensal": "Cantiere Unico mensile",
+            "nomeAnual": "Cantiere Unico annuale",
+            "desc": "Per chi segue un cantiere alla volta.",
+            "itens": [
+                "Tutto PRO, su 1 cantiere attivo",
+                "Report PDF illimitati, con il tuo logo",
+                "10 GB per foto e file",
+                "Inviti illimitati nel cantiere",
+                "Accesso Cliente disponibile per il cantiere"
+            ],
+            "itensAnual": [
+                "Prezzo bloccato per 12 mesi"
+            ],
+            "ctaMensal": "Abbonati a Cantiere Unico mensile",
+            "ctaAnual": "Abbonati a Cantiere Unico annuale"
+        }
     },
     "popup": {
-        "faixa": "Piano gratuito senza limiti di tempo",
+        "faixa": "Inizia gratis, senza carta",
         "title": "Prima di andare, provalo nel tuo prossimo cantiere",
         "texto": "Crea il tuo account gratuito, senza carta di credito. Registra un cantiere e scopri il cronoprogramma, il giornale dei lavori con foto e la contabilità, con il committente che segue tutto dal portale.",
         "cta": "Inizia gratis",
@@ -186,7 +204,7 @@
         "q9": "Posso disdire l'abbonamento PRO o lo spazio aggiuntivo?",
         "a9": "Sì, in qualsiasi momento e dallo stesso canale da cui ti sei abbonato. Non ci saranno rinnovi futuri e il tuo accesso resterà attivo fino al termine del periodo già pagato.",
         "q10": "Cosa succede se il pagamento del rinnovo non va a buon fine?",
-        "a10": "L'account torna automaticamente al piano gratuito. Nessun dato viene cancellato; se superi i limiti del piano gratuito, viene bloccato solo il caricamento di nuovi file finché non liberi spazio o riattivi l'abbonamento.",
+        "a10": "Il piano a pagamento termina alla fine del periodo già pagato. Se i 30 giorni del piano gratuito sono già passati, l'account passa in sola lettura: continui a vedere tutto, puoi chiedere la copia dei tuoi dati e non viene cancellato nulla. Per tornare a creare e modificare, basta abbonarti di nuovo.",
         "q11": "L’app ha le checklist per il controllo qualità delle lavorazioni?",
         "a11": "Sì. Con le Checklist di qualità controlli ogni lavorazione voce per voce, con foto, registri la non conformità con azione correttiva e ricontrollo e approvi la lavorazione con firma. Sul telefono funzionano anche senza campo: quello che registri viene inviato quando torna la connessione. Con il piano gratuito avvii 3 checklist in tutto con i 27 modelli pronti, per provare la funzione; con PRO le checklist sono illimitate e crei i modelli della tua impresa. I modelli pronti sono esempi da verificare e adattare: non sostituiscono il direttore dei lavori o il responsabile tecnico abilitato, né certificano il rispetto di norme o di programmi di qualità.",
         "mais": "Non hai trovato la risposta che cercavi?",
@@ -324,7 +342,7 @@
         "conversaAviso": "Esempio di conversazione con il committente",
         "pontos": [
             "Il committente accede con il proprio account personale tramite l'invito che gli invii.",
-            "Vuoi condividere di più? Con l'Accesso Cliente (su PRO, quota una tantum per cantiere), scegli tu cosa fargli vedere e scaricare: foto in alta risoluzione, contabilità completa, cronoprogramma dettagliato e apertura segnalazioni.",
+            "Vuoi condividere di più? Con l'Accesso Cliente (con Cantiere Unico e PRO, quota una tantum per cantiere), scegli tu cosa fargli vedere e scaricare: foto in alta risoluzione, contabilità completa, cronoprogramma dettagliato e apertura segnalazioni.",
             "Nei cantieri con avanzamento al 70% o superiore, al termine dell'accesso il committente ha ancora 15 giorni per scaricare tutti i documenti condivisi."
         ],
         "telaPortal": "Portale cliente con gli ultimi aggiornamenti sui lavori",
@@ -360,7 +378,7 @@
             },
             "marca": {
                 "titulo": "Report con il tuo brand",
-                "texto": "Con il piano PRO, tutti i PDF esportati mostrano il logo e l'intestazione personalizzata della tua impresa."
+                "texto": "Con i piani Cantiere Unico e PRO, tutti i PDF esportati mostrano il logo e l'intestazione personalizzata della tua impresa."
             },
             "offline": {
                 "titulo": "Nessun segnale in cantiere",
@@ -398,7 +416,7 @@
     },
     "chamada": {
         "titulo": "Pronto a organizzare **il tuo cantiere** in modo professionale?",
-        "texto": "Il piano gratuito non ha limiti di tempo. Passa a PRO quando la tua impresa ha bisogno di più spazio e funzioni.",
+        "texto": "Inizia gratis, senza carta, e prenditi 30 giorni per conoscere l'app. Poi scegli Cantiere Unico o PRO.",
         "acao": "Inizia gratis",
         "duvida": "Hai domande? Parla direttamente con noi su WhatsApp.",
         "whatsapp": "Scrivici su WhatsApp"

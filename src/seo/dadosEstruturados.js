@@ -85,6 +85,8 @@ function aplicativo(t, codigo) {
         featureList: RECURSOS.map(({ id }) => t(`recursos.itens.${id}.titulo`)),
         offers: [
             oferta(t('pricing.gratis.nome'), '0', precos.moeda, urlPrecos, null),
+            oferta(t('pricing.obraUnica.nomeMensal'), precos.obraUnicaMensal, precos.moeda, urlPrecos, 'P1M'),
+            oferta(t('pricing.obraUnica.nomeAnual'), precos.obraUnicaAnual, precos.moeda, urlPrecos, 'P1Y'),
             oferta(t('pricing.pro.nomeMensal'), precos.mensal, precos.moeda, urlPrecos, 'P1M'),
             oferta(t('pricing.pro.nomeAnual'), precos.anual, precos.moeda, urlPrecos, 'P1Y'),
         ],

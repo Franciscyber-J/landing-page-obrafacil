@@ -1,5 +1,5 @@
-// Quadro de preços: grátis sem prazo e o PRO, mensal ou anual (o anual abre primeiro, com a economia
-// calculada a partir dos preços reais de src/i18n/pricing.js, sem preço "de" inventado).
+// Quadro de preços: o grátis (30 dias para conhecer), o Obra Única e o PRO, mensal ou anual (o anual abre primeiro,
+// com a economia calculada a partir dos preços reais de src/i18n/pricing.js, sem preço "de" inventado).
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
@@ -7,7 +7,7 @@ import { getPricing } from '../../i18n/pricing.js';
 import { partesDoNumero } from '../../i18n/formatos.js';
 import { idDaSecao } from '../../i18n/idiomas.js';
 import { useIdioma } from '../../i18n/RotaDoIdioma.jsx';
-import { assinarAnual, assinarMensal } from '../../links.js';
+import { assinarAnual, assinarMensal, assinarObraUnicaAnual, assinarObraUnicaMensal } from '../../links.js';
 import { COM_MOUSE, gsap, inclinarComPonteiro, magnetico, useGSAP } from '../../movimento/index.js';
 import styles from './Precos.module.css';
 import { useLinkComecar } from '../../useNavegador.js';
@@ -78,6 +78,11 @@ export default function Precos() {
         ...(anual ? lista(t('pricing.pro.itensAnual', { returnObjects: true })) : []),
         ...lista(t('pricing.pro.itens', { returnObjects: true })),
     ].filter((item, i, todos) => todos.indexOf(item) === i);
+    const itensObraUnica = [
+        ...(anual ? lista(t('pricing.obraUnica.itensAnual', { returnObjects: true })) : []),
+        ...lista(t('pricing.obraUnica.itens', { returnObjects: true })),
+    ].filter((item, i, todos) => todos.indexOf(item) === i);
+    const ou = p.obraUnica;
 
     return (
         <section ref={raiz} id={idDaSecao(codigo, 'precos')} className="secao" aria-labelledby="precos-titulo">
@@ -108,6 +113,37 @@ export default function Precos() {
                         <p className={styles.detalhe}>{t('pricing.gratisPreco')}</p>
                         <Lista itens={lista(t('pricing.gratis.itens', { returnObjects: true }))} />
                         <a {...comecar} className={`acao ${styles.botao}`}>{t('pricing.gratis.cta')}</a>
+                    </article>
+
+                    <article className={`${styles.gratis} ${styles.obraUnica}`} aria-labelledby="plano-obra-unica" data-item>
+                        <h3 id="plano-obra-unica" className={styles.nome}>
+                            {anual ? t('pricing.obraUnica.nomeAnual') : t('pricing.obraUnica.nomeMensal')}
+                        </h3>
+                        <p className={styles.desc}>{t('pricing.obraUnica.desc')}</p>
+                        <Preco
+                            p={p}
+                            valor={anual ? ou.annual : ou.monthly}
+                            periodo={anual ? t('pricing.periodAnnual') : t('pricing.perMonth')}
+                            depois={depois}
+                        />
+                        {anual ? (
+                            <div className={styles.detalhe}>
+                                <p className={styles.equivale}>
+                                    {t('pricing.pro.equivale', { simbolo: p.symbol, valor: ou.monthlyEquiv })}
+                                </p>
+                                <p>{t('pricing.pro.comparacao', { simbolo: p.symbol, valor: ou.fromAnnual })}</p>
+                            </div>
+                        ) : (
+                            <p className={styles.detalhe}>{t('pricing.renovacao')}</p>
+                        )}
+                        <Lista itens={itensObraUnica} />
+                        <a
+                            href={anual ? assinarObraUnicaAnual(codigo) : assinarObraUnicaMensal(codigo)}
+                            className={`acao-contorno ${styles.botao}`}
+                            data-conversao={anual ? 'assinar_obra_unica_anual' : 'assinar_obra_unica_mensal'}
+                        >
+                            {anual ? t('pricing.obraUnica.ctaAnual') : t('pricing.obraUnica.ctaMensal')}
+                        </a>
                     </article>
 
                     <article className={styles.pro} aria-labelledby="plano-pro" data-item data-m="pro" data-painel>

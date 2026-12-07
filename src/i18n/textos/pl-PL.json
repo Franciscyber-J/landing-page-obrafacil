@@ -27,8 +27,8 @@
             "recursos": "Funkcje",
             "papeis": "Kto co robi na budowie",
             "planos": "Plany i cennik",
-            "precosPorIdioma": "Cena PRO w każdym języku i walucie serwisu",
-            "precoLinha": "{{mensal}} miesięcznie lub {{anual}} rocznie",
+            "precosPorIdioma": "Ceny planów Jedna Budowa i PRO w każdym języku i walucie strony",
+            "precoLinha": "Jedna Budowa: {{ouMensal}} miesięcznie lub {{ouAnual}} rocznie. PRO: {{mensal}} miesięcznie lub {{anual}} rocznie",
             "paginas": "Główne strony",
             "idiomas": "Strona i aplikacja są dostępne w następujących językach",
             "todosArtigos": "Wszystkie artykuły Centrum pomocy"
@@ -55,7 +55,7 @@
         "subtitulo": "Harmonogram, dziennik prac, finanse, zespół i zakupy w Twoim telefonie i na komputerze. Twój inwestor śledzi postępy w dedykowanym portalu, bez konieczności codziennych telefonów.",
         "comecar": "Zacznij za darmo",
         "verPlanos": "Zobacz plany",
-        "semCartao": "Bezpłatny plan bez limitu czasowego i bez karty płatniczej.",
+        "semCartao": "Zacznij za darmo, bez karty. 30 dni, aby poznać wszystko.",
         "camposRotulo": "Obszary budowy w aplikacji",
         "campos": {
             "cronograma": {
@@ -99,7 +99,7 @@
             "desc": "Na start i do poznania możliwości aplikacji.",
             "cta": "Zacznij za darmo",
             "itens": [
-                "1 własna budowa aktywna jednocześnie",
+                "1 budowa do sprawdzenia w praktyce",
                 "7 raportów PDF miesięcznie ze znakiem wodnym",
                 "250 MB na zdjęcia i pliki",
                 "Listy kontrolne: łącznie 3, z 27 gotowymi szablonami",
@@ -130,12 +130,30 @@
         },
         "renovacao": "Automatyczne odnawianie. Możesz zrezygnować w każdej chwili w miejscu zakupu.",
         "lojas": "Przy zakupie na telefonie cena i rozliczenie podlegają zasadom Google Play lub App Store.",
-        "addons": "Tylko w PRO: +20 GB miejsca na dane (oddzielna subskrypcja) oraz Dostęp klienta z dodatkowymi funkcjami portalu (jednorazowa opłata za budowę).",
+        "addons": "W planach płatnych: +20 GB miejsca na dane (oddzielna subskrypcja) oraz Dostęp klienta z dodatkowymi funkcjami portalu (jednorazowa opłata za budowę).",
         "selo": "Najlepsza oferta",
-        "gratisPreco": "Zawsze za darmo"
+        "gratisPreco": "30 dni na poznanie",
+        "obraUnica": {
+            "nome": "Jedna Budowa",
+            "nomeMensal": "Jedna Budowa miesięczny",
+            "nomeAnual": "Jedna Budowa roczny",
+            "desc": "Dla tych, którzy prowadzą jedną budowę naraz.",
+            "itens": [
+                "Wszystko z PRO dla 1 aktywnej budowy",
+                "Nielimitowane raporty PDF z Twoim logo",
+                "10 GB na zdjęcia i pliki",
+                "Nielimitowane zaproszenia na budowę",
+                "Dostęp klienta dostępny dla budowy"
+            ],
+            "itensAnual": [
+                "Cena stała przez 12 miesięcy"
+            ],
+            "ctaMensal": "Wybierz Jedna Budowa miesięczny",
+            "ctaAnual": "Wybierz Jedna Budowa roczny"
+        }
     },
     "popup": {
-        "faixa": "Plan bezpłatny bez limitu czasowego",
+        "faixa": "Zacznij za darmo, bez karty",
         "title": "Zanim wyjdziesz, przetestuj aplikację na kolejnej budowie",
         "texto": "Załóż darmowe konto bez podawania karty. Dodaj budowę i sprawdź harmonogram, dziennik prac ze zdjęciami oraz finanse, z podglądem dla inwestora w portalu.",
         "cta": "Zacznij za darmo",
@@ -186,7 +204,7 @@
         "q9": "Czy mogę anulować plan PRO lub dodatkową przestrzeń dyskową?",
         "a9": "Tak, w dowolnym momencie i w tym samym miejscu, w którym subskrypcja została wykupiona. Nie nastąpi żadne kolejne odnowienie, a dostęp pozostanie aktywny do końca opłaconego okresu.",
         "q10": "Co się stanie, jeśli płatność za odnowienie się nie powiedzie?",
-        "a10": "Konto powraca automatycznie do planu darmowego. Żadne dane nie są usuwane; w przypadku przekroczenia limitu planu darmowego blokowane jest jedynie dodawanie nowych plików do czasu zwolnienia miejsca lub odnowienia subskrypcji.",
+        "a10": "Plan płatny kończy się z końcem już opłaconego okresu. Jeśli 30 dni planu bezpłatnego już minęło, konto staje się tylko do odczytu: nadal widzisz wszystko, możesz zamówić kopię swoich danych i nic nie jest usuwane. Aby znów tworzyć i edytować, wystarczy ponownie wykupić plan.",
         "q11": "Czy aplikacja ma listy kontrolne do sprawdzania jakości robót?",
         "a11": "Tak. W listach kontrolnych jakości sprawdzasz każdą robotę punkt po punkcie, ze zdjęciem, zapisujesz niezgodność z działaniem korygującym i ponowną kontrolą, a potem odbierasz roboty z podpisem. W telefonie działa nawet bez zasięgu: wpisy wysyłają się po odzyskaniu połączenia. W planie bezpłatnym dodasz łącznie 3 listy kontrolne z 27 gotowymi szablonami, żeby poznać funkcję; w PRO list kontrolnych jest bez limitu i tworzysz szablony swojej firmy. Gotowe szablony to przykłady do sprawdzenia i dostosowania: nie zastępują uprawnionego kierownika budowy i nie potwierdzają zgodności z żadną normą ani programem jakości.",
         "mais": "Nie znajdujesz odpowiedzi na swoje pytanie?",
@@ -326,7 +344,7 @@
         "conversaAviso": "Przykładowa rozmowa z inwestorem",
         "pontos": [
             "Inwestor loguje się na własne konto za pomocą wysłanego przez Ciebie zaproszenia.",
-            "Chcesz udostępnić więcej? Dzięki funkcji Dostęp klienta (w planie PRO, jednorazowa opłata za budowę) wybierasz, co może zobaczyć i pobrać: zdjęcia, pełne finanse, szczegółowy harmonogram i zgłaszanie uwag.",
+            "Chcesz udostępnić więcej? Dzięki funkcji Dostęp klienta (w planach Jedna Budowa i PRO, jednorazowa opłata za budowę) wybierasz, co może zobaczyć i pobrać: zdjęcia, pełne finanse, szczegółowy harmonogram i zgłaszanie uwag.",
             "Na budowach o zaawansowaniu 70% lub większym, po wygaśnięciu dostępu inwestor ma jeszcze 15 dni na pobranie udostępnionych materiałów."
         ],
         "telaPortal": "Portal klienta z bieżącymi aktualnościami z budowy",
@@ -362,7 +380,7 @@
             },
             "marca": {
                 "titulo": "Raporty z Twoim logo",
-                "texto": "W planie PRO generowane pliki PDF zawierają logo i stopkę Twojej firmy."
+                "texto": "W planach Jedna Budowa i PRO generowane pliki PDF zawierają logo i stopkę Twojej firmy."
             },
             "offline": {
                 "titulo": "Brak zasięgu na budowie",
@@ -400,7 +418,7 @@
     },
     "chamada": {
         "titulo": "Gotowy profesjonalnie **uporządkować budowę**?",
-        "texto": "Plan bezpłatny nie ma limitu czasowego. Przejdź na plan PRO, gdy Twoja firma będzie potrzebować więcej.",
+        "texto": "Zacznij za darmo, bez karty, i poznaj aplikację w 30 dni. Potem wybierz Jedna Budowa albo PRO.",
         "acao": "Zacznij za darmo",
         "duvida": "Masz pytania? Porozmawiaj z nami na WhatsAppie.",
         "whatsapp": "Napisz na WhatsAppie"

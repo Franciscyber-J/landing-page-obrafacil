@@ -27,8 +27,8 @@
             "recursos": "Funktionen",
             "papeis": "Wer macht was im Bauprojekt",
             "planos": "Pläne und Preise",
-            "precosPorIdioma": "PRO-Preis in jeder Sprache und Währung der Website",
-            "precoLinha": "{{mensal}} pro Monat oder {{anual}} pro Jahr",
+            "precosPorIdioma": "Preise von Einzelprojekt und PRO in jeder Sprache und Währung der Website",
+            "precoLinha": "Einzelprojekt: {{ouMensal}} pro Monat oder {{ouAnual}} pro Jahr. PRO: {{mensal}} pro Monat oder {{anual}} pro Jahr",
             "paginas": "Hauptseiten",
             "idiomas": "Die Website und die App sind in diesen Sprachen verfügbar",
             "todosArtigos": "Alle Artikel des Hilfe-Centers"
@@ -55,7 +55,7 @@
         "subtitulo": "Bauzeitenplan, Bautagebuch, Finanzen, Team und Beschaffung auf Ihrem Smartphone und PC. Ihr Bauherr verfolgt das Projekt im Portal mit – ohne Sie ständig anrufen zu müssen.",
         "comecar": "Kostenlos starten",
         "verPlanos": "Pläne ansehen",
-        "semCartao": "Dauerhaft kostenloser Plan ohne Kreditkarte.",
+        "semCartao": "Kostenlos starten, ohne Kreditkarte. 30 Tage, um alles kennenzulernen.",
         "camposRotulo": "Projektbereiche in der App",
         "campos": {
             "cronograma": {
@@ -99,7 +99,7 @@
             "desc": "Zum Einstieg und Kennenlernen der App.",
             "cta": "Kostenlos starten",
             "itens": [
-                "1 eigenes Bauprojekt gleichzeitig",
+                "1 Projekt zum Testen im Alltag",
                 "7 PDF-Berichte pro Monat mit Wasserzeichen",
                 "250 MB für Fotos und Dateien",
                 "Checklisten: insgesamt 3, mit den 27 fertigen Vorlagen",
@@ -130,12 +130,30 @@
         },
         "renovacao": "Automatische Verlängerung. Jederzeit kündbar, direkt dort, wo Sie abonniert haben.",
         "lojas": "Beim Abschluss auf dem Smartphone gelten Preise und Abrechnung von Google Play oder dem App Store.",
-        "addons": "Nur bei PRO: +20 GB Speicherplatz (separates Abo) und der Bauherrenzugang für erweiterte Portalfunktionen (einmalige Gebühr pro Projekt).",
+        "addons": "In den kostenpflichtigen Plänen: +20 GB Speicher (eigenes Abo) und der Bauherrenzugang, der im Portal mehr freischaltet (einmalig pro Projekt).",
         "selo": "Bester Wert",
-        "gratisPreco": "Dauerhaft kostenlos"
+        "gratisPreco": "30 Tage zum Kennenlernen",
+        "obraUnica": {
+            "nome": "Einzelprojekt",
+            "nomeMensal": "Einzelprojekt monatlich",
+            "nomeAnual": "Einzelprojekt jährlich",
+            "desc": "Für alle, die ein Projekt nach dem anderen führen.",
+            "itens": [
+                "Alles aus PRO, für 1 aktives Projekt",
+                "Unbegrenzt PDF-Berichte mit Ihrem Logo",
+                "10 GB für Fotos und Dateien",
+                "Unbegrenzt Einladungen ins Projekt",
+                "Bauherrenzugang für das Projekt verfügbar"
+            ],
+            "itensAnual": [
+                "Preis 12 Monate fest"
+            ],
+            "ctaMensal": "Einzelprojekt monatlich abonnieren",
+            "ctaAnual": "Einzelprojekt jährlich abonnieren"
+        }
     },
     "popup": {
-        "faixa": "Gratis-Plan ohne zeitliche Begrenzung",
+        "faixa": "Kostenlos starten, ohne Kreditkarte",
         "title": "Testen Sie ObraFácil bei Ihrem nächsten Projekt",
         "texto": "Erstellen Sie Ihr kostenloses Konto ohne Kreditkarte. Legen Sie ein Projekt an und erleben Sie Zeitplan, Bautagebuch mit Fotos und Finanzen im Einsatz – mit Bauherrenbegleitung im Portal.",
         "cta": "Kostenlos starten",
@@ -186,7 +204,7 @@
         "q9": "Kann ich das PRO-Abonnement oder den zusätzlichen Speicherplatz kündigen?",
         "a9": "Ja, jederzeit und an derselben Stelle, an der Sie es abonniert haben. Es erfolgt keine weitere Verlängerung und Ihr Zugriff bleibt bis zum Ende des bereits bezahlten Zeitraums aktiv.",
         "q10": "Was passiert, wenn die Verlängerungszahlung fehlschlägt?",
-        "a10": "Das Konto fällt automatisch auf den kostenlosen Plan zurück. Es werden keine Daten gelöscht; wenn Sie das Limit des kostenlosen Plans überschreiten, wird lediglich das Hochladen neuer Dateien gesperrt, bis Sie Speicherplatz freigeben oder erneut abonnieren.",
+        "a10": "Der kostenpflichtige Plan endet mit Ablauf des bereits bezahlten Zeitraums. Sind die 30 Tage des Gratis-Plans vorbei, wird das Konto schreibgeschützt: Sie sehen weiterhin alles, können eine Kopie Ihrer Daten anfordern, und nichts wird gelöscht. Um wieder anzulegen und zu bearbeiten, schließen Sie einfach wieder ein Abo ab.",
         "q11": "Kann ich mit der App Leistungen per Checkliste prüfen und freigeben?",
         "a11": "Ja. Mit den Qualitäts-Checklisten prüfen Sie jede Leistung Punkt für Punkt mit Foto, erfassen Mängel mit Maßnahme und Nachprüfung und geben die Leistung mit Unterschrift frei. Auf dem Handy funktioniert das auch ohne Netz: Ihre Eingaben werden übertragen, sobald wieder Empfang da ist. Im Gratis-Plan legen Sie zum Kennenlernen insgesamt 3 Checklisten mit den 27 fertigen Vorlagen an; mit PRO sind Checklisten unbegrenzt, und Sie legen die Vorlagen Ihres Unternehmens an. Die fertigen Vorlagen sind Beispiele zum Prüfen und Anpassen: Sie ersetzen weder die verantwortliche Bauleitung, noch bescheinigen sie die Einhaltung einer Norm oder eines Qualitätsprogramms.",
         "mais": "War Ihre Frage nicht dabei?",
@@ -322,7 +340,7 @@
         "conversaAviso": "Beispiel-Chat mit dem Auftraggeber",
         "pontos": [
             "Ihr Bauherr meldet sich mit eigenem Konto über die von Ihnen gesendete Einladung an.",
-            "Mehr teilen? Mit dem Bauherrenzugang (bei PRO, einmalig pro Projekt) bestimmen Sie, was er einsehen und herunterladen kann: Fotos, Finanzen, detaillierten Zeitplan und Vorkommnisse.",
+            "Mehr teilen? Mit dem Bauherrenzugang (bei Einzelprojekt und PRO, einmalig pro Projekt) bestimmen Sie, was er einsehen und herunterladen kann: Fotos, Finanzen, detaillierten Zeitplan und Vorkommnisse.",
             "Bei Projekten mit 70 % oder mehr Baufortschritt hat der Bauherr nach Zugangsende noch 15 Tage Zeit, freigegebene Dokumente herunterzuladen."
         ],
         "telaPortal": "Bauherrenportal mit aktuellen Projektneuigkeiten",
@@ -358,7 +376,7 @@
             },
             "marca": {
                 "titulo": "Berichte mit Ihrem Firmenlogo",
-                "texto": "Mit PRO erhalten alle exportierten PDFs das Logo und die Fußzeile Ihres Unternehmens."
+                "texto": "Mit Einzelprojekt und PRO erhalten alle exportierten PDFs das Logo und die Fußzeile Ihres Unternehmens."
             },
             "offline": {
                 "titulo": "Kein Netz auf der Baustelle",
@@ -396,7 +414,7 @@
     },
     "chamada": {
         "titulo": "Bereit, **Ihr Projekt** professionell zu steuern?",
-        "texto": "Der Gratis-Plan ist zeitlich unbegrenzt. Steigen Sie auf PRO um, wenn Ihre Anforderungen wachsen.",
+        "texto": "Starten Sie kostenlos, ohne Kreditkarte, und lernen Sie die App 30 Tage lang kennen. Danach wählen Sie Einzelprojekt oder PRO.",
         "acao": "Kostenlos starten",
         "duvida": "Haben Sie Fragen? Sprechen Sie mit uns auf WhatsApp.",
         "whatsapp": "Per WhatsApp schreiben"

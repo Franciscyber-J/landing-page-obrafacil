@@ -41,6 +41,28 @@ export const APPLE_PRICES = {
     },
 };
 
+// ── Plano Obra Única (todas as funções do PRO, uma obra ativa por vez) ──────────
+// Metade do PRO, arredondada para o formato de preço de cada moeda; o anual na mesma relação do anual do PRO
+// (tabela C.1 de docs/versao_2_0_3/plano-bloqueio-30-dias.md no gestao_obras, decisão do Francis de 29/11/2026).
+// Só as moedas dos idiomas do site (registro.js): o teste confere que cada uma tem os dois preços.
+// Na Apple o valor final é o ponto de preço mais próximo; o Google e a Stripe aceitam o valor exato.
+export const OBRA_UNICA_PRICES = {
+    monthly: {
+        aud: 1199,     brl: 4990,     cad: 999,      czk: 19900,    eur: 899,
+        gbp: 799,      huf: 349000,   idr: 12900000, ils: 2490,     inr: 74900,
+        jpy: 1200,     krw: 11000,    kzt: 449000,   mxn: 14900,    pln: 3499,
+        ron: 3999,     sar: 2999,     thb: 24900,    try: 39999,    twd: 24900,
+        usd: 799,      vnd: 249000,
+    },
+    annual: {
+        aud: 9999,     brl: 44900,    cad: 8999,     czk: 179000,   eur: 7499,
+        gbp: 6999,     huf: 2999000,  idr: 99900000, ils: 24990,    inr: 649000,
+        jpy: 10000,    krw: 89000,    kzt: 3999000,  mxn: 149900,   pln: 29999,
+        ron: 34999,    sar: 29999,    thb: 249000,   try: 349999,   twd: 199000,
+        usd: 6999,     vnd: 1999000,
+    },
+};
+
 // ── Símbolo de exibição para cada moeda ─────────────────────────────────────
 export const CURRENCY_SYMBOLS = {
     aed: 'AED', aud: 'A$',  brl: 'R$',  cad: 'CA$', chf: 'CHF',
@@ -157,8 +179,8 @@ export function moedaDoIdioma(locale) {
         ?? 'brl';
 }
 
-// Preços do PRO de um idioma em número com ponto (para os dados estruturados do Google e o llms.txt):
-// { moeda: 'BRL', mensal: '99.90', anual: '899.00' }; nas moedas sem centavos na tela, sem casas
+// Preços do PRO e do Obra Única de um idioma em número com ponto (para os dados estruturados do Google e o llms.txt):
+// { moeda: 'BRL', mensal: '99.90', anual: '899.00', obraUnicaMensal: '49.90', obraUnicaAnual: '449.00' }; nas moedas sem centavos na tela, sem casas
 // ({ moeda: 'IDR', mensal: '249000', ... }: o mesmo valor, os preços dessas moedas são inteiros).
 // Mesma tabela que a página de preços mostra.
 export function precosDoIdioma(locale) {
@@ -168,6 +190,8 @@ export function precosDoIdioma(locale) {
         moeda: moeda.toUpperCase(),
         mensal: numero(APPLE_PRICES.monthly[moeda]),
         anual: numero(APPLE_PRICES.annual[moeda]),
+        obraUnicaMensal: numero(OBRA_UNICA_PRICES.monthly[moeda]),
+        obraUnicaAnual: numero(OBRA_UNICA_PRICES.annual[moeda]),
     };
 }
 
@@ -196,6 +220,17 @@ export function getPricing(locale) {
     // Equivalente mensal do plano anual (nas moedas sem centavos na tela, arredondado para o inteiro)
     const monthlyEquiv = formatAmount(Math.round(rawAnnual / 12), currency, locale);
 
+    // Obra Única: os mesmos números do PRO, com a tabela dele.
+    const ouMensal = OBRA_UNICA_PRICES.monthly[currency];
+    const ouAnual = OBRA_UNICA_PRICES.annual[currency];
+    const obraUnica = {
+        monthly: formatAmount(ouMensal, currency, locale),
+        annual: formatAmount(ouAnual, currency, locale),
+        fromAnnual: formatAmount(ouMensal * 12, currency, locale),
+        annualSavings: formatAmount((ouMensal * 12) - ouAnual, currency, locale),
+        monthlyEquiv: formatAmount(Math.round(ouAnual / 12), currency, locale),
+    };
+
 
     return {
         currency,      // 'brl'
@@ -206,5 +241,6 @@ export function getPricing(locale) {
         fromAnnual,    // '1.198,80'
         annualSavings, // '299,80'
         monthlyEquiv,  // '74,92'
+        obraUnica,     // { monthly: '49,90', annual: '449,00', fromAnnual: '598,80', annualSavings: '149,80', monthlyEquiv: '37,42' }
     };
 }
