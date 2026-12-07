@@ -186,7 +186,7 @@
     "faq": {
         "title": "Domande frequenti",
         "q1": "Il mio cliente paga per seguire il cantiere?",
-        "a1": "No. Il cliente segue il cantiere tramite il portale senza pagare nulla. Se vuoi consentirgli di accedere a più contenuti, come scaricare foto e vedere l'intero quadro economico, l'Accesso Cliente è una tariffa unica per cantiere, a tuo carico con il piano PRO.",
+        "a1": "No. Il cliente segue il cantiere tramite il portale senza pagare nulla. Se vuoi consentirgli di accedere a più contenuti, come scaricare foto e vedere l'intero quadro economico, l'Accesso Cliente è una tariffa unica per cantiere, a tuo carico con il piano Cantiere Unico o PRO.",
         "q2": "Posso usare l'app sia su computer che su smartphone?",
         "a2": "Sì. ObraFácil funziona su Android, iPhone, Windows e nel browser web, mantenendo gli stessi dati sincronizzati su tutti i tuoi dispositivi.",
         "q3": "I miei dati sono al sicuro?",
@@ -201,12 +201,12 @@
         "a7": "No. Si tratta di uno strumento di organizzazione e gestione del cantiere, che non sostituisce il direttore dei lavori o il responsabile tecnico abilitato, né i titoli edilizi e le certificazioni obbligatorie.",
         "q8": "Posso eliminare il mio account?",
         "a8": "Sì, da Profilo > Elimina account. L'account viene prima sospeso per 30 giorni (reversibile) e poi i tuoi cantieri e dati vengono rimossi. Alcuni record, come le transazioni e l'accettazione dei Termini, vengono conservati per i tempi previsti dall'Informativa sulla privacy.",
-        "q9": "Posso disdire l'abbonamento PRO o lo spazio aggiuntivo?",
+        "q9": "Posso disdire Cantiere Unico, PRO o lo spazio aggiuntivo?",
         "a9": "Sì, in qualsiasi momento e dallo stesso canale da cui ti sei abbonato. Non ci saranno rinnovi futuri e il tuo accesso resterà attivo fino al termine del periodo già pagato.",
         "q10": "Cosa succede se il pagamento del rinnovo non va a buon fine?",
         "a10": "Il piano a pagamento termina alla fine del periodo già pagato. Se i 30 giorni del piano gratuito sono già passati, l'account passa in sola lettura: continui a vedere tutto, puoi chiedere la copia dei tuoi dati e non viene cancellato nulla. Per tornare a creare e modificare, basta abbonarti di nuovo.",
         "q11": "L’app ha le checklist per il controllo qualità delle lavorazioni?",
-        "a11": "Sì. Con le Checklist di qualità controlli ogni lavorazione voce per voce, con foto, registri la non conformità con azione correttiva e ricontrollo e approvi la lavorazione con firma. Sul telefono funzionano anche senza campo: quello che registri viene inviato quando torna la connessione. Con il piano gratuito avvii 3 checklist in tutto con i 27 modelli pronti, per provare la funzione; con PRO le checklist sono illimitate e crei i modelli della tua impresa. I modelli pronti sono esempi da verificare e adattare: non sostituiscono il direttore dei lavori o il responsabile tecnico abilitato, né certificano il rispetto di norme o di programmi di qualità.",
+        "a11": "Sì. Con le Checklist di qualità controlli ogni lavorazione voce per voce, con foto, registri la non conformità con azione correttiva e ricontrollo e approvi la lavorazione con firma. Sul telefono funzionano anche senza campo: quello che registri viene inviato quando torna la connessione. Con il piano gratuito avvii 3 checklist in tutto con i 27 modelli pronti, per provare la funzione; con Cantiere Unico e PRO le checklist sono illimitate e crei i modelli della tua impresa. I modelli pronti sono esempi da verificare e adattare: non sostituiscono il direttore dei lavori o il responsabile tecnico abilitato, né certificano il rispetto di norme o di programmi di qualità.",
         "mais": "Non hai trovato la risposta che cercavi?",
         "verAjuda": "Visita il Centro assistenza"
     },
@@ -498,7 +498,7 @@
         "gerenciarSite": "**Se ti sei abbonato dal sito web o dal PC**: alla pagina pagamenti nel browser per cambiare carta, verificare i pagamenti o disdire.",
         "gerenciarLugar": "Disdire su una piattaforma non cancella un abbonamento attivato sull'altra.",
         "avisoTitulo": "Hai ricevuto un avviso di mancato pagamento?",
-        "avisoTexto": "La tua banca ha rifiutato l'addebito dell'abbonamento. Tocca **Gestisci** e inserisci una carta valida per non perdere i vantaggi di PRO. Se hai già saldato, ignora questo messaggio.",
+        "avisoTexto": "La tua banca ha rifiutato l'addebito dell'abbonamento. Tocca **Gestisci** e inserisci una carta valida per non perdere i vantaggi del tuo piano. Se hai già saldato, ignora questo messaggio.",
         "artigosTitulo": "Nel Centro assistenza",
         "artigoCartao": "Capire la scheda Il tuo piano",
         "artigoCancelar": "Come gestire o disdire l'abbonamento",
@@ -641,7 +641,7 @@
                 "Il committente vede nel portale del cantiere le checklist approvate che condividi con lui",
                 "Funziona senza campo in cantiere: quello che segni parte appena torna la connessione"
             ],
-            "planosChecklist": "Con il piano gratuito apri 3 checklist in tutto con i 27 modelli pronti. Con PRO le checklist sono illimitate, crei i modelli della tua impresa e unisci più checklist in un unico PDF.",
+            "planosChecklist": "Con il piano gratuito apri 3 checklist in tutto con i 27 modelli pronti. Con Cantiere Unico e PRO le checklist sono illimitate, crei i modelli della tua impresa e unisci più checklist in un unico PDF.",
             "tituloDiario": "In ObraFácil, il giornale dei lavori **si compila dal telefono**",
             "diario": [
                 "Meteo, squadra presente e ore in pochi tocchi",
@@ -651,7 +651,7 @@
                 "Il committente segue i rapportini nel portale del cantiere",
                 "Funziona senza campo: il rapportino resta sul dispositivo e parte dopo"
             ],
-            "planosDiario": "Con il piano gratuito hai 7 report PDF al mese con filigrana. Con PRO i report sono illimitati, senza filigrana e con il logo della tua impresa, e i rapportini si esportano in ZIP.",
+            "planosDiario": "Con il piano gratuito hai 7 report PDF al mese con filigrana. Con Cantiere Unico e PRO i report sono illimitati, senza filigrana e con il logo della tua impresa, e i rapportini si esportano in ZIP.",
             "nota": "Il PDF è la versione da stampare. Le funzioni qui sopra sono nell'app."
         },
         "baixar": "Scarica il PDF",

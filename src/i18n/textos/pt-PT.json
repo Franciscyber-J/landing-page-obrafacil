@@ -224,7 +224,7 @@
         }
     },
     "faq": {
-        "a1": "Não. O cliente acompanha a obra pelo portal sem pagar nada. Se quiser disponibilizar mais, como transferir fotografias e ver as finanças completas, o Acesso Cliente é uma taxa única por obra, paga por si no PRO.",
+        "a1": "Não. O cliente acompanha a obra pelo portal sem pagar nada. Se quiser disponibilizar mais, como transferir fotografias e ver as finanças completas, o Acesso Cliente é uma taxa única por obra, paga por si no Obra Única ou no PRO.",
         "q2": "Posso utilizar no computador e no telemóvel?",
         "a3": "Os dados circulam cifrados e ficam guardados nos servidores da Google, também cifrados. Cada pessoa só vê as obras em que participa, com as permissões da sua função.",
         "q4": "Que dados pessoais são recolhidos?",
@@ -237,7 +237,7 @@
         "a9": "Sim, a qualquer momento, no mesmo local onde subscreveu. A renovação seguinte não é cobrada e o acesso mantém-se até ao fim do período pago.",
         "a10": "O plano pago termina no fim do período já pago. Se os 30 dias do plano gratuito já tiverem passado, a conta fica só de leitura: continua a ver tudo, pode pedir a cópia dos seus dados e nada é eliminado. Para voltar a criar e editar, basta subscrever de novo.",
         "q11": "A aplicação tem fichas de inspeção (checklists de qualidade)?",
-        "a11": "Sim. Nas Checklists de qualidade verifica cada trabalho item a item, com fotografia, regista a não conformidade com ação corretiva e reinspeção e aprova o trabalho com assinatura. No telemóvel, funciona mesmo sem rede: o que regista é enviado quando a ligação volta. No plano gratuito, aplica 3 checklists no total com os 27 modelos prontos, para conhecer a funcionalidade; no PRO, as checklists são ilimitadas e pode criar os modelos da sua empresa. Os modelos prontos são exemplos para verificar e adaptar: não substituem o técnico habilitado responsável pela obra nem certificam o cumprimento de normas ou de programas de qualidade.",
+        "a11": "Sim. Nas Checklists de qualidade verifica cada trabalho item a item, com fotografia, regista a não conformidade com ação corretiva e reinspeção e aprova o trabalho com assinatura. No telemóvel, funciona mesmo sem rede: o que regista é enviado quando a ligação volta. No plano gratuito, aplica 3 checklists no total com os 27 modelos prontos, para conhecer a funcionalidade; no Obra Única e no PRO, as checklists são ilimitadas e pode criar os modelos da sua empresa. Os modelos prontos são exemplos para verificar e adaptar: não substituem o técnico habilitado responsável pela obra nem certificam o cumprimento de normas ou de programas de qualidade.",
         "mais": "Não encontrou a sua resposta?",
         "verAjuda": "Ver o Centro de Ajuda"
     },
@@ -305,7 +305,7 @@
         "gerenciarCelular": "**Subscreveu no telemóvel**: a área de subscrições da Google Play ou da App Store, com a renovação, as cobranças e o cancelamento.",
         "gerenciarSite": "**Subscreveu no site ou no computador**: a página de pagamentos, no navegador, para trocar o cartão, ver as cobranças ou cancelar.",
         "gerenciarLugar": "Cancelar num lado não cancela uma subscrição feita no outro.",
-        "avisoTexto": "O banco recusou a cobrança da subscrição. Toque em **Gerir** e adicione um cartão válido para não perder o PRO. Se já pagou, pode ignorar o aviso.",
+        "avisoTexto": "O banco recusou a cobrança da subscrição. Toque em **Gerir** e adicione um cartão válido para não perder o seu plano. Se já pagou, pode ignorar o aviso.",
         "artigosTitulo": "No Centro de Ajuda",
         "artigoCartao": "Como funciona o cartão O seu plano",
         "artigoCancelar": "Como gerir ou cancelar a subscrição"
@@ -407,7 +407,7 @@
                 "O cliente vê no portal da obra os checklists aprovados que marcar para ele",
                 "Funciona sem rede em obra: o que regista é enviado quando a ligação volta"
             ],
-            "planosChecklist": "No plano gratuito, aplica 3 checklists no total com os 27 modelos prontos. No PRO, os checklists são ilimitados, cria os modelos da sua empresa e junta vários checklists num só PDF.",
+            "planosChecklist": "No plano gratuito, aplica 3 checklists no total com os 27 modelos prontos. No Obra Única e no PRO, os checklists são ilimitados, cria os modelos da sua empresa e junta vários checklists num só PDF.",
             "tituloDiario": "Na aplicação ObraFácil, o diário de obra **sai pronto do telemóvel**",
             "diario": [
                 "Tempo, equipa presente e horas registados em poucos toques",
@@ -417,7 +417,7 @@
                 "O cliente acompanha os diários no portal da obra",
                 "Funciona sem rede: o diário fica guardado no dispositivo e é enviado depois"
             ],
-            "planosDiario": "No plano gratuito, são 7 relatórios em PDF por mês, com marca de água. No PRO, os relatórios são ilimitados, sem marca de água e com o logótipo da sua empresa, e os diários saem em ZIP.",
+            "planosDiario": "No plano gratuito, são 7 relatórios em PDF por mês, com marca de água. No Obra Única e no PRO, os relatórios são ilimitados, sem marca de água e com o logótipo da sua empresa, e os diários saem em ZIP.",
             "nota": "O PDF é a versão para imprimir. As funções acima estão na aplicação."
         },
         "baixar": "Descarregar o PDF",

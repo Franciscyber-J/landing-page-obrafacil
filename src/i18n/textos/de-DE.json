@@ -186,7 +186,7 @@
     "faq": {
         "title": "Häufig gestellte Fragen",
         "q1": "Zahlt mein Auftraggeber für die Projektverfolgung?",
-        "a1": "Nein. Der Auftraggeber verfolgt das Projekt über das Portal völlig kostenlos. Wenn Sie ihm mehr freischalten möchten, wie das Herunterladen von Fotos und die vollständige Finanzübersicht, ist der Kundenzugang eine einmalige Gebühr pro Projekt, die Sie im PRO-Plan zahlen.",
+        "a1": "Nein. Der Auftraggeber verfolgt das Projekt über das Portal völlig kostenlos. Wenn Sie ihm mehr freischalten möchten, wie das Herunterladen von Fotos und die vollständige Finanzübersicht, ist der Kundenzugang eine einmalige Gebühr pro Projekt, die Sie mit Einzelprojekt oder PRO zahlen.",
         "q2": "Kann ich die App auf dem Computer und auf dem Smartphone nutzen?",
         "a2": "Ja. ObraFácil funktioniert auf Android, iPhone, Windows und im Webbrowser, wobei Ihre Daten auf allen Geräten synchronisiert bleiben.",
         "q3": "Sind meine Daten sicher?",
@@ -201,12 +201,12 @@
         "a7": "Nein. Es handelt sich um ein Werkzeug zur Organisation und Bauverwaltung. Es ersetzt weder die verantwortliche Bauleitung noch gesetzliche Baugenehmigungen und Nachweise.",
         "q8": "Kann ich mein Konto löschen?",
         "a8": "Ja, unter Profil > Konto löschen. Das Konto wird zunächst für 30 Tage ausgesetzt (widerrufbar), danach werden Ihre Projekte und Daten gelöscht. Bestimmte Datensätze, wie Zahlungen und die Annahme der AGB, werden gemäß der Datenschutzerklärung aufbewahrt.",
-        "q9": "Kann ich das PRO-Abonnement oder den zusätzlichen Speicherplatz kündigen?",
+        "q9": "Kann ich Einzelprojekt, PRO oder den zusätzlichen Speicherplatz kündigen?",
         "a9": "Ja, jederzeit und an derselben Stelle, an der Sie es abonniert haben. Es erfolgt keine weitere Verlängerung und Ihr Zugriff bleibt bis zum Ende des bereits bezahlten Zeitraums aktiv.",
         "q10": "Was passiert, wenn die Verlängerungszahlung fehlschlägt?",
         "a10": "Der kostenpflichtige Plan endet mit Ablauf des bereits bezahlten Zeitraums. Sind die 30 Tage des Gratis-Plans vorbei, wird das Konto schreibgeschützt: Sie sehen weiterhin alles, können eine Kopie Ihrer Daten anfordern, und nichts wird gelöscht. Um wieder anzulegen und zu bearbeiten, schließen Sie einfach wieder ein Abo ab.",
         "q11": "Kann ich mit der App Leistungen per Checkliste prüfen und freigeben?",
-        "a11": "Ja. Mit den Qualitäts-Checklisten prüfen Sie jede Leistung Punkt für Punkt mit Foto, erfassen Mängel mit Maßnahme und Nachprüfung und geben die Leistung mit Unterschrift frei. Auf dem Handy funktioniert das auch ohne Netz: Ihre Eingaben werden übertragen, sobald wieder Empfang da ist. Im Gratis-Plan legen Sie zum Kennenlernen insgesamt 3 Checklisten mit den 27 fertigen Vorlagen an; mit PRO sind Checklisten unbegrenzt, und Sie legen die Vorlagen Ihres Unternehmens an. Die fertigen Vorlagen sind Beispiele zum Prüfen und Anpassen: Sie ersetzen weder die verantwortliche Bauleitung, noch bescheinigen sie die Einhaltung einer Norm oder eines Qualitätsprogramms.",
+        "a11": "Ja. Mit den Qualitäts-Checklisten prüfen Sie jede Leistung Punkt für Punkt mit Foto, erfassen Mängel mit Maßnahme und Nachprüfung und geben die Leistung mit Unterschrift frei. Auf dem Handy funktioniert das auch ohne Netz: Ihre Eingaben werden übertragen, sobald wieder Empfang da ist. Im Gratis-Plan legen Sie zum Kennenlernen insgesamt 3 Checklisten mit den 27 fertigen Vorlagen an; mit Einzelprojekt und PRO sind Checklisten unbegrenzt, und Sie legen die Vorlagen Ihres Unternehmens an. Die fertigen Vorlagen sind Beispiele zum Prüfen und Anpassen: Sie ersetzen weder die verantwortliche Bauleitung, noch bescheinigen sie die Einhaltung einer Norm oder eines Qualitätsprogramms.",
         "mais": "War Ihre Frage nicht dabei?",
         "verAjuda": "Hilfe-Center besuchen"
     },
@@ -496,7 +496,7 @@
         "gerenciarSite": "**Auf der Website oder am PC abonniert**: Zur Zahlungsseite im Browser, um Zahlungskarten zu ändern, Rechnungen einzusehen oder zu kündigen.",
         "gerenciarLugar": "Die Kündigung auf einer Plattform beendet kein Abonnement, das auf der anderen abgeschlossen wurde.",
         "avisoTitulo": "Zahlung nicht verarbeitet erhalten?",
-        "avisoTexto": "Ihre Bank hat die Abbuchung abgelehnt. Tippen Sie auf **Verwalten** und hinterlegen Sie eine gültige Karte, um PRO zu behalten. Falls beglichen, ignorieren Sie den Hinweis.",
+        "avisoTexto": "Ihre Bank hat die Abbuchung abgelehnt. Tippen Sie auf **Verwalten** und hinterlegen Sie eine gültige Karte, um Ihren Plan zu behalten. Falls beglichen, ignorieren Sie den Hinweis.",
         "artigosTitulo": "Im Hilfe-Center",
         "artigoCartao": "Die Karte Ihr Plan verstehen",
         "artigoCancelar": "Abonnement verwalten oder kündigen",
@@ -636,7 +636,7 @@
                 "Der Bauherr sieht im Portal die freigegebenen Checklisten, die Sie für ihn markieren",
                 "Funktioniert ohne Netz auf der Baustelle: Ihre Eingaben werden übertragen, sobald wieder Empfang da ist"
             ],
-            "planosChecklist": "Im Gratis-Plan legen Sie insgesamt 3 Checklisten mit den 27 fertigen Vorlagen an. Mit PRO sind Checklisten unbegrenzt, Sie legen die Vorlagen Ihres Unternehmens an und fassen mehrere Checklisten in einem PDF zusammen.",
+            "planosChecklist": "Im Gratis-Plan legen Sie insgesamt 3 Checklisten mit den 27 fertigen Vorlagen an. Mit Einzelprojekt und PRO sind Checklisten unbegrenzt, Sie legen die Vorlagen Ihres Unternehmens an und fassen mehrere Checklisten in einem PDF zusammen.",
             "tituloDiario": "In ObraFácil ist das Bautagebuch **direkt am Handy fertig**",
             "diario": [
                 "Wetter, anwesendes Personal und Stunden mit wenigen Fingertipps",
@@ -646,7 +646,7 @@
                 "Der Bauherr verfolgt die Berichte im Portal",
                 "Funktioniert ohne Netz: Der Bericht bleibt auf dem Gerät und wird später übertragen"
             ],
-            "planosDiario": "Im Gratis-Plan haben Sie 7 PDF-Berichte pro Monat mit Wasserzeichen. Mit PRO sind die Berichte unbegrenzt, ohne Wasserzeichen und mit dem Logo Ihres Unternehmens, und Bautagesberichte lassen sich als ZIP exportieren.",
+            "planosDiario": "Im Gratis-Plan haben Sie 7 PDF-Berichte pro Monat mit Wasserzeichen. Mit Einzelprojekt und PRO sind die Berichte unbegrenzt, ohne Wasserzeichen und mit dem Logo Ihres Unternehmens, und Bautagesberichte lassen sich als ZIP exportieren.",
             "nota": "Das PDF ist die Version zum Ausdrucken. Die Funktionen oben gibt es in der App."
         },
         "baixar": "PDF herunterladen",

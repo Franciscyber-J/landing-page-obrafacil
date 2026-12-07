@@ -186,7 +186,7 @@
     "faq": {
         "title": "Câu hỏi thường gặp",
         "q1": "Khách hàng của tôi có phải trả phí để theo dõi công trình không?",
-        "a1": "Không. Khách hàng theo dõi công trình qua cổng thông tin mà không mất phí. Nếu bạn muốn mở thêm quyền cho họ, như tải ảnh và xem toàn bộ tài chính, Truy cập khách hàng là khoản phí một lần cho mỗi công trình, do bạn thanh toán trong gói PRO.",
+        "a1": "Không. Khách hàng theo dõi công trình qua cổng thông tin mà không mất phí. Nếu bạn muốn mở thêm quyền cho họ, như tải ảnh và xem toàn bộ tài chính, Truy cập khách hàng là khoản phí một lần cho mỗi công trình, do bạn thanh toán trong gói Một Công Trình hoặc PRO.",
         "q2": "Tôi có thể dùng trên máy tính và điện thoại không?",
         "a2": "Có. ObraFácil hoạt động trên Android, iPhone, Windows và trình duyệt, với cùng một dữ liệu trên tất cả thiết bị.",
         "q3": "Dữ liệu của tôi có an toàn không?",
@@ -201,12 +201,12 @@
         "a7": "Không. Đây là công cụ quản lý và không thay thế kỹ sư chuyên môn chịu trách nhiệm kỹ thuật cho công trình, cũng như không thay thế các chứng chỉ hành nghề.",
         "q8": "Tôi có thể xóa tài khoản của mình không?",
         "a8": "Có, tại Hồ sơ > Xóa tài khoản. Tài khoản sẽ tạm dừng trong 30 ngày (bạn có thể khôi phục) và sau đó các công trình và dữ liệu của bạn sẽ bị xóa. Một số bản ghi, như thanh toán và chấp thuận Điều khoản, được lưu giữ theo thời hạn trong Chính sách quyền riêng tư.",
-        "q9": "Tôi có thể hủy gói PRO hoặc gói mở rộng dung lượng không?",
+        "q9": "Tôi có thể hủy gói Một Công Trình, gói PRO hoặc gói mở rộng dung lượng không?",
         "a9": "Có, bất cứ lúc nào, tại chính nơi bạn đã đăng ký. Kỳ gia hạn tiếp theo sẽ không bị tính phí và quyền truy cập vẫn duy trì đến hết thời hạn đã thanh toán.",
         "q10": "Điều gì xảy ra nếu không thanh toán gia hạn?",
         "a10": "Gói trả phí kết thúc vào cuối kỳ đã thanh toán. Nếu 30 ngày của gói miễn phí đã qua, tài khoản chuyển sang chỉ xem: bạn vẫn xem được mọi thứ, có thể yêu cầu bản sao dữ liệu và không có gì bị xóa. Để tạo và chỉnh sửa lại, bạn chỉ cần đăng ký lại.",
         "q11": "Ứng dụng có phiếu kiểm tra chất lượng công việc không?",
-        "a11": "Có. Với Phiếu kiểm tra chất lượng, bạn kiểm tra từng công việc theo từng mục, kèm ảnh, ghi nhận điểm không đạt cùng biện pháp khắc phục và kiểm tra lại, rồi nghiệm thu kèm chữ ký. Trên điện thoại, mất sóng vẫn dùng được: dữ liệu sẽ được gửi khi có kết nối lại. Ở gói miễn phí, bạn lập tổng cộng 3 phiếu với 27 mẫu có sẵn để dùng thử; với gói PRO, phiếu kiểm tra không giới hạn và bạn tạo được mẫu riêng của công ty. Các mẫu có sẵn là ví dụ để bạn xem lại và điều chỉnh: chúng không thay thế kỹ sư chịu trách nhiệm kỹ thuật cho công trình và không chứng nhận việc tuân thủ bất kỳ tiêu chuẩn hay chương trình chất lượng nào.",
+        "a11": "Có. Với Phiếu kiểm tra chất lượng, bạn kiểm tra từng công việc theo từng mục, kèm ảnh, ghi nhận điểm không đạt cùng biện pháp khắc phục và kiểm tra lại, rồi nghiệm thu kèm chữ ký. Trên điện thoại, mất sóng vẫn dùng được: dữ liệu sẽ được gửi khi có kết nối lại. Ở gói miễn phí, bạn lập tổng cộng 3 phiếu với 27 mẫu có sẵn để dùng thử; với gói Một Công Trình và PRO, phiếu kiểm tra không giới hạn và bạn tạo được mẫu riêng của công ty. Các mẫu có sẵn là ví dụ để bạn xem lại và điều chỉnh: chúng không thay thế kỹ sư chịu trách nhiệm kỹ thuật cho công trình và không chứng nhận việc tuân thủ bất kỳ tiêu chuẩn hay chương trình chất lượng nào.",
         "mais": "Bạn chưa tìm thấy nội dung mình cần?",
         "verAjuda": "Xem Trung tâm trợ giúp"
     },
@@ -494,7 +494,7 @@
         "gerenciarSite": "**Đăng ký trên trang web hoặc máy tính**: mở cổng thanh toán trên trình duyệt để đổi thẻ, xem hóa đơn hoặc hủy gói.",
         "gerenciarLugar": "Hủy trên một nền tảng không hủy gói đăng ký được thực hiện trên nền tảng khác.",
         "avisoTitulo": "Nhận được thông báo thanh toán không thành công?",
-        "avisoTexto": "Ngân hàng của bạn đã từ chối khoản phí đăng ký. Nhấn **Quản lý** và nhập một thẻ hợp lệ để không bị mất gói PRO. Nếu bạn đã thanh toán, vui lòng bỏ qua thông báo này.",
+        "avisoTexto": "Ngân hàng của bạn đã từ chối khoản phí đăng ký. Nhấn **Quản lý** và nhập một thẻ hợp lệ để không bị mất gói của bạn. Nếu bạn đã thanh toán, vui lòng bỏ qua thông báo này.",
         "artigosTitulo": "Trong Trung tâm trợ giúp",
         "artigoCartao": "Tìm hiểu thẻ Gói của bạn",
         "artigoCancelar": "Cách quản lý hoặc hủy gói đăng ký",
@@ -631,7 +631,7 @@
                 "Khách hàng xem trên cổng thông tin công trình các phiếu đã nghiệm thu mà bạn chọn chia sẻ",
                 "Hoạt động không cần mạng ở công trường: dữ liệu được gửi khi có kết nối trở lại"
             ],
-            "planosChecklist": "Gói miễn phí cho phép áp dụng tổng cộng 3 phiếu kiểm tra với 27 mẫu có sẵn. Gói PRO không giới hạn phiếu kiểm tra, cho phép tạo mẫu riêng của công ty và gộp nhiều phiếu vào một PDF.",
+            "planosChecklist": "Gói miễn phí cho phép áp dụng tổng cộng 3 phiếu kiểm tra với 27 mẫu có sẵn. Gói Một Công Trình và PRO không giới hạn phiếu kiểm tra, cho phép tạo mẫu riêng của công ty và gộp nhiều phiếu vào một PDF.",
             "tituloDiario": "Trong ObraFácil, nhật ký công trình **xong ngay trên điện thoại**",
             "diario": [
                 "Thời tiết, nhân lực và số giờ chỉ với vài lần chạm",
@@ -641,7 +641,7 @@
                 "Khách hàng theo dõi báo cáo ngày trên cổng thông tin công trình",
                 "Hoạt động không cần mạng: báo cáo được lưu trên máy và gửi sau"
             ],
-            "planosDiario": "Gói miễn phí có 7 báo cáo PDF mỗi tháng, có hình mờ. Gói PRO không giới hạn báo cáo, không có hình mờ, có logo công ty bạn và xuất báo cáo ngày dạng ZIP.",
+            "planosDiario": "Gói miễn phí có 7 báo cáo PDF mỗi tháng, có hình mờ. Gói Một Công Trình và PRO không giới hạn báo cáo, không có hình mờ, có logo công ty bạn và xuất báo cáo ngày dạng ZIP.",
             "nota": "PDF là bản để in. Các tính năng ở trên có trong ứng dụng."
         },
         "baixar": "Tải PDF",

@@ -186,7 +186,7 @@
     "faq": {
         "title": "Frequently asked questions",
         "q1": "Does my client pay to follow the project?",
-        "a1": "No. Your client follows the project in the portal at no cost. If you want to share more, like downloading photos and seeing the full finances, Client Access is a one-time fee per project, paid by you on PRO.",
+        "a1": "No. Your client follows the project in the portal at no cost. If you want to share more, like downloading photos and seeing the full finances, Client Access is a one-time fee per project, paid by you on Single Project or PRO.",
         "q2": "Can I use it on my computer and my phone?",
         "a2": "Yes. ObraFácil works on Android, iPhone, Windows and in the browser, with the same data everywhere.",
         "q3": "Is my data secure?",
@@ -201,12 +201,12 @@
         "a7": "No. It is a management tool and does not replace the qualified professional responsible for the works.",
         "q8": "Can I delete my account?",
         "a8": "Yes, under Profile > Delete account. The account is suspended for 30 days (you can change your mind) and then your projects and data are deleted. Some records, such as payments and acceptance of the Terms, are kept for the period set out in the Privacy Policy.",
-        "q9": "Can I cancel PRO or the storage expansion?",
+        "q9": "Can I cancel Single Project, PRO or the storage expansion?",
         "a9": "Yes, at any time, in the same place you subscribed. The next renewal is not charged and access continues until the end of the paid period.",
         "q10": "What if a renewal is not paid?",
         "a10": "The paid plan ends at the end of the period already paid. If the 30 days of the free plan have passed, the account becomes read-only: you can still see everything, request a copy of your data, and nothing is deleted. To create and edit again, just subscribe again.",
         "q11": "Does the app have quality inspection checklists?",
-        "a11": "Yes. With Quality checklists you inspect each piece of work item by item, with photos, log any nonconformance with a corrective action and reinspection, and approve the work with a signature. On your phone it works even with no signal: what you record syncs when you're back online. On the free plan, you can start 3 checklists in total with the 27 ready-made templates, so you can try it out; on PRO, checklists are unlimited and you can create your company's own templates. The ready-made templates are examples to review and adapt: they don't replace the qualified professional responsible for the works, and they don't certify compliance with any code or quality program.",
+        "a11": "Yes. With Quality checklists you inspect each piece of work item by item, with photos, log any nonconformance with a corrective action and reinspection, and approve the work with a signature. On your phone it works even with no signal: what you record syncs when you're back online. On the free plan, you can start 3 checklists in total with the 27 ready-made templates, so you can try it out; on Single Project and PRO, checklists are unlimited and you can create your company's own templates. The ready-made templates are examples to review and adapt: they don't replace the qualified professional responsible for the works, and they don't certify compliance with any code or quality program.",
         "mais": "Didn’t find your answer?",
         "verAjuda": "Visit the Help Center"
     },
@@ -496,7 +496,7 @@
         "gerenciarSite": "**Subscribed on the website or a computer**: the payments page in your browser, to change your card, see charges or cancel.",
         "gerenciarLugar": "Canceling in one place doesn't cancel a subscription made in the other.",
         "avisoTitulo": "Got a payment not processed notice?",
-        "avisoTexto": "Your bank declined the subscription charge. Tap **Manage** and add a valid card to keep PRO. If you've already paid, you can ignore the notice.",
+        "avisoTexto": "Your bank declined the subscription charge. Tap **Manage** and add a valid card to keep your plan. If you've already paid, you can ignore the notice.",
         "artigosTitulo": "In the Help Center",
         "artigoCartao": "Understanding the Your plan card",
         "artigoCancelar": "How to manage or cancel your subscription",
@@ -636,7 +636,7 @@
                 "Your client sees the approved checklists you share with them in the project portal",
                 "Works offline on site: what you record syncs when you're back online"
             ],
-            "planosChecklist": "On the free plan, you can start 3 checklists in total with the 27 ready-made templates. On PRO, checklists are unlimited, you can create your company's own templates and combine several checklists in one PDF.",
+            "planosChecklist": "On the free plan, you can start 3 checklists in total with the 27 ready-made templates. On Single Project and PRO, checklists are unlimited, you can create your company's own templates and combine several checklists in one PDF.",
             "tituloDiario": "In ObraFácil, the daily report is **done right from your phone**",
             "diario": [
                 "Weather, crew on site and hours logged in a few taps",
@@ -646,7 +646,7 @@
                 "Your client follows the daily reports in the project portal",
                 "Works offline: the report is saved on your device and syncs later"
             ],
-            "planosDiario": "On the free plan, you get 7 PDF reports a month, watermarked. On PRO, reports are unlimited, with no watermark and with your company logo, and daily reports export as a ZIP.",
+            "planosDiario": "On the free plan, you get 7 PDF reports a month, watermarked. On Single Project and PRO, reports are unlimited, with no watermark and with your company logo, and daily reports export as a ZIP.",
             "nota": "The PDF is the printable version. The features above are in the app."
         },
         "baixar": "Download the PDF",

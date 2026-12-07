@@ -41,7 +41,7 @@
     },
     "faq": {
         "verAjuda": "Visit the Help Centre",
-        "a11": "Yes. With Quality checklists you inspect each piece of work item by item, with photos, record any non-conformance with a corrective action and re-inspection, and sign off the work. On your phone it works even with no signal: what you record syncs when you're back online. On the free plan, you can start 3 checklists in total with the 27 ready-made templates, so you can try it out; on PRO, checklists are unlimited and you can create your company's own templates. The ready-made templates are examples to review and adapt: they don't replace the qualified professional responsible for the works, and they don't certify compliance with any standard or quality programme."
+        "a11": "Yes. With Quality checklists you inspect each piece of work item by item, with photos, record any non-conformance with a corrective action and re-inspection, and sign off the work. On your phone it works even with no signal: what you record syncs when you're back online. On the free plan, you can start 3 checklists in total with the 27 ready-made templates, so you can try it out; on Single Project and PRO, checklists are unlimited and you can create your company's own templates. The ready-made templates are examples to review and adapt: they don't replace the qualified professional responsible for the works, and they don't certify compliance with any standard or quality programme."
     },
     "perfil": {
         "gerenciarLugar": "Cancelling in one place doesn't cancel a subscription made in the other.",
@@ -117,7 +117,7 @@
                 "Your client follows the site diary in the project portal",
                 "Works offline: the entry is saved on your device and syncs later"
             ],
-            "planosDiario": "On the free plan, you get 7 PDF reports a month, watermarked. On PRO, reports are unlimited, with no watermark and with your company logo, and site diary entries export as a ZIP."
+            "planosDiario": "On the free plan, you get 7 PDF reports a month, watermarked. On Single Project and PRO, reports are unlimited, with no watermark and with your company logo, and site diary entries export as a ZIP."
         },
         "pdf": {
             "conviteDiario": "In the ObraFácil app, the site diary comes out ready with weather, workforce, photos and sign-off. Start free:"

@@ -186,7 +186,7 @@
     "faq": {
         "title": "Gyakori kérdések",
         "q1": "Fizetnie kell a megrendelőmnek a projekt megtekintéséért?",
-        "a1": "Nem. A megrendelő a portálon keresztül teljesen ingyen követheti a munkát. Ha több mindent szeretnél elérhetővé tenni számára, például a fotók letöltését és a teljes pénzügyi áttekintést, az Ügyfél-hozzáférés egy projektenkénti egyszeri díj, amelyet te fizetsz a PRO csomagban.",
+        "a1": "Nem. A megrendelő a portálon keresztül teljesen ingyen követheti a munkát. Ha több mindent szeretnél elérhetővé tenni számára, például a fotók letöltését és a teljes pénzügyi áttekintést, az Ügyfél-hozzáférés egy projektenkénti egyszeri díj, amelyet te fizetsz az Egy projekt vagy a PRO csomagban.",
         "q2": "Használhatom az alkalmazást számítógépen és telefonon is?",
         "a2": "Igen. Az ObraFácil fut Androidon, iPhone-on, Windowson és webböngészőben is, minden eszközödön szinkronizált adatokkal.",
         "q3": "Biztonságban vannak az adataim?",
@@ -201,12 +201,12 @@
         "a7": "Nem. Ez egy építésirányítási eszköz, és nem helyettesíti a jogszabályban előírt felelős műszaki vezetőt, műszaki ellenőrt, sem a hatósági engedélyeket.",
         "q8": "Törölhetem a fiókomat?",
         "a8": "Igen, a Profil > Fiók törlése menüpontban. A fiók először 30 napra felfüggesztésre kerül (visszavonható), ezt követően a projektjeid és adataid törlődnek. Bizonyos nyilvántartásokat, például a fizetéseket és a Feltételek elfogadását az Adatvédelmi tájékoztatóban meghatározott ideig megőrizzük.",
-        "q9": "Lemondhatom a PRO csomagot vagy a tárhelybővítést?",
+        "q9": "Lemondhatom az Egy projekt vagy a PRO csomagot, illetve a tárhelybővítést?",
         "a9": "Igen, bármikor és ugyanott, ahol előfizettél rá. További megújulási díj nem kerül felszámításra, és a hozzáférésed az előre kifizetett időszak végéig aktív marad.",
         "q10": "Mi történik, ha a megújítási fizetés sikertelen?",
         "a10": "A fizetős csomag a már kifizetett időszak végén megszűnik. Ha az ingyenes csomag 30 napja már letelt, a fiók csak olvasható lesz: továbbra is mindent látsz, kérheted az adataid másolatát, és semmit sem törlünk. Ha újra létrehoznál és szerkesztenél, egyszerűen fizess elő újra.",
         "q11": "Van az alkalmazásban ellenőrzőlista a munkák minőségének ellenőrzéséhez?",
-        "a11": "Igen. A Minőségi ellenőrzőlistákkal minden munkát pontról pontra, fotóval ellenőrzöl, a nemmegfelelőséget helyesbítő intézkedéssel és újraellenőrzéssel rögzíted, majd aláírással átveszed a munkát. Telefonon térerő nélkül is működik: amit rögzítesz, elküldi, amint visszajön a kapcsolat. Az ingyenes csomagban a 27 kész sablonnal összesen 3 ellenőrzőlistát indíthatsz, hogy megismerd a funkciót; PRO-ban korlátlan az ellenőrzőlisták száma, és a céged saját sablonjait is elkészítheted. A kész sablonok példák, amelyeket átnézel és a sajátodra szabsz: nem helyettesítik a felelős műszaki vezetőt, és nem igazolják semmilyen szabvány vagy minőségügyi program teljesítését.",
+        "a11": "Igen. A Minőségi ellenőrzőlistákkal minden munkát pontról pontra, fotóval ellenőrzöl, a nemmegfelelőséget helyesbítő intézkedéssel és újraellenőrzéssel rögzíted, majd aláírással átveszed a munkát. Telefonon térerő nélkül is működik: amit rögzítesz, elküldi, amint visszajön a kapcsolat. Az ingyenes csomagban a 27 kész sablonnal összesen 3 ellenőrzőlistát indíthatsz, hogy megismerd a funkciót; az Egy projekt és a PRO csomagban korlátlan az ellenőrzőlisták száma, és a céged saját sablonjait is elkészítheted. A kész sablonok példák, amelyeket átnézel és a sajátodra szabsz: nem helyettesítik a felelős műszaki vezetőt, és nem igazolják semmilyen szabvány vagy minőségügyi program teljesítését.",
         "mais": "Nem találtad meg a választ a kérdésedre?",
         "verAjuda": "Ugrás a Súgóközpontba"
     },
@@ -496,7 +496,7 @@
         "gerenciarSite": "**Weben vagy gépen előfizetve**: megnyitja a fizetési portált a böngészőben a kártya módosításához, számlák megtekintéséhez vagy lemondáshoz.",
         "gerenciarLugar": "A lemondás az egyik platformon nem törli a másik platformon kötött előfizetéseket.",
         "avisoTitulo": "Értesítést kaptál sikertelen fizetésről?",
-        "avisoTexto": "A bankod elutasította az előfizetési díj kifizetését. Koppints a **Kezelés** gombra, és adj meg egy érvényes kártyát, hogy ne veszítsd el a PRO funkciókat. Ha már fizettél, hagyd figyelmen kívül ezt az üzenetet.",
+        "avisoTexto": "A bankod elutasította az előfizetési díj kifizetését. Koppints a **Kezelés** gombra, és adj meg egy érvényes kártyát, hogy ne veszítsd el a csomagod funkcióit. Ha már fizettél, hagyd figyelmen kívül ezt az üzenetet.",
         "artigosTitulo": "A Súgóközpontban",
         "artigoCartao": "Hogyan igazodj el a Csomagod lapon",
         "artigoCancelar": "Hogyan kezelheted vagy mondhatod le az előfizetést",
@@ -636,7 +636,7 @@
                 "A megrendelő a projekt portálján látja az átvett listákat, amelyeket megjelölsz neki",
                 "Térerő nélkül is működik a helyszínen: amit rögzítesz, elmegy, amint visszajön a kapcsolat"
             ],
-            "planosChecklist": "Az ingyenes csomagban összesen 3 ellenőrzőlistát alkalmazhatsz a 27 kész sablonnal. A PRO-ban az ellenőrzőlisták korlátlanok, létrehozhatod a cég saját sablonjait, és több listát egy PDF-be tehetsz.",
+            "planosChecklist": "Az ingyenes csomagban összesen 3 ellenőrzőlistát alkalmazhatsz a 27 kész sablonnal. Az Egy projekt és a PRO csomagban az ellenőrzőlisták korlátlanok, létrehozhatod a cég saját sablonjait, és több listát egy PDF-be tehetsz.",
             "tituloDiario": "Az ObraFácilban az építési napló **a telefonon készül el**",
             "diario": [
                 "Időjárás, létszám és órák néhány koppintással",
@@ -646,7 +646,7 @@
                 "A megrendelő a projekt portálján követi a napi jelentéseket",
                 "Térerő nélkül is működik: a jelentés a készüléken marad, és később elmegy"
             ],
-            "planosDiario": "Az ingyenes csomagban havi 7 PDF-jelentés jár, vízjellel. A PRO-ban a jelentések korlátlanok, vízjel nélküliek és a céged logójával készülnek, a napi jelentéseket pedig ZIP-ben is exportálhatod.",
+            "planosDiario": "Az ingyenes csomagban havi 7 PDF-jelentés jár, vízjellel. Az Egy projekt és a PRO csomagban a jelentések korlátlanok, vízjel nélküliek és a céged logójával készülnek, a napi jelentéseket pedig ZIP-ben is exportálhatod.",
             "nota": "A PDF a nyomtatható változat. A fenti funkciók az appban vannak."
         },
         "baixar": "PDF letöltése",

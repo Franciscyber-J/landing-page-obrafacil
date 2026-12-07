@@ -186,7 +186,7 @@
     "faq": {
         "title": "Sıkça sorulan sorular",
         "q1": "Müşterim şantiyeyi takip etmek için ücret öder mi?",
-        "a1": "Hayır. Müşteri, portal üzerinden hiçbir ücret ödemeden şantiyeyi takip eder. Fotoğraf indirme ve tüm finansal verileri görme gibi daha fazla erişim vermek isterseniz, Müşteri Erişimi PRO planında sizin tarafınızdan ödenen şantiye başına tek seferlik bir ücrettir.",
+        "a1": "Hayır. Müşteri, portal üzerinden hiçbir ücret ödemeden şantiyeyi takip eder. Fotoğraf indirme ve tüm finansal verileri görme gibi daha fazla erişim vermek isterseniz, Müşteri Erişimi Tek Şantiye veya PRO planında sizin tarafınızdan ödenen şantiye başına tek seferlik bir ücrettir.",
         "q2": "Uygulamayı hem bilgisayarda hem de telefonda kullanabilir miyim?",
         "a2": "Evet. ObraFácil Android, iPhone, Windows ve web tarayıcısında çalışır ve tüm verileriniz cihazlarınız arasında anında eşitlenir.",
         "q3": "Verilerim güvende mi?",
@@ -201,12 +201,12 @@
         "a7": "Hayır. Bu bir şantiye yönetimi ve organizasyon aracıdır; yetkili şantiye şefinin, fenni mesulün veya yasal yapı ruhsatı ve belgelerinin yerine geçmez.",
         "q8": "Hesabımı silebilir miyim?",
         "a8": "Evet, Profil > Hesabı Sil bölümünden silebilirsiniz. Hesap önce 30 gün boyunca askıya alınır (geri alınabilir), ardından şantiyeleriniz ve verileriniz silinir. Ödemeler ve Şartlar onayı gibi bazı kayıtlar Gizlilik Politikası'nda belirtilen süre boyunca saklanır.",
-        "q9": "PRO aboneliğini veya ek depolama alanını iptal edebilir miyim?",
+        "q9": "Tek Şantiye veya PRO aboneliğini ya da ek depolama alanını iptal edebilir miyim?",
         "a9": "Evet, dilediğiniz zaman ve abone olduğunuz aynı platform üzerinden iptal edebilirsiniz. Yeni bir yenileme ücreti alınmaz ve erişiminiz önceden ödenen sürenin sonuna kadar aktif kalır.",
         "q10": "Yenileme ödemesi başarısız olursa ne olur?",
         "a10": "Ücretli plan, ödenmiş dönemin sonunda sona erer. Ücretsiz planın 30 günü dolmuşsa hesap salt okunur olur: her şeyi görmeye devam edersiniz, verilerinizin kopyasını isteyebilirsiniz ve hiçbir şey silinmez. Yeniden oluşturmak ve düzenlemek için tekrar abone olmanız yeterlidir.",
         "q11": "Uygulamada kalite kontrol listesi var mı?",
-        "a11": "Evet. Kalite kontrol listeleriyle her imalatı madde madde, fotoğrafla kontrol eder, uygunsuzluğu düzeltici faaliyet ve yeniden kontrolle kaydeder, işi imzayla onaylarsınız. Telefonda çekmeyen yerde bile çalışır; girdikleriniz bağlantı gelince gönderilir. Ücretsiz planda özelliği tanımak için 27 hazır şablonla toplam 3 kontrol listesi uygularsınız; PRO’da kontrol listeleri sınırsızdır ve firmanızın şablonlarını oluşturursunuz. Hazır şablonlar kontrol edip uyarlamanız için örnektir: yetkili şantiye şefinin ya da fenni mesulün yerine geçmez ve herhangi bir standarda ya da kalite programına uygunluğu belgelemez.",
+        "a11": "Evet. Kalite kontrol listeleriyle her imalatı madde madde, fotoğrafla kontrol eder, uygunsuzluğu düzeltici faaliyet ve yeniden kontrolle kaydeder, işi imzayla onaylarsınız. Telefonda çekmeyen yerde bile çalışır; girdikleriniz bağlantı gelince gönderilir. Ücretsiz planda özelliği tanımak için 27 hazır şablonla toplam 3 kontrol listesi uygularsınız; Tek Şantiye ve PRO planlarında kontrol listeleri sınırsızdır ve firmanızın şablonlarını oluşturursunuz. Hazır şablonlar kontrol edip uyarlamanız için örnektir: yetkili şantiye şefinin ya da fenni mesulün yerine geçmez ve herhangi bir standarda ya da kalite programına uygunluğu belgelemez.",
         "mais": "Cevabınızı bulamadınız mı?",
         "verAjuda": "Yardım Merkezi'ni ziyaret edin"
     },
@@ -496,7 +496,7 @@
         "gerenciarSite": "**Web sitesinden veya bilgisayardan abone olduysanız**: Kart değiştirmek, ödemeleri görmek veya iptal etmek için tarayıcıdaki ödeme sayfasına yönlendirir.",
         "gerenciarLugar": "Bir platformdan yapılan iptal, diğer platformdan yapılan aboneliği iptal etmez.",
         "avisoTitulo": "Ödeme işlenemedi uyarısı mı aldınız?",
-        "avisoTexto": "Bankanız abonelik ödemesini reddetti. PRO özelliklerini kaybetmemek için **Yönet** seçeneğine dokunup geçerli bir kart girin. Ödediyseniz bildirimi yok sayabilirsiniz.",
+        "avisoTexto": "Bankanız abonelik ödemesini reddetti. Planınızın özelliklerini kaybetmemek için **Yönet** seçeneğine dokunup geçerli bir kart girin. Ödediyseniz bildirimi yok sayabilirsiniz.",
         "artigosTitulo": "Yardım Merkezi'nde",
         "artigoCartao": "Planınız kartını anlama",
         "artigoCancelar": "Aboneliği yönetme veya iptal etme",
@@ -636,7 +636,7 @@
                 "Müşteri, onun için işaretlediğiniz onaylı listeleri proje portalında görür",
                 "Sahada internetsiz çalışır: girdiğiniz bilgiler bağlantı gelince gönderilir"
             ],
-            "planosChecklist": "Ücretsiz planda 27 hazır şablonla toplam 3 kontrol listesi uygulayabilirsiniz. PRO'da kontrol listeleri sınırsızdır, firmanızın şablonlarını oluşturur ve birden fazla listeyi tek PDF'te toplarsınız.",
+            "planosChecklist": "Ücretsiz planda 27 hazır şablonla toplam 3 kontrol listesi uygulayabilirsiniz. Tek Şantiye ve PRO planlarında kontrol listeleri sınırsızdır, firmanızın şablonlarını oluşturur ve birden fazla listeyi tek PDF'te toplarsınız.",
             "tituloDiario": "ObraFácil'de şantiye günlüğü **telefondan hazır çıkar**",
             "diario": [
                 "Hava durumu, sahadaki personel ve saatler birkaç dokunuşta",
@@ -646,7 +646,7 @@
                 "Müşteri günlük raporları proje portalından takip eder",
                 "İnternetsiz çalışır: rapor cihazda kalır ve sonra gönderilir"
             ],
-            "planosDiario": "Ücretsiz planda ayda filigranlı 7 PDF rapor alırsınız. PRO'da raporlar sınırsızdır, filigransızdır ve firmanızın logosunu taşır; günlük raporlar ZIP olarak da indirilir.",
+            "planosDiario": "Ücretsiz planda ayda filigranlı 7 PDF rapor alırsınız. Tek Şantiye ve PRO planlarında raporlar sınırsızdır, filigransızdır ve firmanızın logosunu taşır; günlük raporlar ZIP olarak da indirilir.",
             "nota": "PDF yazdırmalık sürümdür. Yukarıdaki özellikler uygulamada."
         },
         "baixar": "PDF'i indir",

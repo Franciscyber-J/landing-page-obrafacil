@@ -130,7 +130,7 @@
         "a4": "Para la cuenta: nombre, correo electrónico y teléfono; tu identificación fiscal (por ejemplo, el RFC) solo si la indicas. La lista completa, y para qué sirve cada dato, está en la Política de Privacidad.",
         "q7": "¿ObraFácil sustituye al responsable técnico de la obra?",
         "a7": "No. Es una herramienta de gestión y no sustituye al profesional responsable de la obra.",
-        "a11": "Sí. En los Checklists de calidad revisas cada trabajo punto por punto, con foto, registras la no conformidad con acción correctiva y reinspección, y apruebas el trabajo con firma. En el celular funciona aunque no haya señal: lo que marcas se envía cuando vuelve la conexión. En el plan gratuito aplicas 3 checklists en total con las 27 plantillas listas, para conocer la función; en el PRO, los checklists son ilimitados y puedes crear las plantillas de tu empresa. Las plantillas listas son ejemplos para revisar y adaptar: no sustituyen al profesional responsable de la obra ni certifican el cumplimiento de ninguna norma ni programa de calidad."
+        "a11": "Sí. En los Checklists de calidad revisas cada trabajo punto por punto, con foto, registras la no conformidad con acción correctiva y reinspección, y apruebas el trabajo con firma. En el celular funciona aunque no haya señal: lo que marcas se envía cuando vuelve la conexión. En el plan gratuito aplicas 3 checklists en total con las 27 plantillas listas, para conocer la función; en Obra Única y PRO, los checklists son ilimitados y puedes crear las plantillas de tu empresa. Las plantillas listas son ejemplos para revisar y adaptar: no sustituyen al profesional responsable de la obra ni certifican el cumplimiento de ninguna norma ni programa de calidad."
     },
     "conta": {
         "lojasTexto": "Entra con la misma cuenta en el celular, en la computadora o en el navegador: lo que compraste vale en todos."
@@ -160,7 +160,7 @@
         "gerenciarCelular": "**Si te suscribiste en el celular**: el área de suscripciones de Google Play o de App Store, con la renovación, los cobros y la cancelación.",
         "gerenciarSite": "**Si te suscribiste en el sitio web o en la computadora**: la página de pagos, en el navegador, para cambiar la tarjeta, ver los cobros o cancelar.",
         "gerenciarLugar": "Cancelar en un lugar no cancela una suscripción hecha en el otro.",
-        "avisoTexto": "El banco rechazó el cobro de la suscripción. Toca **Gestionar** y agrega una tarjeta válida para no perder el PRO. Si ya pagaste, puedes ignorar el aviso."
+        "avisoTexto": "El banco rechazó el cobro de la suscripción. Toca **Gestionar** y agrega una tarjeta válida para no perder tu plan. Si ya pagaste, puedes ignorar el aviso."
     },
     "atendimento": {
         "chamadaDuvida": "¿Tienes dudas? Platica con Max, el asistente de ObraFácil.",
@@ -238,7 +238,7 @@
                 "El cliente sigue los reportes en el portal de la obra",
                 "Funciona sin señal: el reporte se guarda en el dispositivo y se envía después"
             ],
-            "planosDiario": "En el plan gratuito tienes 7 reportes PDF al mes, con marca de agua. En el PRO, los reportes son ilimitados, sin marca de agua y con el logotipo de tu empresa, y los reportes diarios salen en ZIP."
+            "planosDiario": "En el plan gratuito tienes 7 reportes PDF al mes, con marca de agua. En Obra Única y PRO, los reportes son ilimitados, sin marca de agua y con el logotipo de tu empresa, y los reportes diarios salen en ZIP."
         },
         "outros": "Más formatos: {{grupo}}",
         "todos": "Todos los formatos gratis",

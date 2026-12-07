@@ -186,7 +186,7 @@
     "faq": {
         "title": "Întrebări frecvente",
         "q1": "Clientul meu plătește pentru a urmări lucrarea?",
-        "a1": "Nu. Clientul urmărește lucrarea prin portal fără să plătească nimic. Dacă doriți să îi acordați mai mult acces, cum ar fi descărcarea fotografiilor și vizualizarea situației financiare complete, Acces client este o taxă unică per lucrare, plătită de dvs. în planul PRO.",
+        "a1": "Nu. Clientul urmărește lucrarea prin portal fără să plătească nimic. Dacă doriți să îi acordați mai mult acces, cum ar fi descărcarea fotografiilor și vizualizarea situației financiare complete, Acces client este o taxă unică per lucrare, plătită de dvs. în planul Lucrare Unică sau PRO.",
         "q2": "Pot folosi aplicația pe calculator și pe telefon?",
         "a2": "Da. ObraFácil funcționează pe Android, iPhone, Windows și în browser, cu aceleași date sincronizate pe toate dispozitivele.",
         "q3": "Datele mele sunt în siguranță?",
@@ -201,12 +201,12 @@
         "a7": "Nu. Este un instrument de management și nu înlocuiește specialistul tehnic autorizat responsabil de lucrare și nici cerințele legale de autorizare.",
         "q8": "Pot să îmi șterg contul?",
         "a8": "Da, din Profil > Ștergere cont. Contul este suspendat timp de 30 de zile (vă puteți răzgândi), iar apoi lucrările și datele dvs. sunt șterse definitiv. Unele înregistrări, cum ar fi plățile și acceptarea Termenilor, sunt păstrate pe durata prevăzută în Politica de confidențialitate.",
-        "q9": "Pot anula planul PRO sau extinderea spațiului de stocare?",
+        "q9": "Pot anula planul Lucrare Unică, planul PRO sau extinderea spațiului de stocare?",
         "a9": "Da, în orice moment, din același loc în care v-ați abonat. Următoarea reînnoire nu va mai fi taxată, iar accesul rămâne activ până la sfârșitul perioadei deja achitate.",
         "q10": "Ce se întâmplă dacă reînnoirea nu este plătită?",
         "a10": "Planul plătit se încheie la sfârșitul perioadei deja plătite. Dacă cele 30 de zile ale planului gratuit au trecut, contul devine doar pentru citire: vedeți în continuare tot, puteți cere copia datelor și nu se șterge nimic. Ca să creați și să editați din nou, e suficient să vă abonați din nou.",
         "q11": "Aplicația are liste de verificare pentru controlul calității lucrărilor?",
-        "a11": "Da. Cu Listele de verificare a calității controlați fiecare lucrare punct cu punct, cu fotografie, înregistrați neconformitatea cu acțiune corectivă și reverificare și aprobați execuția cu semnătură. Pe telefon merge și fără semnal: ce completați se trimite când revine conexiunea. În planul gratuit aplicați în total 3 liste de verificare cu cele 27 de modele gata făcute, ca să cunoașteți funcția; în PRO, listele de verificare sunt nelimitate și puteți crea modelele firmei. Modelele gata făcute sunt exemple de verificat și adaptat: nu înlocuiesc specialistul tehnic autorizat responsabil de lucrare și nu certifică respectarea vreunei norme sau a vreunui program de calitate.",
+        "a11": "Da. Cu Listele de verificare a calității controlați fiecare lucrare punct cu punct, cu fotografie, înregistrați neconformitatea cu acțiune corectivă și reverificare și aprobați execuția cu semnătură. Pe telefon merge și fără semnal: ce completați se trimite când revine conexiunea. În planul gratuit aplicați în total 3 liste de verificare cu cele 27 de modele gata făcute, ca să cunoașteți funcția; în planurile Lucrare Unică și PRO, listele de verificare sunt nelimitate și puteți crea modelele firmei. Modelele gata făcute sunt exemple de verificat și adaptat: nu înlocuiesc specialistul tehnic autorizat responsabil de lucrare și nu certifică respectarea vreunei norme sau a vreunui program de calitate.",
         "mais": "Nu ați găsit răspunsul căutat?",
         "verAjuda": "Accesați Centrul de ajutor"
     },
@@ -498,7 +498,7 @@
         "gerenciarSite": "**Abonat de pe site sau calculator**: deschide portalul de facturare în browser pentru schimbarea cardului, vizualizarea chitanțelor sau anulare.",
         "gerenciarLugar": "Anularea pe o platformă nu anulează un abonament realizat pe o altă platformă.",
         "avisoTitulo": "Ați primit o notificare privind eșecul plății?",
-        "avisoTexto": "Banca dvs. a respins plata abonamentului. Apăsați pe **Gestionare** și introduceți un card valid pentru a nu pierde accesul PRO. Dacă ați plătit deja, ignorați acest mesaj.",
+        "avisoTexto": "Banca dvs. a respins plata abonamentului. Apăsați pe **Gestionare** și introduceți un card valid pentru a nu pierde accesul la planul dvs. Dacă ați plătit deja, ignorați acest mesaj.",
         "artigosTitulo": "În Centrul de ajutor",
         "artigoCartao": "Înțelegerea cardului Planul tău",
         "artigoCancelar": "Cum gestionați sau anulați un abonament",
@@ -641,7 +641,7 @@
                 "Clientul vede în portalul lucrării listele aprobate pe care le marcați pentru el",
                 "Funcționează fără semnal pe șantier: ce notați se trimite când revine conexiunea"
             ],
-            "planosChecklist": "În planul gratuit aplicați 3 liste de verificare în total, cu cele 27 de modele gata făcute. În PRO, listele sunt nelimitate, creați modelele firmei dumneavoastră și puneți mai multe liste într-un singur PDF.",
+            "planosChecklist": "În planul gratuit aplicați 3 liste de verificare în total, cu cele 27 de modele gata făcute. În planurile Lucrare Unică și PRO, listele sunt nelimitate, creați modelele firmei dumneavoastră și puneți mai multe liste într-un singur PDF.",
             "tituloDiario": "În ObraFácil, jurnalul de șantier **iese gata din telefon**",
             "diario": [
                 "Vremea, efectivul și orele în câteva atingeri",
@@ -651,7 +651,7 @@
                 "Clientul urmărește rapoartele zilnice în portalul lucrării",
                 "Funcționează fără semnal: raportul rămâne pe dispozitiv și se trimite mai târziu"
             ],
-            "planosDiario": "În planul gratuit aveți 7 rapoarte PDF pe lună, cu filigran. În PRO, rapoartele sunt nelimitate, fără filigran și cu sigla firmei dumneavoastră, iar rapoartele zilnice se exportă în ZIP.",
+            "planosDiario": "În planul gratuit aveți 7 rapoarte PDF pe lună, cu filigran. În planurile Lucrare Unică și PRO, rapoartele sunt nelimitate, fără filigran și cu sigla firmei dumneavoastră, iar rapoartele zilnice se exportă în ZIP.",
             "nota": "PDF-ul este versiunea de tipărit. Funcțiile de mai sus sunt în aplicație."
         },
         "baixar": "Descărcați PDF-ul",

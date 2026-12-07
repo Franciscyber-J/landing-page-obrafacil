@@ -186,7 +186,7 @@
     "faq": {
         "title": "Perguntas frequentes",
         "q1": "O meu cliente paga para acompanhar a obra?",
-        "a1": "Não. O cliente acompanha a obra pelo portal sem pagar nada. Se você quiser liberar mais para ele, como baixar fotos e ver o financeiro completo, o Acesso Cliente é uma taxa única por obra, paga por você no PRO.",
+        "a1": "Não. O cliente acompanha a obra pelo portal sem pagar nada. Se você quiser liberar mais para ele, como baixar fotos e ver o financeiro completo, o Acesso Cliente é uma taxa única por obra, paga por você no Obra Única ou no PRO.",
         "q2": "Posso usar no computador e no celular?",
         "a2": "Sim. O ObraFácil funciona no Android, no iPhone, no Windows e no navegador, com os mesmos dados em todos.",
         "q3": "Os meus dados estão seguros?",
@@ -201,12 +201,12 @@
         "a7": "Não. É uma ferramenta de gestão e não substitui o profissional técnico responsável pela obra, nem a ART ou o RRT.",
         "q8": "Posso excluir a minha conta?",
         "a8": "Sim, em Perfil > Excluir conta. A conta fica suspensa por 30 dias (dá para voltar atrás) e depois as suas obras e dados são apagados. Alguns registros, como os de pagamento e do aceite dos Termos, ficam guardados pelo prazo da Política de Privacidade.",
-        "q9": "Posso cancelar o PRO ou a expansão de armazenamento?",
+        "q9": "Posso cancelar o Obra Única, o PRO ou a expansão de armazenamento?",
         "a9": "Sim, a qualquer momento, no mesmo lugar em que assinou. A renovação seguinte não é cobrada e o acesso continua até o fim do período pago.",
         "q10": "E se a renovação não for paga?",
         "a10": "O plano pago termina no fim do período já pago. Se os 30 dias do plano grátis já passaram, a conta fica só para leitura: você continua vendo tudo, pode pedir a cópia dos seus dados e nada é apagado. Para voltar a criar e editar, é só assinar de novo.",
         "q11": "Dá para fazer a FVS (checklist de qualidade) no app?",
-        "a11": "Sim. Nos Checklists de qualidade você confere cada serviço item por item, com foto, registra a não conformidade com ação corretiva e reinspeção e libera o serviço com assinatura. No celular, funciona até sem internet: o que você marca sobe quando a conexão volta. No plano grátis, você aplica 3 checklists no total com os 27 modelos prontos, para conhecer a função; no PRO, os checklists são ilimitados e você cria os modelos da sua empresa. Os modelos prontos são exemplos para conferir e adaptar: não substituem o responsável técnico da obra nem certificam o cumprimento de norma ou de programa de qualidade, como o PBQP-H.",
+        "a11": "Sim. Nos Checklists de qualidade você confere cada serviço item por item, com foto, registra a não conformidade com ação corretiva e reinspeção e libera o serviço com assinatura. No celular, funciona até sem internet: o que você marca sobe quando a conexão volta. No plano grátis, você aplica 3 checklists no total com os 27 modelos prontos, para conhecer a função; no Obra Única e no PRO, os checklists são ilimitados e você cria os modelos da sua empresa. Os modelos prontos são exemplos para conferir e adaptar: não substituem o responsável técnico da obra nem certificam o cumprimento de norma ou de programa de qualidade, como o PBQP-H.",
         "mais": "Não achou a sua resposta?",
         "verAjuda": "Ver a Central de Ajuda"
     },
@@ -498,7 +498,7 @@
         "gerenciarSite": "**Assinou pelo site ou no computador**: a página de pagamentos, no navegador, para trocar o cartão, ver as cobranças ou cancelar.",
         "gerenciarLugar": "Cancelar em um lugar não cancela uma assinatura feita no outro.",
         "avisoTitulo": "Recebeu um aviso de pagamento não processado?",
-        "avisoTexto": "O banco recusou a cobrança da assinatura. Toque em **Gerenciar** e coloque um cartão válido para não perder o PRO. Se você já pagou, pode ignorar o aviso.",
+        "avisoTexto": "O banco recusou a cobrança da assinatura. Toque em **Gerenciar** e coloque um cartão válido para não perder o seu plano. Se você já pagou, pode ignorar o aviso.",
         "artigosTitulo": "Na Central de Ajuda",
         "artigoCartao": "Entendendo o cartão Seu plano",
         "artigoCancelar": "Como gerenciar ou cancelar a assinatura",
@@ -641,7 +641,7 @@
                 "O cliente vê no portal da obra os checklists liberados que você marcar para ele",
                 "Funciona sem internet no canteiro: o que você marca sobe quando a conexão volta"
             ],
-            "planosChecklist": "No plano grátis, você aplica 3 checklists no total com os 27 modelos prontos. No PRO, os checklists são ilimitados, você cria os modelos da sua empresa e junta vários checklists num PDF só.",
+            "planosChecklist": "No plano grátis, você aplica 3 checklists no total com os 27 modelos prontos. No Obra Única e no PRO, os checklists são ilimitados, você cria os modelos da sua empresa e junta vários checklists num PDF só.",
             "tituloDiario": "No ObraFácil, o diário de obra **sai pronto do celular**",
             "diario": [
                 "Clima, equipe presente e horas marcados em poucos toques",
@@ -651,7 +651,7 @@
                 "O cliente acompanha os diários pelo portal da obra",
                 "Funciona sem internet: o diário fica guardado no aparelho e sobe depois"
             ],
-            "planosDiario": "No plano grátis, são 7 relatórios em PDF por mês, com marca d’água. No PRO, os relatórios são ilimitados, sem marca d’água e com o logotipo da sua empresa, e os RDOs saem em ZIP.",
+            "planosDiario": "No plano grátis, são 7 relatórios em PDF por mês, com marca d’água. No Obra Única e no PRO, os relatórios são ilimitados, sem marca d’água e com o logotipo da sua empresa, e os RDOs saem em ZIP.",
             "nota": "O PDF é a versão para imprimir. As funções acima ficam no app."
         },
         "baixar": "Baixar o PDF",

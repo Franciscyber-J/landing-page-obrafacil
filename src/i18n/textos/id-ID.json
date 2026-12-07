@@ -186,7 +186,7 @@
     "faq": {
         "title": "Pertanyaan yang sering diajukan",
         "q1": "Apakah klien saya perlu membayar untuk memantau proyek?",
-        "a1": "Tidak. Klien memantau proyek melalui portal secara gratis. Jika Anda ingin memberikan akses lebih, seperti mengunduh foto dan melihat rincian keuangan lengkap, Akses Klien adalah biaya satu kali per proyek, yang Anda bayarkan di paket PRO.",
+        "a1": "Tidak. Klien memantau proyek melalui portal secara gratis. Jika Anda ingin memberikan akses lebih, seperti mengunduh foto dan melihat rincian keuangan lengkap, Akses Klien adalah biaya satu kali per proyek, yang Anda bayarkan di paket Satu Proyek atau PRO.",
         "q2": "Dapatkah saya menggunakan aplikasi di komputer dan ponsel?",
         "a2": "Ya. ObraFácil berfungsi di Android, iPhone, Windows, dan peramban web, dengan data yang selalu tersinkronisasi di semua perangkat Anda.",
         "q3": "Apakah data saya aman?",
@@ -201,12 +201,12 @@
         "a7": "Tidak. Ini adalah alat bantu organisasi dan manajemen proyek, serta tidak menggantikan penanggung jawab teknis resmi maupun izin dan sertifikasi konstruksi yang diwajibkan hukum.",
         "q8": "Dapatkah saya menghapus akun saya?",
         "a8": "Ya, melalui Profil > Hapus Akun. Akun akan ditangguhkan terlebih dahulu selama 30 hari (dapat dibatalkan), kemudian proyek dan data Anda akan dihapus. Beberapa catatan, seperti riwayat pembayaran dan persetujuan Ketentuan, disimpan sesuai ketentuan Kebijakan Privasi.",
-        "q9": "Dapatkah saya membatalkan langganan PRO atau ruang penyimpanan tambahan?",
+        "q9": "Dapatkah saya membatalkan langganan Satu Proyek, PRO, atau ruang penyimpanan tambahan?",
         "a9": "Ya, kapan saja dan di platform yang sama tempat Anda berlangganan. Tidak akan ada tagihan perpanjangan berikutnya dan akses Anda tetap aktif hingga akhir periode yang telah dibayar.",
         "q10": "Apa yang terjadi jika pembayaran perpanjangan gagal?",
         "a10": "Paket berbayar berakhir pada akhir periode yang sudah dibayar. Jika 30 hari paket gratis sudah lewat, akun menjadi hanya baca: Anda tetap melihat semuanya, dapat meminta salinan data, dan tidak ada yang dihapus. Untuk membuat dan mengedit lagi, cukup berlangganan kembali.",
         "q11": "Apakah aplikasi ini punya daftar periksa mutu pekerjaan?",
-        "a11": "Ya. Dengan Daftar periksa mutu, Anda memeriksa setiap pekerjaan butir demi butir dengan foto, mencatat ketidaksesuaian beserta tindakan perbaikan dan pemeriksaan ulang, lalu menyetujui pekerjaan dengan tanda tangan. Di ponsel tetap jalan tanpa sinyal: catatan Anda terkirim saat koneksi kembali. Di paket gratis, Anda membuat total 3 daftar periksa dengan 27 templat siap pakai untuk mencoba fiturnya; di PRO, daftar periksa tanpa batas dan Anda bisa membuat templat perusahaan sendiri. Templat siap pakai adalah contoh untuk diperiksa dan disesuaikan: tidak menggantikan penanggung jawab teknis resmi dan tidak menyatakan kepatuhan pada standar atau program mutu apa pun.",
+        "a11": "Ya. Dengan Daftar periksa mutu, Anda memeriksa setiap pekerjaan butir demi butir dengan foto, mencatat ketidaksesuaian beserta tindakan perbaikan dan pemeriksaan ulang, lalu menyetujui pekerjaan dengan tanda tangan. Di ponsel tetap jalan tanpa sinyal: catatan Anda terkirim saat koneksi kembali. Di paket gratis, Anda membuat total 3 daftar periksa dengan 27 templat siap pakai untuk mencoba fiturnya; di paket Satu Proyek dan PRO, daftar periksa tanpa batas dan Anda bisa membuat templat perusahaan sendiri. Templat siap pakai adalah contoh untuk diperiksa dan disesuaikan: tidak menggantikan penanggung jawab teknis resmi dan tidak menyatakan kepatuhan pada standar atau program mutu apa pun.",
         "mais": "Belum menemukan jawaban yang Anda cari?",
         "verAjuda": "Kunjungi Pusat Bantuan"
     },
@@ -494,7 +494,7 @@
         "gerenciarSite": "**Berlangganan di situs web atau komputer**: membuka halaman pembayaran di browser untuk mengganti kartu, melihat tagihan, atau membatalkan.",
         "gerenciarLugar": "Membatalkan di satu platform tidak membatalkan langganan yang dibuat di platform lainnya.",
         "avisoTitulo": "Menerima pemberitahuan pembayaran gagal diproses?",
-        "avisoTexto": "Bank Anda menolak tagihan langganan. Ketuk **Kelola** dan masukkan kartu yang valid agar tidak kehilangan PRO. Jika sudah membayar, abaikan pesan ini.",
+        "avisoTexto": "Bank Anda menolak tagihan langganan. Ketuk **Kelola** dan masukkan kartu yang valid agar tidak kehilangan paket Anda. Jika sudah membayar, abaikan pesan ini.",
         "artigosTitulo": "Di Pusat Bantuan",
         "artigoCartao": "Memahami kartu Paket Anda",
         "artigoCancelar": "Cara mengelola atau membatalkan langganan",
@@ -631,7 +631,7 @@
                 "Klien melihat di portal proyek daftar periksa yang sudah disetujui dan Anda bagikan",
                 "Tetap jalan tanpa sinyal di lokasi: data terkirim begitu koneksi kembali"
             ],
-            "planosChecklist": "Di paket gratis, Anda bisa menerapkan total 3 daftar periksa dengan 27 templat siap pakai. Di PRO, daftar periksa tanpa batas, Anda bisa membuat templat perusahaan sendiri dan menggabungkan beberapa daftar dalam satu PDF.",
+            "planosChecklist": "Di paket gratis, Anda bisa menerapkan total 3 daftar periksa dengan 27 templat siap pakai. Di paket Satu Proyek dan PRO, daftar periksa tanpa batas, Anda bisa membuat templat perusahaan sendiri dan menggabungkan beberapa daftar dalam satu PDF.",
             "tituloDiario": "Di ObraFácil, laporan harian **langsung jadi dari ponsel**",
             "diario": [
                 "Cuaca, tenaga kerja, dan jam kerja dalam beberapa ketukan",
@@ -641,7 +641,7 @@
                 "Klien memantau laporan harian di portal proyek",
                 "Tetap jalan tanpa sinyal: laporan tersimpan di perangkat dan dikirim nanti"
             ],
-            "planosDiario": "Di paket gratis, ada 7 laporan PDF per bulan dengan watermark. Di PRO, laporan tanpa batas, tanpa watermark, memakai logo perusahaan Anda, dan laporan harian bisa diekspor ke ZIP.",
+            "planosDiario": "Di paket gratis, ada 7 laporan PDF per bulan dengan watermark. Di paket Satu Proyek dan PRO, laporan tanpa batas, tanpa watermark, memakai logo perusahaan Anda, dan laporan harian bisa diekspor ke ZIP.",
             "nota": "PDF ini versi untuk dicetak. Fitur di atas ada di aplikasi."
         },
         "baixar": "Unduh PDF",

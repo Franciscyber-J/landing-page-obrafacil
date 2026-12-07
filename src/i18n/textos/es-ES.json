@@ -186,7 +186,7 @@
     "faq": {
         "title": "Preguntas frecuentes",
         "q1": "¿Mi cliente paga por seguir la obra?",
-        "a1": "No. El cliente sigue la obra en el portal sin pagar nada. Si quieres darle más, como descargar fotos y ver las finanzas completas, el Acceso Cliente es una tarifa única por obra que pagas tú en PRO.",
+        "a1": "No. El cliente sigue la obra en el portal sin pagar nada. Si quieres darle más, como descargar fotos y ver las finanzas completas, el Acceso Cliente es una tarifa única por obra que pagas tú en Obra Única o en PRO.",
         "q2": "¿Puedo usarlo en el ordenador y en el móvil?",
         "a2": "Sí. ObraFácil funciona en Android, iPhone, Windows y en el navegador, con los mismos datos en todos.",
         "q3": "¿Mis datos están seguros?",
@@ -201,12 +201,12 @@
         "a7": "No. Es una herramienta de gestión y no sustituye al técnico competente responsable de la obra.",
         "q8": "¿Puedo eliminar mi cuenta?",
         "a8": "Sí, en Perfil > Eliminar cuenta. La cuenta queda suspendida 30 días (puedes echarte atrás) y después se eliminan tus obras y datos. Algunos registros, como los de pagos y la aceptación de los Términos, se conservan durante el plazo de la Política de Privacidad.",
-        "q9": "¿Puedo cancelar PRO o la ampliación de almacenamiento?",
+        "q9": "¿Puedo cancelar Obra Única, PRO o la ampliación de almacenamiento?",
         "a9": "Sí, en cualquier momento, en el mismo lugar donde te suscribiste. La siguiente renovación no se cobra y el acceso sigue hasta el final del periodo pagado.",
         "q10": "¿Y si la renovación no se paga?",
         "a10": "El plan de pago termina al final del periodo ya pagado. Si ya pasaron los 30 días del plan gratuito, la cuenta queda en solo lectura: sigues viéndolo todo, puedes pedir la copia de tus datos y no se borra nada. Para volver a crear y editar, solo tienes que suscribirte de nuevo.",
         "q11": "¿La app tiene checklists de calidad para revisar los trabajos?",
-        "a11": "Sí. En los Checklists de calidad revisas cada trabajo punto por punto, con foto, registras la no conformidad con acción correctiva y reinspección, y apruebas el trabajo con firma. En el móvil funciona incluso sin cobertura: lo que marcas se envía cuando vuelve la conexión. En el plan gratuito aplicas 3 checklists en total con las 27 plantillas listas, para conocer la función; en el PRO, los checklists son ilimitados y puedes crear las plantillas de tu empresa. Las plantillas listas son ejemplos para revisar y adaptar: no sustituyen al técnico competente responsable de la obra ni certifican el cumplimiento de ninguna norma ni programa de calidad.",
+        "a11": "Sí. En los Checklists de calidad revisas cada trabajo punto por punto, con foto, registras la no conformidad con acción correctiva y reinspección, y apruebas el trabajo con firma. En el móvil funciona incluso sin cobertura: lo que marcas se envía cuando vuelve la conexión. En el plan gratuito aplicas 3 checklists en total con las 27 plantillas listas, para conocer la función; en Obra Única y PRO, los checklists son ilimitados y puedes crear las plantillas de tu empresa. Las plantillas listas son ejemplos para revisar y adaptar: no sustituyen al técnico competente responsable de la obra ni certifican el cumplimiento de ninguna norma ni programa de calidad.",
         "mais": "¿No encuentras tu respuesta?",
         "verAjuda": "Ver el Centro de Ayuda"
     },
@@ -498,7 +498,7 @@
         "gerenciarSite": "**Si te suscribiste en el sitio web o en el ordenador**: la página de pagos, en el navegador, para cambiar la tarjeta, ver los cobros o cancelar.",
         "gerenciarLugar": "Cancelar en un sitio no cancela una suscripción hecha en el otro.",
         "avisoTitulo": "¿Recibiste un aviso de pago no procesado?",
-        "avisoTexto": "El banco rechazó el cobro de la suscripción. Pulsa **Gestionar** y añade una tarjeta válida para no perder el PRO. Si ya pagaste, puedes ignorar el aviso.",
+        "avisoTexto": "El banco rechazó el cobro de la suscripción. Pulsa **Gestionar** y añade una tarjeta válida para no perder tu plan. Si ya pagaste, puedes ignorar el aviso.",
         "artigosTitulo": "En el Centro de Ayuda",
         "artigoCartao": "Cómo leer la tarjeta Su plan",
         "artigoCancelar": "Cómo gestionar o cancelar la suscripción",
@@ -641,7 +641,7 @@
                 "El cliente ve en el portal de la obra los checklists aprobados que marques para él",
                 "Funciona sin cobertura en la obra: lo que marcas se envía cuando vuelve la conexión"
             ],
-            "planosChecklist": "En el plan gratuito aplicas 3 checklists en total con las 27 plantillas listas. En el PRO, los checklists son ilimitados, creas las plantillas de tu empresa y juntas varios checklists en un solo PDF.",
+            "planosChecklist": "En el plan gratuito aplicas 3 checklists en total con las 27 plantillas listas. En Obra Única y PRO, los checklists son ilimitados, creas las plantillas de tu empresa y juntas varios checklists en un solo PDF.",
             "tituloDiario": "En ObraFácil, el parte diario **sale listo del móvil**",
             "diario": [
                 "Clima, equipo presente y horas en pocos toques",
@@ -651,7 +651,7 @@
                 "El cliente sigue los partes en el portal de la obra",
                 "Funciona sin cobertura: el parte se guarda en el dispositivo y se envía después"
             ],
-            "planosDiario": "En el plan gratuito tienes 7 informes PDF al mes, con marca de agua. En el PRO, los informes son ilimitados, sin marca de agua y con el logotipo de tu empresa, y los partes diarios salen en ZIP.",
+            "planosDiario": "En el plan gratuito tienes 7 informes PDF al mes, con marca de agua. En Obra Única y PRO, los informes son ilimitados, sin marca de agua y con el logotipo de tu empresa, y los partes diarios salen en ZIP.",
             "nota": "El PDF es la versión para imprimir. Las funciones de arriba están en la app."
         },
         "baixar": "Descargar el PDF",

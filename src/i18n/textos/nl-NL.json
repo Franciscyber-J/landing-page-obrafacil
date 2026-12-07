@@ -186,7 +186,7 @@
     "faq": {
         "title": "Veelgestelde vragen",
         "q1": "Betaalt mijn klant om het project te volgen?",
-        "a1": "Nee. De klant volgt het project via het portaal zonder iets te betalen. Als je meer wilt vrijgeven, zoals foto's downloaden en het volledige financiële overzicht bekijken, is Klanttoegang een eenmalige vergoeding per project, door jou betaald in PRO.",
+        "a1": "Nee. De klant volgt het project via het portaal zonder iets te betalen. Als je meer wilt vrijgeven, zoals foto's downloaden en het volledige financiële overzicht bekijken, is Klanttoegang een eenmalige vergoeding per project, door jou betaald in Eén Project of PRO.",
         "q2": "Kan ik het op computer en telefoon gebruiken?",
         "a2": "Ja. ObraFácil werkt op Android, iPhone, Windows en in de browser, met op alle apparaten dezelfde gegevens.",
         "q3": "Zijn mijn gegevens veilig?",
@@ -201,12 +201,12 @@
         "a7": "Nee. Het is een beheertool en vervangt niet de technisch verantwoordelijke voor het bouwproject, noch de wettelijke certificeringen.",
         "q8": "Kan ik mijn account verwijderen?",
         "a8": "Ja, via Profiel > Account verwijderen. Het account wordt 30 dagen opgeschort (je kunt je nog bedenken) en daarna worden je projecten en gegevens gewist. Sommige gegevens, zoals betalingen en acceptatie van de Voorwaarden, worden bewaard gedurende de periode uit het Privacybeleid.",
-        "q9": "Kan ik PRO of de opslaguitbreiding opzeggen?",
+        "q9": "Kan ik Eén Project, PRO of de opslaguitbreiding opzeggen?",
         "a9": "Ja, op elk gewenst moment, op dezelfde plek waar je je hebt geabonneerd. De volgende verlenging wordt niet in rekening gebracht en je toegang blijft actief tot het einde van de betaalde periode.",
         "q10": "En als de verlenging niet wordt betaald?",
         "a10": "Het betaalde abonnement eindigt aan het einde van de al betaalde periode. Zijn de 30 dagen van het gratis abonnement voorbij, dan wordt het account alleen-lezen: je ziet nog steeds alles, je kunt een kopie van je gegevens opvragen en er wordt niets verwijderd. Wil je weer aanmaken en bewerken, neem dan opnieuw een abonnement.",
         "q11": "Heeft de app checklists voor de kwaliteitscontrole van het werk?",
-        "a11": "Ja. Met de Kwaliteitschecklists controleer je elk onderdeel punt voor punt, met foto, leg je afwijkingen vast met een corrigerende maatregel en hercontrole en geef je het werk vrij met je handtekening. Op je telefoon werkt het ook zonder bereik: wat je invult, wordt verstuurd zodra er weer verbinding is. Met het gratis abonnement maak je in totaal 3 checklists aan met de 27 kant-en-klare sjablonen, om het uit te proberen; met PRO zijn checklists onbeperkt en maak je de sjablonen van je eigen bedrijf. De kant-en-klare sjablonen zijn voorbeelden om te controleren en aan te passen: ze vervangen niet de technisch verantwoordelijke voor het bouwproject en tonen niet aan dat aan een norm of kwaliteitsprogramma wordt voldaan.",
+        "a11": "Ja. Met de Kwaliteitschecklists controleer je elk onderdeel punt voor punt, met foto, leg je afwijkingen vast met een corrigerende maatregel en hercontrole en geef je het werk vrij met je handtekening. Op je telefoon werkt het ook zonder bereik: wat je invult, wordt verstuurd zodra er weer verbinding is. Met het gratis abonnement maak je in totaal 3 checklists aan met de 27 kant-en-klare sjablonen, om het uit te proberen; met Eén Project en PRO zijn checklists onbeperkt en maak je de sjablonen van je eigen bedrijf. De kant-en-klare sjablonen zijn voorbeelden om te controleren en aan te passen: ze vervangen niet de technisch verantwoordelijke voor het bouwproject en tonen niet aan dat aan een norm of kwaliteitsprogramma wordt voldaan.",
         "mais": "Heb je niet gevonden wat je zocht?",
         "verAjuda": "Bekijk het Helpcentrum"
     },
@@ -496,7 +496,7 @@
         "gerenciarSite": "**Geabonneerd via website of computer**: opent het facturatieportaal in de browser om van kaart te wisselen, facturen in te zien of op te zeggen.",
         "gerenciarLugar": "Opzeggen op het ene platform annuleert niet een abonnement dat op een ander platform is afgesloten.",
         "avisoTitulo": "Bericht ontvangen over een mislukte betaling?",
-        "avisoTexto": "Je bank heeft de abonnementskosten geweigerd. Tik op **Beheren** en voer een geldige kaart in om PRO te behouden. Als je al hebt betaald, kun je dit bericht negeren.",
+        "avisoTexto": "Je bank heeft de abonnementskosten geweigerd. Tik op **Beheren** en voer een geldige kaart in om je abonnement te behouden. Als je al hebt betaald, kun je dit bericht negeren.",
         "artigosTitulo": "In het Helpcentrum",
         "artigoCartao": "De kaart Jouw abonnement begrijpen",
         "artigoCancelar": "Hoe je een abonnement beheert of opzegt",
@@ -636,7 +636,7 @@
                 "De klant ziet in het portaal de vrijgegeven checklists die je voor hem markeert",
                 "Werkt zonder bereik op de bouwplaats: wat je invult, gaat mee zodra er weer verbinding is"
             ],
-            "planosChecklist": "Met het gratis abonnement maak je in totaal 3 checklists met de 27 kant-en-klare sjablonen. Met PRO zijn checklists onbeperkt, maak je de sjablonen van je eigen bedrijf en zet je meerdere checklists in één PDF.",
+            "planosChecklist": "Met het gratis abonnement maak je in totaal 3 checklists met de 27 kant-en-klare sjablonen. Met Eén Project en PRO zijn checklists onbeperkt, maak je de sjablonen van je eigen bedrijf en zet je meerdere checklists in één PDF.",
             "tituloDiario": "In ObraFácil is het bouwdagboek **meteen klaar op je telefoon**",
             "diario": [
                 "Weer, aanwezige mensen en uren in een paar tikken",
@@ -646,7 +646,7 @@
                 "De klant volgt de dagrapporten in het portaal",
                 "Werkt zonder bereik: het rapport blijft op je toestel en gaat later mee"
             ],
-            "planosDiario": "Met het gratis abonnement heb je 7 PDF-rapporten per maand met watermerk. Met PRO zijn de rapporten onbeperkt, zonder watermerk en met het logo van je bedrijf, en dagrapporten exporteer je als ZIP.",
+            "planosDiario": "Met het gratis abonnement heb je 7 PDF-rapporten per maand met watermerk. Met Eén Project en PRO zijn de rapporten onbeperkt, zonder watermerk en met het logo van je bedrijf, en dagrapporten exporteer je als ZIP.",
             "nota": "De PDF is de versie om te printen. De functies hierboven zitten in de app."
         },
         "baixar": "PDF downloaden",

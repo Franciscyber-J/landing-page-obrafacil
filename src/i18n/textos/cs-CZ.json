@@ -186,7 +186,7 @@
     "faq": {
         "title": "Často kladené dotazy",
         "q1": "Platí můj klient za sledování stavby?",
-        "a1": "Ne. Klient sleduje stavbu přes portál zcela zdarma. Pokud mu chcete zpřístupnit více informací, jako je stahování fotek a zobrazení kompletního finančního přehledu, Klientský přístup je jednorázový poplatek za stavbu, který hradíte vy v plánu PRO.",
+        "a1": "Ne. Klient sleduje stavbu přes portál zcela zdarma. Pokud mu chcete zpřístupnit více informací, jako je stahování fotek a zobrazení kompletního finančního přehledu, Klientský přístup je jednorázový poplatek za stavbu, který hradíte vy v plánu Jedna stavba nebo PRO.",
         "q2": "Mohu aplikaci používat na počítači i na telefonu?",
         "a2": "Ano. ObraFácil funguje na Androidu, iPhonu, Windows i ve webovém prohlížeči, přičemž na všech zařízeních máte stejná data.",
         "q3": "Jsou moje data v bezpečí?",
@@ -201,12 +201,12 @@
         "a7": "Ne. Jedná se o nástroj pro řízení stavby a nenahrazuje autorizovanou osobu odpovědnou za vedení stavby ani zákonná stavební povolení a certifikace.",
         "q8": "Mohu svůj účet smazat?",
         "a8": "Ano, v nabídce Profil > Smazat účet. Účet je nejprve na 30 dní pozastaven (lze vzít zpět) a poté jsou vaše stavby a data smazány. Některé záznamy, jako jsou platby a potvrzení Podmínek, se uchovávají po dobu stanovenou v Zásadách ochrany osobních údajů.",
-        "q9": "Mohu plán PRO nebo rozšíření úložiště zrušit?",
+        "q9": "Mohu plán Jedna stavba, PRO nebo rozšíření úložiště zrušit?",
         "a9": "Ano, kdykoliv a na stejném místě, kde jste si jej předplatili. Další obnovení již nebude účtováno a přístup zůstane aktivní až do konce předplaceného období.",
         "q10": "Co se stane, když se platba za obnovení nezdaří?",
         "a10": "Placený plán skončí na konci již zaplaceného období. Pokud už uplynulo 30 dní bezplatného plánu, účet přejde do režimu jen pro čtení: dál vidíte vše, můžete si vyžádat kopii svých dat a nic se nemaže. Chcete-li znovu vytvářet a upravovat, stačí si znovu předplatit.",
         "q11": "Umí aplikace kontrolní listy pro kontrolu kvality prací?",
-        "a11": "Ano. V Kontrolních listech kvality kontrolujete každou práci bod po bodu s fotkou, zapisujete neshody s nápravným opatřením a opakovanou kontrolou a práci převezmete s podpisem. V mobilu funguje i bez signálu: zápisy se odešlou, jakmile se připojení obnoví. V bezplatném plánu založíte celkem 3 kontrolní listy s 27 hotovými šablonami, abyste funkci poznali; v PRO jsou kontrolní listy bez omezení a vytvoříte si šablony své firmy. Hotové šablony jsou příklady ke kontrole a úpravě: nenahrazují autorizovanou osobu odpovědnou za vedení stavby a nepotvrzují splnění žádné normy ani programu kvality.",
+        "a11": "Ano. V Kontrolních listech kvality kontrolujete každou práci bod po bodu s fotkou, zapisujete neshody s nápravným opatřením a opakovanou kontrolou a práci převezmete s podpisem. V mobilu funguje i bez signálu: zápisy se odešlou, jakmile se připojení obnoví. V bezplatném plánu založíte celkem 3 kontrolní listy s 27 hotovými šablonami, abyste funkci poznali; v plánech Jedna stavba a PRO jsou kontrolní listy bez omezení a vytvoříte si šablony své firmy. Hotové šablony jsou příklady ke kontrole a úpravě: nenahrazují autorizovanou osobu odpovědnou za vedení stavby a nepotvrzují splnění žádné normy ani programu kvality.",
         "mais": "Nenašli jste odpověď na to, co hledáte?",
         "verAjuda": "Přejít do Centra nápovědy"
     },
@@ -500,7 +500,7 @@
         "gerenciarSite": "**Předplaceno na webu nebo v počítači**: otevře platební portál v prohlížeči pro změnu karty, zobrazení faktur nebo zrušení.",
         "gerenciarLugar": "Zrušení na jedné platformě nezruší předplatné sjednané na jiné platformě.",
         "avisoTitulo": "Obdrželi jste oznámení o neúspěšné platbě?",
-        "avisoTexto": "Vaše banka odmítla platbu za předplatné. Klepněte na **Spravovat** a zadejte platnou kartu, abyste nepřišli o funkce PRO. Pokud jste již zaplatili, tuto zprávu ignorujte.",
+        "avisoTexto": "Vaše banka odmítla platbu za předplatné. Klepněte na **Spravovat** a zadejte platnou kartu, abyste nepřišli o funkce svého plánu. Pokud jste již zaplatili, tuto zprávu ignorujte.",
         "artigosTitulo": "V Centru nápovědy",
         "artigoCartao": "Jak se orientovat v kartě Váš plán",
         "artigoCancelar": "Jak spravovat nebo zrušit předplatné",
@@ -646,7 +646,7 @@
                 "Klient vidí v portálu stavby převzaté listy, které mu označíte",
                 "Funguje bez signálu na stavbě: co zaznamenáte, odešle se po obnovení připojení"
             ],
-            "planosChecklist": "V bezplatném tarifu použijete celkem 3 kontrolní listy s 27 hotovými šablonami. V PRO jsou kontrolní listy bez omezení, vytvoříte šablony své firmy a spojíte více listů do jednoho PDF.",
+            "planosChecklist": "V bezplatném tarifu použijete celkem 3 kontrolní listy s 27 hotovými šablonami. V plánech Jedna stavba a PRO jsou kontrolní listy bez omezení, vytvoříte šablony své firmy a spojíte více listů do jednoho PDF.",
             "tituloDiario": "V ObraFácil je stavební deník **hotový přímo v telefonu**",
             "diario": [
                 "Počasí, pracovníci na stavbě a hodiny několika klepnutími",
@@ -656,7 +656,7 @@
                 "Klient sleduje denní záznamy v portálu stavby",
                 "Funguje bez signálu: záznam zůstane v zařízení a odešle se později"
             ],
-            "planosDiario": "V bezplatném tarifu máte 7 PDF reportů měsíčně s vodoznakem. V PRO jsou reporty bez omezení, bez vodoznaku a s logem vaší firmy a denní záznamy můžete exportovat do ZIP.",
+            "planosDiario": "V bezplatném tarifu máte 7 PDF reportů měsíčně s vodoznakem. V plánech Jedna stavba a PRO jsou reporty bez omezení, bez vodoznaku a s logem vaší firmy a denní záznamy můžete exportovat do ZIP.",
             "nota": "PDF je verze k tisku. Funkce popsané výše jsou v aplikaci."
         },
         "baixar": "Stáhnout PDF",

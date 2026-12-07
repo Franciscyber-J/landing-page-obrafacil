@@ -186,7 +186,7 @@
     "faq": {
         "title": "Questions fréquentes",
         "q1": "Mon client paie-t-il pour suivre le chantier ?",
-        "a1": "Non. Le client suit le chantier via le portail sans rien payer. Si vous souhaitez lui donner plus d'accès, comme télécharger des photos et voir l'ensemble des finances, l'Accès Client est un forfait unique par chantier, payé par vous avec l'abonnement PRO.",
+        "a1": "Non. Le client suit le chantier via le portail sans rien payer. Si vous souhaitez lui donner plus d'accès, comme télécharger des photos et voir l'ensemble des finances, l'Accès Client est un forfait unique par chantier, payé par vous avec l'offre Chantier Unique ou PRO.",
         "q2": "Puis-je l'utiliser sur ordinateur et sur mobile ?",
         "a2": "Oui. ObraFácil fonctionne sur Android, iPhone, Windows et dans le navigateur web, avec les mêmes données synchronisées sur tous vos appareils.",
         "q3": "Mes données sont-elles en sécurité ?",
@@ -201,12 +201,12 @@
         "a7": "Non. C'est un outil d'organisation et de gestion de chantier, il ne remplace pas le responsable technique qualifié ni les autorisations légales obligatoires.",
         "q8": "Puis-je supprimer mon compte ?",
         "a8": "Oui, depuis Profil > Supprimer le compte. Le compte est d'abord suspendu pendant 30 jours (réversible), puis vos chantiers et données sont supprimés. Certains enregistrements, comme les paiements et l'acceptation des Conditions, sont conservés conformément à la Politique de confidentialité.",
-        "q9": "Puis-je résilier l'abonnement PRO ou l'extension de stockage ?",
+        "q9": "Puis-je résilier l'offre Chantier Unique, l'offre PRO ou l'extension de stockage ?",
         "a9": "Oui, à tout moment et au même endroit où vous avez souscrit. Aucun nouveau prélèvement de renouvellement n'aura lieu et votre accès reste actif jusqu'à la fin de la période déjà réglée.",
         "q10": "Que se passe-t-il en cas d'échec du paiement de renouvellement ?",
         "a10": "L'offre payante prend fin au terme de la période déjà payée. Si les 30 jours de l'offre gratuite sont écoulés, le compte passe en lecture seule : vous voyez toujours tout, vous pouvez demander la copie de vos données et rien n'est supprimé. Pour créer et modifier à nouveau, il suffit de vous réabonner.",
         "q11": "L'application permet-elle de faire des fiches de contrôle qualité ?",
-        "a11": "Oui. Avec les Fiches de contrôle qualité, vous vérifiez chaque ouvrage point par point, avec photo, vous consignez la non-conformité avec une action corrective et une contre-visite, puis vous validez les travaux avec signature. Sur mobile, elles fonctionnent même sans réseau : vos saisies partent dès que la connexion revient. Avec l'offre gratuite, vous créez 3 fiches au total avec les 27 modèles prêts, pour découvrir la fonction ; avec PRO, les fiches sont illimitées et vous créez les modèles de votre entreprise. Les modèles prêts sont des exemples à vérifier et à adapter : ils ne remplacent pas le responsable technique qualifié et ne certifient le respect d'aucune norme ni d'aucun référentiel qualité.",
+        "a11": "Oui. Avec les Fiches de contrôle qualité, vous vérifiez chaque ouvrage point par point, avec photo, vous consignez la non-conformité avec une action corrective et une contre-visite, puis vous validez les travaux avec signature. Sur mobile, elles fonctionnent même sans réseau : vos saisies partent dès que la connexion revient. Avec l'offre gratuite, vous créez 3 fiches au total avec les 27 modèles prêts, pour découvrir la fonction ; avec Chantier Unique et PRO, les fiches sont illimitées et vous créez les modèles de votre entreprise. Les modèles prêts sont des exemples à vérifier et à adapter : ils ne remplacent pas le responsable technique qualifié et ne certifient le respect d'aucune norme ni d'aucun référentiel qualité.",
         "mais": "Vous n'avez pas trouvé votre réponse ?",
         "verAjuda": "Consulter le Centre d'aide"
     },
@@ -498,7 +498,7 @@
         "gerenciarSite": "**Abonnement souscrit sur le site ou sur ordinateur** : la page de paiement dans le navigateur, pour changer de carte, voir les factures ou résilier.",
         "gerenciarLugar": "Résilier sur une plateforme ne résilie pas un abonnement souscrit sur l'autre.",
         "avisoTitulo": "Vous avez reçu un avis de paiement non traité ?",
-        "avisoTexto": "Votre banque a refusé le prélèvement de l'abonnement. Touchez **Gérer** et ajoutez une carte valide pour conserver le PRO. Si vous avez déjà régularisé, vous pouvez ignorer cet avis.",
+        "avisoTexto": "Votre banque a refusé le prélèvement de l'abonnement. Touchez **Gérer** et ajoutez une carte valide pour conserver votre offre. Si vous avez déjà régularisé, vous pouvez ignorer cet avis.",
         "artigosTitulo": "Dans le Centre d'aide",
         "artigoCartao": "Comprendre la carte Votre offre",
         "artigoCancelar": "Comment gérer ou résilier votre abonnement",
@@ -641,7 +641,7 @@
                 "Le client voit sur le portail du chantier les fiches validées que vous lui partagez",
                 "Fonctionne sans réseau sur le chantier : vos saisies partent dès que la connexion revient"
             ],
-            "planosChecklist": "Avec l'offre gratuite, vous créez 3 fiches au total avec les 27 modèles prêts. Avec PRO, les fiches sont illimitées, vous créez les modèles de votre entreprise et regroupez plusieurs fiches dans un seul PDF.",
+            "planosChecklist": "Avec l'offre gratuite, vous créez 3 fiches au total avec les 27 modèles prêts. Avec Chantier Unique et PRO, les fiches sont illimitées, vous créez les modèles de votre entreprise et regroupez plusieurs fiches dans un seul PDF.",
             "tituloDiario": "Dans ObraFácil, le journal de chantier **se remplit depuis le téléphone**",
             "diario": [
                 "Météo, effectif présent et heures en quelques touches",
@@ -651,7 +651,7 @@
                 "Le client suit les rapports journaliers sur le portail du chantier",
                 "Fonctionne sans réseau : le rapport reste sur l'appareil et part ensuite"
             ],
-            "planosDiario": "Avec l'offre gratuite, vous avez 7 rapports PDF par mois, avec filigrane. Avec PRO, les rapports sont illimités, sans filigrane et avec le logo de votre entreprise, et les rapports journaliers s'exportent en ZIP.",
+            "planosDiario": "Avec l'offre gratuite, vous avez 7 rapports PDF par mois, avec filigrane. Avec Chantier Unique et PRO, les rapports sont illimités, sans filigrane et avec le logo de votre entreprise, et les rapports journaliers s'exportent en ZIP.",
             "nota": "Le PDF est la version à imprimer. Les fonctions ci-dessus sont dans l'app."
         },
         "baixar": "Télécharger le PDF",
