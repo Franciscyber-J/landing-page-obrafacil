@@ -169,10 +169,16 @@
   color: var(--painel-texto-2);
 }
 
+/* O "equivale a ... por mês" aparece no Obra Única (cartão claro) e no PRO (painel escuro): a cor vem do tema em cada um
+   (antes era branco fixo, feito só para o PRO, e sumia no cartão claro do Obra Única). */
 .equivale {
   font-weight: 700;
   font-size: 1.0625rem;
-  color: #ffffff;
+  color: var(--texto);
+}
+
+.pro .equivale {
+  color: var(--painel-texto);
 }
 
 .lista {
