@@ -219,9 +219,8 @@
 .cabecaDoPasso .vinheta {
   grid-column: 5/7;
   grid-row: 1;
-  width: calc(100% + var(--vao) * 1.2);
+  width: 100%;
   margin-block: -10px;
-  margin-inline: calc(var(--vao) * -0.9) calc(var(--vao) * -0.3);
   aspect-ratio: 600/552;
 }
 .cabecaDoPasso h3 {

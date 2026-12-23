@@ -39,14 +39,25 @@ function iniciarMaquete(lugares) {
   sol.shadow.bias = -4e-4;
   sol.shadow.radius = cel ? 2.5 : 3.5;
   cena.add(ceu, sol, sol.target);
+  // a mesma luz com a sombra na medida das maquetes pequenas: uma das duas acesa por vez
+  var solP = new DirectionalLight(16777215, 2.1);
+  solP.castShadow = true;
+  solP.shadow.mapSize.setScalar(cel ? 640 : 1024);
+  solP.shadow.normalBias = 0.05;
+  solP.shadow.bias = -6e-4;
+  solP.shadow.radius = 1.6;
+  solP.visible = false;
+  cena.add(solP, solP.target);
   sol.position.set(Math.sin(SOL[0]) * Math.cos(SOL[1]), Math.sin(SOL[1]), Math.cos(SOL[0]) * Math.cos(SOL[1])).multiplyScalar(70);
-  (function(c) {
+  [sol, solP].forEach(function(l) {
+    var c = l.shadow.camera;
     c.left = c.bottom = -19;
     c.right = c.top = 19;
     c.near = 1;
     c.far = 150;
     c.updateProjectionMatrix();
-  })(sol.shadow.camera);
+  });
+  solP.position.copy(sol.position);
   // material das caixas: borda de 1 px desenhada no shader; janelas acendem no tema escuro
   var U = { uTraco: { value: new Color() }, uForca: { value: 0.5 }, uNoite: { value: 0 }, uDpr: { value: 1 } };
   function comTraco(m) {
@@ -230,11 +241,47 @@ function iniciarMaquete(lugares) {
     x.fillRect(0, 0, 128, 128);
     return new MeshBasicMaterial({ map: new CanvasTexture(c), transparent: true, depthWrite: false });
   })();
+  // de perto (os papéis, só imagem) o boneco sai com as curvas finas; na maquete, onde tem uns 20 px, com poucas faces
+  var fino = false;
   function capsula(r, a, b, m) {
-    var d = new Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), c = new Mesh(new CapsuleGeometry(r, d.length(), 6, 18), m || matP);
+    var d = new Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), c = new Mesh(new CapsuleGeometry(r, d.length(), fino ? 6 : 2, fino ? 18 : 7), m || matP);
     c.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
     c.quaternion.setFromUnitVectors(UM, d.normalize());
     return c;
+  }
+  // as peças de um boneco (ou de uma árvore) numa malha só por material: menos trabalho por quadro
+  function juntar(g2) {
+    var por = /* @__PURE__ */ new Map(), n = new Group();
+    g2.updateMatrixWorld(true);
+    g2.children.forEach(function(m) {
+      if (m.contato) return;
+      var ge = m.geometry.clone().applyMatrix4(m.matrix);
+      if (!por.has(m.material)) por.set(m.material, []);
+      por.get(m.material).push(ge);
+    });
+    g2.children.filter(function(m) {
+      return m.contato;
+    }).forEach(function(m) {
+      n.add(m);
+    });
+    por.forEach(function(ges, mat) {
+      var p = [], no = [], ix = [], b = 0;
+      ges.forEach(function(ge) {
+        var a = ge.attributes.position, q = ge.index;
+        p.push.apply(p, a.array);
+        no.push.apply(no, ge.attributes.normal.array);
+        for (var i = 0; i < q.count; i++) ix.push(q.getX(i) + b);
+        b += a.count;
+      });
+      var u = new BufferGeometry();
+      u.setAttribute("position", new Float32BufferAttribute(p, 3));
+      u.setAttribute("normal", new Float32BufferAttribute(no, 3));
+      u.setIndex(ix);
+      var m = new Mesh(u, mat);
+      m.castShadow = m.receiveShadow = true;
+      n.add(m);
+    });
+    return n;
   }
   function figura(o) {
     o = o || {};
@@ -242,19 +289,19 @@ function iniciarMaquete(lugares) {
     var perfil = [[0, 0.64], [0.09, 0.645], [0.138, 0.69], [0.15, 0.78], [0.148, 0.9], [0.168, 1.08], [0.19, 1.26], [0.182, 1.35], [0.13, 1.42], [0.055, 1.455], [0, 1.46]].map(function(p) {
       return new Vector2(p[0], p[1]);
     });
-    var corpo = new Mesh(new LatheGeometry(new SplineCurve(perfil).getPoints(60), 40), matP);
+    var corpo = new Mesh(new LatheGeometry(new SplineCurve(perfil).getPoints(fino ? 60 : 14), fino ? 40 : 14), matP);
     corpo.scale.z = 0.74;
-    var cab = new Mesh(new SphereGeometry(0.118, 30, 22), matP);
+    var cab = new Mesh(new SphereGeometry(0.118, fino ? 30 : 12, fino ? 22 : 9), matP);
     cab.position.y = 1.6;
     cab.scale.y = 1.08;
-    var pe = new Mesh(new CircleGeometry(0.34, 40), matS);
+    var pe = new Mesh(new CircleGeometry(0.34, fino ? 40 : 14), matS);
     pe.rotation.x = -Math.PI / 2;
     pe.position.y = 6e-3;
     pe.renderOrder = 2;
     pe.contato = true;
     g2.add(corpo, cab, pe);
     [-1, 1].forEach(function(l) {
-      var p = new Mesh(new CylinderGeometry(0.079, 0.054, 0.72, 26), matP), q = new Mesh(new SphereGeometry(0.057, 20, 14), matP);
+      var p = new Mesh(new CylinderGeometry(0.079, 0.054, 0.72, fino ? 26 : 8), matP), q = new Mesh(new SphereGeometry(0.057, fino ? 20 : 7, fino ? 14 : 5), matP);
       p.position.set(l * 0.071, 0.4, 0);
       p.rotation.z = l * 0.012;
       q.position.set(l * 0.068, 0.045, 0.018);
@@ -269,10 +316,10 @@ function iniciarMaquete(lugares) {
       g2.add(capsula(0.043, p[0], p[1]), capsula(0.038, p[1], p[2]));
     });
     if (o.capacete) {
-      var h = new Mesh(new SphereGeometry(0.137, 30, 14, 0, Math.PI * 2, 0, Math.PI / 2), o.capacete === "branco" ? matP : matO);
+      var h = new Mesh(new SphereGeometry(0.137, fino ? 30 : 12, fino ? 14 : 5, 0, Math.PI * 2, 0, Math.PI / 2), o.capacete === "branco" ? matP : matO);
       h.position.y = 1.625;
       h.scale.y = 0.92;
-      var ab = new Mesh(new CylinderGeometry(0.158, 0.158, 0.016, 34), h.material);
+      var ab = new Mesh(new CylinderGeometry(0.158, 0.158, 0.016, fino ? 34 : 12), h.material);
       ab.position.set(0, 1.628, 0.024);
       g2.add(h, ab);
     }
@@ -292,10 +339,7 @@ function iniciarMaquete(lugares) {
       ce.rotation.x = -0.45;
       g2.add(ce);
     }
-    g2.traverse(function(m) {
-      if (m.isMesh && !m.contato) m.castShadow = m.receiveShadow = true;
-    });
-    return g2;
+    return juntar(g2);
   }
   function pessoa(o, x, y, z, ry, e) {
     var g2 = figura(o);
@@ -342,7 +386,7 @@ function iniciarMaquete(lugares) {
     });
     return g2;
   }
-  var matE = new LineBasicMaterial({ color: 15237407, transparent: true, opacity: 0.75 }), gBola = new SphereGeometry(0.62, 20, 14), gTr = new CylinderGeometry(0.035, 0.035, 1, 6);
+  var matE = new LineBasicMaterial({ color: 15237407, transparent: true, opacity: 0.75 }), gBola = new SphereGeometry(0.62, 18, 12), gTr = new CylinderGeometry(0.035, 0.035, 1, 6);
   function arvore(x, y, z, e) {
     var g2 = new Group(), b = new Mesh(gBola, matT), t = new Mesh(gTr, matT);
     b.position.y = 1.35;
@@ -590,8 +634,9 @@ function iniciarMaquete(lugares) {
     ceu.intensity = e ? 0.95 : 1.75;
     ceu.color.set(e ? 10469606 : 16777215);
     ceu.groundColor.set(e ? 1452092 : 12174543);
-    sol.intensity = e ? 0.85 : 2.1;
+    sol.intensity = solP.intensity = e ? 0.85 : 2.1;
     sol.color.set(e ? 12572402 : 16777215);
+    solP.color.copy(sol.color);
     matL.color.set(e ? 661285 : 997987);
     matF.color.set(e ? 15897914 : 997987);
     matE.color.set(e ? 15897914 : 15237407);
@@ -618,13 +663,17 @@ function iniciarMaquete(lugares) {
     grupo.position.set(0, -s.cy, 0);
   }
   function pintar(w, h, dpr2, sombra) {
+    solP.visible = w < 340;
+    sol.visible = !solP.visible;
+    U.uDpr.value = dpr2 * prende(w / 420, 0.45, 1);
+    w = Math.round(w * dpr2);
+    h = Math.round(h * dpr2);
     if (w > bw || h > bh) {
       bw = Math.max(w, bw);
       bh = Math.max(h, bh);
-      R.setPixelRatio(dpr2);
+      R.setPixelRatio(1);
       R.setSize(bw, bh, false);
     }
-    U.uDpr.value = dpr2;
     R.setViewport(0, bh - h, w, h);
     R.setScissor(0, bh - h, w, h);
     R.setScissorTest(true);
@@ -643,8 +692,10 @@ function iniciarMaquete(lugares) {
     L.forEach(function(l) {
       l.w = l.t.clientWidth;
       l.h = l.t.clientHeight;
-      l.t.width = Math.round(l.w * dpr);
-      l.t.height = Math.round(l.h * dpr);
+      // as pequenas têm mais pontos do que a tela mostra: o traço fica fino e limpo ao girar
+      l.d = l.w < 200 ? prende((window.devicePixelRatio || 1) * 1.5, 2, 3) : l.w < 340 ? 2 : dpr;
+      l.t.width = Math.round(l.w * l.d);
+      l.t.height = Math.round(l.h * l.d);
       l.x = l.t.getContext("2d");
       l.sujo = true;
       // perto do fim da página o lugar não chega a sair por cima: a volta se completa no fim da rolagem
@@ -658,7 +709,7 @@ function iniciarMaquete(lugares) {
   function desenhar(l, s) {
     montar(s, l.n === "fim" ? 0 : tempo, l.m);
     enquadrar(l.w, l.h, s);
-    pintar(l.w, l.h, dpr, true);
+    pintar(l.w, l.h, l.d, true);
     l.x.clearRect(0, 0, l.t.width, l.t.height);
     l.x.drawImage(R.domElement, 0, 0, l.t.width, l.t.height, 0, 0, l.t.width, l.t.height);
     l.sujo = false;
