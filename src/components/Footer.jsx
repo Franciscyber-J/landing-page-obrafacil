@@ -7,7 +7,7 @@ import { useIdioma, useTrocarIdioma } from '../i18n/RotaDoIdioma.jsx';
 import { abrirAvisoCookies } from '../legal/cookies.js';
 import { WINDOWS, appStore, googlePlay } from '../links.js';
 import { useContato } from './atendimento/useContato.js';
-import { publico } from '../publico.js';
+import { Logotipo } from './Navbar.jsx';
 import styles from './Footer.module.css';
 import { useLinkComecar } from '../useNavegador.js';
 
@@ -32,7 +32,7 @@ export default function Footer({ comChamada = true }) {
             <div className={`container ${styles.grade}`}>
                 <div className={styles.marca}>
                     <Link to={caminhoInicio(codigo)} className={styles.logo} aria-label={t('nav.inicio')}>
-                        <img src={publico('logo-obrafacil.webp')} alt="ObraFácil" width="529" height="120" loading="lazy" decoding="async" />
+                        <Logotipo preguicoso />
                     </Link>
                     <p className={styles.frase}>{t('footer.tagline')}</p>
                     <label className={styles.idioma}>

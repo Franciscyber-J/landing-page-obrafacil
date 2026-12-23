@@ -8,7 +8,7 @@ import { idDaSecao } from '../../i18n/idiomas.js';
 import { useIdioma } from '../../i18n/RotaDoIdioma.jsx';
 import { PAPEIS } from '../../inicio.js';
 import Aparelhos from '../aparelho/Aparelho.jsx';
-import { Palco } from '../maquete/Maquete.jsx';
+import { Desenho } from '../maquete/Maquete.jsx';
 import styles from './Inicio.module.css';
 
 export default function Equipe() {
@@ -35,7 +35,7 @@ export default function Equipe() {
                 <ul className={styles.papeis}>
                     {PAPEIS.map((papel, i) => (
                         <li key={papel.id} className={styles.papel}>
-                            <div className={styles.figura} onClick={() => abrir(papel)} aria-hidden="true"><Palco nome={`g${i}`} /></div>
+                            <div className={styles.figura} onClick={() => abrir(papel)} aria-hidden="true"><Desenho nome={`g${i}`} /></div>
                             <div className={styles.textoDoPapel}>
                                 <div className={styles.nomeDoPapel}>
                                     <h3>{nome(papel.id)}</h3>

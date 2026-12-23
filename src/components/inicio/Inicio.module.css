@@ -96,6 +96,37 @@
   background: var(--fio);
 }
 
+/* o título da abertura, o maior da página */
+.abertura h1 {
+  font-size: clamp(3.1rem, 8.1vw, 7.7rem);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.038em;
+}
+
+:root:is([data-escrita='japonesa'], [data-escrita='coreana'], [data-escrita='chinesaTradicional']) .abertura h1 {
+  font-size: clamp(2.3rem, 5.7vw, 5.4rem);
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+:root:is([data-escrita='arabe'], [data-escrita='hebraica'], [data-escrita='devanagari'], [data-escrita='tailandesa']) .abertura h1 {
+  font-size: clamp(2.6rem, 6.7vw, 6.2rem);
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+.texto {
+  color: var(--tinta2);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.legenda {
+  font-size: 0.95rem;
+  color: var(--tinta2);
+}
+
 /* ---------- cliente: a conversa e as duas respostas, em três colunas iguais ---------- */
 .comparacao {
   display: grid;
@@ -247,6 +278,8 @@
   margin-inline-end: 0;
 }
 .papel .figura img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 100%;
 }
@@ -336,6 +369,28 @@
 }
 
 /* ---------- depoimentos ---------- */
+.depoimentos q,
+.resposta q {
+  quotes: auto;
+}
+
+:root[data-escrita='arabe'] :is(.depoimentos, .resposta) q {
+  quotes: '«' '»';
+}
+
+.depoimentos figcaption {
+  margin-top: 14px;
+  font-size: 1.05rem;
+  font-weight: 480;
+}
+
+.depoimentos small {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--tinta2);
+}
+
 .depoimentos h2 {
   font-size: 1.6rem;
   letter-spacing: -.02em;
@@ -361,14 +416,14 @@
   gap: 40px var(--vao);
   margin-block: var(--respiro-cabeca) 32px;
 }
-.outros blockquote {
+.outros figure {
   border-top: 2px solid var(--fio);
   padding-top: 22px;
   padding-inline-end: clamp(0px, 4vw, 60px);
   font-size: 1.2rem;
   line-height: 1.5;
 }
-.outros cite {
+.outros figcaption {
   margin-top: 14px;
   font-size: 1.05rem;
 }
@@ -449,7 +504,7 @@
   letter-spacing: 0;
   font-weight: 600;
 }
-.preco small.pe {
+.preco small.periodoDoPreco {
   font-size: max(.3em, 14px);
   font-weight: 450;
   color: var(--tinta2);
@@ -544,19 +599,6 @@
   width: fit-content;
   max-width: 100%;
 }
-/* a lente: na opção marcada; a posição vem do script e, antes dele, do próprio botão */
-.seletor::before {
-  content: '';
-  position: absolute;
-  inset-block: 4px;
-  left: 0;
-  width: var(--lw,0);
-  transform: translateX(var(--lx,0));
-  border-radius: 99px;
-  background: var(--lente);
-  border: 1px solid var(--fio);
-  box-shadow: var(--sombra);
-}
 .seletor button {
   position: relative;
   border: 0;
@@ -569,7 +611,9 @@
   font-weight: 520;
   color: var(--tinta2);
 }
-.seletor button[aria-pressed=true] {
+.seletor button[aria-pressed='true'] {
+  background: var(--lente);
+  box-shadow: 0 0 0 1px var(--fio), var(--sombra);
   color: var(--tinta);
   font-weight: 600;
 }

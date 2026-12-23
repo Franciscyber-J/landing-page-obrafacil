@@ -10,7 +10,7 @@ import Precos from './inicio/Precos';
 import Perguntas from './inicio/Perguntas';
 import Chamada from './inicio/Chamada';
 import ExitIntentPopup from './ExitIntentPopup';
-import { useMaquete } from './maquete/Maquete.jsx';
+import { useMaquete } from './maquete/useMaquete.js';
 import useTituloDaPagina from './ajuda/useTituloDaPagina.js';
 import { descricaoDaPagina, tituloDaPagina } from '../seo/textos.js';
 import { idDaSecao, secaoDaAncora } from '../i18n/idiomas.js';

@@ -2,7 +2,7 @@
 // 23/12/2026), com "Mais escolhido" no PRO mensal: 19 das 21 assinaturas PRO ativas eram mensais nessa data (RevenueCat).
 // No anual, a economia sai dos preços reais de src/i18n/pricing.js, sem preço "de" inventado, e "Melhor preço" é só texto.
 // No celular os cartões passam de lado (rolagem do navegador, com encaixe), com setas e pontos, e o PRO já à vista.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { getPricing } from '../../i18n/pricing.js';
@@ -42,22 +42,23 @@ function Preco({ p, valor, periodo, depois }) {
     );
 }
 
-// Os cartões lado a lado no celular: qual está no meio, e ir para um deles.
-function usePassar(faixa) {
-    const [atual, setAtual] = useState(null);
-    const distancia = useCallback((cartao) => {
-        const a = cartao.getBoundingClientRect();
-        const b = faixa.current.getBoundingClientRect();
-        return a.left + a.width / 2 - b.left - b.width / 2;
-    }, [faixa]);
-    const ir = useCallback((indice, naHora = false) => {
-        const f = faixa.current;
-        const cartao = f?.children[indice];
-        if (!cartao) return;
-        const suave = !naHora && window.matchMedia?.(COM_MOVIMENTO).matches;
-        f.scrollTo({ left: f.scrollLeft + distancia(cartao), behavior: suave ? 'smooth' : 'instant' });
-    }, [faixa, distancia]);
+// Os cartões lado a lado no celular: a distância de um cartão ao meio da faixa, e ir até ele.
+function distanciaDoMeio(faixa, cartao) {
+    const a = cartao.getBoundingClientRect();
+    const b = faixa.getBoundingClientRect();
+    return a.left + a.width / 2 - b.left - b.width / 2;
+}
 
+function irPara(faixa, indice, naHora = false) {
+    const cartao = faixa?.children[indice];
+    if (!cartao) return;
+    const suave = !naHora && window.matchMedia?.(COM_MOVIMENTO).matches;
+    faixa.scrollTo({ left: faixa.scrollLeft + distanciaDoMeio(faixa, cartao), behavior: suave ? 'smooth' : 'instant' });
+}
+
+// O cartão que está no meio (null no computador, onde os três cabem).
+function useCartaoDoMeio(faixa) {
+    const [atual, setAtual] = useState(null);
     useEffect(() => {
         const f = faixa.current;
         let largura = 0;
@@ -66,17 +67,15 @@ function usePassar(faixa) {
         const marcar = () => {
             quadro = 0;
             if (!passa()) return;
-            const longe = [...f.children].map((c) => Math.abs(distancia(c)));
+            const longe = [...f.children].map((c) => Math.abs(distanciaDoMeio(f, c)));
             setAtual(longe.indexOf(Math.min(...longe)));
         };
         // Só quando a largura muda (abrir, girar o aparelho): a barra do navegador, que muda a altura, não mexe na faixa.
         const comecar = () => {
             if (f.clientWidth === largura) return;
             largura = f.clientWidth;
-            if (passa()) {
-                ir(f.children.length - 1, true);
-                marcar();
-            }
+            if (passa()) irPara(f, f.children.length - 1, true);
+            aoRolar();
         };
         const aoRolar = () => { if (!quadro) quadro = requestAnimationFrame(marcar); };
         comecar();
@@ -87,8 +86,8 @@ function usePassar(faixa) {
             f.removeEventListener('scroll', aoRolar);
             window.removeEventListener('resize', comecar);
         };
-    }, [faixa, ir, distancia]);
-    return { atual, ir };
+    }, [faixa]);
+    return atual;
 }
 
 export default function Precos() {
@@ -97,7 +96,8 @@ export default function Precos() {
     const comecar = useLinkComecar(codigo);
     const [anual, setAnual] = useState(false);
     const faixa = useRef(null);
-    const { atual, ir } = usePassar(faixa);
+    const atual = useCartaoDoMeio(faixa);
+    const ir = (indice) => irPara(faixa.current, indice);
     const p = getPricing(codigo);
     const depois = simboloDepois(codigo, p.currency);
     const periodo = anual ? t('pricing.periodAnnual') : t('pricing.perMonth');

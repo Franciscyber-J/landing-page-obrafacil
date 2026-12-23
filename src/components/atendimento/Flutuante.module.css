@@ -1,65 +1,47 @@
+/* Botão flutuante do atendimento (WhatsApp ou conversa com o Max, Atendimento.jsx): redondo, com o rótulo ao passar o mouse.
+   Enquanto o aviso de cookies está aberto, ele sai do caminho. */
 .flutuante {
   position: fixed;
-  inset-inline-end: 16px;
-  bottom: 16px;
+  inset-inline-end: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
   z-index: 55;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 56px;
-  min-width: 56px;
-  padding-block: 0;
-  padding-inline: 16px 20px;
+  min-width: 58px;
+  height: 58px;
+  padding: 0 14px;
+  border: 2px solid var(--contorno);
   border-radius: var(--pilula);
-  background: var(--painel);
-  color: #ffffff;
-  border: 1px solid var(--painel-linha);
-  box-shadow: var(--sombra-forte);
-  font-weight: 700;
-  font-size: 0.9375rem;
-  animation: entrar 400ms var(--suave) 1.2s both;
-  transition: transform var(--tempo) var(--suave);
+  background: var(--janela);
+  color: var(--tinta);
+  box-shadow: var(--sombra);
+  font-weight: 520;
+  cursor: pointer;
 }
 
-.flutuante:hover {
-  transform: translateY(-2px);
+.rotulo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-@keyframes entrar {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Botão flutuante do atendimento (WhatsApp ou conversa com o Max, Atendimento.jsx). Enquanto o aviso de cookies está aberto, ele sai do caminho. */
-:global(:root[data-cookies='aberto']) .flutuante {
-  display: none;
-}
-
-@media (max-width: 640px) {
-  .flutuante {
-    padding: 0;
-    width: 56px;
-  }
-
-  .rotulo {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+@media (hover: hover) {
+  .flutuante:hover .rotulo,
+  .flutuante:focus-visible .rotulo {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
   }
 }
 
-/* Com o painel da conversa aberto, o botão sai (o painel ocupa o canto). */
+:global(:root[data-cookies='aberto']) .flutuante,
 .flutuante[hidden] {
   display: none;
 }

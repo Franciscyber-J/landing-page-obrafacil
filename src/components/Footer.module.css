@@ -1,15 +1,14 @@
-/* Rodapé: bloco arredondado em cima, um tom abaixo do fundo, com a chamada curta (fora da inicial). */
+/* Rodapé: as mesmas margens e colunas da página. No celular, duas colunas presas às duas margens: a primeira começa numa,
+   a segunda termina na outra (espelha sozinho no árabe e no hebraico). */
 .rodape {
-  position: relative;
-  margin-top: 24px;
-  border-radius: var(--raio-xg) var(--raio-xg) 0 0;
-  background: var(--fundo-2);
-  border-top: 1px solid var(--vidro-borda);
-  color: var(--texto);
+  margin-top: var(--secao);
+  padding: clamp(44px, 5vw, 72px) 0 40px;
+  border-top: 2px solid var(--contorno);
+  border-radius: var(--raio-g) var(--raio-g) 0 0;
 }
 
 .chamada {
-  padding-top: 32px;
+  margin-bottom: clamp(44px, 5vw, 72px);
 }
 
 .chamadaConteudo {
@@ -17,137 +16,186 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 32px;
-  padding: 28px var(--respiro-painel);
+  gap: 20px 40px;
+  padding: clamp(24px, 3vw, 40px);
+  border: 2px solid var(--contorno);
   border-radius: var(--raio-g);
-  color: var(--painel-texto);
-  background:
-    radial-gradient(420px 260px at 100% 0%, rgba(31, 111, 209, 0.5), transparent 70%),
-    var(--painel);
 }
 
 .chamadaTitulo {
-  font-family: var(--fonte-titulo);
-  font-weight: 800;
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  flex: 1 1 380px;
+  font-size: 1.6rem;
+  font-weight: 420;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
 .grade {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
-  gap: 40px 32px;
-  padding-top: 56px;
-  padding-bottom: 40px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px var(--vao);
+}
+
+.marca {
+  grid-column: 1 / 5;
 }
 
 .logo {
   display: inline-flex;
-  background: #ffffff;
-  padding: 8px 16px;
-  border-radius: var(--pilula);
-  box-shadow: var(--sombra);
+  align-items: center;
+  min-height: 44px;
 }
 
 .logo img {
-  height: 30px;
-  width: auto;
+  width: 146px;
+  height: 33px;
 }
 
 .frase {
-  margin-top: 16px;
-  font-family: var(--fonte-titulo);
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
+  margin: 16px 0 22px;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.3;
 }
 
-.idioma {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 22px;
-  max-width: 260px;
-  font-size: 0.8125rem;
-  color: var(--texto-2);
+.idioma span {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--tinta2);
 }
 
 .idioma select {
-  min-height: 46px;
-  padding: 0 14px;
-  background: var(--vidro-forte);
-  color: var(--texto);
-  border: 1px solid var(--vidro-borda);
+  max-width: 100%;
+  min-height: 50px;
+  margin-top: 8px;
+  padding-inline: 18px;
+  border: 2px solid var(--contorno);
   border-radius: var(--pilula);
+  background: var(--papel);
+  color: inherit;
   font: inherit;
-  font-size: 0.9375rem;
+  font-weight: 480;
   cursor: pointer;
+}
+
+.coluna {
+  grid-column: span 2;
 }
 
 .coluna h2 {
-  font-family: var(--fonte-texto);
-  font-size: 0.8125rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--laranja-texto);
-  margin-bottom: 10px;
+  font-size: 1.05rem;
+  font-weight: 560;
+  line-height: 1.4;
+  letter-spacing: 0;
 }
 
-.coluna a,
-.coluna button {
+.coluna li :is(a, button) {
   display: inline-flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
-  background: none;
-  border: 0;
   padding: 0;
-  cursor: pointer;
-  color: var(--texto-2);
-  font-size: 0.9375rem;
+  border: 0;
+  background: none;
+  color: var(--tinta2);
   text-align: start;
-  transition: color var(--tempo) var(--suave);
+  cursor: pointer;
 }
 
-.coluna a:hover,
-.coluna button:hover {
-  color: var(--texto);
+@media (hover: hover) {
+  .coluna li :is(a, button):hover {
+    text-decoration: underline;
+    text-decoration-color: var(--laranja);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
 }
 
-/* A linha de cima da base vai de uma margem à outra, como o conteúdo (antes passava 24 px de cada lado). */
 .base {
-  position: relative;
-  padding-top: 20px;
-  padding-bottom: 28px;
-  font-size: 0.8125rem;
-  color: var(--texto-2);
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--fio);
+  font-size: 1rem;
+  color: var(--tinta2);
 }
 
-.base::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  inset-inline: var(--margem);
-  border-top: 1px solid var(--linha);
-}
-
-@media (max-width: 1020px) {
+@media (max-width: 1023px) {
   .grade {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .marca {
     grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 24px;
+    align-items: center;
   }
 
-  .rodape {
-    border-radius: var(--raio-g) var(--raio-g) 0 0;
+  .frase {
+    grid-column: 1;
+    margin: 4px 0 0;
+  }
+
+  .idioma {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .idioma span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .idioma select {
+    margin: 0;
+  }
+
+  .coluna {
+    grid-column: span 1;
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 599px) {
+  .chamadaConteudo :global(.acao) {
+    width: 100%;
+  }
+
   .grade {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+
+  .logo img {
+    width: 128px;
+    height: 29px;
+  }
+
+  .frase {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+    font-size: 1.15rem;
+  }
+
+  .idioma {
+    grid-row: 1;
+  }
+
+  .idioma select {
+    max-width: 52vw;
+    padding-inline: 14px;
+    font-size: 1rem;
+  }
+
+  .coluna:nth-of-type(even),
+  .coluna:nth-of-type(even) li :is(a, button) {
+    text-align: end;
+  }
+
+  .base {
+    text-align: center;
   }
 }

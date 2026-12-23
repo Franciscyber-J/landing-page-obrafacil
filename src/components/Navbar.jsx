@@ -1,9 +1,10 @@
-// Barra do topo: chapa azul da placa, logotipo numa chapa branca, links, idioma, tema e as ações.
+// Barra do topo: a pílula do cabeçalho do app, nos mesmos limites do conteúdo, com o logotipo do tema, os links, o idioma, o
+// tema e as ações. O menu do celular e o de idiomas abrem embaixo dela (no celular, o de idiomas é a folha de baixo do app):
+// um de cada vez; Esc, tocar fora ou escolher fecha, e o foco volta para o botão.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { ScrollTrigger, gsap, useGSAP } from '../movimento/index.js';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { IDIOMAS, caminhoAjuda, caminhoInicio, caminhoModelos, idioma } from '../i18n/idiomas.js';
 import { useIdioma, useTrocarIdioma } from '../i18n/RotaDoIdioma.jsx';
 import { login } from '../links.js';
@@ -60,72 +61,49 @@ function useTema() {
 function IconeTema() {
     return (
         <>
-            <Moon size={20} aria-hidden="true" className={styles.soClaro} />
-            <Sun size={20} aria-hidden="true" className={styles.soEscuro} />
+            <Moon size={20} aria-hidden="true" className="no-claro" />
+            <Sun size={20} aria-hidden="true" className="no-escuro" />
         </>
     );
 }
 
-function SeletorDeIdioma({ codigo, aoEscolher }) {
-    const { t } = useTranslation();
-    const [aberto, setAberto] = useState(false);
-    const caixa = useRef(null);
-    const lista = useRef(null);
-    const atual = idioma(codigo) ?? IDIOMAS[0];
-
-    // A lista rola por dentro (29 idiomas): ao abrir, o idioma atual aparece já à vista, no meio da lista.
-    useEffect(() => {
-        if (!aberto || !lista.current) return;
-        const marcado = lista.current.querySelector('[aria-current="true"]');
-        // Só a lista rola (scrollIntoView rolaria também a página).
-        if (marcado) lista.current.scrollTop = marcado.offsetTop - (lista.current.clientHeight - marcado.offsetHeight) / 2;
-    }, [aberto]);
-
-    useEffect(() => {
-        if (!aberto) return undefined;
-        const fora = (e) => { if (caixa.current && !caixa.current.contains(e.target)) setAberto(false); };
-        const tecla = (e) => { if (e.key === 'Escape') setAberto(false); };
-        document.addEventListener('mousedown', fora);
-        document.addEventListener('keydown', tecla);
-        return () => {
-            document.removeEventListener('mousedown', fora);
-            document.removeEventListener('keydown', tecla);
-        };
-    }, [aberto]);
-
+// O logotipo do tema: o azul-marinho no claro, o azul claro no escuro (o CSS mostra o do tema, sem script).
+export function Logotipo({ preguicoso = false }) {
+    const comum = { alt: '', height: 95, width: 420, decoding: 'async', loading: preguicoso ? 'lazy' : undefined };
     return (
-        <div className={styles.idioma} ref={caixa}>
-            <button
-                type="button"
-                className={styles.idiomaBotao}
-                onClick={() => setAberto((a) => !a)}
-                aria-expanded={aberto}
-                aria-controls="lista-idiomas"
-                aria-label={`${t('nav.chooseLanguage')}: ${atual.nome}`}
-            >
-                <Bandeira pais={atual.pais} size="md" />
-                <span>{atual.curto}</span>
-                <ChevronDown size={14} aria-hidden="true" className={aberto ? styles.girado : ''} />
-            </button>
-            {aberto && (
-                <ul id="lista-idiomas" className={styles.idiomaLista} ref={lista}>
-                    {IDIOMAS.map((i) => (
-                        <li key={i.codigo}>
-                            <button
-                                type="button"
-                                lang={i.codigo}
-                                className={styles.idiomaOpcao}
-                                aria-current={i.codigo === atual.codigo ? 'true' : undefined}
-                                onClick={() => { setAberto(false); aoEscolher(i.codigo); }}
-                            >
-                                <Bandeira pais={i.pais} size="md" />
-                                <span>{i.nome}</span>
-                                {i.codigo === atual.codigo && <Check size={14} aria-hidden="true" />}
-                            </button>
-                        </li>
-                    ))}
-                </ul>
-            )}
+        <>
+            <img {...comum} className="no-claro" src={publico('logo-obrafacil.webp')} />
+            <img {...comum} className="no-escuro" src={publico('logo-obrafacil-escuro.webp')} />
+        </>
+    );
+}
+
+function ListaDeIdiomas({ codigo, aoEscolher, aoFechar }) {
+    const { t } = useTranslation();
+    const lista = useRef(null);
+    // A lista rola por dentro (29 idiomas): ao abrir, o idioma atual aparece já à vista, no meio da lista. Só a lista rola
+    // (scrollIntoView rolaria também a página).
+    useEffect(() => {
+        const marcado = lista.current.querySelector('[aria-current="true"]');
+        if (marcado) lista.current.scrollTop = marcado.offsetTop - (lista.current.clientHeight - marcado.offsetHeight) / 2;
+    }, []);
+    return (
+        <div id="lista-idiomas" className={`${styles.janela} ${styles.idiomas}`} role="dialog" aria-label={t('nav.chooseLanguage')}>
+            <p className={styles.tituloDaJanela}>
+                {t('nav.chooseLanguage')}
+                <button type="button" className={styles.icone} onClick={aoFechar} aria-label={t('popup.fechar')}><X size={20} aria-hidden="true" /></button>
+            </p>
+            <ul ref={lista}>
+                {IDIOMAS.map((i) => (
+                    <li key={i.codigo}>
+                        <button type="button" lang={i.codigo} aria-current={i.codigo === codigo ? 'true' : undefined} onClick={() => aoEscolher(i.codigo)}>
+                            <Bandeira pais={i.pais} size="md" />
+                            <span>{i.nome}</span>
+                            {i.codigo === codigo && <Check size={17} aria-hidden="true" />}
+                        </button>
+                    </li>
+                ))}
+            </ul>
         </div>
     );
 }
@@ -136,40 +114,40 @@ export default function Navbar() {
     const comecar = useLinkComecar(codigo);
     const trocarIdioma = useTrocarIdioma();
     const [tema, trocarTema] = useTema();
-    const [menuAberto, setMenuAberto] = useState(false);
-    const inicio = caminhoInicio(codigo);
-    const { pathname } = useLocation();
+    const [aberto, setAberto] = useState(null); // null, 'menu' ou 'idiomas'
     const barra = useRef(null);
+    const dono = useRef(null);
+    const inicio = caminhoInicio(codigo);
+    const atual = idioma(codigo) ?? IDIOMAS[0];
 
-    // Linha laranja embaixo da barra mostrando quanto da página já foi lido.
-    useGSAP(() => {
-        const encher = gsap.quickSetter(barra.current, 'scaleX');
-        const gatilho = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => encher(self.progress) });
-        encher(gatilho.progress);
-        // O conteúdo das páginas chega depois (textos do Firebase, imagens): recalcula a altura.
-        let espera = 0;
-        const observador = new ResizeObserver(() => {
-            window.clearTimeout(espera);
-            espera = window.setTimeout(() => ScrollTrigger.refresh(), 200);
-        });
-        observador.observe(document.body);
-        return () => {
-            window.clearTimeout(espera);
-            observador.disconnect();
-        };
-    }, { dependencies: [pathname], revertOnUpdate: true });
-
+    const abrir = (qual) => (e) => {
+        dono.current = e.currentTarget;
+        setAberto((a) => (a === qual ? null : qual));
+    };
+    const fechar = (voltar) => {
+        setAberto(null);
+        if (voltar) dono.current?.focus();
+    };
     const escolherIdioma = (novo) => {
-        setMenuAberto(false);
+        fechar(false);
         if (novo !== codigo) trocarIdioma(novo);
     };
 
     useEffect(() => {
-        if (!menuAberto) return undefined;
-        const tecla = (e) => { if (e.key === 'Escape') setMenuAberto(false); };
+        if (!aberto) return undefined;
+        const fora = (e) => { if (!barra.current?.contains(e.target)) setAberto(null); };
+        const tecla = (e) => {
+            if (e.key !== 'Escape') return;
+            setAberto(null);
+            dono.current?.focus();
+        };
+        document.addEventListener('mousedown', fora);
         document.addEventListener('keydown', tecla);
-        return () => document.removeEventListener('keydown', tecla);
-    }, [menuAberto]);
+        return () => {
+            document.removeEventListener('mousedown', fora);
+            document.removeEventListener('keydown', tecla);
+        };
+    }, [aberto]);
 
     const links = [
         { para: caminhoInicio(codigo, 'recursos'), texto: t('nav.recursos') },
@@ -179,10 +157,8 @@ export default function Navbar() {
     ];
 
     return (
-        <header className={styles.barra}>
-            <span ref={barra} className={styles.lido} aria-hidden="true" />
-            <div className={styles.capsula}>
-            <div className={styles.conteudo}>
+        <header ref={barra} className={styles.topo}>
+            <div className={styles.barra}>
                 <Link
                     to={inicio}
                     className={styles.logo}
@@ -194,69 +170,60 @@ export default function Navbar() {
                         }
                     }}
                 >
-                    {/* Logotipo no tamanho em que aparece (até 30 px de altura, 4x para telas de alta densidade): 23 KB em vez dos
-                        180 KB do PNG original, que continua em public/ para quem já tem o endereço dele. */}
-                    <img src={publico('logo-obrafacil.webp')} alt="ObraFácil" width="529" height="120" decoding="async" />
+                    <Logotipo />
                 </Link>
-
                 <nav className={styles.links} aria-label={t('nav.navegacao')}>
                     {links.map((l) => <Link key={l.texto} to={l.para}>{l.texto}</Link>)}
                 </nav>
-
-                <div className={styles.direita}>
-                    <SeletorDeIdioma codigo={codigo} aoEscolher={escolherIdioma} />
-                    <button type="button" className={styles.icone} onClick={trocarTema} aria-label={t('nav.themeToggle')}>
-                        <IconeTema />
-                    </button>
-                    <a href={login(codigo)} className={styles.entrar}>{t('nav.login')}</a>
-                    <a {...comecar} className="acao">{t('nav.comecar')}</a>
-                </div>
-
-                <a {...comecar} className={`acao ${styles.comecarCelular}`}>{t('nav.comecar')}</a>
                 <button
                     type="button"
-                    className={styles.menuBotao}
-                    onClick={() => setMenuAberto((m) => !m)}
+                    className={`${styles.pilula} ${styles.idiomaBotao}`}
+                    onClick={abrir('idiomas')}
+                    aria-expanded={aberto === 'idiomas'}
+                    aria-controls="lista-idiomas"
+                    aria-label={`${t('nav.chooseLanguage')}: ${atual.nome}`}
+                >
+                    <Bandeira pais={atual.pais} size="md" />
+                    <span>{atual.curto}</span>
+                    <ChevronDown size={15} aria-hidden="true" />
+                </button>
+                <button type="button" className={`${styles.icone} ${styles.temaBotao}`} onClick={trocarTema} aria-label={t('nav.themeToggle')}>
+                    <IconeTema />
+                </button>
+                <a href={login(codigo)} className={`${styles.pilula} ${styles.entrar}`}>{t('nav.login')}</a>
+                <a {...comecar} className="acao">{t('nav.comecar')}</a>
+                <button
+                    type="button"
+                    className={`${styles.icone} ${styles.menuBotao}`}
+                    onClick={abrir('menu')}
                     aria-label={t('nav.menu')}
-                    aria-expanded={menuAberto}
+                    aria-expanded={aberto === 'menu'}
                     aria-controls="menu-celular"
                 >
-                    {menuAberto ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+                    {aberto === 'menu' ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
                 </button>
             </div>
-            </div>
 
-            {menuAberto && (
-                <div id="menu-celular" className={styles.menuCelular}>
-                    <nav className={styles.menuLinks} aria-label={t('nav.navegacao')}>
-                        {links.map((l) => <Link key={l.texto} to={l.para} onClick={() => setMenuAberto(false)}>{l.texto}</Link>)}
+            {aberto === 'menu' && (
+                <div id="menu-celular" className={`${styles.janela} ${styles.menu}`}>
+                    <nav aria-label={t('nav.navegacao')}>
+                        {links.map((l) => <Link key={l.texto} to={l.para} onClick={() => fechar(false)}>{l.texto}</Link>)}
+                        <a href={login(codigo)}>{t('nav.login')}</a>
                     </nav>
-                    <p className={styles.menuRotulo}>{t('nav.language')}</p>
-                    <div className={styles.menuIdiomas}>
-                        {IDIOMAS.map((i) => (
-                            <button
-                                key={i.codigo}
-                                type="button"
-                                lang={i.codigo}
-                                className={styles.menuIdioma}
-                                aria-pressed={i.codigo === codigo}
-                                onClick={() => escolherIdioma(i.codigo)}
-                            >
-                                <Bandeira pais={i.pais} size="sm" />
-                                <span>{i.curto}</span>
-                            </button>
-                        ))}
+                    <div className={styles.par}>
+                        <button type="button" className="acao-contorno" onClick={abrir('idiomas')}>
+                            <Bandeira pais={atual.pais} size="md" />
+                            <span>{atual.nome}</span>
+                        </button>
+                        <button type="button" className="acao-contorno" onClick={trocarTema}>
+                            <IconeTema />
+                            {tema === 'escuro' ? t('nav.lightMode') : t('nav.darkMode')}
+                        </button>
                     </div>
-                    <button type="button" className={styles.menuTema} onClick={trocarTema}>
-                        <IconeTema />
-                        {tema === 'escuro' ? t('nav.lightMode') : t('nav.darkMode')}
-                    </button>
-                    <div className={styles.menuAcoes}>
-                        <a href={login(codigo)} className="acao-contorno">{t('nav.login')}</a>
-                        <a {...comecar} className="acao">{t('nav.comecar')}</a>
-                    </div>
+                    <a {...comecar} className="acao">{t('nav.comecar')}</a>
                 </div>
             )}
+            {aberto === 'idiomas' && <ListaDeIdiomas codigo={codigo} aoEscolher={escolherIdioma} aoFechar={() => fechar(true)} />}
         </header>
     );
 }
