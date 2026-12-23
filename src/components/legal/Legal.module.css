@@ -114,6 +114,9 @@
 }
 
 .texto {
+  /* endereço ou e-mail comprido, e a escrita sem espaços do japonês, do coreano e do chinês, quebram dentro da coluna */
+  min-width: 0;
+  overflow-wrap: anywhere;
   line-height: 1.7;
   font-size: 1.0625rem;
 }

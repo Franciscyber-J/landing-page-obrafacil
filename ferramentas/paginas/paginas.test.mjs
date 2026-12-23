@@ -307,8 +307,11 @@ test('fontes: índice em partes pelo Firestore: lê as partes, não o índice in
     }
 });
 
+const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist');
+const temDist = fs.existsSync(path.join(DIST, 'sitemap.xml'));
 const SSR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist-ssr', 'entrada.js');
-test('gerador sai com erro (sem gravar nada) quando a Central não é lida', { skip: fs.existsSync(SSR) ? false : 'sem dist-ssr (rode npm run build)' }, () => {
+// Só com o dist-ssr deste commit (motivoParaPular, abaixo): o de um build antigo pode pedir pacotes que o site não usa mais.
+test('gerador sai com erro (sem gravar nada) quando a Central não é lida', { skip: fs.existsSync(SSR) ? motivoParaPular() : 'sem dist-ssr (rode npm run build)' }, () => {
     const vazia = fs.mkdtempSync(path.join(os.tmpdir(), 'ajuda-vazia-'));
     const sitemap = path.join(path.dirname(SSR), '..', 'dist', 'sitemap.xml');
     const antes = fs.existsSync(sitemap) ? fs.statSync(sitemap).mtimeMs : null;
@@ -320,8 +323,6 @@ test('gerador sai com erro (sem gravar nada) quando a Central não é lida', { s
 });
 
 // Depois do "npm run build" (ou do gerador com as pastas locais), confere o dist/ inteiro.
-const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist');
-const temDist = fs.existsSync(path.join(DIST, 'sitemap.xml'));
 // O dist/ de um build antigo não é conferido com as regras de hoje (o "npm test" roda antes do "npm run build" no
 // passo a passo da publicação): só o dist/ gerado neste commit. O "npm run build" confere o dele de qualquer jeito.
 function motivoParaPular() {

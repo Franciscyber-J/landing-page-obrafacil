@@ -246,6 +246,18 @@
   }
 }
 
+/* A largura mais apertada com o menu inteiro: o russo e o ucraniano só cabem um pouco mais juntos. */
+@media (min-width: 1280px) and (max-width: 1339px) {
+  .links a,
+  .pilula {
+    padding-inline: 6px;
+  }
+
+  .barra :global(.acao) {
+    padding-inline: 13px;
+  }
+}
+
 @media (max-width: 1279px) {
   .links,
   .idiomaBotao,
@@ -306,6 +318,13 @@
     line-height: 1.12;
     white-space: normal;
     text-wrap: balance;
+  }
+}
+
+@media (max-width: 380px) {
+  .barra :global(.acao) {
+    padding-inline: 9px;
+    font-size: 0.86rem;
   }
 }
 
