@@ -744,7 +744,7 @@
 }
 
 .itemArtigoTipo {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 560;
     color: var(--aj-ac);
 }
@@ -1165,7 +1165,7 @@
 }
 
 .cartaoNavegacaoRotulo {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 560;
     color: var(--text-secondary);
 }
@@ -1184,7 +1184,7 @@
 }
 
 .caixaLateralTitulo {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 560;
     color: var(--text-secondary);
 }

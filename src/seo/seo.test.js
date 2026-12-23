@@ -10,6 +10,7 @@ import { SITE, absoluto, alternativosDaPagina, arquivoDaPagina, caminhoDaPagina,
 import { cabecaDaPagina, etiquetasDaCabeca, jsonNoHtml, montarPagina, separarPreloads } from './cabeca.js';
 import { SITEMAP_DE_IDIOMA, arquivoDoSitemap, gerarIndiceDeSitemaps, gerarRobots, gerarSitemap, ROBOS } from './sitemap.js';
 import { gerarLlms } from './llms.js';
+import { imagemDoLink } from './imagemDoLink.js';
 import { PERGUNTAS } from '../inicio.js';
 
 const resources = {};
@@ -247,4 +248,13 @@ test('outras escritas: llms.txt com o link do artigo e do assunto em %XX', () =>
     const texto = gerarLlms({ tradutor, indices: { 'pt-BR': indice } });
     assert.ok(texto.includes(`](${SITE}/pt-br/ajuda/${enc(JAPONES)})`));
     assert.ok(texto.includes(`](${SITE}/pt-br/ajuda/assunto/${enc('デイリーレポート')})`));
+});
+
+test('imagem do link: uma por idioma, com o arquivo de verdade', () => {
+    for (const codigo of CODIGOS) {
+        const arquivo = new URL(`../../public${imagemDoLink(codigo)}`, import.meta.url);
+        assert.ok(fs.existsSync(arquivo), `${codigo}: falta a imagem (node ferramentas/compartilhar/gerar.mjs ${codigo})`);
+        const { og } = cabecaDaPagina({ t: tradutor(codigo), pagina: { tipo: 'inicio', codigo } });
+        assert.equal(og.imagem, absoluto(imagemDoLink(codigo)));
+    }
 });

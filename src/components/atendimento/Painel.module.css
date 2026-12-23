@@ -183,8 +183,9 @@
 
 .mensagem[data-autor='pessoa'] {
   align-self: flex-end;
-  background: var(--painel);
-  color: var(--painel-texto);
+  background: none;
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
   border-end-end-radius: 6px;
 }
 
@@ -335,7 +336,7 @@ ol.lista {
 }
 
 .enviar:hover:not(:disabled) {
-  background: var(--laranja-forte);
+  background: color-mix(in srgb, var(--laranja) 18%, transparent);
 }
 
 .enviar:disabled {
@@ -351,7 +352,7 @@ ol.lista {
   padding-inline: 8px;
   border-radius: var(--pilula);
   background: var(--superficie);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--texto-2);
 }
 
@@ -384,7 +385,7 @@ ol.lista {
   padding-block: 0 8px;
   padding-inline: 16px;
   background: var(--superficie);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   color: var(--texto-2);
 }

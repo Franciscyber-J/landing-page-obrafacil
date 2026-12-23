@@ -559,6 +559,12 @@
   line-height: 1.08;
 }
 
+.destaqueTitulo a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .destaqueTitulo a:hover {
   color: var(--azul-vivo);
 }
