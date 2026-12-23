@@ -18,10 +18,10 @@ Publicação na Hostinger e caminho de volta: **`PUBLICAR.md`** (nesta pasta).
 | Aplicativos (cartões, menu, dados para o Google, llms.txt) | `src/produtos.js`: um item por app. **App novo = um item a mais** e os textos dele |
 | Textos da ExpertBR | `src/textos/<idioma>.json` (29 idiomas, mesmo modelo do site do ObraFácil: base completa, variante só com o que muda) |
 | Textos do ObraFácil no cartão dele (frase, descrição, recursos, plataformas, "plano grátis sem prazo") | os do site do ObraFácil (`src/i18n/textos`), pela chave `obrafacil:...`: os mesmos textos e números do site dele, sem cópia |
-| Telas do ObraFácil | prints reais do app (`public/telas/<idioma>` do site do ObraFácil), copiados no build |
+| Telas do ObraFácil | prints reais do app, em `sites/expertbr/public/telas/<idioma>` (cópia própria: o site do ObraFácil passou a usar outras telas em 23/12/2026) |
 | Idiomas, endereços (`/pt-br/`), escolha pelo navegador | cadastro do site do ObraFácil (`src/i18n/registro.js`, `src/i18n/idiomas.js`): idioma novo lá entra aqui também |
-| Cores, medidas, fontes, botões | `src/styles/design-tokens.css` e `src/index.css` do site do ObraFácil (importados em `src/estilos.css`) |
-| Fontes do japonês, árabe, hindi... | `src/fontes/<escrita>.css` do site do ObraFácil: cada página liga só a da escrita dela |
+| Cores, medidas, fontes, botões | `sites/expertbr/src/base/` (cópia, de 23/12/2026, do que o site do ObraFácil usava antes do visual "A maquete"; assim a mudança de lá não muda este site) |
+| Fontes do japonês, árabe, hindi... | `sites/expertbr/src/base/fontes/<escrita>.css` (escrita nova: criar aqui também): cada página liga só a da escrita dela |
 | Política de segurança, cache e endereços | `hospedagem/.htaccess` (vai para `public_html/.htaccess`) |
 
 Os aplicativos ficam cada um num subdomínio do expertbr.com, que não muda (decisão do Francis, 20/11/2026, 07h34):

@@ -3,8 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { PERGUNTAS, RECURSOS } from './inicio.js';
-import { TELAS, TELAS_NOVAS } from './telas.js';
+import { PAPEIS, PERGUNTAS, RECURSOS } from './inicio.js';
+import { TELAS, TELAS_LARGAS, TELAS_NOVAS } from './telas.js';
 import { IDIOMAS } from './i18n/idiomas.js';
 
 const PASTA = new URL('./i18n/textos/', import.meta.url);
@@ -17,13 +17,27 @@ test('recursos: ids sem repetir, tela conhecida e textos no pt-BR e nos idiomas-
     assert.equal(new Set(RECURSOS.map((r) => r.id)).size, RECURSOS.length);
     for (const codigo of BASES) {
         const textos = ler(codigo);
-        for (const { id, tela, alt } of RECURSOS) {
-            assert.ok(TELAS.includes(tela) || tela in TELAS_NOVAS, `${id}: tela ${tela} não existe`);
+        for (const { id, tela, larga, alt, vinheta } of RECURSOS) {
             assert.ok(pegar(textos, `recursos.itens.${id}.titulo`), `${codigo}: recursos.itens.${id}.titulo`);
             assert.ok(pegar(textos, `recursos.itens.${id}.texto`), `${codigo}: recursos.itens.${id}.texto`);
+            // Os recursos sem tela são só texto; os com tela têm a do celular, a do notebook, o texto e o desenho.
+            if (!tela) continue;
+            assert.ok(TELAS.includes(tela) || tela in TELAS_NOVAS, `${id}: tela ${tela} não existe`);
+            assert.ok(TELAS_LARGAS.includes(larga), `${id}: tela larga ${larga} não existe`);
             assert.ok(pegar(textos, alt), `${codigo}: ${alt}`);
+            for (const tema of ['claro', 'escuro']) {
+                assert.ok(fs.existsSync(new URL(`../public/maquete/${vinheta}_${tema}.webp`, import.meta.url)), `${id}: public/maquete/${vinheta}_${tema}.webp`);
+            }
         }
         for (const { noLugar } of Object.values(TELAS_NOVAS)) assert.ok(pegar(textos, noLugar.alt), `${codigo}: ${noLugar.alt}`);
+    }
+});
+
+test('papéis: a tela de cada um existe no celular e no notebook, com os textos', () => {
+    for (const { id, tela, larga } of PAPEIS) {
+        assert.ok(TELAS.includes(tela), `${id}: tela ${tela} não existe`);
+        assert.ok(TELAS_LARGAS.includes(larga), `${id}: tela larga ${larga} não existe`);
+        for (const codigo of BASES) assert.ok(pegar(ler(codigo), `equipe.papeis.${id}`), `${codigo}: equipe.papeis.${id}`);
     }
 });
 

@@ -1,0 +1,478 @@
+@import './styles/design-tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--azul) var(--fundo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+body {
+  font-family: var(--fonte-texto);
+  font-size: 1.0625rem;
+  background-color: var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+  overflow-x: hidden;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--laranja);
+  color: var(--sobre-laranja);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Largura da página */
+.container {
+  width: 100%;
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0 var(--margem);
+}
+
+.somente-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Ações em pílula: laranja é a principal; vidro é a secundária; clara é a secundária sobre o painel azul. */
+.acao,
+.acao-contorno,
+.acao-clara {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: var(--pilula);
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--tempo) var(--suave), color var(--tempo) var(--suave),
+    transform var(--tempo) var(--suave), box-shadow var(--tempo) var(--suave), border-color var(--tempo) var(--suave);
+}
+
+.acao {
+  background: var(--laranja);
+  color: var(--sobre-laranja);
+  border: 0;
+  box-shadow: var(--sombra-laranja);
+}
+
+.acao:hover {
+  background: var(--laranja-forte);
+  transform: translateY(-1px);
+}
+
+.acao:active,
+.acao-contorno:active,
+.acao-clara:active {
+  transform: translateY(1px);
+}
+
+.acao-contorno {
+  background: var(--vidro);
+  color: var(--texto);
+  border: 1px solid var(--vidro-borda);
+}
+
+/* Desfoque do vidro só com mouse (computador). No toque (celular, tablet) o fundo atrás dos cartões é liso (cor ou
+   gradiente), então o vidro fica igual sem o desfoque; com ele, cada cartão virava uma camada à parte no Safari do
+   iPhone, que apagava e redesenhava as áreas ao rolar de volta (relato do Francis, 20/11/2026). A barra do topo e o
+   aviso de cookies ficam por cima do texto que passa e mantêm o desfoque em todos os aparelhos. */
+@media (hover: hover) and (pointer: fine) {
+  .acao-contorno {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+.acao-contorno:hover {
+  border-color: var(--texto-2);
+}
+
+.acao-clara {
+  background: var(--painel-vidro);
+  color: var(--painel-texto);
+  border: 1px solid var(--painel-linha);
+}
+
+.acao-clara:hover {
+  border-color: var(--painel-texto);
+}
+
+/* Luzes do fundo: manchas desfocadas azul e laranja que se movem devagar (decorativas). */
+.luzes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  /* As luzes somem antes do fim da seção: sem a borda reta onde a seção acaba. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 220px), transparent);
+}
+
+.luzes::before,
+.luzes::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+
+.luzes::before {
+  width: 560px;
+  height: 560px;
+  background: var(--luz-azul);
+  top: -180px;
+  inset-inline-end: -140px;
+}
+
+.luzes::after {
+  width: 460px;
+  height: 460px;
+  background: var(--luz-laranja);
+  bottom: -160px;
+  inset-inline-start: -200px;
+}
+
+@keyframes vagar {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(calc(40px * var(--sentido)), -30px) scale(1.12); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .luzes::before {
+    animation: vagar 16s ease-in-out infinite;
+  }
+
+  .luzes::after {
+    animation: vagar 20s ease-in-out infinite reverse;
+  }
+
+  /* Fora da tela as luzes param (data-parado vem da Placa): animação sem parar mantinha camadas enormes vivas
+     enquanto a pessoa lia o resto da página. Voltam a andar quando a primeira dobra aparece de novo. */
+  [data-parado] .luzes::before,
+  [data-parado] .luzes::after {
+    animation: none;
+  }
+}
+
+/* No toque (celular, tablet): as mesmas manchas, pintadas como gradiente (sem o desfoque de 90 px) e paradas.
+   O desfoque animado virava duas camadas de mais de 1000 x 1000 px (x3 na tela do iPhone) que o Safari descartava
+   e redesenhava ao rolar. A caixa cresce 200 px para cada lado, o espaço que o desfoque ocupava, e o gradiente segue
+   a curva do desfoque (cheio no meio, metade na borda do círculo, some 180 px depois dela). Primeiro um gradiente
+   simples, para o Safari antigo que não conhece color-mix. */
+@media (hover: none), (pointer: coarse) {
+  .luzes::before,
+  .luzes::after {
+    filter: none;
+    animation: none;
+  }
+
+  .luzes::before {
+    width: 960px;
+    height: 960px;
+    top: -380px;
+    inset-inline-end: -340px;
+    background: radial-gradient(closest-side, var(--luz-azul) 21%, transparent 96%);
+    background: radial-gradient(closest-side,
+        var(--luz-azul) 21%,
+        color-mix(in srgb, var(--luz-azul) 84%, transparent) 40%,
+        color-mix(in srgb, var(--luz-azul) 50%, transparent) 58%,
+        color-mix(in srgb, var(--luz-azul) 16%, transparent) 77%,
+        color-mix(in srgb, var(--luz-azul) 2%, transparent) 96%,
+        transparent);
+  }
+
+  .luzes::after {
+    width: 860px;
+    height: 860px;
+    bottom: -360px;
+    inset-inline-start: -400px;
+    background: radial-gradient(closest-side, var(--luz-laranja) 12%, transparent 95%);
+    background: radial-gradient(closest-side,
+        var(--luz-laranja) 12%,
+        color-mix(in srgb, var(--luz-laranja) 84%, transparent) 33%,
+        color-mix(in srgb, var(--luz-laranja) 50%, transparent) 53%,
+        color-mix(in srgb, var(--luz-laranja) 16%, transparent) 74%,
+        color-mix(in srgb, var(--luz-laranja) 2%, transparent) 95%,
+        transparent);
+  }
+}
+
+/* Página gerada no build (Termos e Política) antes do site carregar: leitura simples. */
+.legal-estatico {
+  max-width: 72ch;
+  margin: 0 auto;
+  padding: 40px 16px 80px;
+  line-height: 1.65;
+}
+
+.legal-estatico h1 {
+  font-size: 2.5rem;
+  margin-bottom: 24px;
+}
+
+.legal-estatico h2 {
+  font-size: 1.6rem;
+  margin: 2em 0 0.6em;
+}
+
+.legal-estatico h3 {
+  font-size: 1.25rem;
+  margin: 1.4em 0 0.5em;
+}
+
+.legal-estatico p,
+.legal-estatico ul {
+  margin: 0 0 1em;
+}
+
+.legal-estatico ul {
+  list-style: disc;
+  padding-inline-start: 1.25em;
+}
+
+/* Seções da página inicial */
+.secao {
+  position: relative;
+  padding: var(--secao) 0;
+  scroll-margin-top: 80px;
+  /* celulares inclinados e em 3D não podem empurrar a página para o lado (clip não cria rolagem nem atrapalha
+     o celular parado dos Recursos) */
+  overflow-x: clip;
+}
+
+.secao > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Painel azul arredondado (recursos): o mesmo nos dois temas.
+   --painel-margem: distância do painel até a borda da tela. O conteúdo fica alinhado com as outras seções e,
+   quando a tela é estreita demais para isso, entra o bastante para nunca ficar a menos de --painel-respiro da
+   borda do painel (antes, entre 960 e 1310 px e no celular, os cartões ficavam a 8-12 px da borda azul). */
+.secao-escura {
+  --foco: var(--laranja);
+  --painel-margem: max(12px, calc((100vw - 1260px) / 2));
+  --painel-respiro: 40px;
+  color: var(--painel-texto);
+}
+
+.secao-escura > .container {
+  padding-inline: max(var(--margem), calc(var(--painel-margem) + var(--painel-respiro) - max(0px, (100vw - var(--largura)) / 2)));
+}
+
+.secao-escura::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--painel-margem);
+  border-radius: var(--raio-xg);
+  background:
+    radial-gradient(600px 400px at 85% 0%, rgba(31, 111, 209, 0.45), transparent 70%),
+    radial-gradient(500px 360px at 0% 100%, rgba(242, 138, 31, 0.22), transparent 70%),
+    var(--painel);
+  z-index: 0;
+}
+
+/* Cabeça de seção: selo em pílula com ponto laranja, título e texto. */
+.secao-cabeca {
+  max-width: 780px;
+  margin-bottom: var(--respiro-cabeca);
+}
+
+.secao-cabeca::before {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 6px;
+  margin-bottom: 22px;
+  border-radius: var(--pilula);
+  background: var(--destaque);
+  transform: scaleX(var(--barra, 1));
+  transform-origin: var(--inicio) center;
+}
+
+.secao-titulo {
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.secao-texto {
+  margin-top: 18px;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--texto-2);
+  max-width: 60ch;
+}
+
+.secao-escura .secao-texto {
+  color: var(--painel-texto-2);
+}
+
+/* Palavra em destaque dentro de um título grande (gradiente laranja) */
+.destaque {
+  background: var(--destaque);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cartão de vidro */
+.vidro {
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--raio-g);
+}
+
+/* Desfoque só com mouse: ver .acao-contorno. */
+@media (hover: hover) and (pointer: fine) {
+  .vidro {
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+}
+
+/* Moldura de aparelho para as telas reais do app */
+.aparelho {
+  width: min(280px, 100%);
+  aspect-ratio: 720 / 1515;
+  border: 6px solid #1c2c40;
+  border-radius: 36px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: var(--sombra-forte);
+}
+
+.aparelho img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (max-width: 760px) {
+  .secao-escura {
+    --painel-margem: 8px;
+    --painel-respiro: 20px;
+  }
+
+  .secao-escura::before {
+    border-radius: var(--raio-g);
+  }
+
+  .secao-texto {
+    font-size: 1.0625rem;
+  }
+
+  .aparelho {
+    width: min(240px, 100%);
+    border-radius: 30px;
+  }
+}
+
+/* Linhas do título animado (SplitText): folga em cima e embaixo para o acento e a perna das letras. */
+.linha-mask {
+  padding: 0.16em 0 0.08em;
+  margin: -0.16em 0 -0.08em;
+}
+
+/* Seta de direção (avançar, voltar, abrir): desenhada apontando para o fim da linha da escrita da esquerda para a
+   direita, espelha na da direita para a esquerda. Usa "scale" (e não "transform") para não brigar com o movimento
+   de passar o mouse. Logotipo, marcas e prints nunca levam esta classe. */
+.seta {
+  display: inline-block;
+}
+
+:root[dir='rtl'] .seta {
+  scale: -1 1;
+}
+
+/* Perspectiva para as telas inclinadas em 3D (as entradas giram em 3D em todos os aparelhos). */
+.palco-3d {
+  perspective: 1400px;
+}
+
+/* Preparo permanente para a inclinação que segue o ponteiro: só com mouse, onde ela existe. No toque, cada filho
+   virava uma camada guardada o tempo todo (os celulares e os dois cartões de preço), e o vidro dentro dela
+   piscava e sumia no Safari do iPhone. As entradas em 3D continuam: o GSAP cria a camada só enquanto anima. */
+@media (hover: hover) and (pointer: fine) {
+  .palco-3d > * {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+}
+
+/* Sobre os painéis azuis o destaque usa o laranja claro (contraste alto no azul, nos dois temas). */
+.secao-escura,
+[data-painel] {
+  --destaque: linear-gradient(90deg, #ffb35c, #f28a1f);
+  --foco: #ffb35c;
+}

@@ -41,7 +41,7 @@ test('aplicativos: dados completos; "em breve" sem link, sem lojas e fora dos da
         }
     }
     assert.ok(PRODUTOS.some((p) => p.estado === 'no-ar'), 'nenhum app no ar (a abertura precisa de um)');
-    for (const t of arquivosDasTelas()) assert.ok(fs.existsSync(path.join(RAIZ, 'public', t)), `tela ${t} não existe`);
+    for (const t of arquivosDasTelas()) assert.ok(fs.existsSync(path.join(PASTA, 'public', t)), `tela ${t} não existe`);
 });
 
 test('.htaccess: bloco dos idiomas em dia (senão: npm run expertbr:htaccess)', () => {

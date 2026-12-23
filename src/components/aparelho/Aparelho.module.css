@@ -27,6 +27,7 @@
   border-radius: .5cqw;
   z-index: -1;
 }
+/* lado físico: o aparelho é o mesmo nas escritas da direita para a esquerda */
 .corpo::before {
   left: -.62cqw;
   top: 31cqw;
@@ -39,6 +40,7 @@
       transparent 26cqw 28.5cqw,
       #7d848c 28.5cqw);
 }
+/* lado físico: o aparelho é o mesmo nas escritas da direita para a esquerda */
 .corpo::after {
   right: -.62cqw;
   top: 47cqw;
@@ -97,6 +99,7 @@
 .capa .status svg {
   filter: drop-shadow(0 0 1cqw rgba(8, 20, 34, .45));
 }
+/* lado físico: o aparelho é o mesmo nas escritas da direita para a esquerda */
 .camera {
   position: absolute;
   left: 50%;
@@ -107,6 +110,7 @@
   transform: translateX(-50%);
   background: #000;
 }
+/* lado físico: o aparelho é o mesmo nas escritas da direita para a esquerda */
 .camera::after {
   content: "";
   position: absolute;
@@ -123,6 +127,7 @@
       #0d1420 46%,
       #05070b);
 }
+/* lado físico: o aparelho é o mesmo nas escritas da direita para a esquerda */
 .gestos {
   position: absolute;
   left: 50%;
@@ -167,6 +172,7 @@
   height: 5.1cqw;
   top: 3.4cqw;
 }
+/* lado físico: o aparelho é o mesmo nas escritas da direita para a esquerda */
 :root:not([data-moldura='pilula']) .camera::after {
   right: 50%;
   transform: translate(50%, -50%);
@@ -206,6 +212,7 @@
   background: #0a0d11;
   box-shadow: inset 0 0 0 .16cqw #8d959e, inset 0 0 0 .3cqw #23282e;
 }
+/* lado físico: o aparelho é o mesmo nas escritas da direita para a esquerda */
 .tampa::before {
   content: "";
   position: absolute;
@@ -249,6 +256,7 @@
       #5d656f 46%,
       #363d45);
 }
+/* lado físico: o aparelho é o mesmo nas escritas da direita para a esquerda */
 .base::before {
   content: "";
   position: absolute;

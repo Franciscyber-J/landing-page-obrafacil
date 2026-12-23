@@ -8,9 +8,9 @@
 //    HTML pronto, sem React).
 // 3. ferramentas/gerar.mjs: grava uma página pronta por idioma, sitemap.xml, robots.txt e llms.txt e confere tudo.
 //
-// Reaproveita do site do ObraFácil (sem copiar): cores e medidas (src/styles/design-tokens.css), fontes
-// (@fontsource e src/fontes/<escrita>.css), cadastro e regras dos idiomas (src/i18n), textos do ObraFácil,
-// telas reais do app (public/telas) e bandeiras (pacote flag-icons).
+// Reaproveita do site do ObraFácil (sem copiar): cadastro e regras dos idiomas (src/i18n), textos do ObraFácil e
+// bandeiras (pacote flag-icons). Cores, medidas, fontes (src/base) e telas do app (public/telas) são daqui: o visual do
+// site do ObraFácil muda sem mudar este.
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
@@ -23,8 +23,8 @@ import { arquivosDasTelas } from './src/produtos.js';
 const PASTA = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(PASTA, '..', '..');
 
-// Bandeiras do menu de idiomas (só as dos idiomas do cadastro) e as telas reais do ObraFácil que os cartões mostram,
-// copiadas do site do ObraFácil para o dist daqui: o site da ExpertBR não busca imagem em outro endereço.
+// Bandeiras do menu de idiomas (só as dos idiomas do cadastro), copiadas para o dist daqui: o site da ExpertBR não busca
+// imagem em outro endereço. As telas do ObraFácil que os cartões mostram são daqui (public/telas): o build só confere.
 function arquivosDoObraFacil() {
     const bandeiras = path.join(RAIZ, 'node_modules', 'flag-icons', 'flags', '4x3');
     const paises = [...new Set(IDIOMAS.map((i) => i.pais.toLowerCase()))];
@@ -34,13 +34,12 @@ function arquivosDoObraFacil() {
         apply: 'build',
         buildStart() {
             for (const pais of paises) if (!fs.existsSync(path.join(bandeiras, `${pais}.svg`))) this.error(`Bandeira não encontrada: ${pais}`);
-            for (const t of telas) if (!fs.existsSync(path.join(RAIZ, 'public', t))) this.error(`Tela não encontrada: public/${t}`);
+            for (const t of telas) if (!fs.existsSync(path.join(PASTA, 'public', t))) this.error(`Tela não encontrada: sites/expertbr/public/${t}`);
         },
         generateBundle() {
             for (const pais of paises) {
                 this.emitFile({ type: 'asset', fileName: `bandeiras/${pais}.svg`, source: fs.readFileSync(path.join(bandeiras, `${pais}.svg`)) });
             }
-            for (const t of telas) this.emitFile({ type: 'asset', fileName: t, source: fs.readFileSync(path.join(RAIZ, 'public', t)) });
         },
     };
 }
@@ -48,7 +47,7 @@ function arquivosDoObraFacil() {
 // Uma entrada de CSS por escrita que algum idioma usa (japonesa, árabe...): a página daquele idioma liga só a dela.
 function entradasDasFontes() {
     const usadas = [...new Set(Object.values(escritasDoCadastro(IDIOMAS)))].sort();
-    return Object.fromEntries(usadas.map((e) => [`fonte-${e}`, path.join(RAIZ, 'src', 'fontes', `${e}.css`)]));
+    return Object.fromEntries(usadas.map((e) => [`fonte-${e}`, path.join(PASTA, 'src', 'base', 'fontes', `${e}.css`)]));
 }
 
 export default defineConfig(({ isSsrBuild }) => ({

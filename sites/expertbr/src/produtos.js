@@ -17,8 +17,8 @@
 //              do site dele, nos 29 idiomas); sem o prefixo, dos textos da ExpertBR (src/textos).
 //              linha (frase curta), descricao, destaques (lista de chaves ou uma chave de lista), plataformas,
 //              nota (opcional), aviso (só 'em-breve').
-//   telas      telas reais do app (prints da Central de Ajuda, public/telas/<idioma>/<nome>.webp do site do
-//              ObraFácil), com o texto alternativo; legenda: o aviso "dados de exemplo".
+//   telas      telas reais do app (prints da Central de Ajuda, public/telas/<idioma>/<nome>.webp desta
+//              pasta), com o texto alternativo; legenda: o aviso "dados de exemplo".
 //   lojas      onde baixar ou usar (só 'no-ar'): rotulo (nome da loja ou chave de texto) e url(codigo).
 //   seo        dados do aplicativo para o Google (schema.org SoftwareApplication): sistemas, categoria e as chaves
 //              da descrição e da subcategoria. Só para 'no-ar': app que ainda não existe não entra nos dados.
@@ -100,12 +100,13 @@ export function paginaDoProduto(produto, codigo) {
 }
 
 // Telas: o print do próprio idioma; sem ele, o do primeiro idioma da cadeia que tem (como no site do ObraFácil,
-// src/telas.js). Endereço dentro do site da ExpertBR (o build copia os arquivos para dist/telas).
+// src/telas.js). Endereço dentro do site da ExpertBR (public/telas desta pasta).
 export function enderecoDaTela(idiomaDasTelas, nome) {
     return `/telas/${idiomaDasTelas}/${nome}.webp`;
 }
 
-// Arquivos de public/ do site do ObraFácil que o build copia (telas de todos os apps, nos idiomas que têm print).
+// Arquivos de public/ desta pasta que as páginas usam (telas de todos os apps, nos idiomas que têm print): o build e o
+// teste conferem.
 export function arquivosDasTelas() {
     const lista = [];
     for (const p of PRODUTOS) {

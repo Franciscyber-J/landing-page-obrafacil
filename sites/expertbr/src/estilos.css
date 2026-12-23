@@ -1,6 +1,6 @@
 /* =============================================================================
-   ExpertBR — a casa dos aplicativos. Mesmo mundo visual do site do ObraFácil (cores, medidas, fontes e ações
-   de src/styles/design-tokens.css e src/index.css, importados daqui, sem cópia), com a composição própria de um
+   ExpertBR — a casa dos aplicativos. Cores, medidas, fontes e ações em ./base (cópia do que o site do ObraFácil
+   usava até o visual "A maquete", de 23/12/2026: a mudança de lá não muda este site), com a composição própria de um
    estúdio: título grande, o elenco dos apps logo na primeira dobra e um painel por app, cada um na cor dele
    (ObraFácil no painel azul com as telas reais; Orbit em coral, a cor do ícone dele).
    Direção: LEIAME.md, "Direção visual".
@@ -13,7 +13,7 @@
 @import '@fontsource/bricolage-grotesque/600.css';
 @import '@fontsource/bricolage-grotesque/700.css';
 @import '@fontsource/bricolage-grotesque/800.css';
-@import '../../../src/index.css';
+@import './base/index.css';
 
 /* Cor de cada app (data-produto, de src/produtos.js: campo "cor") */
 [data-produto='obrafacil'] {

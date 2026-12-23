@@ -337,11 +337,9 @@
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  padding: 20px 20px 14px 28px;
+  padding-block: 20px 14px;
+  padding-inline: 28px 20px;
   background: var(--janela);
-}
-:root[dir=rtl] .cabecaDaJanela {
-  padding: 20px 28px 14px 20px;
 }
 .cabecaDaJanela div {
   margin-inline-end: auto;
@@ -989,10 +987,8 @@
     width: 100%;
   }
   .cabecaDaJanela {
-    padding: 16px 14px 10px 20px;
-  }
-  :root[dir=rtl] .cabecaDaJanela {
-    padding: 16px 20px 10px 14px;
+    padding-block: 16px 10px;
+    padding-inline: 20px 14px;
   }
   .cabecaDaJanela h2 {
     font-size: 1.35rem;

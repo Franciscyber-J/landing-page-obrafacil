@@ -49,8 +49,8 @@ test('cada escrita tem o CSS com o pacote, a fonte e as variáveis --fonte-*', (
         const css = ler(AQUI, `${escrita}.css`);
         assert.ok(css.includes(`@import '${pacote}';`), escrita);
         assert.ok(css.includes(`:root[data-escrita='${escrita}'] {`), escrita);
-        assert.ok(css.includes(`--fonte-texto: 'Manrope', '${familia}', system-ui, sans-serif;`), escrita);
-        assert.ok(css.includes(`--fonte-titulo: 'Bricolage Grotesque', 'Manrope', '${familia}', system-ui, sans-serif;`), escrita);
+        assert.ok(css.includes(`--fonte-texto: 'Geologica Variable', '${familia}', system-ui, sans-serif;`), escrita);
+        assert.ok(css.includes(`--fonte-titulo: 'Geologica Variable', '${familia}', system-ui, sans-serif;`), escrita);
         // Versão exata, como as outras fontes do site.
         assert.match(pacoteDoSite.dependencies[pacote] ?? '', /^\d+\.\d+\.\d+$/, pacote);
     }
@@ -72,10 +72,10 @@ test('os pacotes servem a fonte do próprio site, em pedaços por unicode-range'
     }
 });
 
-test('a tipografia dos idiomas de hoje não muda (Manrope e Bricolage, sem Noto)', () => {
+test('a tipografia dos idiomas latinos, do grego e do cirílico é uma só (Geologica, sem Noto)', () => {
     const tokens = ler(RAIZ, 'src/styles/design-tokens.css');
-    assert.ok(tokens.includes("--fonte-titulo: 'Bricolage Grotesque', 'Manrope', system-ui, sans-serif;"));
-    assert.ok(tokens.includes("--fonte-texto: 'Manrope', system-ui, sans-serif;"));
+    assert.ok(tokens.includes("--fonte-titulo: 'Geologica Variable', system-ui, sans-serif;"));
+    assert.ok(tokens.includes("--fonte-texto: 'Geologica Variable', system-ui, sans-serif;"));
     assert.doesNotMatch(tokens, /Noto/);
     assert.doesNotMatch(ler(RAIZ, 'src/main.jsx'), /noto-sans/);
 });

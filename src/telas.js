@@ -25,12 +25,12 @@ export const IDIOMAS_COM_TELAS = [
 ];
 
 // Telas que ainda não chegaram a todos os idiomas. Para cada uma: os idiomas que já têm o print em
-// public/telas/<idioma>/<nome>.webp (mesmo tamanho das outras) e a tela de TELAS que aparece no lugar, com o texto
+// public/telas/<idioma>/<nome>_<claro|escuro>.webp (mesmo tamanho das outras) e a tela de TELAS que aparece no lugar, com o texto
 // alternativo dela, nos idiomas que ainda não têm. Nunca o print de outro idioma: a tela é sempre a do idioma da
 // página. Quando o print de um idioma for copiado, basta pôr o idioma na lista (o teste confere o arquivo); quando
 // todos os de IDIOMAS_COM_TELAS tiverem, a tela passa para TELAS e sai daqui. Hoje nenhuma: a `checklist` (app
 // 2.0.1) passou para TELAS em 20/11/2026, com os 29 idiomas.
-// Exemplo: novaTela: { idiomas: ['pt-BR'], noLugar: { tela: 'obra', alt: 'recursos.tela' } }
+// Exemplo: novaTela: { idiomas: ['pt-BR'], noLugar: { tela: 'etapas', alt: 'hero.telas.cronograma' } }
 export const TELAS_NOVAS = {};
 
 import { publico } from './publico.js';
