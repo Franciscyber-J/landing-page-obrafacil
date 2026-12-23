@@ -12,7 +12,6 @@ import styles from './Conta.module.css';
 export function Pagina({ children }) {
     return (
         <main className={styles.pagina}>
-            <div className={styles.brilho} aria-hidden="true" />
             <div className={styles.conteudo}>{children}</div>
         </main>
     );

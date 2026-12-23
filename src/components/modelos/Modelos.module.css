@@ -1,5 +1,5 @@
-/* Modelos grátis (checklists de qualidade e diário de obra). Mesmo mundo do site (DESIGN.md): cabeça em painel azul,
-   luzes do fundo, vidro e cantos arredondados. Na página de cada modelo (leitura), a coluna é calma e o desenho
+/* Modelos grátis (checklists de qualidade e diário de obra). Mesmo mundo do site (DESIGN.md): cabeça solta
+   na grade, contornos e cantos arredondados. Na página de cada modelo (leitura), a coluna é calma e o desenho
    próprio fica nos itens: cada linha é a linha da ficha de papel, com o número e as três caixas das respostas do
    app (conforme, não conforme, não se aplica). Cores só dos tokens (src/styles/design-tokens.css): claro e escuro.
    Só lados lógicos (árabe e hebraico espelham sozinhos). */
@@ -9,15 +9,6 @@
   overflow-x: clip;
   margin-top: -90px;
   padding-top: 90px;
-}
-
-.brilho {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), transparent);
-  background: none;
 }
 
 .conteudo {
@@ -72,13 +63,10 @@
   white-space: nowrap;
 }
 
-/* ── Cabeça em painel ───────────────────────────────────────────────────── */
+/* ── Cabeça ───────────────────────────────────────────────────── */
 .cabeca {
-  padding: 44px var(--respiro-painel) 40px;
-  border-radius: var(--raio-xg);
   color: var(--painel-texto);
-  background: none;
-  box-shadow: none;
+  padding: 40px 0 32px;
 }
 
 .titulo {
@@ -152,7 +140,7 @@
 /* ── Coluna de leitura (página do modelo) ───────────────────────────────── */
 .leitura {
   max-width: 800px;
-  margin: 48px auto 0;
+  margin: 48px 0 0;
   display: flex;
   flex-direction: column;
   gap: 56px;
@@ -309,16 +297,16 @@
   border-radius: var(--pilula);
   font-size: 0.8125rem;
   font-weight: 560;
+  border: 1.5px solid var(--laranja);
 }
 
 .etiqueta {
   color: var(--azul-vivo);
-  background: var(--fundo-2);
+  border: 1.5px solid var(--fio);
 }
 
 .etiquetaCritico {
   color: var(--laranja-texto);
-  background: rgba(242, 138, 31, 0.14);
 }
 
 .respostas {
@@ -372,7 +360,6 @@
   width: 32px;
   height: 32px;
   border-radius: var(--pilula);
-  background: none;
   box-shadow: inset 0 0 0 2px var(--laranja);
   color: var(--tinta);
   font-weight: 560;
@@ -398,7 +385,6 @@
   align-items: start;
   padding: 20px 22px;
   border-radius: var(--raio);
-  background: var(--fundo-2);
   border: 1.5px solid var(--vidro-borda);
 }
 
@@ -412,9 +398,9 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: var(--pilula);
-  background: var(--superficie);
-  color: var(--azul-vivo);
+  color: var(--tinta);
+  border: 1.5px solid var(--contorno);
+  border-radius: 12px;
 }
 
 .avisoTitulo {
@@ -432,14 +418,13 @@
   color: var(--texto-2);
 }
 
-/* ── No ObraFácil (painel azul que leva ao app) ─────────────────────────── */
+/* ── No ObraFácil (moldura que leva ao app) ─────────────────────────── */
 .noApp {
   margin-top: 72px;
-  padding: 44px var(--respiro-painel);
   border-radius: var(--raio-xg);
   color: var(--painel-texto);
-  background: none;
-  box-shadow: none;
+  border: 1.5px solid var(--contorno);
+  padding: 40px var(--respiro-painel);
 }
 
 .noAppTitulo {
@@ -471,7 +456,6 @@
   width: 26px;
   height: 26px;
   border-radius: var(--pilula);
-  background: none;
   box-shadow: inset 0 0 0 2px var(--laranja);
   color: var(--tinta);
 }
@@ -501,7 +485,7 @@
 /* ── Mais modelos ───────────────────────────────────────────────────────── */
 .mais {
   max-width: 800px;
-  margin: 64px auto 0;
+  margin: 64px 0 0;
 }
 
 .maisTitulo {
@@ -565,9 +549,9 @@
   width: 48px;
   height: 48px;
   margin-bottom: 16px;
-  border-radius: var(--pilula);
-  background: var(--fundo-2);
-  color: var(--laranja-texto);
+  color: var(--tinta);
+  border: 1.5px solid var(--contorno);
+  border-radius: 14px;
 }
 
 .destaqueTitulo {
@@ -710,7 +694,6 @@
   padding: 0 14px;
   border-radius: var(--pilula);
   border: 1.5px solid var(--vidro-borda);
-  background: var(--vidro-forte);
   font-size: 0.8125rem;
   font-weight: 560;
   color: var(--texto);
@@ -723,7 +706,7 @@
 }
 
 .checklists > .aviso {
-  margin-top: 8px;
+  margin-top: 24px;
 }
 
 /* ── Estados ────────────────────────────────────────────────────────────── */
@@ -771,11 +754,12 @@
 }
 
 @media (max-width: 640px) {
-  .cabeca,
+  .cabeca {
+    padding-block: 20px 24px;
+  }
+
   .noApp {
-    padding-top: 32px;
-    padding-bottom: 30px;
-    border-radius: var(--raio-g);
+    padding-block: 28px;
   }
 
   .leitura {
@@ -799,18 +783,5 @@
 
   .baixarFim {
     padding: 20px;
-  }
-}
-
-/* Desfoque do vidro só com mouse: no toque o fundo atrás é liso e o desfoque só criava camadas que o Safari do iPhone
-   apagava e redesenhava ao rolar (ver .acao-contorno em src/index.css). */
-@media (hover: hover) and (pointer: fine) {
-  .baixarFim {
-  }
-
-  .destaqueDiario {
-  }
-
-  .grupo {
   }
 }

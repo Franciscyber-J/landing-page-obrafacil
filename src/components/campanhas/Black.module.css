@@ -1,5 +1,5 @@
-/* /black (Black Friday prorrogada): página curta, sem a barra do topo nem o rodapé do site, com a cabeça em painel
-   azul (como a volta do pagamento) e as três opções em cartões de vidro. Cores só dos tokens
+/* /black (Black Friday prorrogada): página curta, sem a barra do topo nem o rodapé do site, com a cabeça solta na
+   grade (como a volta do pagamento) e as três opções em cartões de contorno. Cores só dos tokens
    (src/styles/design-tokens.css): claro e escuro. Celular de 390 px sem rolagem para o lado. */
 .pagina {
   position: relative;
@@ -7,18 +7,10 @@
   overflow-x: clip;
 }
 
-/* Luzes azul e laranja do fundo (decorativas), como nas páginas da conta. */
-.brilho {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: none;
-}
-
 .conteudo {
   position: relative;
   z-index: 1;
-  max-width: 1120px;
+  max-width: var(--largura);
   margin: 0 auto;
   padding: 20px var(--margem) 64px;
 }
@@ -29,15 +21,11 @@
   margin-bottom: 20px;
 }
 
-/* Logotipo numa chapa branca (o logotipo é escuro: no tema escuro precisa do fundo claro), como na barra do topo. */
+/* O logotipo do tema (claro ou escuro), como na barra do topo. */
 .logo {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 7px 14px;
-  border-radius: var(--pilula);
-  background: #ffffff;
-  box-shadow: none;
 }
 
 .logo img {
@@ -47,11 +35,8 @@
 
 /* ── Cabeça ─────────────────────────────────────────────────────────────── */
 .cabeca {
-  padding: 40px var(--respiro-painel) 36px;
-  border-radius: var(--raio-xg);
   color: var(--painel-texto);
-  background: none;
-  box-shadow: none;
+  padding: 32px 0;
 }
 
 .sobretitulo {
@@ -68,7 +53,7 @@
 }
 
 .sobretitulo svg {
-  color: #ffb35c;
+  color: var(--laranja-texto);
   flex-shrink: 0;
 }
 
@@ -175,9 +160,9 @@
   flex-shrink: 0;
   width: 44px;
   height: 44px;
-  border-radius: var(--pilula);
-  background: var(--fundo-2);
-  color: var(--laranja-texto);
+  color: var(--tinta);
+  border: 1.5px solid var(--contorno);
+  border-radius: 14px;
 }
 
 .opcaoTexto {
@@ -307,8 +292,7 @@
 
 @media (max-width: 640px) {
   .cabeca {
-    padding: 30px var(--respiro-painel) 28px;
-    border-radius: var(--raio-g);
+    padding-block: 20px 24px;
   }
 
   .texto {

@@ -13,7 +13,7 @@ import { Monitor, Smartphone, TabletSmartphone, Tag } from 'lucide-react';
 import { BLACK, destinoAutomatico } from '../../campanhas.js';
 import { caminhoInicio, caminhoLegal } from '../../i18n/idiomas.js';
 import { login } from '../../links.js';
-import { publico } from '../../publico.js';
+import { Logotipo } from '../Navbar.jsx';
 import { comDestaque, comNegrito } from '../../texto.jsx';
 import { useAparelho, useMontado } from '../../useNavegador.js';
 import useCabecaDaPagina from '../conta/useCabecaDaPagina.js';
@@ -97,11 +97,10 @@ export default function BlackPagina() {
 
     return (
         <main className={styles.pagina}>
-            <div className={styles.brilho} aria-hidden="true" />
             <div className={styles.conteudo}>
                 <header className={styles.topo}>
                     <Link to={caminhoInicio(codigo)} className={styles.logo} aria-label={t('black.logoAlt')}>
-                        <img src={publico('logo-obrafacil.webp')} alt="" width="529" height="120" decoding="async" />
+                        <Logotipo />
                     </Link>
                 </header>
 

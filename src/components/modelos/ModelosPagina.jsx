@@ -103,7 +103,6 @@ function Conteudo({ codigo, dados }) {
     useCabecaDaPagina({ titulo: tituloDaPagina(t, pagina), descricao: descricaoDaPagina(t, pagina) });
     return (
         <main className={styles.pagina}>
-            <div className={styles.brilho} aria-hidden="true" />
             <div className={styles.conteudo}>
                 <Trilha codigo={codigo} itens={[{ texto: t('modelos.nav') }]} />
                 <header className={`${styles.cabeca} ${styles.cabecaIndice}`} data-painel>

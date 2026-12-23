@@ -1,23 +1,10 @@
-/* Volta do pagamento, Perfil e Suporte: cabeça em painel azul arredondado (como nos Termos), luzes do fundo
-   e cartões de vidro. Cores só dos tokens (src/styles/design-tokens.css): claro e escuro. */
-/* A página sobe por baixo da barra do topo (como a página inicial e a Central): as luzes começam no alto da
-   tela, sem a linha reta que aparecia logo abaixo da barra. */
+/* Volta do pagamento, Perfil e Suporte: cabeça solta na grade e cartões de contorno. Cores só dos tokens
+   (src/styles/design-tokens.css): claro e escuro. */
 .pagina {
   position: relative;
   overflow-x: clip;
   margin-top: -90px;
   padding-top: 90px;
-}
-
-/* Luzes azul e laranja do fundo (decorativas). Somem antes do fim da página: sem a borda reta em cima do
-   rodapé. */
-.brilho {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), transparent);
-  background: none;
 }
 
 .conteudo {
@@ -30,11 +17,8 @@
 
 /* ── Cabeça ─────────────────────────────────────────────────────────────── */
 .cabeca {
-  padding: 44px var(--respiro-painel) 40px;
-  border-radius: var(--raio-xg);
   color: var(--painel-texto);
-  background: none;
-  box-shadow: none;
+  padding: 40px 0 32px;
 }
 
 .cabecaTopo {
@@ -51,10 +35,9 @@
   flex-shrink: 0;
   width: 52px;
   height: 52px;
-  border-radius: var(--pilula);
-  background: var(--painel-vidro);
-  border: 1.5px solid var(--painel-linha);
-  color: #ffb35c;
+  color: var(--tinta);
+  border: 1.5px solid var(--contorno);
+  border-radius: 16px;
 }
 
 .sobretitulo {
@@ -159,9 +142,9 @@
   flex-shrink: 0;
   width: 40px;
   height: 40px;
-  border-radius: var(--pilula);
-  background: var(--fundo-2);
-  color: var(--laranja-texto);
+  color: var(--tinta);
+  border: 1.5px solid var(--contorno);
+  border-radius: 12px;
 }
 
 .paragrafo {
@@ -365,9 +348,9 @@
   justify-content: center;
   width: 48px;
   height: 48px;
-  border-radius: var(--pilula);
-  background: var(--fundo-2);
-  color: var(--laranja-texto);
+  color: var(--tinta);
+  border: 1.5px solid var(--contorno);
+  border-radius: 14px;
 }
 
 .canalTitulo {
@@ -406,9 +389,7 @@
   }
 
   .cabeca {
-    padding-top: 28px;
-    padding-bottom: 26px;
-    border-radius: var(--raio-g);
+    padding-block: 20px 24px;
   }
 
   .texto {
@@ -435,15 +416,5 @@
 
   .gradeCanais {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Desfoque do vidro só com mouse: no toque o fundo atrás é liso e o desfoque só criava camadas que o Safari do iPhone
-   apagava e redesenhava ao rolar (ver .acao-contorno em src/index.css). */
-@media (hover: hover) and (pointer: fine) {
-  .cartao {
-  }
-
-  .canal {
   }
 }

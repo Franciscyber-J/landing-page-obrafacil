@@ -200,7 +200,6 @@ function Conteudo({ codigo, dados, modelo }) {
 
     return (
         <main className={styles.pagina}>
-            <div className={styles.brilho} aria-hidden="true" />
             <div className={styles.conteudo}>
                 <Trilha codigo={codigo} itens={[{ texto: t('modelos.nav'), para: caminhoModelos(codigo) }, { texto: nome }]} />
                 <header className={styles.cabeca} data-painel>

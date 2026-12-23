@@ -31,7 +31,6 @@ export default function AjudaInicio({ indice, preparado, rotas }) {
     return (
         <>
             <section className={styles.heroi}>
-                <div className={styles.brilho} aria-hidden="true" />
                 <div className={styles.heroiConteudo}>
                     <span className={styles.sobretitulo}>{t('ajuda.titulo')}</span>
                     <h1 className={styles.heroiTitulo}>
