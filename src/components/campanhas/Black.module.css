@@ -12,9 +12,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(720px 520px at 100% 12%, var(--luz-azul), transparent 70%),
-    radial-gradient(640px 520px at 0% 80%, var(--luz-laranja), transparent 70%);
+  background: none;
 }
 
 .conteudo {
@@ -39,7 +37,7 @@
   padding: 7px 14px;
   border-radius: var(--pilula);
   background: #ffffff;
-  box-shadow: var(--sombra);
+  box-shadow: none;
 }
 
 .logo img {
@@ -52,11 +50,8 @@
   padding: 40px var(--respiro-painel) 36px;
   border-radius: var(--raio-xg);
   color: var(--painel-texto);
-  background:
-    radial-gradient(560px 360px at 100% 0%, rgba(31, 111, 209, 0.5), transparent 70%),
-    radial-gradient(440px 320px at 0% 100%, rgba(242, 138, 31, 0.32), transparent 70%),
-    var(--painel);
-  box-shadow: var(--sombra-forte);
+  background: none;
+  box-shadow: none;
 }
 
 .sobretitulo {
@@ -66,9 +61,9 @@
   padding: 6px 14px;
   border-radius: var(--pilula);
   background: var(--painel-vidro);
-  border: 1px solid var(--painel-linha);
+  border: 1.5px solid var(--painel-linha);
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 560;
   color: var(--painel-texto);
 }
 
@@ -81,7 +76,7 @@
   max-width: 20ch;
   margin-top: 20px;
   font-size: clamp(2.1rem, 5.4vw, 3.6rem);
-  font-weight: 800;
+  font-weight: 340;
   line-height: 1.05;
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
@@ -112,7 +107,7 @@
   padding: 14px 20px;
   border-radius: var(--raio);
   background: var(--vidro-forte);
-  border: 1px solid var(--laranja);
+  border: 1.5px solid var(--laranja);
   color: var(--texto-2);
   line-height: 1.45;
 }
@@ -145,8 +140,8 @@
   padding: var(--respiro-cartao-g);
   border-radius: var(--raio-g);
   background: var(--vidro);
-  border: 1px solid var(--vidro-borda);
-  box-shadow: var(--sombra);
+  border: 1.5px solid var(--vidro-borda);
+  box-shadow: none;
 }
 
 .reconhecida {
@@ -158,10 +153,11 @@
   margin-bottom: 14px;
   padding: 4px 12px;
   border-radius: var(--pilula);
-  background: var(--laranja);
-  color: var(--sobre-laranja);
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--laranja);
+  color: var(--tinta);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 560;
 }
 
 .opcaoTitulo {
@@ -216,7 +212,7 @@
 
 .codigoRotulo {
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 560;
   color: var(--texto-2);
 }
 
@@ -239,8 +235,7 @@
   color: var(--texto);
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 560;
   user-select: all;
   -webkit-user-select: all;
   overflow-wrap: anywhere;
@@ -267,7 +262,7 @@
   align-items: center;
   min-height: 44px;
   color: var(--azul-vivo);
-  font-weight: 700;
+  font-weight: 560;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -278,7 +273,7 @@
   padding: var(--respiro-cartao-g);
   border-radius: var(--raio-g);
   background: var(--vidro);
-  border: 1px solid var(--vidro-borda);
+  border: 1.5px solid var(--vidro-borda);
 }
 
 .regrasTitulo {

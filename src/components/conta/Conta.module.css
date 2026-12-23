@@ -17,9 +17,7 @@
   pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 260px), transparent);
-  background:
-    radial-gradient(720px 520px at 100% 18%, var(--luz-azul), transparent 70%),
-    radial-gradient(640px 520px at 0% 88%, var(--luz-laranja), transparent 70%);
+  background: none;
 }
 
 .conteudo {
@@ -35,11 +33,8 @@
   padding: 44px var(--respiro-painel) 40px;
   border-radius: var(--raio-xg);
   color: var(--painel-texto);
-  background:
-    radial-gradient(560px 360px at 100% 0%, rgba(31, 111, 209, 0.5), transparent 70%),
-    radial-gradient(440px 320px at 0% 100%, rgba(242, 138, 31, 0.28), transparent 70%),
-    var(--painel);
-  box-shadow: var(--sombra-forte);
+  background: none;
+  box-shadow: none;
 }
 
 .cabecaTopo {
@@ -58,20 +53,20 @@
   height: 52px;
   border-radius: var(--pilula);
   background: var(--painel-vidro);
-  border: 1px solid var(--painel-linha);
+  border: 1.5px solid var(--painel-linha);
   color: #ffb35c;
 }
 
 .sobretitulo {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 560;
   color: var(--painel-texto-2);
 }
 
 .titulo {
   max-width: 22ch;
   font-size: clamp(2.2rem, 5vw, 3.6rem);
-  font-weight: 800;
+  font-weight: 340;
   line-height: 1.05;
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
@@ -140,8 +135,8 @@
   padding: var(--respiro-cartao-g);
   border-radius: var(--raio-g);
   background: var(--vidro);
-  border: 1px solid var(--vidro-borda);
-  box-shadow: var(--sombra);
+  border: 1.5px solid var(--vidro-borda);
+  box-shadow: none;
 }
 
 .cartaoDestaque {
@@ -201,9 +196,10 @@
   width: 40px;
   height: 40px;
   border-radius: var(--pilula);
-  background: var(--laranja);
-  color: var(--sobre-laranja);
-  font-weight: 800;
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--laranja);
+  color: var(--tinta);
+  font-weight: 560;
 }
 
 .passoTitulo {
@@ -239,7 +235,8 @@
   width: 8px;
   height: 8px;
   border-radius: var(--pilula);
-  background: var(--laranja);
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--laranja);
 }
 
 /* Lojas (mesmo desenho e mesma regra da abertura da página inicial): numa linha quando cabem; senão duas
@@ -280,9 +277,9 @@
   min-height: 44px;
   padding: 12px 16px;
   border-radius: var(--raio-p);
-  border: 1px solid var(--vidro-borda);
+  border: 1.5px solid var(--vidro-borda);
   background: var(--vidro-forte);
-  font-weight: 700;
+  font-weight: 560;
   font-size: 0.9375rem;
   transition: border-color var(--tempo) var(--suave);
 }
@@ -304,7 +301,7 @@
 }
 
 .artigos li + li {
-  border-top: 1px solid var(--linha);
+  border-top: 1.5px solid var(--linha);
 }
 
 .artigos a {
@@ -314,7 +311,7 @@
   gap: 16px;
   min-height: 52px;
   padding: 10px 0;
-  font-weight: 700;
+  font-weight: 560;
   color: var(--texto);
 }
 
@@ -358,8 +355,8 @@
   padding: var(--respiro-cartao-g);
   border-radius: var(--raio-g);
   background: var(--vidro);
-  border: 1px solid var(--vidro-borda);
-  box-shadow: var(--sombra);
+  border: 1.5px solid var(--vidro-borda);
+  box-shadow: none;
 }
 
 .canalIcone {
@@ -392,7 +389,7 @@
 }
 
 .endereco {
-  font-weight: 700;
+  font-weight: 560;
   overflow-wrap: anywhere;
 }
 
@@ -445,12 +442,8 @@
    apagava e redesenhava ao rolar (ver .acao-contorno em src/index.css). */
 @media (hover: hover) and (pointer: fine) {
   .cartao {
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
   }
 
   .canal {
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
   }
 }

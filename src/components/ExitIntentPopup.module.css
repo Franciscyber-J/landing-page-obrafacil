@@ -1,3 +1,4 @@
+/* Convite de saída (uma vez por visita, sem desconto e sem contagem): a janela do app, no meio da tela. */
 .fundo {
   position: fixed;
   inset: 0;
@@ -5,27 +6,19 @@
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(5, 18, 32, 0.6);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  animation: aparecer 220ms var(--suave) both;
+  background: rgba(6, 16, 28, 0.62);
 }
 
 .janela {
-  --foco: #ffb35c;
   position: relative;
-  width: min(560px, 100%);
-  max-height: calc(100vh - 32px);
+  width: min(600px, 100%);
+  max-height: calc(100dvh - 32px);
   overflow-y: auto;
+  border: 2px solid var(--contorno);
   border-radius: var(--raio-g);
-  color: var(--painel-texto);
-  background:
-    radial-gradient(420px 300px at 100% 0%, rgba(31, 111, 209, 0.55), transparent 70%),
-    radial-gradient(380px 280px at 0% 100%, rgba(242, 138, 31, 0.35), transparent 70%),
-    var(--painel);
-  border: 1px solid var(--painel-linha);
-  box-shadow: var(--sombra-forte);
-  animation: subir 420ms var(--suave) both;
+  background: var(--janela);
+  color: var(--tinta);
+  box-shadow: var(--sombra);
 }
 
 .faixa {
@@ -33,112 +26,93 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-block: 14px 0;
-  padding-inline: 26px 14px;
-}
-
-.faixa span {
-  padding: 5px 12px;
-  border-radius: var(--pilula);
-  background: var(--laranja);
-  color: var(--sobre-laranja);
-  font-weight: 800;
-  font-size: 0.8125rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  padding-block: 16px 0;
+  padding-inline: clamp(22px, 5vw, 36px) 16px;
+  font-weight: 560;
+  color: var(--laranja-texto);
 }
 
 .fechar {
   display: grid;
+  flex: none;
   place-items: center;
   width: 44px;
   height: 44px;
-  flex-shrink: 0;
+  border: 2px solid var(--contorno);
   border-radius: 50%;
-  background: var(--painel-vidro);
-  border: 1px solid var(--painel-linha);
-  color: var(--painel-texto);
+  background: none;
+  color: var(--tinta);
   cursor: pointer;
 }
 
-.fechar:hover {
-  border-color: var(--painel-texto);
-}
-
 .corpo {
-  padding: 18px 26px 28px;
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: 6px clamp(22px, 5vw, 36px) clamp(26px, 5vw, 36px);
 }
 
 .titulo {
-  font-size: clamp(1.8rem, 5vw, 2.4rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  font-weight: 340;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
 }
 
 .texto {
-  margin-top: 14px;
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  color: var(--painel-texto-2);
-}
-
-.botao {
-  margin-top: 22px;
-  width: 100%;
-  min-height: 56px;
-  font-size: 1.0625rem;
+  color: var(--tinta2);
 }
 
 .lojasRotulo {
-  margin-top: 18px;
-  font-size: 0.875rem;
-  color: var(--painel-texto-2);
-  text-align: center;
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: var(--tinta2);
 }
 
 .lojas {
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+  gap: 0 22px;
+  margin-top: -14px;
 }
 
 .lojas a {
   display: inline-flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
-  padding: 0 16px;
-  border-radius: var(--pilula);
-  background: var(--painel-vidro);
-  border: 1px solid var(--painel-linha);
-  color: var(--painel-texto);
-  font-weight: 700;
-  font-size: 0.9375rem;
+  font-weight: 480;
+  text-decoration: underline;
+  text-decoration-color: var(--laranja);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
 }
 
-.lojas a:hover {
-  border-color: var(--painel-texto);
-}
+@media (prefers-reduced-motion: no-preference) {
+  .fundo {
+    animation: aparecer 220ms var(--suave);
+  }
 
-@keyframes aparecer {
-  from {
-    opacity: 0;
+  .janela {
+    animation: subir 420ms var(--suave);
+  }
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes subir {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
   }
 }
 
-@keyframes subir {
-  from {
-    opacity: 0;
-    transform: translateY(30px) scale(0.97);
-  }
-}
-
-@media (max-width: 520px) {
-  .corpo {
-    padding: 16px 20px 24px;
+@media (max-width: 599px) {
+  .corpo > :global(.acao) {
+    width: 100%;
   }
 }

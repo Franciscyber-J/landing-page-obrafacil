@@ -13,7 +13,7 @@
   border-radius: var(--raio);
   background: var(--superficie);
   color: var(--texto);
-  border: 1px solid var(--linha);
+  border: 1.5px solid var(--linha);
   box-shadow: var(--sombra-forte);
   overflow: hidden;
   animation: abrir 280ms var(--suave) both;
@@ -55,8 +55,9 @@
   width: 40px;
   height: 40px;
   border-radius: var(--pilula);
-  background: var(--laranja);
-  color: var(--sobre-laranja);
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--laranja);
+  color: var(--tinta);
 }
 
 .cabecaTexto {
@@ -101,14 +102,14 @@
   font-size: 0.8125rem;
   line-height: 1.45;
   color: var(--texto-2);
-  border-bottom: 1px solid var(--linha);
+  border-bottom: 1.5px solid var(--linha);
 }
 
 .aviso a,
 .outroCanal a,
 .mensagem a {
   color: var(--azul-vivo);
-  font-weight: 700;
+  font-weight: 560;
   text-decoration: underline;
   text-underline-offset: 2px;
   overflow-wrap: anywhere;
@@ -153,20 +154,20 @@
 .mensagem[data-autor='max'] {
   align-self: flex-start;
   background: var(--superficie);
-  border: 1px solid var(--linha);
+  border: 1.5px solid var(--linha);
   border-end-start-radius: 6px;
 }
 
 .mensagem[data-autor='equipe'] {
   align-self: flex-start;
   background: var(--superficie);
-  border: 1px solid var(--linha);
+  border: 1.5px solid var(--linha);
   border-end-start-radius: 6px;
 }
 
 .nomeEquipe {
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 560;
   color: var(--texto-2);
 }
 
@@ -177,7 +178,7 @@
   line-height: 1.45;
   color: var(--texto);
   background: var(--superficie);
-  border-top: 1px solid var(--linha);
+  border-top: 1.5px solid var(--linha);
 }
 
 .mensagem[data-autor='pessoa'] {
@@ -217,7 +218,7 @@ ol.lista {
   border-radius: 18px;
   border-end-start-radius: 6px;
   background: var(--superficie);
-  border: 1px solid var(--linha);
+  border: 1.5px solid var(--linha);
 }
 
 .digitando span {
@@ -267,7 +268,7 @@ ol.lista {
   font-size: 0.875rem;
   line-height: 1.45;
   background: var(--fundo-2);
-  border-top: 1px solid var(--linha);
+  border-top: 1.5px solid var(--linha);
   color: var(--texto);
 }
 
@@ -283,7 +284,7 @@ ol.lista {
   align-items: flex-end;
   gap: 8px;
   padding: 10px;
-  border-top: 1px solid var(--linha);
+  border-top: 1.5px solid var(--linha);
   background: var(--superficie);
 }
 
@@ -294,7 +295,7 @@ ol.lista {
   max-height: 140px;
   padding-block: 11px;
   padding-inline: 14px;
-  border: 1px solid var(--linha);
+  border: 1.5px solid var(--linha);
   border-radius: 22px;
   background: var(--fundo);
   color: var(--texto);
@@ -321,8 +322,9 @@ ol.lista {
   height: 44px;
   border: 0;
   border-radius: var(--pilula);
-  background: var(--laranja);
-  color: var(--sobre-laranja);
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--laranja);
+  color: var(--tinta);
   cursor: pointer;
   transition: background var(--tempo) var(--suave), opacity var(--tempo) var(--suave);
 }
