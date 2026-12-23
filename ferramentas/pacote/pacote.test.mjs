@@ -9,6 +9,7 @@ import {
     arquivoDoEndereco, arquivosNoAr, conferirZip, crc32, dentroDoProjeto, gravarZip, listar, nomesDoZip, pacoteAnterior,
     sobrasNoServidor, textoDasSobras,
 } from './pacote.mjs';
+import { etapaDe, separar } from './etapas.mjs';
 import { SITE, absoluto } from '../../src/seo/paginas.js';
 
 test('pacote: CRC-32 do formato zip', () => {
@@ -129,4 +130,26 @@ test('sobras: nomes do pacote anterior da pasta e o texto da lista', () => {
     assert.match(com, / {2}fr-fr\/aide\/nom-ancien\.html\r\n/);
     assert.match(com, /Comparado com: o site no ar \(sitemaps\) e o pacote anterior \(x\.zip\)\./);
     assert.match(com, /ATENÇÃO: teste/);
+});
+
+test('etapas do envio: arquivos primeiro, páginas depois, e o que uma página pede tem de estar na primeira', () => {
+    assert.equal(etapaDe('assets/index-a.js'), '1_arquivos');
+    assert.equal(etapaDe('telas/pt-BR/etapas_claro.webp'), '1_arquivos');
+    assert.equal(etapaDe('dados/ajuda/pt-BR.0123.json'), '1_arquivos');
+    for (const n of ['pt-br/index.html', 'ja-jp/ヘルプ/x.html', 'pt-br/.htaccess', '404/pt-br.html', 'black/index.html', 'index.html', 'sitemap.xml', 'sitemap-pt-br.xml', 'robots.txt', 'llms.txt']) assert.equal(etapaDe(n), '2_paginas', n);
+    for (const n of ['tema.js', 'tag-google.js', '.htaccess']) assert.equal(etapaDe(n), null, n);
+
+    const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'etapas-'));
+    const dist = path.join(pasta, 'dist');
+    for (const [nome, texto] of [['pt-br/index.html', '<script src="/assets/a.js"></script><img src="/telas/falta.webp"><a href="/download/x.exe">'], ['assets/a.js', 'a'], ['tema.js', 't']]) {
+        fs.mkdirSync(path.dirname(path.join(dist, nome)), { recursive: true });
+        fs.writeFileSync(path.join(dist, nome), texto);
+    }
+    const zip = path.join(pasta, 'x.zip');
+    gravarZip(listar(dist), zip);
+    const { contas, faltam } = separar(zip, path.join(pasta, 'saida'));
+    assert.deepEqual(contas, { '1_arquivos': 1, '2_paginas': 1, fora: 1 });
+    assert.deepEqual(faltam, [['telas/falta.webp', 'pt-br/index.html']]);
+    assert.equal(fs.readFileSync(path.join(pasta, 'saida', '1_arquivos', 'assets', 'a.js'), 'utf8'), 'a');
+    fs.rmSync(pasta, { recursive: true, force: true });
 });

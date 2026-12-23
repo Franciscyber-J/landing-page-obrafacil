@@ -226,6 +226,29 @@ export function nomesDoZip(arquivo) {
     return nomes;
 }
 
+// Conteúdo dos arquivos de um zip, um a um: aoLer(nome, dados), com o tamanho e o CRC conferidos.
+export function lerDoZip(arquivo, aoLer) {
+    const zip = fs.readFileSync(arquivo);
+    const fim = zip.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+    if (fim < 0) throw new Error(`${path.basename(arquivo)}: zip sem o fim do diretório central`);
+    let p = zip.readUInt32LE(fim + 16);
+    for (let n = zip.readUInt16LE(fim + 10); n > 0; n--) {
+        if (zip.readUInt32LE(p) !== 0x02014b50) throw new Error(`${path.basename(arquivo)}: diretório central quebrado`);
+        const metodo = zip.readUInt16LE(p + 10);
+        const lNome = zip.readUInt16LE(p + 28);
+        const nome = zip.subarray(p + 46, p + 46 + lNome).toString('utf8');
+        if (!nome.endsWith('/')) {
+            const local = zip.readUInt32LE(p + 42);
+            const inicio = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28);
+            const corpo = zip.subarray(inicio, inicio + zip.readUInt32LE(p + 20));
+            const dados = metodo === 8 ? zlib.inflateRawSync(corpo) : corpo;
+            if (dados.length !== zip.readUInt32LE(p + 24) || crc32(dados) !== zip.readUInt32LE(p + 16)) throw new Error(`${nome}: conteúdo estragado no zip`);
+            aoLer(nome, dados);
+        }
+        p += 46 + lNome + zip.readUInt16LE(p + 30) + zip.readUInt16LE(p + 32);
+    }
+}
+
 // Arquivo, dentro do servidor, da página de um endereço do site (o inverso de enderecoDoArquivo): o endereço vem
 // com %XX e o arquivo tem as letras da escrita do idioma, em NFC. null se o endereço não é deste site.
 export function arquivoDoEndereco(url) {
