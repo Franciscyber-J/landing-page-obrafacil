@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { COM_MOVIMENTO } from '../../movimento/index.js';
+import { COM_MOVIMENTO } from '../../movimento.js';
 
 // Liga os lugares vivos da página: baixa o desenhista quando o navegador estiver folgado e desliga tudo ao sair.
 export function useMaquete(raiz) {

@@ -126,8 +126,7 @@ pt-BR, `{{...}}` diferente, texto vazio, lista no lugar de texto (ou o contrári
 
 ## Fontes de cada escrita
 
-A Manrope (texto) e a Bricolage Grotesque (títulos) cobrem latim e vietnamita; a Manrope também cirílico e grego
-(nos títulos, essas letras saem na Manrope). Japonês, coreano, chinês tradicional, árabe (e persa e urdu), hebraico,
+A Geologica (títulos e texto, uma família só, desde 23/12/2026) cobre latim, vietnamita, cirílico e grego. Japonês, coreano, chinês tradicional, árabe (e persa e urdu), hebraico,
 devanágari (hindi) e tailandês usam a Noto Sans da escrita, dos pacotes `@fontsource-variable/noto-sans-*` (versão
 exata no `package.json`), servida pelo próprio site.
 
@@ -135,7 +134,7 @@ exata no `package.json`), servida pelo próprio site.
   `'arabe'`, `'hebraica'`, `'devanagari'`, `'tailandesa'`); sem o campo, latina. A variante herda o da base. Valor
   que não existe para o build com a mensagem.
 - `src/fontes/escritas.js` monta no build o módulo `virtual:fontes-das-escritas` só com as escritas que algum idioma
-  usa. Cada escrita é um CSS (`src/fontes/<escrita>.css`) baixado só nas páginas dela: põe a Noto depois da Manrope
+  usa. Cada escrita é um CSS (`src/fontes/<escrita>.css`) baixado só nas páginas dela: põe a Noto depois da Geologica
   nas variáveis `--fonte-texto` e `--fonte-titulo` (`<html data-escrita="...">`). O CSS do pacote divide a fonte por
   `unicode-range`: o navegador baixa só os pedaços das letras que estão na página.
 - Com os 8 idiomas de hoje o módulo é uma função vazia e o `dist/` sai igual, byte a byte, ao de antes das fontes.

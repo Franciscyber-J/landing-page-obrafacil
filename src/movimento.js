@@ -1,0 +1,4 @@
+// Movimento do site. Regra única: tudo que se mexe passa por COM_MOVIMENTO (a maquete, o carrossel dos planos) ou pelo CSS
+// de src/index.css, que para as transições. Quem pede "menos movimento" no sistema vê o site parado e completo.
+// Nada começa escondido à espera de uma animação: sem JavaScript a página é a mesma.
+export const COM_MOVIMENTO = '(prefers-reduced-motion: no-preference)';

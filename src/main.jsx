@@ -6,7 +6,6 @@ import i18n, { textosProntos } from './i18n/config'
 import { cadeia } from './i18n/idiomas.js'
 import { definirDadosIniciais } from './dadosIniciais.js'
 import { carregarDadosDosModelos } from './modelos/carregar.js'
-import { marcarChegadaPronta } from './movimento/index.js'
 import App from './App.jsx'
 
 const raiz = document.getElementById('root')
@@ -21,16 +20,6 @@ function lerDados() {
     return JSON.parse(document.getElementById('dados-iniciais')?.textContent ?? 'null') ?? {}
   } catch {
     return {}
-  }
-}
-
-// A página já apareceu na tela antes do JavaScript? (Navegador sem essa medida: considera que sim.)
-function jaPintou() {
-  try {
-    if (!PerformanceObserver.supportedEntryTypes?.includes('paint')) return true
-    return performance.getEntriesByName('first-contentful-paint').length > 0
-  } catch {
-    return true
   }
 }
 
@@ -92,7 +81,6 @@ async function iniciar() {
   // (src/naoEncontrado.js). Navegando para outro endereço, o site volta a desenhar as páginas como sempre.
   if (dados.naoEncontrado) dados.naoEncontrado = { ...dados.naoEncontrado, caminho: window.location.pathname }
   definirDadosIniciais(dados)
-  marcarChegadaPronta(jaPintou())
   hydrateRoot(raiz, arvore)
 }
 

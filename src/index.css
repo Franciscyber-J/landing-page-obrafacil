@@ -199,11 +199,6 @@ button {
   }
 }
 
-/* As luzes do visual anterior não existem no mundo da maquete. */
-.luzes {
-  display: none;
-}
-
 /* Imagem ou desenho que muda com o tema da página (telas do app e maquete): o CSS mostra a do tema, sem script. */
 .no-escuro,
 [data-theme='dark'] .no-claro {
@@ -300,18 +295,6 @@ button {
   color: inherit;
 }
 
-/* Cartão com contorno */
-.vidro {
-  border: 2px solid var(--fio);
-  border-radius: var(--raio-g);
-}
-
-/* Linhas do título animado (SplitText): folga em cima e embaixo para o acento e a perna das letras. */
-.linha-mask {
-  padding: 0.16em 0 0.08em;
-  margin: -0.16em 0 -0.08em;
-}
-
 /* Seta de direção (avançar, voltar, abrir): desenhada apontando para o fim da linha da escrita da esquerda para a
    direita, espelha na da direita para a esquerda. Usa "scale" (e não "transform") para não brigar com o movimento
    de passar o mouse. Logotipo, marcas e prints nunca levam esta classe. */
@@ -321,19 +304,4 @@ button {
 
 :root[dir='rtl'] .seta {
   scale: -1 1;
-}
-
-/* Perspectiva para as telas inclinadas em 3D (as entradas giram em 3D em todos os aparelhos). */
-.palco-3d {
-  perspective: 1400px;
-}
-
-/* Preparo permanente para a inclinação que segue o ponteiro: só com mouse, onde ela existe. No toque, cada filho
-   virava uma camada guardada o tempo todo (os celulares e os dois cartões de preço), e o vidro dentro dela
-   piscava e sumia no Safari do iPhone. As entradas em 3D continuam: o GSAP cria a camada só enquanto anima. */
-@media (hover: hover) and (pointer: fine) {
-  .palco-3d > * {
-    transform-style: preserve-3d;
-    will-change: transform;
-  }
 }

@@ -11,7 +11,7 @@ import { idDaSecao } from '../../i18n/idiomas.js';
 import { useIdioma } from '../../i18n/RotaDoIdioma.jsx';
 import { assinarAnual, assinarMensal, assinarObraUnicaAnual, assinarObraUnicaMensal } from '../../links.js';
 import { Palco } from '../maquete/Maquete.jsx';
-import { COM_MOVIMENTO } from '../../movimento/index.js';
+import { COM_MOVIMENTO } from '../../movimento.js';
 import styles from './Inicio.module.css';
 import { useLinkComecar } from '../../useNavegador.js';
 

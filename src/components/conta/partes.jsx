@@ -1,5 +1,5 @@
 // Peças das páginas para quem já é cliente (volta do pagamento, Perfil e Suporte): cabeça em painel azul,
-// cartões de vidro, passos numerados, lojas e links para a Central de Ajuda. Páginas estáticas: nada aqui
+// cartões de contorno, passos numerados, lojas e links para a Central de Ajuda. Páginas estáticas: nada aqui
 // lê dados do pagamento nem chama o servidor.
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';

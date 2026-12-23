@@ -20,7 +20,6 @@ import {
 } from './i18n/idiomas.js';
 import { idiomaPreferido } from './i18n/preferencia.js';
 import { Alternativos, ProvedorDeRota } from './i18n/RotaDoIdioma.jsx';
-import { encerrarChegada } from './movimento/index.js';
 import { dadosIniciais } from './dadosIniciais.js';
 import { conferirIndice } from './ajuda/dados.js';
 import { enderecoNaCentral, idiomaDoNaoEncontrado, mesmoCaminho, primeiroPasso } from './naoEncontrado.js';
@@ -206,10 +205,6 @@ export function RotasDoSite() {
 }
 
 function App() {
-  // Depois do primeiro desenho, as animações de entrada voltam ao normal (ver encerrarChegada).
-  useEffect(() => {
-    encerrarChegada();
-  }, []);
   return (
     <Roteador>
       <RotasDoSite />
