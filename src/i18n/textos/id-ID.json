@@ -150,7 +150,10 @@
             ],
             "ctaMensal": "Berlangganan Satu Proyek bulanan",
             "ctaAnual": "Berlangganan Satu Proyek tahunan"
-        }
+        },
+        "maisEscolhido": "Paling banyak dipilih",
+        "planoAnterior": "Paket sebelumnya",
+        "proximoPlano": "Paket berikutnya"
     },
     "popup": {
         "faixa": "Mulai gratis, tanpa kartu",
@@ -325,7 +328,7 @@
         "titulo": "Progres langsung proyek untuk **klien Anda**",
         "texto": "Klien mengikuti tahapan dan foto lewat tautan pribadi tanpa perlu menelepon atau mengirim pesan setiap hari. Biaya internal proyek dan upah tim tetap tersembunyi.",
         "antes": "Sebelumnya: komunikasi berantakan di WhatsApp",
-        "depois": "Sekarang: portal proyek yang rapi",
+        "depois": "Sekarang: Portal Klien",
         "nome": "Pak Budi (klien)",
         "hoje": "Hari ini",
         "online": "online",
@@ -342,7 +345,9 @@
             "Pada proyek yang selesai 70% atau lebih, saat akses berakhir klien masih memiliki waktu 15 hari untuk mengunduh apa yang telah dibagikan."
         ],
         "telaPortal": "Portal Klien dengan pembaruan proyek terbaru",
-        "telaAcesso": "Layar saat pengelola menentukan apa yang dapat dilihat klien"
+        "telaAcesso": "Layar saat pengelola menentukan apa yang dapat dilihat klien",
+        "fotosDeHoje": "Foto hari ini",
+        "andamento": "Progres dan tanggal setiap tahap"
     },
     "recursos": {
         "titulo": "Semua yang dibutuhkan proyek Anda **dalam satu tempat**",
@@ -408,7 +413,8 @@
                 "desc": "Memantau melalui Portal Klien apa yang Anda izinkan."
             }
         },
-        "tela": "Laporan harian dengan daftar tim dan pencatatan kehadiran masing-masing"
+        "tela": "Laporan harian dengan daftar tim dan pencatatan kehadiran masing-masing",
+        "verTela": "Lihat layar di aplikasi: {{papel}}"
     },
     "chamada": {
         "titulo": "Siap mengelola **proyek Anda** dengan lebih rapi?",

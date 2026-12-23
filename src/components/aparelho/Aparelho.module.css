@@ -1,0 +1,311 @@
+/* Os aparelhos do site (components/aparelho/Aparelho.jsx): o celular com a tela inteira do app e o notebook com a tela
+   larga. Desenhados por nós (corpo, câmera, botões, barra de status), sem logotipo. As medidas são em cqw, a largura do
+   próprio aparelho: ele cresce e encolhe inteiro. A página nasce com o furo; <html data-moldura="pilula"> (public/tema.js,
+   com a regra de src/ajuda/moldura.js) troca para a pílula em quem abre no iPhone, no iPad ou no Mac. O notebook aparece pela
+   largura da tela, sem script. */
+.celular {
+  container-type: inline-size;
+  width: 100%;
+  position: relative;
+}
+.corpo {
+  position: relative;
+  border-radius: 15.6cqw;
+  padding: 3.5cqw;
+  background: #090b0e;
+  box-shadow:
+    inset 0 0 0 .55cqw #5d646d,
+    inset 0 0 0 1.05cqw #a9b0b8,
+    inset 0 0 0 1.45cqw #30353b,
+    var(--pousa);
+}
+.corpo::before,
+.corpo::after {
+  content: "";
+  position: absolute;
+  width: .85cqw;
+  border-radius: .5cqw;
+  z-index: -1;
+}
+.corpo::before {
+  left: -.62cqw;
+  top: 31cqw;
+  height: 41cqw;
+  background:
+    linear-gradient(
+      #7d848c 0 8cqw,
+      transparent 8cqw 13.5cqw,
+      #7d848c 13.5cqw 26cqw,
+      transparent 26cqw 28.5cqw,
+      #7d848c 28.5cqw);
+}
+.corpo::after {
+  right: -.62cqw;
+  top: 47cqw;
+  height: 20cqw;
+  background: #7d848c;
+}
+.tela {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12.4cqw;
+  background: #f2f4f8;
+  aspect-ratio: 393/852;
+  isolation: isolate;
+}
+[data-theme='dark'] .tela {
+  background: #1c1c1e;
+}
+.tela > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.status {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 13.6cqw;
+  padding: 1.6cqw 7.4cqw 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #0b0f14;
+  font-size: 3.9cqw;
+  line-height: 1;
+  font-weight: 620;
+  letter-spacing: -.01em;
+}
+.status b {
+  font-weight: inherit;
+}
+.status svg {
+  height: 3.05cqw;
+  width: auto;
+  max-width: none;
+  overflow: visible;
+}
+.status .icAndroid {
+  display: none;
+}
+[data-theme='dark'] .status,
+.capa .status {
+  color: #fff;
+}
+.capa .status {
+  text-shadow: 0 0 2cqw rgba(8, 20, 34, .5);
+}
+.capa .status svg {
+  filter: drop-shadow(0 0 1cqw rgba(8, 20, 34, .45));
+}
+.camera {
+  position: absolute;
+  left: 50%;
+  top: 2.75cqw;
+  width: 29.5cqw;
+  height: 8.7cqw;
+  border-radius: 9cqw;
+  transform: translateX(-50%);
+  background: #000;
+}
+.camera::after {
+  content: "";
+  position: absolute;
+  right: 2.7cqw;
+  top: 50%;
+  width: 3cqw;
+  height: 3cqw;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background:
+    radial-gradient(
+      circle at 40% 36%,
+      #2b3c58 0 14%,
+      #0d1420 46%,
+      #05070b);
+}
+.gestos {
+  position: absolute;
+  left: 50%;
+  bottom: 1.9cqw;
+  width: 33cqw;
+  height: 1.2cqw;
+  border-radius: 2cqw;
+  transform: translateX(-50%);
+  background: #0b0f14;
+}
+[data-theme='dark'] .gestos {
+  background: #f2f4f8;
+}
+
+/* Android: canto mais reto, borda fina, câmera em furo e os botões todos de um lado */
+:root:not([data-moldura='pilula']) .corpo {
+  border-radius: 11.6cqw;
+  padding: 2.7cqw;
+  box-shadow:
+    inset 0 0 0 .5cqw #3b4046,
+    inset 0 0 0 .95cqw #7f868e,
+    inset 0 0 0 1.2cqw #1d2126,
+    var(--pousa);
+}
+:root:not([data-moldura='pilula']) .corpo::before {
+  display: none;
+}
+:root:not([data-moldura='pilula']) .corpo::after {
+  top: 33cqw;
+  height: 34cqw;
+  background:
+    linear-gradient(
+      #5c636b 0 19cqw,
+      transparent 19cqw 23cqw,
+      #5c636b 23cqw);
+}
+:root:not([data-moldura='pilula']) .tela {
+  border-radius: 9.3cqw;
+}
+:root:not([data-moldura='pilula']) .camera {
+  width: 5.1cqw;
+  height: 5.1cqw;
+  top: 3.4cqw;
+}
+:root:not([data-moldura='pilula']) .camera::after {
+  right: 50%;
+  transform: translate(50%, -50%);
+  width: 2.4cqw;
+  height: 2.4cqw;
+}
+:root:not([data-moldura='pilula']) .status {
+  height: 12cqw;
+  padding: 0 6.4cqw;
+  font-size: 3.6cqw;
+  font-weight: 540;
+}
+:root:not([data-moldura='pilula']) .status .icAndroid {
+  display: block;
+}
+:root:not([data-moldura='pilula']) .status .icIphone {
+  display: none;
+}
+:root:not([data-moldura='pilula']) .gestos {
+  width: 27cqw;
+  height: .95cqw;
+  bottom: 2cqw;
+}
+
+/* notebook: a tampa com a câmera e a base */
+.notebook {
+  container-type: inline-size;
+  position: relative;
+  display: none;
+}
+.tampa {
+  position: relative;
+  width: 91cqw;
+  margin-inline: auto;
+  padding: 1.9cqw 1.05cqw 1.25cqw;
+  border-radius: 2.1cqw 2.1cqw .5cqw .5cqw;
+  background: #0a0d11;
+  box-shadow: inset 0 0 0 .16cqw #8d959e, inset 0 0 0 .3cqw #23282e;
+}
+.tampa::before {
+  content: "";
+  position: absolute;
+  top: .72cqw;
+  left: 50%;
+  width: .55cqw;
+  height: .55cqw;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: #26364d;
+}
+.tampa > div {
+  overflow: hidden;
+  border-radius: .45cqw;
+  aspect-ratio: 1280/800;
+  background: #f2f4f8;
+}
+[data-theme='dark'] .tampa > div {
+  background: #1c1c1e;
+}
+.tampa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.base {
+  position: relative;
+  height: 2.5cqw;
+  border-radius: .3cqw .3cqw 2.2cqw 2.2cqw/.3cqw .3cqw 1.7cqw 1.7cqw;
+  background:
+    linear-gradient(
+      #c9ced4,
+      #aab1b9 46%,
+      #747b84);
+  box-shadow: var(--pousa);
+}
+[data-theme='dark'] .base {
+  background:
+    linear-gradient(
+      #7c858f,
+      #5d656f 46%,
+      #363d45);
+}
+.base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 13cqw;
+  height: .85cqw;
+  border-radius: 0 0 .9cqw .9cqw;
+  transform: translateX(-50%);
+  background: #8b929a;
+}
+[data-theme='dark'] .base::before {
+  background: #444c55;
+}
+:root {
+  --pousa:0 2.4cqw 3.4cqw -2.2cqw rgba(9,22,38,.5);
+}
+[data-theme='dark'] {
+  --pousa:0 2.4cqw 3.6cqw -2cqw rgba(0,0,0,.75);
+}
+
+/* O conjunto: no celular e no tablet só o celular; no computador o notebook, com o celular na frente dele. */
+.conjunto {
+  position: relative;
+  width: 100%;
+}
+
+.conjunto > .celular {
+  max-width: 380px;
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .notebook {
+    display: block;
+  }
+
+  .conjunto {
+    padding-bottom: 3.2%;
+  }
+
+  .conjunto > .notebook {
+    width: 93.5%;
+  }
+
+  .conjunto > .celular {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: 0;
+    width: 19%;
+    max-width: none;
+    margin: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .conjunto > .celular {
+    max-width: 400px;
+  }
+}

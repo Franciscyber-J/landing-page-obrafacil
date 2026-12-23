@@ -150,7 +150,10 @@
             ],
             "ctaMensal": "Előfizetés az Egy projekt havi csomagra",
             "ctaAnual": "Előfizetés az Egy projekt éves csomagra"
-        }
+        },
+        "maisEscolhido": "Legtöbben ezt választják",
+        "planoAnterior": "Előző csomag",
+        "proximoPlano": "Következő csomag"
     },
     "popup": {
         "faixa": "Kezdd ingyen, kártya nélkül",
@@ -327,7 +330,7 @@
         "titulo": "Élő projektkövetés a **megrendelődnek**",
         "texto": "Az ügyfelek egy biztonságos linken keresztül követik a szakaszokat és a fotókat napi telefonálgatás és üzengetés nélkül. A belső költségeid és a csapattagok bérei teljesen rejtve maradnak.",
         "antes": "Előtte: átláthatatlan üzenetek Messengeren",
-        "depois": "Most: rendezett ügyfélportál",
+        "depois": "Most: az Ügyfélportál",
         "nome": "Gábor (ügyfél)",
         "hoje": "Ma",
         "online": "Aktív most",
@@ -344,7 +347,9 @@
             "A legalább 70%-os készültségű projekteknél a megrendelőnek a hozzáférés lejárta után még 15 napja van a megosztott fájlok letöltésére."
         ],
         "telaPortal": "Ügyfélportál az építkezés legfrissebb adataival",
-        "telaAcesso": "Képernyő, ahol az építésvezető beállítja, mit láthat a megrendelő"
+        "telaAcesso": "Képernyő, ahol az építésvezető beállítja, mit láthat a megrendelő",
+        "fotosDeHoje": "A mai fotók",
+        "andamento": "Minden szakasz készültsége és dátumai"
     },
     "recursos": {
         "titulo": "Minden, amire a projektednek szüksége van, **egyetlen helyen**",
@@ -410,7 +415,8 @@
                 "desc": "Az Ügyfélportálon követi mindazt, amit jóváhagysz."
             }
         },
-        "tela": "Építési napló a csapat névsorával és az egyes dolgozók rögzített jelenlétével"
+        "tela": "Építési napló a csapat névsorával és az egyes dolgozók rögzített jelenlétével",
+        "verTela": "Képernyő megtekintése az alkalmazásban: {{papel}}"
     },
     "chamada": {
         "titulo": "Kezdd el a **következő projekteden**",

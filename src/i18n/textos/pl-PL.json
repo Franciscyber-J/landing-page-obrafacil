@@ -150,7 +150,10 @@
             ],
             "ctaMensal": "Wybierz Jedna Budowa miesięczny",
             "ctaAnual": "Wybierz Jedna Budowa roczny"
-        }
+        },
+        "maisEscolhido": "Najczęściej wybierany",
+        "planoAnterior": "Poprzedni plan",
+        "proximoPlano": "Następny plan"
     },
     "popup": {
         "faixa": "Zacznij za darmo, bez karty",
@@ -331,7 +334,7 @@
         "titulo": "Przejrzysty podgląd prac dla Twojego **inwestora**",
         "texto": "Inwestor śledzi etapy i zdjęcia przez dedykowany link, bez konieczności codziennych telefonów czy wiadomości. Nie ma wglądu w koszty budowy ani stawki pracowników.",
         "antes": "Kiedyś: chaos wiadomości na Messengerze",
-        "depois": "Teraz: uporządkowany portal budowy",
+        "depois": "Teraz: Portal klienta",
         "nome": "Tomasz (inwestor)",
         "hoje": "Dzisiaj",
         "online": "Aktywny teraz",
@@ -348,7 +351,9 @@
             "Na budowach o zaawansowaniu 70% lub większym, po wygaśnięciu dostępu inwestor ma jeszcze 15 dni na pobranie udostępnionych materiałów."
         ],
         "telaPortal": "Portal klienta z bieżącymi aktualnościami z budowy",
-        "telaAcesso": "Ekran, na którym kierownik wybiera uprawnienia dla klienta"
+        "telaAcesso": "Ekran, na którym kierownik wybiera uprawnienia dla klienta",
+        "fotosDeHoje": "Dzisiejsze zdjęcia",
+        "andamento": "Postęp i terminy każdego etapu"
     },
     "recursos": {
         "titulo": "Wszystko, czego potrzebuje Twoja budowa **w jednym miejscu**",
@@ -414,7 +419,8 @@
                 "desc": "Śledzi w Portalu klienta to, co udostępnisz."
             }
         },
-        "tela": "Dziennik prac z listą pracowników i ewidencją obecności"
+        "tela": "Dziennik prac z listą pracowników i ewidencją obecności",
+        "verTela": "Zobacz ekran w aplikacji: {{papel}}"
     },
     "chamada": {
         "titulo": "Gotowy profesjonalnie **uporządkować budowę**?",

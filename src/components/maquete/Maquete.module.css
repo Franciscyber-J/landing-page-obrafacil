@@ -1,0 +1,28 @@
+/* A maquete mora no próprio lugar, dentro do fluxo: quem move o desenho na rolagem é o navegador. */
+.palco {
+  position: relative;
+  pointer-events: none;
+}
+
+.palco img,
+.palco canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.palco canvas {
+  opacity: 0;
+}
+
+.palco[data-pronto] canvas {
+  opacity: 1;
+}
+
+/* Com o desenho 3D no lugar (ou a caminho, public/tema.js), a imagem pronta não aparece por baixo. */
+.palco[data-pronto] img,
+:root[data-maquete='esperando'] .viva img {
+  visibility: hidden;
+}

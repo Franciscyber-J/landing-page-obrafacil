@@ -150,7 +150,10 @@
             ],
             "ctaMensal": "Suscribirme a Obra Única mensual",
             "ctaAnual": "Suscribirme a Obra Única anual"
-        }
+        },
+        "maisEscolhido": "El más elegido",
+        "planoAnterior": "Plan anterior",
+        "proximoPlano": "Plan siguiente"
     },
     "popup": {
         "faixa": "Empieza gratis, sin tarjeta",
@@ -329,7 +332,7 @@
         "titulo": "Se acabó responder **«¿cómo va la obra?»**",
         "texto": "El cliente recibe una invitación por correo y sigue la obra en el Portal del Cliente sin pagar nada: fotos, partes diarios, cronograma y el resumen de las finanzas.",
         "antes": "Antes: todo por WhatsApp",
-        "depois": "Ahora: el portal de la obra",
+        "depois": "Ahora: el Portal del Cliente",
         "nome": "Juan (cliente)",
         "hoje": "Hoy",
         "online": "en línea",
@@ -346,7 +349,9 @@
             "En obras con un 70 % o más, cuando termina el acceso el cliente todavía tiene 15 días para descargar lo que tenía disponible."
         ],
         "telaPortal": "Portal del Cliente con las novedades de la obra",
-        "telaAcesso": "Pantalla en la que el jefe de obra elige lo que el cliente puede ver"
+        "telaAcesso": "Pantalla en la que el jefe de obra elige lo que el cliente puede ver",
+        "fotosDeHoje": "Fotos de hoy",
+        "andamento": "Avance y fechas de cada etapa"
     },
     "recursos": {
         "titulo": "Todo lo que la obra necesita, **en la misma app**",
@@ -412,7 +417,8 @@
                 "desc": "Sigue en el Portal del Cliente lo que tú habilites."
             }
         },
-        "tela": "Parte diario con la lista del equipo y la asistencia de cada uno"
+        "tela": "Parte diario con la lista del equipo y la asistencia de cada uno",
+        "verTela": "Ver la pantalla en la app: {{papel}}"
     },
     "chamada": {
         "titulo": "Empieza por tu **próxima obra**",

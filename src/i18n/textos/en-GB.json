@@ -129,7 +129,8 @@
     },
     "cliente": {
         "antes": "Before: everything over WhatsApp",
-        "mensagem": "Message"
+        "mensagem": "Message",
+        "andamento": "Progress and dates for every stage"
     },
     "naoEncontrado": {
         "metaDescricao": "This address doesn't exist on the ObraFácil website. Go to the home page or find what you need in the Help Centre.",

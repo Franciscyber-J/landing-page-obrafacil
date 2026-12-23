@@ -150,7 +150,10 @@
             ],
             "ctaMensal": "Abonați-vă la Lucrare Unică lunar",
             "ctaAnual": "Abonați-vă la Lucrare Unică anual"
-        }
+        },
+        "maisEscolhido": "Cel mai ales",
+        "planoAnterior": "Planul anterior",
+        "proximoPlano": "Planul următor"
     },
     "popup": {
         "faixa": "Începeți gratuit, fără card",
@@ -329,7 +332,7 @@
         "titulo": "Progresul în timp real al lucrării pentru **clientul dvs.**",
         "texto": "Clienții urmăresc etapele și fotografiile printr-un link privat, fără a fi nevoie să sune sau să trimită mesaje în fiecare zi. Costurile interne și salariile echipei rămân confidențiale.",
         "antes": "Înainte: comunicare dezorganizată pe WhatsApp",
-        "depois": "Acum: un portal organizat pentru lucrare",
+        "depois": "Acum: Portalul clientului",
         "nome": "Andrei (client)",
         "hoje": "Astăzi",
         "online": "online",
@@ -346,7 +349,9 @@
             "La lucrările finalizate în proporție de 70% sau mai mult, la expirarea accesului clientul are încă 15 zile la dispoziție pentru a descărca fișierele partajate."
         ],
         "telaPortal": "Portalul clientului cu cele mai recente actualizări din șantier",
-        "telaAcesso": "Ecranul în care șeful de șantier alege ce are dreptul să vadă clientul"
+        "telaAcesso": "Ecranul în care șeful de șantier alege ce are dreptul să vadă clientul",
+        "fotosDeHoje": "Fotografiile de azi",
+        "andamento": "Progresul și datele fiecărei etape"
     },
     "recursos": {
         "titulo": "Tot ce are nevoie lucrarea dvs. **într-un singur loc**",
@@ -412,7 +417,8 @@
                 "desc": "Urmărește prin Portalul clientului ceea ce partajați."
             }
         },
-        "tela": "Jurnal de șantier cu lista echipei și înregistrarea prezenței fiecărui membru"
+        "tela": "Jurnal de șantier cu lista echipei și înregistrarea prezenței fiecărui membru",
+        "verTela": "Vedeți ecranul din aplicație: {{papel}}"
     },
     "chamada": {
         "titulo": "Începeți cu **următoarea lucrare**",

@@ -150,7 +150,10 @@
             ],
             "ctaMensal": "S'abonner à Chantier Unique mensuel",
             "ctaAnual": "S'abonner à Chantier Unique annuel"
-        }
+        },
+        "maisEscolhido": "Le plus choisi",
+        "planoAnterior": "Offre précédente",
+        "proximoPlano": "Offre suivante"
     },
     "popup": {
         "faixa": "Commencez gratuitement, sans carte",
@@ -329,7 +332,7 @@
         "titulo": "Le chantier en direct pour votre **client**",
         "texto": "Votre client suit les étapes et les photos via son propre lien, sans avoir besoin de vous appeler ou de vous envoyer un message tous les jours. Et il ne voit ni les coûts du chantier ni la paie.",
         "antes": "Avant : tout par WhatsApp",
-        "depois": "Maintenant : le portail du chantier",
+        "depois": "Maintenant : le Portail client",
         "nome": "Julien (client)",
         "hoje": "Aujourd'hui",
         "online": "en ligne",
@@ -346,7 +349,9 @@
             "Sur les chantiers achevés à 70 % ou plus, lorsque l'accès prend fin, le client dispose encore de 15 jours pour télécharger les éléments partagés."
         ],
         "telaPortal": "Portail client avec les dernières actualités du chantier",
-        "telaAcesso": "Écran où le conducteur de travaux choisit ce que le client peut consulter"
+        "telaAcesso": "Écran où le conducteur de travaux choisit ce que le client peut consulter",
+        "fotosDeHoje": "Les photos du jour",
+        "andamento": "Avancement et dates de chaque étape"
     },
     "recursos": {
         "titulo": "Tout ce dont votre chantier a besoin **au même endroit**",
@@ -412,7 +417,8 @@
                 "desc": "Suit via le Portail Client ce que vous autorisez."
             }
         },
-        "tela": "Rapport journalier avec la liste de l'équipe et les présences de chacun"
+        "tela": "Rapport journalier avec la liste de l'équipe et les présences de chacun",
+        "verTela": "Voir l’écran dans l’application : {{papel}}"
     },
     "chamada": {
         "titulo": "Prêt à organiser **votre chantier** ?",

@@ -150,7 +150,10 @@
             ],
             "ctaMensal": "Đăng ký Một Công Trình theo tháng",
             "ctaAnual": "Đăng ký Một Công Trình theo năm"
-        }
+        },
+        "maisEscolhido": "Được chọn nhiều nhất",
+        "planoAnterior": "Gói trước",
+        "proximoPlano": "Gói tiếp theo"
     },
     "popup": {
         "faixa": "Bắt đầu miễn phí, không cần thẻ",
@@ -325,7 +328,7 @@
         "titulo": "Tiến độ trực tiếp của công trình cho **khách hàng của bạn**",
         "texto": "Khách hàng theo dõi các hạng mục và hình ảnh qua liên kết riêng tư mà không cần gọi điện hay nhắn tin hằng ngày. Chi phí nội bộ và tiền công đội thầu luôn được bảo mật.",
         "antes": "Trước đây: tin nhắn lộn xộn qua Zalo",
-        "depois": "Hiện tại: cổng công trình ngăn nắp và rõ ràng",
+        "depois": "Hiện tại: Cổng khách hàng",
         "nome": "Anh Tuấn (khách hàng)",
         "hoje": "Hôm nay",
         "online": "Vừa truy cập",
@@ -342,7 +345,9 @@
             "Đối với công trình đạt từ 70% trở lên, khi hết hạn truy cập khách hàng vẫn có 15 ngày để tải xuống các tệp đã được chia sẻ."
         ],
         "telaPortal": "Cổng khách hàng với các cập nhật mới nhất về công trình",
-        "telaAcesso": "Màn hình nơi chỉ huy trưởng phân quyền nội dung khách hàng được xem"
+        "telaAcesso": "Màn hình nơi chỉ huy trưởng phân quyền nội dung khách hàng được xem",
+        "fotosDeHoje": "Ảnh hôm nay",
+        "andamento": "Tiến độ và ngày của từng hạng mục"
     },
     "recursos": {
         "titulo": "Tất cả những gì công trình cần **ở cùng một nơi**",
@@ -408,7 +413,8 @@
                 "desc": "Theo dõi trên Cổng khách hàng những gì bạn chia sẻ."
             }
         },
-        "tela": "Nhật ký công trình với danh sách đội ngũ và điểm danh từng người"
+        "tela": "Nhật ký công trình với danh sách đội ngũ và điểm danh từng người",
+        "verTela": "Xem màn hình trong ứng dụng: {{papel}}"
     },
     "chamada": {
         "titulo": "Bắt đầu với **công trình tiếp theo** của bạn",

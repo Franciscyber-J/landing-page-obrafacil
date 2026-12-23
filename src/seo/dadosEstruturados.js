@@ -80,7 +80,7 @@ function aplicativo(t, codigo) {
         url: absoluto(caminhoInicio(codigo)),
         inLanguage: codigo,
         image: absoluto(IMAGEM.caminho),
-        screenshot: ['etapas', 'rdo', 'financeiro', 'portal'].map((tela) => absoluto(`/telas/${idiomaDasTelas(codigo)}/${tela}.webp`)),
+        screenshot: ['etapas', 'rdo_dia', 'financeiro', 'portal'].map((tela) => absoluto(`/telas/${idiomaDasTelas(codigo)}/${tela}_claro.webp`)),
         downloadUrl: [googlePlay(codigo), appStore(), WINDOWS],
         featureList: RECURSOS.map(({ id }) => t(`recursos.itens.${id}.titulo`)),
         offers: [

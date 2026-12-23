@@ -3,19 +3,26 @@
 // e o llms.txt (src/seo/llms.js) leem daqui, para as três listas nunca ficarem diferentes.
 // Sem React e sem navegador: o build e os testes usam (src/inicio.test.js confere com os textos e as telas).
 
-// id: textos em recursos.itens.<id> (titulo e texto). tela: nome da tela em public/telas/<idioma>/ (src/telas.js);
-// alt: texto alternativo dela. Tela que ainda não chegou a todos os idiomas fica em TELAS_NOVAS (src/telas.js), com a
-// tela que aparece no lugar.
+// Os cinco primeiros aparecem cada um com a tela inteira do app: `tela` no celular e `larga` no notebook (src/telas.js),
+// `alt` é o texto alternativo e `vinheta` o desenho da maquete (public/maquete/). Os outros quatro são só texto.
 export const RECURSOS = [
-    { id: 'cronograma', tela: 'etapas', alt: 'hero.telas.cronograma' },
-    { id: 'diario', tela: 'rdo', alt: 'hero.telas.diario' },
-    { id: 'checklists', tela: 'checklist', alt: 'recursos.itens.checklists.tela' },
-    { id: 'financeiro', tela: 'financeiro', alt: 'hero.telas.financeiro' },
-    { id: 'equipe', tela: 'equipe', alt: 'equipe.tela' },
-    { id: 'compras', tela: 'obra', alt: 'recursos.tela' },
-    { id: 'marca', tela: 'obra', alt: 'recursos.tela' },
-    { id: 'offline', tela: 'obra', alt: 'recursos.tela' },
-    { id: 'aparelhos', tela: 'obra', alt: 'recursos.tela' },
+    { id: 'cronograma', tela: 'etapas', larga: 'pc_etapas', alt: 'hero.telas.cronograma', vinheta: 'etapas' },
+    { id: 'diario', tela: 'rdo_dia', larga: 'pc_novo_rdo', alt: 'hero.telas.diario', vinheta: 'dia' },
+    { id: 'checklists', tela: 'checklist', larga: 'pc_checklists', alt: 'recursos.itens.checklists.tela', vinheta: 'conferir' },
+    { id: 'financeiro', tela: 'financeiro', larga: 'pc_financeiro', alt: 'hero.telas.financeiro', vinheta: 'contas' },
+    { id: 'equipe', tela: 'folha', larga: 'pc_folha', alt: 'recursos.itens.equipe.texto', vinheta: 'equipe' },
+    { id: 'compras' },
+    { id: 'marca' },
+    { id: 'offline' },
+    { id: 'aparelhos' },
+];
+
+// Os papéis na obra (equipe.papeis.<id>), com a tela que cada um vê.
+export const PAPEIS = [
+    { id: 'gestor', tela: 'resumo', larga: 'pc_resumo' },
+    { id: 'engenheiro', tela: 'papel_engenheiro', larga: 'pc_engenheiro' },
+    { id: 'equipe', tela: 'papel_equipe', larga: 'pc_equipe' },
+    { id: 'cliente', tela: 'portal', larga: 'pc_portal' },
 ];
 
 // Perguntas frequentes (faq.q<n> e faq.a<n>), na ordem em que aparecem. O número é o da chave, não a posição: a

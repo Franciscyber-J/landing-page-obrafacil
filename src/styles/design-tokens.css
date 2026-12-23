@@ -1,54 +1,36 @@
 /* =============================================================================
-   ObraFácil — mundo visual "Obra de dia / Obra de noite" (outubro de 2026, escolha do Francis: estilo A).
-   Fundo com luzes azul e laranja do logotipo se movendo devagar, cartões de vidro, cantos arredondados,
-   botões em pílula, celulares flutuando. Tema escuro = "Noite de obra" (o que ele aprovou);
-   tema claro = "Obra de dia" (mesma forma, luzes mais suaves).
-   Contrato: docs/design/BRIEF_SITE.md. Sistema: DESIGN.md.
+   ObraFácil — mundo visual "A maquete" (escolha do Francis em 22/12/2026, ajustada em 23/12/2026): papel claro ou noite
+   azul, a maquete branca de um prédio, contornos em vez de fundo cheio, a forma arredondada do app 2.0.6 e as telas de
+   verdade em aparelhos inteiros. Poucas cores: o azul-marinho do texto e o laranja do logotipo só no contorno e no traço.
+   Medidas do app (gestao_obras, lib/theme/tokens_visual.dart): botão em pílula de 52, cabeçalho em pílula de 60, cartão 22,
+   campo 14, janela 28, contorno de controle com contraste 3:1. Estudo: docs/site/ESTUDO_SITE_NOVO.md. Sistema: DESIGN.md.
    ============================================================================= */
 
 :root {
   color-scheme: light;
 
   /* Fundo e superfícies (claro) */
-  --fundo: #f4f7fb;
-  --fundo-2: #eaf0f7;
-  --superficie: #ffffff;
-  --vidro: rgba(255, 255, 255, 0.66);
-  --vidro-forte: rgba(255, 255, 255, 0.86);
-  --vidro-borda: rgba(15, 58, 99, 0.12);
-  --linha: rgba(15, 58, 99, 0.14);
+  --papel: #ececeb;
+  --topo: rgba(246, 247, 247, 0.97);
+  --janela: #f7f8f8;
+  --fundo-suave: rgba(16, 38, 61, 0.055);
+  --lente: #ffffff;               /* a opção marcada do seletor e dos menus */
 
   /* Texto */
-  --texto: #0d2136;              /* 15:1 sobre o fundo */
-  --texto-2: #4a5f75;            /* 6,1:1 */
+  --tinta: #10263d;               /* 13:1 sobre o papel */
+  --tinta2: #4b5865;              /* 6:1 */
 
-  /* Marca */
-  --azul: #0f3a63;               /* azul do logotipo */
-  --azul-vivo: #1a5fb8;          /* links e detalhes (5,8:1) */
-  --laranja: #f28a1f;            /* laranja do logotipo: ação principal */
-  --laranja-forte: #e0700f;
-  --laranja-texto: #a84f08;      /* laranja usado como texto pequeno (5,2:1) */
-  --sobre-laranja: #1a1206;      /* texto sobre o laranja (7,4:1) */
-  --destaque: linear-gradient(90deg, #b4570a, #d9630a);   /* palavras em destaque nos títulos grandes */
+  /* Contornos */
+  --contorno: #7b8792;               /* controle: 3:1 */
+  --fio: #aeb7bf;                 /* divisão entre partes */
 
-  /* Painel azul (recursos, plano PRO, chamadas); no escuro um azul mais fundo (abaixo) */
-  --painel: #0f3a63;
-  --painel-2: #0b2c4d;
-  --painel-texto: #ffffff;
-  --painel-texto-2: #c7d8ea;     /* 8:1 sobre o painel */
-  --painel-linha: rgba(255, 255, 255, 0.16);
-  --painel-vidro: rgba(255, 255, 255, 0.08);
+  /* Marca: o laranja só em contorno, traço e texto pequeno */
+  --laranja: #e8811f;
+  --laranja-texto: #974704;       /* 5,9:1 */
 
-  /* Luzes do fundo */
-  --luz-azul: rgba(31, 111, 209, 0.22);
-  --luz-laranja: rgba(242, 138, 31, 0.2);
-
-  /* Sombras */
-  --sombra: 0 18px 40px -24px rgba(13, 33, 54, 0.35);
-  --sombra-forte: 0 40px 80px -36px rgba(13, 33, 54, 0.55);
-  --sombra-laranja: 0 12px 30px -12px rgba(242, 138, 31, 0.65);
-
-  --foco: #1a5fb8;
+  --sombra: 0 8px 24px -8px rgba(16, 30, 48, 0.24);
+  --sombra-forte: 0 22px 30px -20px rgba(4, 18, 34, 0.4);
+  --foco: var(--laranja);
 
   /* Marcação animada nos prints da Central (Fase 12): as mesmas cores do app (TokensVisual), porque ela fica
      sobre o print, que é sempre uma tela clara do app. Azul sobre o print branco 6,4:1 (mínimo do projeto 4,5:1), com o contorno branco
@@ -57,55 +39,76 @@
   --marcacao-contorno: #ffffff;
   --marcacao-veu: rgba(0, 0, 0, 0.55);
 
-  /* Tipografia */
-  --fonte-titulo: 'Bricolage Grotesque', 'Manrope', system-ui, sans-serif;
-  --fonte-texto: 'Manrope', system-ui, sans-serif;
+  /* Tipografia: uma família só (latim, grego, cirílico e vietnamita); as outras escritas entram por src/fontes */
+  --fonte-titulo: 'Geologica Variable', system-ui, sans-serif;
+  --fonte-texto: 'Geologica Variable', system-ui, sans-serif;
 
-  /* Forma e ritmo */
-  --raio-p: 12px;
-  --raio: 20px;
+  /* Forma */
+  --raio-p: 14px;
+  --raio: 22px;
   --raio-g: 28px;
-  --raio-xg: 40px;
+  --raio-xg: 28px;
   --pilula: 999px;
   --tempo: 260ms;
   --suave: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Medidas da página (revisão de simetria, 21/10/2026). Toda página usa a mesma largura e a mesma margem,
-     para o conteúdo de todas as partes começar e terminar na mesma linha da barra do topo e do rodapé. */
-  --largura: 1200px;             /* largura máxima da página, com a margem */
-  --margem: 24px;                /* margem lateral (16 px no celular, abaixo) */
-  --secao: 104px;                /* respiro em cima e embaixo de cada seção (72 px no celular) */
-  --respiro-cabeca: 48px;        /* da cabeça de uma seção (título e texto) até o conteúdo dela */
-  --respiro-painel: 48px;        /* respiro lateral dentro dos painéis azuis (24 px no celular) */
-  --respiro-cartao-g: 32px;      /* dentro dos cartões grandes: planos, cartões da conta, canais (24 px no celular) */
-  --respiro-cartao: 24px;        /* dentro dos cartões menores: recursos, depoimentos, assuntos (20 px no celular) */
-  --respiro-linha: 16px 20px;    /* dentro das linhas em cartão: pontos, papéis, perguntas, artigos */
-  --vao-cartoes: 16px;           /* entre cartões lado a lado da mesma grade */
-  --vao-blocos: 24px;            /* entre blocos grandes (planos, cartões da conta) */
-  --vao-lista: 10px;             /* entre linhas empilhadas de uma lista */
-  --vao-botoes: 12px;            /* entre botões lado a lado ou empilhados */
-  --respiro-nota: 20px;          /* do botão até a nota curta logo abaixo dele ("sem cartão de crédito") */
-  --respiro-grupo: 32px;         /* entre grupos de uma mesma coluna (texto, abas, ações, lojas) */
+  /* Uma grade só: a mesma margem dos dois lados, doze colunas com o mesmo vão, a segunda metade sempre na coluna 7. O
+     conteúdo de todas as partes começa e termina na mesma linha da barra do topo e do rodapé. */
+  --largura: 1312px;              /* largura máxima do conteúdo, sem a margem */
+  --margem: 20px;
+  --vao: 16px;                    /* entre colunas */
+  --secao: 80px;                  /* espaço entre uma seção e a outra */
+  --respiro-cabeca: 32px;         /* da cabeça de uma seção até o conteúdo dela */
+  --respiro-painel: 24px;
+  --respiro-cartao-g: 24px;
+  --respiro-cartao: 20px;
+  --respiro-linha: 14px 18px;
+  --vao-cartoes: 14px;
+  --vao-blocos: 20px;
+  --vao-lista: 10px;
+  --vao-botoes: 12px;
+  --respiro-nota: 16px;
+  --respiro-grupo: 28px;
 
-  /* Nomes antigos (Central de Ajuda e telas que ainda usam): apontam para o mundo novo */
-  --chao: var(--fundo);
-  --tinta: var(--texto);
-  --tinta-2: var(--texto-2);
-  --linha-forte: var(--texto);
+  /* Nomes que as páginas de leitura, da conta e das campanhas usam: apontam para o mundo da maquete */
+  --fundo: var(--papel);
+  --fundo-2: var(--fundo-suave);
+  --superficie: var(--janela);
+  --vidro: transparent;
+  --vidro-forte: var(--topo);
+  --vidro-borda: var(--fio);
+  --linha: var(--fio);
+  --texto: var(--tinta);
+  --texto-2: var(--tinta2);
+  --azul: var(--tinta);
+  --azul-vivo: var(--tinta);
+  --laranja-forte: var(--laranja);
+  --sobre-laranja: #1a1206;
+  --destaque: none;
+  --painel: transparent;
+  --painel-2: transparent;
+  --painel-texto: var(--tinta);
+  --painel-texto-2: var(--tinta2);
+  --painel-linha: var(--fio);
+  --painel-vidro: transparent;
+  --sombra-laranja: none;
+  --chao: var(--papel);
+  --tinta-2: var(--tinta2);
+  --linha-forte: var(--contorno);
   --placa: var(--painel);
   --placa-funda: var(--painel-2);
   --placa-texto: var(--painel-texto);
   --placa-texto-2: var(--painel-texto-2);
   --placa-linha: var(--painel-linha);
   --fonte-placa: var(--fonte-titulo);
-  --borda: 1px;
-  --borda-placa: 1px;
-  --bg-primary: var(--fundo);
-  --bg-secondary: var(--superficie);
-  --bg-tertiary: var(--fundo-2);
-  --text-primary: var(--texto);
-  --text-secondary: var(--texto-2);
-  --color-accent: var(--azul-vivo);
+  --borda: 1.5px;
+  --borda-placa: 2px;
+  --bg-primary: var(--papel);
+  --bg-secondary: var(--janela);
+  --bg-tertiary: var(--fundo-suave);
+  --text-primary: var(--tinta);
+  --text-secondary: var(--tinta2);
+  --color-accent: var(--tinta);
   --color-pro: var(--laranja-texto);
   --transition-fast: var(--tempo) var(--suave);
   --transition-normal: var(--tempo) var(--suave);
@@ -114,8 +117,7 @@
      Lados de margem, recuo e posição usam as propriedades lógicas (margin-inline-start, inset-inline-end...), que
      viram sozinhas; estas variáveis cobrem o que o CSS não tem em versão lógica:
      --sentido multiplica o deslocamento horizontal das animações (1 ou -1);
-     --inicio e --fim são o lado físico em que a linha começa e termina (transform-origin).
-     Os gradientes das luzes e do destaque são decorativos e não espelham. */
+     --inicio e --fim são o lado físico em que a linha começa e termina (transform-origin). */
   --sentido: 1;
   --inicio: left;
   --fim: right;
@@ -390,49 +392,46 @@
   --fim: left;
 }
 
-/* Medidas no celular */
-@media (max-width: 760px) {
+/* Medidas da grade nas telas maiores */
+@media (min-width: 600px) {
   :root {
-    --secao: 72px;
-    --respiro-cabeca: 32px;
+    --margem: 40px;
+    --vao: 24px;
+    --secao: 112px;
+    --respiro-cabeca: 44px;
+    --respiro-painel: 40px;
+    --respiro-cartao-g: 32px;
+    --respiro-cartao: 24px;
+    --respiro-linha: 16px 20px;
   }
 }
 
-@media (max-width: 640px) {
+@media (min-width: 1024px) {
   :root {
-    --margem: 16px;
-    --respiro-painel: 24px;
-    --respiro-cartao-g: 24px;
-    --respiro-cartao: 20px;
+    --margem: 64px;
+    --vao: 32px;
+    --secao: 144px;
+    --respiro-cabeca: 56px;
+    --respiro-painel: 48px;
   }
 }
 
-/* Tema escuro: "Noite de obra" */
+/* Tema escuro: a maquete à noite, com as janelas acesas */
 [data-theme='dark'] {
   color-scheme: dark;
-  --fundo: #08172a;
-  --fundo-2: #0b1d33;
-  --superficie: #0f2238;
-  --vidro: rgba(255, 255, 255, 0.06);
-  --vidro-forte: rgba(15, 34, 56, 0.86);
-  --vidro-borda: rgba(255, 255, 255, 0.12);
-  --linha: rgba(255, 255, 255, 0.12);
-  --texto: #eef3f9;              /* 16:1 */
-  --texto-2: #a9bccf;            /* 9:1 */
-  --azul-vivo: #6aa8f0;
+  --papel: #0b1a2a;
+  --topo: rgba(20, 38, 56, 0.97);
+  --janela: #12263a;
+  --fundo-suave: rgba(233, 240, 247, 0.07);
+  --lente: #2a4259;
+  --tinta: #e9f0f7;
+  --tinta2: #a5b7c9;
+  --contorno: #6e869c;
+  --fio: #38526a;
+  --laranja: #f2953a;
   --laranja-texto: #ffb35c;
-  --destaque: linear-gradient(90deg, #ffb35c, #f28a1f);
-  --painel: #0f2a48;
-  --painel-2: #0a2038;
-  --luz-azul: rgba(31, 111, 209, 0.55);
-  --luz-laranja: rgba(242, 138, 31, 0.32);
-  --sombra: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
-  --sombra-forte: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
-  --foco: #ffb35c;
-  /* Marcação no escuro, como no app: azul 4,6:1 sobre o print branco; véu de 65% de preto. */
-  --marcacao: #1f6feb;
-  --marcacao-veu: rgba(0, 0, 0, 0.65);
-  /* Conversa simulada no WhatsApp, no tema escuro do aplicativo */
+  --sombra: 0 10px 28px -8px rgba(0, 0, 0, 0.6);
+  --sombra-forte: 0 22px 34px -18px rgba(0, 0, 0, 0.75);
   --conversa-cabeca: #202c33;
   --conversa-cabeca-texto: #e9edef;    /* 12:1 */
   --conversa-cabeca-texto-2: #8696a0;  /* 4,7:1 */

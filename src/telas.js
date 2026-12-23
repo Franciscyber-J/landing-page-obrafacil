@@ -1,20 +1,18 @@
-// Telas reais do app (prints da Central de Ajuda, com dados de exemplo), em public/telas/<idioma>/<nome>.webp.
-// Visual 2.0 do app (20/11/2026): prints da rodada "prints-dados-engenheiros" (construtora de demonstração de cada
-// idioma), sem a barra de status do celular (o print da Central já vem cortado no alto), reduzidos para 720 x 1515 px.
-// De onde vem cada tela (artigo da Central e passo):
-//   obra       painel-de-prazo, passo 1 (capa da obra com o Cronograma aberto)
-//   rdo        criar-rdo, passo 3 (clima, atividades e observações)
-//   equipe     criar-rdo, passo 4 (presença da equipe no diário)
-//   etapas     controlar-custos, passo 1 (etapas com orçado, medido, a pagar e avanço)
-//   financeiro controlar-custos, passo 5 (saldo, entradas, saídas, custo por m²)
-//   portal     cliente-no-portal, passo 3 (novidades da obra no Portal do Cliente)
-//   acesso     permissoes-do-cliente, passo 2 (Acesso Liberado: o que o cliente vê)
-//   checklist  preencher-checklist, passo 1 (checklist em preenchimento)
-// Tamanho da imagem: as molduras de celular do site usam a mesma proporção (aspect-ratio 720 / 1515 em
-// src/index.css e src/components/Placa.module.css; width e height das <img>). O teste (telas.test.js) confere.
-export const TELAS = ['obra', 'rdo', 'equipe', 'etapas', 'financeiro', 'portal', 'acesso', 'checklist'];
-export const LARGURA_DA_TELA = 720;
-export const ALTURA_DA_TELA = 1515;
+// Telas reais do app (2.0.6), em public/telas/<idioma>/<nome>_<claro|escuro>.webp: claras no tema claro da página e
+// escuras no escuro. São as telas inteiras do próprio app, desenhadas por ele com a obra de demonstração do idioma
+// (gestao_obras, test_visual/site_206, branch das telas do site; LEIAME de lá): nada de print de aparelho.
+// Celular: 393 x 852 pontos no dobro do tamanho, com o fundo do app por trás da barra de status e da barra de baixo, que
+// a moldura do site desenha por cima. As telas "pc_" são a janela larga do app (1280 x 800), para o notebook.
+export const TELAS = ['etapas', 'rdo_dia', 'checklist', 'financeiro', 'folha', 'resumo', 'portal', 'portal_pisos', 'papel_engenheiro', 'papel_equipe'];
+export const TELAS_LARGAS = ['pc_etapas', 'pc_novo_rdo', 'pc_checklists', 'pc_financeiro', 'pc_folha', 'pc_resumo', 'pc_engenheiro', 'pc_equipe', 'pc_portal'];
+export const TEMAS_DA_TELA = ['claro', 'escuro'];
+export const LARGURA_DA_TELA = 786;
+export const ALTURA_DA_TELA = 1704;
+export const LARGURA_LARGA = 1920;
+export const ALTURA_LARGA = 1200;
+
+// Telas com foto escura atrás da barra de status: a hora e os ícones saem em branco.
+export const COM_CAPA = ['resumo', 'papel_engenheiro', 'papel_equipe'];
 
 // Idiomas que já têm as telas em public/telas/<idioma>/ (todas as de TELAS). Idioma novo entra aqui quando os prints
 // dele forem copiados (docs/CHECKLIST_IDIOMAS_NOVOS.md do gestao_obras, B6); até lá, mostra as telas do primeiro
@@ -50,6 +48,6 @@ export function telaDoIdioma(codigo, tela, alt) {
     return { ...nova.noLugar };
 }
 
-export function enderecoDaTela(codigo, nome) {
-    return publico(`telas/${idiomaDasTelas(codigo)}/${nome}.webp`);
+export function enderecoDaTela(codigo, nome, tema = 'claro') {
+    return publico(`telas/${idiomaDasTelas(codigo)}/${nome}_${tema}.webp`);
 }

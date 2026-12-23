@@ -1,5 +1,5 @@
-// Fontes das escritas que a Manrope e a Bricolage Grotesque não cobrem (docs/CHECKLIST_IDIOMAS_NOVOS.md do
-// gestao_obras, item A4 do site). A Manrope cobre latim, cirílico, grego e vietnamita; japonês, coreano, chinês
+// Fontes das escritas que a Geologica não cobre (docs/CHECKLIST_IDIOMAS_NOVOS.md do
+// gestao_obras, item A4 do site). A Geologica cobre latim, cirílico, grego e vietnamita; japonês, coreano, chinês
 // tradicional, árabe, hebraico, devanágari (hindi) e tailandês usam a Noto Sans da escrita (pacotes
 // @fontsource-variable do npm, servidos pelo próprio site: nada de terceiros quando a página abre).
 //

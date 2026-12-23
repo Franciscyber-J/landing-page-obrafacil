@@ -150,7 +150,10 @@
             ],
             "ctaMensal": "Abbonati a Cantiere Unico mensile",
             "ctaAnual": "Abbonati a Cantiere Unico annuale"
-        }
+        },
+        "maisEscolhido": "Il più scelto",
+        "planoAnterior": "Piano precedente",
+        "proximoPlano": "Piano successivo"
     },
     "popup": {
         "faixa": "Inizia gratis, senza carta",
@@ -329,7 +332,7 @@
         "titulo": "I lavori in tempo reale per il tuo **committente**",
         "texto": "Il committente segue le fasi di lavoro e le foto tramite un link personale, senza bisogno di telefonarti o scriverti ogni giorno. E non vede le spese del cantiere né le paghe della squadra.",
         "antes": "Prima: tutto frammentato su WhatsApp",
-        "depois": "Ora: il portale ordinato del cantiere",
+        "depois": "Ora: il Portale cliente",
         "nome": "Marco (committente)",
         "hoje": "Oggi",
         "online": "online",
@@ -346,7 +349,9 @@
             "Nei cantieri con avanzamento al 70% o superiore, al termine dell'accesso il committente ha ancora 15 giorni per scaricare tutti i documenti condivisi."
         ],
         "telaPortal": "Portale cliente con gli ultimi aggiornamenti sui lavori",
-        "telaAcesso": "Schermata in cui il responsabile sceglie cosa può vedere il committente"
+        "telaAcesso": "Schermata in cui il responsabile sceglie cosa può vedere il committente",
+        "fotosDeHoje": "Le foto di oggi",
+        "andamento": "Avanzamento e date di ogni fase"
     },
     "recursos": {
         "titulo": "Tutto ciò di cui ha bisogno il tuo cantiere **in un unico posto**",
@@ -412,7 +417,8 @@
                 "desc": "Segue tramite il Portale cliente solo ciò che autorizzi."
             }
         },
-        "tela": "Giornale dei lavori con l'elenco della squadra e le presenze giornaliere"
+        "tela": "Giornale dei lavori con l'elenco della squadra e le presenze giornaliere",
+        "verTela": "Vedi la schermata nell’app: {{papel}}"
     },
     "chamada": {
         "titulo": "Pronto a organizzare **il tuo cantiere** in modo professionale?",

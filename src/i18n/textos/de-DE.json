@@ -150,7 +150,10 @@
             ],
             "ctaMensal": "Einzelprojekt monatlich abonnieren",
             "ctaAnual": "Einzelprojekt jährlich abonnieren"
-        }
+        },
+        "maisEscolhido": "Am häufigsten gewählt",
+        "planoAnterior": "Vorheriger Plan",
+        "proximoPlano": "Nächster Plan"
     },
     "popup": {
         "faixa": "Kostenlos starten, ohne Kreditkarte",
@@ -344,7 +347,9 @@
             "Bei Projekten mit 70 % oder mehr Baufortschritt hat der Bauherr nach Zugangsende noch 15 Tage Zeit, freigegebene Dokumente herunterzuladen."
         ],
         "telaPortal": "Bauherrenportal mit aktuellen Projektneuigkeiten",
-        "telaAcesso": "Ansicht, in der die Projektleitung Freigaben für den Bauherrn festlegt"
+        "telaAcesso": "Ansicht, in der die Projektleitung Freigaben für den Bauherrn festlegt",
+        "fotosDeHoje": "Fotos von heute",
+        "andamento": "Fortschritt und Termine jeder Bauphase"
     },
     "recursos": {
         "titulo": "Alle Werkzeuge für Ihre Baustelle **an einem Ort**",
@@ -410,7 +415,8 @@
                 "desc": "Verfolgt über das Bauherrenportal nur das, was Sie freigeben."
             }
         },
-        "tela": "Bautagesbericht mit Teamliste und Anwesenheitserfassung"
+        "tela": "Bautagesbericht mit Teamliste und Anwesenheitserfassung",
+        "verTela": "Bildschirm in der App ansehen: {{papel}}"
     },
     "chamada": {
         "titulo": "Bereit, **Ihr Projekt** professionell zu steuern?",

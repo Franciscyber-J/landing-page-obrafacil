@@ -150,7 +150,10 @@
             ],
             "ctaMensal": "Předplatit Jedna stavba měsíčně",
             "ctaAnual": "Předplatit Jedna stavba ročně"
-        }
+        },
+        "maisEscolhido": "Nejčastější volba",
+        "planoAnterior": "Předchozí plán",
+        "proximoPlano": "Další plán"
     },
     "popup": {
         "faixa": "Začněte zdarma, bez karty",
@@ -331,7 +334,7 @@
         "titulo": "Živý přehled o stavbě pro **vašeho klienta**",
         "texto": "Klienti sledují etapy a fotky prostřednictvím soukromého odkazu bez nutnosti každodenního volání či posílání zpráv. Vaše interní náklady i mzdy týmu zůstávají bezpečně skryty.",
         "antes": "Dříve: nepřehledná komunikace přes WhatsApp",
-        "depois": "Nyní: přehledný portál stavby",
+        "depois": "Nyní: Klientský portál",
         "nome": "Jan (klient)",
         "hoje": "Dnes",
         "online": "online",
@@ -348,7 +351,9 @@
             "U staveb dokončených ze 70 % a více má klient po vypršení přístupu ještě 15 dní na stažení nasdílených souborů."
         ],
         "telaPortal": "Klientský portál s nejnovějšími aktualitami ze stavby",
-        "telaAcesso": "Obrazovka, kde stavbyvedoucí nastavuje rozsah zobrazení pro klienta"
+        "telaAcesso": "Obrazovka, kde stavbyvedoucí nastavuje rozsah zobrazení pro klienta",
+        "fotosDeHoje": "Dnešní fotky",
+        "andamento": "Postup a termíny každé etapy"
     },
     "recursos": {
         "titulo": "Vše, co vaše stavba potřebuje, **na jednom místě**",
@@ -414,7 +419,8 @@
                 "desc": "Sleduje na Klientském portálu to, co nasdílíte."
             }
         },
-        "tela": "Stavební deník se seznamem týmu a zaznamenanou docházkou každého pracovníka"
+        "tela": "Stavební deník se seznamem týmu a zaznamenanou docházkou každého pracovníka",
+        "verTela": "Zobrazit obrazovku v aplikaci: {{papel}}"
     },
     "chamada": {
         "titulo": "Začněte na své **další stavbě**",

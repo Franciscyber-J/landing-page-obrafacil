@@ -150,7 +150,10 @@
             ],
             "ctaMensal": "Aylık Tek Şantiye'ye abone ol",
             "ctaAnual": "Yıllık Tek Şantiye'ye abone ol"
-        }
+        },
+        "maisEscolhido": "En çok tercih edilen",
+        "planoAnterior": "Önceki plan",
+        "proximoPlano": "Sonraki plan"
     },
     "popup": {
         "faixa": "Ücretsiz başlayın, kart gerekmez",
@@ -327,7 +330,7 @@
         "titulo": "Müşteriniz için şeffaf ve canlı **şantiye takibi**",
         "texto": "Müşteriniz aşamaları ve fotoğrafları kendi bağlantısından takip eder; sizi her gün aramak zorunda kalmaz. Şantiyenin maliyetlerini ve çalışan bordrolarını göremez.",
         "antes": "Eski yöntem: WhatsApp üzerinden dağınık yazışmalar",
-        "depois": "Şimdi: düzenli şantiye portalı",
+        "depois": "Şimdi: Müşteri Portalı",
         "nome": "Mehmet Bey (müşteri)",
         "hoje": "Bugün",
         "online": "çevrimiçi",
@@ -344,7 +347,9 @@
             "%70 veya üzeri tamamlanmış şantiyelerde erişim sona erdiğinde müşterinin paylaşılanları indirmek için 15 günlük ek süresi kalır."
         ],
         "telaPortal": "En son şantiye güncellemeleriyle Müşteri Portalı",
-        "telaAcesso": "Şantiye şefinin müşterinin göreceklerini seçtiği ekran"
+        "telaAcesso": "Şantiye şefinin müşterinin göreceklerini seçtiği ekran",
+        "fotosDeHoje": "Bugünün fotoğrafları",
+        "andamento": "Her aşamanın ilerlemesi ve tarihleri"
     },
     "recursos": {
         "titulo": "Şantiyenizin ihtiyaç duyduğu her şey **tek bir yerde**",
@@ -410,7 +415,8 @@
                 "desc": "Müşteri Portalı üzerinden sadece sizin izin verdiğiniz bilgileri takip eder."
             }
         },
-        "tela": "Ekip listesi ve günlük personel puantajıyla şantiye günlüğü"
+        "tela": "Ekip listesi ve günlük personel puantajıyla şantiye günlüğü",
+        "verTela": "Uygulamadaki ekranı gör: {{papel}}"
     },
     "chamada": {
         "titulo": "**Şantiyenizi** profesyonelce yönetmeye hazır mısınız?",

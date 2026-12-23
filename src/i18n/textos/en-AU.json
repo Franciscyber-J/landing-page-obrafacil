@@ -127,5 +127,8 @@
     "naoEncontrado": {
         "metaDescricao": "This address doesn't exist on the ObraFácil website. Go to the home page or find what you need in the Help Centre.",
         "texto": "The address you opened doesn't exist or has moved. Start from the home page or find what you need in the Help Centre."
+    },
+    "cliente": {
+        "andamento": "Progress and dates for every stage"
     }
 }

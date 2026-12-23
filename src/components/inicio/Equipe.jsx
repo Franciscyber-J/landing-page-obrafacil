@@ -1,73 +1,78 @@
-// Papéis na obra: o gestor (quem criou a obra no app) convida e decide o que cada um vê e faz.
-// Movimento: os números dos papéis viram como placas, e o celular entra girando em 3D.
-import { useRef } from 'react';
+// Papéis na obra: o gestor (quem criou a obra no app) convida e decide o que cada um vê e faz. A figura é a mesma nos
+// quatro, neutra; o botão (ou a figura) abre uma janela com o aparelho e a tela de verdade daquele papel. A janela é um
+// <dialog>: Esc, foco preso e foco devolvido são do navegador.
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Smartphone, X } from 'lucide-react';
 import { idDaSecao } from '../../i18n/idiomas.js';
 import { useIdioma } from '../../i18n/RotaDoIdioma.jsx';
-import { enderecoDaTela } from '../../telas.js';
-import { COM_MOUSE, COM_MOVIMENTO, gsap, inclinarComPonteiro, jaApareceu, sentidoDoIdioma, useGSAP } from '../../movimento/index.js';
-import styles from './Equipe.module.css';
-
-const PAPEIS = ['gestor', 'engenheiro', 'equipe', 'cliente'];
+import { PAPEIS } from '../../inicio.js';
+import Aparelhos from '../aparelho/Aparelho.jsx';
+import { Palco } from '../maquete/Maquete.jsx';
+import styles from './Inicio.module.css';
 
 export default function Equipe() {
     const { t } = useTranslation();
     const codigo = useIdioma();
-    const raiz = useRef(null);
+    const janela = useRef(null);
+    const [aberto, setAberto] = useState(null);
 
-    useGSAP(() => {
-        const mm = gsap.matchMedia();
-        const q = gsap.utils.selector(raiz);
-        const s = sentidoDoIdioma(codigo);
-        mm.add(COM_MOVIMENTO, () => {
-            if (!jaApareceu(q('[data-grupo]')[0])) {
-                gsap.from(q('[data-m="ordem"]'), {
-                    rotationX: -90, transformOrigin: 'center bottom', stagger: 0.12, duration: 0.8, delay: 0.3,
-                    scrollTrigger: { trigger: q('[data-grupo]')[0], start: 'top 85%', once: true },
-                });
-            }
-            if (!jaApareceu(q('[data-m="painel"]')[0])) {
-                gsap.from(q('[data-m="aparelho"]'), {
-                    y: 80, rotationY: 30 * s, rotationZ: -4 * s, autoAlpha: 0, duration: 1.3,
-                    scrollTrigger: { trigger: q('[data-m="painel"]')[0], start: 'top 80%', once: true },
-                });
-            }
-        });
-        mm.add(COM_MOUSE, () => inclinarComPonteiro(q('[data-m="painel"]')[0], q('[data-m="aparelho"]')[0], { graus: 7 }));
-    }, { scope: raiz, dependencies: [codigo], revertOnUpdate: true });
+    // O aparelho só é desenhado com a janela aberta: as telas dos papéis não pesam para quem não abre.
+    const abrir = (papel) => {
+        setAberto(papel);
+        janela.current?.showModal();
+    };
+    const fecharFora = (e) => { if (e.target === janela.current) janela.current.close(); };
+    const nome = (id) => t(`equipe.papeis.${id}.nome`);
 
     return (
-        <section ref={raiz} id={idDaSecao(codigo, 'equipe')} className="secao" aria-labelledby="equipe-titulo">
-            <div className={`container ${styles.grade}`}>
-                <div>
-                    <div className="secao-cabeca">
-                        <h2 id="equipe-titulo" className="secao-titulo">{t('equipe.titulo')}</h2>
-                        <p className="secao-texto">{t('equipe.texto')}</p>
-                    </div>
-                    <dl className={styles.papeis} data-grupo>
-                        {PAPEIS.map((id, i) => (
-                            <div key={id} className={styles.papel} data-item>
-                                <dt>
-                                    <span className={styles.ordem} aria-hidden="true" data-m="ordem">{i + 1}</span>
-                                    {t(`equipe.papeis.${id}.nome`)}
-                                </dt>
-                                <dd>{t(`equipe.papeis.${id}.desc`)}</dd>
+        <section id={idDaSecao(codigo, 'equipe')} className="secao" aria-labelledby="equipe-titulo">
+            <div className="container">
+                <div className="secao-cabeca">
+                    <h2 id="equipe-titulo" className="secao-titulo">{t('equipe.titulo')}</h2>
+                    <p className="secao-texto">{t('equipe.texto')}</p>
+                </div>
+                <ul className={styles.papeis}>
+                    {PAPEIS.map((papel, i) => (
+                        <li key={papel.id} className={styles.papel}>
+                            <div className={styles.figura} onClick={() => abrir(papel)} aria-hidden="true"><Palco nome={`g${i}`} /></div>
+                            <div className={styles.textoDoPapel}>
+                                <div className={styles.nomeDoPapel}>
+                                    <h3>{nome(papel.id)}</h3>
+                                    <button
+                                        type="button"
+                                        className={styles.verTela}
+                                        onClick={() => abrir(papel)}
+                                        aria-haspopup="dialog"
+                                        aria-label={t('equipe.verTela', { papel: nome(papel.id) })}
+                                    >
+                                        <Smartphone size={22} strokeWidth={1.9} aria-hidden="true" />
+                                    </button>
+                                </div>
+                                <p className={styles.texto}>{t(`equipe.papeis.${papel.id}.desc`)}</p>
                             </div>
-                        ))}
-                    </dl>
-                </div>
-                <div className={`${styles.painel} palco-3d`} data-m="painel">
-                    <div className="aparelho" data-m="aparelho">
-                        <img
-                            src={enderecoDaTela(codigo, 'equipe')}
-                            alt={t('equipe.tela')}
-                            width="720"
-                            height="1515"
-                            loading="lazy"
-                        />
-                    </div>
-                </div>
+                        </li>
+                    ))}
+                </ul>
             </div>
+            <dialog ref={janela} className={styles.janela} aria-labelledby="papel-titulo" onClick={fecharFora} onClose={() => setAberto(null)}>
+                {aberto && (
+                    <>
+                        <div className={styles.cabecaDaJanela}>
+                            <div>
+                                <h2 id="papel-titulo">{nome(aberto.id)}</h2>
+                                <p>{t(`equipe.papeis.${aberto.id}.desc`)}</p>
+                            </div>
+                            <button type="button" className={styles.redondo} onClick={() => janela.current.close()} aria-label={t('popup.fechar')}>
+                                <X size={22} strokeWidth={1.9} aria-hidden="true" />
+                            </button>
+                        </div>
+                        <div className={styles.aparelhosDaJanela}>
+                            <Aparelhos codigo={codigo} celular={aberto.tela} notebook={aberto.larga} alt={t('equipe.verTela', { papel: nome(aberto.id) })} />
+                        </div>
+                    </>
+                )}
+            </dialog>
         </section>
     );
 }

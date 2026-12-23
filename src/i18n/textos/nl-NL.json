@@ -150,7 +150,10 @@
             ],
             "ctaMensal": "Abonneer op Eén Project maandelijks",
             "ctaAnual": "Abonneer op Eén Project jaarlijks"
-        }
+        },
+        "maisEscolhido": "Meest gekozen",
+        "planoAnterior": "Vorig abonnement",
+        "proximoPlano": "Volgend abonnement"
     },
     "popup": {
         "faixa": "Gratis starten, zonder creditcard",
@@ -327,7 +330,7 @@
         "titulo": "Live voortgang van het project voor **jouw klant**",
         "texto": "Klanten volgen fasen en foto's via een privélink zonder elke dag te hoeven bellen of appen. Interne kosten en teamsalarissen blijven afgeschermd.",
         "antes": "Vroeger: rommelige berichten via WhatsApp",
-        "depois": "Nu: een overzichtelijk projectportaal",
+        "depois": "Nu: het Klantportaal",
         "nome": "Jeroen (klant)",
         "hoje": "Vandaag",
         "online": "online",
@@ -344,7 +347,9 @@
             "Bij projecten die voor 70% of meer voltooid zijn, heeft de klant bij afloop van de toegang nog 15 dagen om te downloaden wat was vrijgegeven."
         ],
         "telaPortal": "Klantportaal met de nieuwste projectupdates",
-        "telaAcesso": "Scherm waarop de projectleider instelt wat de klant mag zien"
+        "telaAcesso": "Scherm waarop de projectleider instelt wat de klant mag zien",
+        "fotosDeHoje": "Foto’s van vandaag",
+        "andamento": "Voortgang en data van elke fase"
     },
     "recursos": {
         "titulo": "Alles wat je project nodig heeft **op één plek**",
@@ -410,7 +415,8 @@
                 "desc": "Volgt via het Klantportaal wat jij deelt."
             }
         },
-        "tela": "Dagrapport met teamlijst en aanwezigheidsregistratie van elke medewerker"
+        "tela": "Dagrapport met teamlijst en aanwezigheidsregistratie van elke medewerker",
+        "verTela": "Bekijk het scherm in de app: {{papel}}"
     },
     "chamada": {
         "titulo": "Begin met je **volgende project**",
