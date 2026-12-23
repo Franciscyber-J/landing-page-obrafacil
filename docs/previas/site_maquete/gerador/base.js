@@ -6,11 +6,29 @@
   B.parado=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||/[?&]parado/.test(location.search);
   if(B.parado)h.classList.add('parado');h.classList.add('js');B.rtl=h.dir==='rtl';
   $('[data-tema]').forEach(function(b){b.addEventListener('click',function(){var e=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',e);guarda('previa:tema',e);if(B.tema)B.tema(e)})});
+  /* o aparelho de quem abre (a regra de src/ajuda/moldura.js): iPhone, iPad e Mac com a pílula; o resto com o furo */
+  function moldura(v){h.dataset.moldura=v}moldura(/android/i.test(navigator.userAgent)?'furo':/iphone|ipad|ipod|macintosh/i.test(navigator.userAgent)?'pilula':'furo');
+  /* só na prévia: ver os três aparelhos em qualquer tela */
+  function verComo(v){h.dataset.ver=v;if(v!=='computador')moldura(v==='iphone'?'pilula':'furo')}
+  (function(){var v=innerWidth>=1024?'computador':h.dataset.moldura==='pilula'?'iphone':'android',b=$('[data-como='+v+']')[0];if(b)b.setAttribute('aria-pressed',true)})();
+  /* os papéis: o aparelho abre numa janela de verdade (Esc, foco preso e devolvido são do navegador) */
+  $('[data-janela]').forEach(function(b){b.addEventListener('click',function(){var j=document.getElementById(b.dataset.janela);j.showModal();j.scrollTop=0})});
+  $('dialog').forEach(function(j){j.addEventListener('click',function(e){if(e.target===j||e.target.closest('[data-fecha-janela]'))j.close()})});
+  /* os planos no celular: a faixa rola sozinha com o dedo; setas e pontos só pedem o cartão */
+  $('.planos').forEach(function(f){var P=$('.pl',f),caixa=f.nextElementSibling,S=$('[data-passo]',caixa),O=$('[data-ir]',caixa),i=-1,larg=0;
+    function passa(){return f.scrollWidth>f.clientWidth+4}
+    function meio(e){var a=e.getBoundingClientRect(),b=f.getBoundingClientRect();return a.left+a.width/2-b.left-b.width/2}
+    function marca(){if(!passa())return;var m=0;P.forEach(function(p,k){if(Math.abs(meio(p))<Math.abs(meio(P[m])))m=k});if(m===i)return;i=m;O.forEach(function(o,k){o.setAttribute('aria-current',k===m)});S[0].disabled=m===0;S[1].disabled=m===P.length-1}
+    function ir(k,ja){f.scrollTo({left:f.scrollLeft+meio(P[k]),behavior:ja||B.parado?'instant':'smooth'})}
+    function comeca(){if(f.clientWidth===larg)return;larg=f.clientWidth;if(passa()){i=-1;ir(P.length-1,true);marca()}}
+    S.forEach(function(s){s.addEventListener('click',function(){ir(Math.max(0,Math.min(P.length-1,i+ +s.dataset.passo)))})});O.forEach(function(o){o.addEventListener('click',function(){ir(+o.dataset.ir)})});
+    var q=0;f.addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(function(){q=0;marca()})},{passive:true});comeca();addEventListener('resize',comeca)});
   /* a lente: mede a opção marcada e corre até ela */
   function lente(s){var b=$('button[aria-pressed=true]',s)[0];if(!b||!b.offsetWidth)return;s.style.setProperty('--lx',b.offsetLeft+'px');s.style.setProperty('--lw',b.offsetWidth+'px')}
   function lentes(){$('.seg').forEach(lente)}
   lentes();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lentes();setTimeout(function(){$('.seg').forEach(function(s){s.classList.add('pronto')})},60)});addEventListener('resize',lentes);
   $('.seg').forEach(function(s){$('button',s).forEach(function(b){b.addEventListener('click',function(){$('button',s).forEach(function(x){x.setAttribute('aria-pressed',x===b)});lente(s);if(s.classList.contains('per')){var a=$('button',s).indexOf(b);$('[data-p]').forEach(function(e){e.hidden=e.dataset.p!==(a?'a':'m')})}
+    if(b.dataset.como)verComo(b.dataset.como);
     var p=b.dataset.ver;if(p){var k=['todos','gestor','equipe','cliente'].indexOf(p);$('[data-perfil]').forEach(function(e){e.hidden=e.dataset.perfil!==p});$('.assuntos a').forEach(function(a){a.classList.toggle('fora',!+a.dataset.q.split(',')[k])})}})})});
   /* menu do celular e idiomas: um de cada vez; Esc, tocar fora ou escolher fecha, e o foco volta para o botão */
   var aberto=null,dono=null;

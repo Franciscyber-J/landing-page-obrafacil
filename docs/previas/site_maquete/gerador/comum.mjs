@@ -26,12 +26,18 @@ export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 export const PREVIA = { 'pt-BR': ['', 'ltr'], 'en-US': ['-en', 'ltr'], 'ar-SA': ['-ar', 'rtl'], 'ja-JP': ['-ja', 'ltr'] };
 export const arquivo = (pagina, cod) => (pagina === 'index' ? (PREVIA[cod][0].slice(1) || 'index') : pagina + PREVIA[cod][0]) + '.html';
 const fora = 'target="_blank" rel="noopener"';
-const TELAS_COM_PASTA = JSON.parse(fs.readFileSync(path.join(aqui, 'telas.json'), 'utf8'));
+// Textos que o site ainda não tem, nos 29 idiomas (entram em src/i18n/textos na troca do site).
+const NOVOS = JSON.parse(fs.readFileSync(path.join(aqui, 'textos_novos.json'), 'utf8'));
+// Telas com foto atrás da barra de status: a hora e os ícones em branco.
+const COM_CAPA = JSON.parse(fs.readFileSync(path.join(aqui, 'telas.json'), 'utf8')).comCapa;
+
+// Sinal, wi-fi e bateria, um jeito para o iPhone e outro para o Android.
+const ICONES_DA_BARRA = `<svg class="ic-i" viewBox="0 0 68 12" fill="currentColor"><rect y="7.5" width="3" height="4.5" rx=".9"/><rect x="4.7" y="5.2" width="3" height="6.8" rx=".9"/><rect x="9.4" y="2.7" width="3" height="9.3" rx=".9"/><rect x="14.1" width="3" height="12" rx=".9"/><path d="M31 2.4c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 31 .6a10.4 10.4 0 0 0-7.4 3.1l1.2 1.2A8.8 8.8 0 0 1 31 2.4Zm0 3.7c1.4 0 2.7.5 3.7 1.4l1.2-1.2A7 7 0 0 0 31 4.4a7 7 0 0 0-4.9 1.9l1.2 1.2c1-.9 2.300-1.4 3.700-1.400Zm2.300 2.900L31 11.500 28.700 9a3.300 3.300 0 0 1 4.600 0Z"/><rect x="44.600" y=".600" width="20" height="10.800" rx="3.300" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="46.200" y="2.200" width="16.800" height="7.600" rx="1.900"/><path d="M66 4.200c.900.300 1.500 1 1.500 1.800S66.900 7.500 66 7.800Z" fill-opacity=".5"/></svg><svg class="ic-a" viewBox="0 0 56 14" fill="currentColor"><path d="M9 12.700 0 3.700a12.700 12.700 0 0 1 18 0Z"/><path d="M36 .600v12.100H23.900Z"/><rect x="42" y="3" width="11.500" height="8" rx="2.400"/><rect x="54.200" y="5.200" width="1.500" height="3.600" rx=".7"/></svg>`;
 
 export function contexto(cod) {
   const [, dir] = PREVIA[cod]; const idioma = TODOS.find((i) => i.codigo === cod); const pais = idioma.pais;
   const d = JSON.parse(fs.readFileSync(path.join(raiz, `src/i18n/textos/${cod}.json`), 'utf8'));
-  const cru = (k) => k.split('.').reduce((o, i) => o?.[i], d);
+  const cru = (k) => NOVOS[cod]?.[k] ?? k.split('.').reduce((o, i) => o?.[i], d);
   const T = (k, v = {}) => {
     let x = cru(k); if (x === undefined && 'count' in v) { const r = new Intl.PluralRules(cod).select(v.count); x = cru(`${k}_${r}`) ?? cru(`${k}_other`); }
     if (x === undefined) throw new Error(`${cod}: ${k}`); if (typeof x !== 'string') return x;
@@ -40,12 +46,15 @@ export function contexto(cod) {
   };
   const p = getPricing(cod); const v = (x) => ({ simbolo: p.symbol, valor: x }); const comecar = L.cadastro(cod);
   const c = { cod, dir, idioma, T, p, fora, comecar, entrar: L.login(cod), arq: (pg) => arquivo(pg, cod) };
-  c.dois = (a, m) => `<span data-p="a">${a}</span><span data-p="m" hidden>${m}</span>`;
+  c.dois = (a, m) => `<span data-p="a" hidden>${a}</span><span data-p="m">${m}</span>`;
   c.botao = (texto, cls = 'p') => `<a class="b ${cls}" href="${comecar}" ${fora}>${texto}</a>`;
   // Cada tela em claro e escuro: o CSS mostra a do tema da página.
-  c.img = (n, alt = '', extra = 'loading="lazy"') => ['claro', 'escuro'].map((t) => `<img class="t-${t}" src="telas/${cod}/${n}_${t}.webp" alt="${alt}" width="720" height="1515" ${extra}>`).join('');
-  c.recorte = (n, alt) => { const [y, h] = TELAS_COM_PASTA[cod]?.[n] ?? TELAS_COM_PASTA[n]; const pos = `style="object-position:0 ${((y / (1515 - h)) * 100).toFixed(1)}%"`; return `<div class="tela-r" style="aspect-ratio:720/${h}">${c.img(n, alt, `loading="lazy" ${pos}`)}</div>`; };
-  c.fone = (n, alt, extra) => `<div class="fone">${c.img(n, alt, extra)}</div>`;
+  const img = (n, alt, w, h) => ['claro', 'escuro'].map((t) => `<img class="t-${t}" src="telas/${cod}/${n}_${t}.webp" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async">`).join('');
+  // Os aparelhos (inicio.css): o celular com a tela inteira, e o notebook com a tela larga do app.
+  c.fone = (n, alt = '', so = '') => `<div class="cel${so && ` ${so}`}${COM_CAPA.includes(n) ? ' capa' : ''}"><div class="cel-c"><div class="cel-t">${img(n, alt, 786, 1704)}<div class="cel-s" aria-hidden="true"><b>12:00</b><span>${ICONES_DA_BARRA}</span></div><i class="cel-m"></i><i class="cel-g"></i></div></div></div>`;
+  c.nota = (n, alt = '') => `<div class="note"><div class="note-t"><div>${img(n, alt, 1920, 1200)}</div></div><div class="note-b"></div></div>`;
+  // No computador, o notebook com o celular na frente; no celular e no tablet, só o celular.
+  c.aparelhos = (cel, pc, alt) => `<div class="apar duplo">${c.nota(pc, alt)}${c.fone(cel, alt)}</div>`;
   c.lojas = `<a class="lk" href="${L.googlePlay(cod)}" ${fora}>Google Play</a><a class="lk" href="${L.appStore()}" ${fora}>App Store</a><a class="lk" href="${L.WINDOWS}">Windows</a>`;
   c.links = { play: L.googlePlay(cod), apple: L.appStore(), windows: L.WINDOWS };
 
@@ -74,23 +83,24 @@ export function contexto(cod) {
   const depo = (n) => `<q>${T(`social.test${n}`).replace(/^(&quot;|"|“|«|「)|(&quot;|"|”|»|」)$/g, '')}</q>`;
   c.fala = (n, cls = '') => `<blockquote class="${cls}"><p>${depo(n)}</p><cite>${T(`social.author${n}`)}<small>${T(`social.role${n}`)}</small></cite></blockquote>`;
   c.perguntas = PERGUNTAS.map((n) => `<details><summary>${T(`faq.q${n}`)}<svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10h14"/><path class="v" d="M10 3v14"/></svg></summary><p>${T(`faq.a${n}`)}</p></details>`).join('');
-  c.periodo = `<div class="seg per" role="group" aria-label="${T('pricing.periodoRotulo')}"><button type="button" aria-pressed="false">${T('pricing.toggleMonthly')}</button><button type="button" aria-pressed="true">${T('pricing.toggleAnnual')}<small>${T('pricing.economia', v(p.annualSavings))}</small></button></div>`;
+  c.periodo = `<div class="seg per" role="group" aria-label="${T('pricing.periodoRotulo')}"><button type="button" aria-pressed="true">${T('pricing.toggleMonthly')}</button><button type="button" aria-pressed="false">${T('pricing.toggleAnnual')}<small>${T('pricing.economia', v(p.annualSavings))}</small></button></div>`;
   c.avisos = `<div class="avs"><p>${T('pricing.renovacao')}</p><p>${T('pricing.lojas')}</p><p>${T('pricing.addons')}</p></div>`;
   const valor = (x, per) => `<span class="vl"><small>${p.symbol}</small>${x}${per ? `<small class="pe">${per}</small>` : ''}</span>`;
   c.planos = [['gratis', null], ['obraUnica', p.obraUnica], ['pro', p]].map(([id, pr]) => { const its = T(`pricing.${id}.itens`); const an = pr ? T(`pricing.${id}.itensAnual`) : [];
-    return { id, nome: pr ? c.dois(T(`pricing.${id}.nomeAnual`), T(`pricing.${id}.nomeMensal`)) : T('pricing.gratis.nome'), desc: T(`pricing.${id}.desc`), selo: id === 'pro' ? T('pricing.selo') : '',
+    return { id, nomeSimples: pr ? T(`pricing.${id}.nomeMensal`) : T('pricing.gratis.nome'), nome: pr ? c.dois(T(`pricing.${id}.nomeAnual`), T(`pricing.${id}.nomeMensal`)) : T('pricing.gratis.nome'), desc: T(`pricing.${id}.desc`), selo: id === 'pro' ? `<span class="selo" data-p="m">${T('pricing.maisEscolhido')}</span><span class="selo txto" data-p="a" hidden>${T('pricing.selo')}</span>` : '',
       valor: pr ? c.dois(valor(pr.annual, T('pricing.periodAnnual')), valor(pr.monthly, T('pricing.perMonth'))) : valor('0'),
       conta: pr ? c.dois(`<b>${T('pricing.pro.equivale', v(pr.monthlyEquiv))}</b>${T('pricing.pro.comparacao', v(pr.fromAnnual))}`, T('pricing.renovacao')) : `<b>${T('pricing.gratisPreco')}</b>`,
-      tres: its.slice(0, 3).map(esc), resto: its.slice(3).map((x) => `<li>${esc(x)}</li>`).join('') + an.map((x) => `<li data-p="a">${esc(x)}</li>`).join(''),
+      tres: its.slice(0, 3).map(esc), resto: its.slice(3).map((x) => `<li>${esc(x)}</li>`).join('') + an.map((x) => `<li data-p="a" hidden>${esc(x)}</li>`).join(''),
       botao: pr ? c.dois(`<a class="b${id === 'pro' ? ' p' : ''}" href="${id === 'pro' ? L.assinarAnual(cod) : L.assinarObraUnicaAnual(cod)}" ${fora}>${T(`pricing.${id}.ctaAnual`)}</a>`, `<a class="b${id === 'pro' ? ' p' : ''}" href="${id === 'pro' ? L.assinarMensal(cod) : L.assinarObraUnicaMensal(cod)}" ${fora}>${T(`pricing.${id}.ctaMensal`)}</a>`) : c.botao(T('pricing.gratis.cta'), '') }; });
 
   const li = (u, t) => `<li><a href="${u}"${/^https/.test(u) ? ` ${fora}` : ''}>${t}</a></li>`;
   const contatos = [...(soChat ? [] : [li(zap, T('footer.whatsapp'))]), ...(so ? [] : [`<li><button type="button" data-max>${T('atendimento.conversar')}</button></li>`]), li('#', T('footer.support'))].join('');
   c.rodape = (pg) => `<footer class="rodape"><div class="m"><div class="marca">${c.logo}<p class="fr">${T('footer.tagline')}</p><p class="legenda">${T('footer.language')}</p><button type="button" class="b lg" data-abre="idiomas">${c.bandeira(idioma)}<span>${idioma.nome}</span>${icone('ChevronDown', 16)}</button></div>${[['produto', nav.map(([h, t]) => li(h, t)).join('')], ['baixar', li(L.googlePlay(cod), 'Google Play') + li(L.appStore(), 'App Store') + li(L.WINDOWS, 'Windows')], ['legal', `${li('#', T('footer.terms'))}${li('#', T('footer.privacy'))}<li><button type="button" data-abre-cookies>${T('cookies.preferencias')}</button></li>`], ['contato', contatos]].map(([k, ls]) => `<nav aria-label="${T(`footer.${k}`)}"><h2>${T(`footer.${k}`)}</h2><ul>${ls}</ul></nav>`).join('')}<p class="fimz">© 2026 ObraFácil. ${T('footer.rights')}</p></div></footer>`;
   c.trilha = (its) => `<nav class="trilha" aria-label="${T('ajuda.trilha')}"><ol>${its.map(([t, h]) => `<li>${h ? `<a href="${h}">${t}</a>` : `<span aria-current="page">${t}</span>`}</li>`).join('')}</ol></nav>`;
-  c.palco = (est, cls = '', grupo = 'main') => `<div class="palco ${cls}" data-palco="${est}" data-grupo="${grupo}" aria-hidden="true"><img hidden alt="" data-src="reserva/${grupo === 'main' ? est : grupo}_TEMA.webp"></div>`;
+  // O lugar vivo da maquete: a própria tela, no fluxo, e a imagem pronta para quem não tem movimento, 3D ou script.
+  c.vivo = (n, cls = '') => `<div class="palco vivo ${cls}" data-palco="${n}" aria-hidden="true">${c.maquete(n, '', n === 'abre' ? '' : 'loading="lazy"')}<canvas></canvas></div>`;
   // Nas páginas de leitura a maquete é uma imagem pronta: nada de 3D onde a pessoa veio ler.
-  c.maquete = (n, cls = '') => ['claro', 'escuro'].map((t) => `<img class="maq t-${t} ${cls}" src="reserva/${n}_${t}.webp" alt="">`).join('');
+  c.maquete = (n, cls = 'maq', extra = '') => ['claro', 'escuro'].map((t) => `<img class="t-${t} ${cls}" src="reserva/${n}_${t}.webp" alt="" ${extra}>`).join('');
   return c;
 }
 
@@ -99,17 +109,17 @@ const cruas = fs.readFileSync(path.join(raiz, 'src/styles/design-tokens.css'), '
 export function gravarBase() {
   const limpo = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '');
   const vars = [...cruas.matchAll(/([^{}]*)\{([^{}]*--conversa-[^{}]*)\}/g)].map(([, sel, corpo]) => `${limpo(sel).trim()}{${(limpo(corpo).match(/--conversa-[\w-]+:[^;]+;/g) || []).join('')}}`).join('\n');
-  fs.writeFileSync(path.join(base, 'estilo.css'), `${fs.readFileSync(path.join(aqui, 'estilo.css'), 'utf8')}\n/* a conversa do "antes": a mesma do site, no aplicativo de mensagens de cada país */\n${vars}\n:root{--sombra-forte:0 22px 30px -20px rgba(4,18,34,.4);--sentido:1;--inicio:left;--fim:right}[dir=rtl]{--sentido:-1;--inicio:right;--fim:left}\n${conversas.css.replace(/@font-face[^}]*}/g, '')}`);
+  fs.writeFileSync(path.join(base, 'estilo.css'), `${['estilo.css', 'inicio.css'].map((a) => fs.readFileSync(path.join(aqui, a), 'utf8')).join('\n')}\n/* a conversa do "antes": a mesma do site, no aplicativo de mensagens de cada país */\n${vars}\n:root{--sombra-forte:0 22px 30px -20px rgba(4,18,34,.4);--sentido:1;--inicio:left;--fim:right}[dir=rtl]{--sentido:-1;--inicio:right;--fim:left}\n${conversas.css.replace(/@font-face[^}]*}/g, '')}`);
   for (const a of ['base.js', 'cena.js']) fs.copyFileSync(path.join(aqui, a), path.join(base, a));
 }
 
 export function pagina(pg, c, { titulo, corpo, em3d = false }) {
-  const barra = `<div class="previa" dir="ltr" lang="pt-BR"><strong>Prévia</strong><a href="opcoes.html">Opções e peças</a></div>`;
+  const barra = `<div class="previa" dir="ltr" lang="pt-BR"><strong>Prévia</strong><div class="seg" role="group" aria-label="Ver como">${[['iphone', 'iPhone'], ['android', 'Android'], ['computador', 'Computador']].map(([v, n]) => `<button type="button" data-como="${v}" aria-pressed="false">${n}</button>`).join('')}</div><a href="opcoes.html">Peças</a></div>`;
   const html = `<!doctype html>
 <html lang="${c.cod}" dir="${c.dir}" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${titulo}</title><meta name="description" content="${c.T('hero.subtitulo')}"><meta name="robots" content="noindex">
-<script>(function(){var t=null;try{t=localStorage.getItem('previa:tema')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+<script>(function(){var t=null;try{t=localStorage.getItem('previa:tema')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);${em3d ? "if(!/[?&](parado|sem3d)/.test(location.search)&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&window.WebGLRenderingContext)document.documentElement.classList.add('espera-3d')" : ''}})()</script>
 <link rel="icon" href="marca/simbolo.svg" type="image/svg+xml"><link rel="stylesheet" href="fontes/letras.css">${c.dir === 'rtl' ? '<link rel="stylesheet" href="fontes/arabe.css">' : ''}${c.cod === 'ja-JP' ? '<link rel="stylesheet" href="fontes/japones.css">' : ''}<link rel="stylesheet" href="estilo.css"></head>
-<body id="inicio" data-pagina="${pg}">${em3d ? '<canvas id="maquete" aria-hidden="true"></canvas>' : ''}
+<body id="inicio" data-pagina="${pg}">
 ${barra}
 ${c.topo(PREVIA[c.cod] && pg !== 'opcoes' ? pg : 'index')}
 ${corpo}

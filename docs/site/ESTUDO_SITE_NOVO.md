@@ -53,7 +53,7 @@ Colunas: o que preservar, o que muda no visual, como conferir que não quebrou.
 | Começar grátis | Celular vai para a loja do aparelho; computador, para o cadastro, com `?idioma=` | Pílula de contorno | Abrir como Android, iPhone, iPad e computador |
 | Atendimento | WhatsApp, Max ou os dois, pelo país do fuso horário; número vem do painel; conversa só carrega quando abre; aviso de IA; equipe pode assumir | Botão e painel arredondados | Os 28 testes de `atendimento.test.js` e o simulador |
 | Conversa do "antes" | Um aplicativo por país: WhatsApp, LINE, KakaoTalk, Zalo, Telegram, Viber, Messenger ou mensagens do celular | Nada, só o tamanho | Teste `aplicativoDeMensagens.test.js` e uma foto por aplicativo |
-| Cookies | Nada é gravado antes do aceite; recusar igual a aceitar; reabre pelo rodapé | Cartão arredondado | Recusar e conferir que não há cookie do Google |
+| Cookies | Aviso com recusar igual a aceitar; reabre pelo rodapé. **Muda (Francis, 23/12/2026, 07h12): nada de terceiro carrega antes do aceite, nem a tag do Google em modo sem cookie; ao retirar o aceite, os cookies de medição são apagados e a tag não volta** | Cartão arredondado | Recusar, aceitar e retirar: a rede não pode ter pedido ao Google antes do aceite nem depois da retirada, e não sobra cookie `_ga*` nem `_gcl*` |
 | Convite de saída | Uma vez por visita; no celular só depois de 30 s e metade da página; espera os cookies; sem desconto | Janela 28 | Os três gatilhos |
 | Rodapé | Produto, baixar, legal, contato pelo país, idioma, ano no calendário do idioma | Botão de idioma com a bandeira | Links iguais aos de hoje |
 | E-mails | Imagens de `public/email` usadas em e-mails já enviados | Nada | Nunca apagar nem trocar o nome |
@@ -72,7 +72,7 @@ Colunas: o que preservar, o que muda no visual, como conferir que não quebrou.
 | Mapa do site, `robots.txt`, `llms.txt` | Um mapa por idioma, robôs de IA liberados | Mesma cobertura | Contagem por idioma |
 | Preços | `pricing.js`, 22 moedas, casas certas (rupia, florim e dólar de Taiwan sem centavos) | Tudo | Testes e uma foto por moeda |
 | Números e datas | `formatos.js` | Tudo | `formatos.test.js` |
-| Medição | Google Ads e Analytics com consentimento; `data-conversao` em cada botão | O atributo `data-conversao` em **todos** os botões novos | Teste que conta os botões por tipo, antes e depois |
+| Medição | Google Ads e Analytics depois do aceite; `data-conversao` em cada botão; registro mínimo do aceite (código aleatório, data, versão do aviso e escolha), guardado no aparelho até existir a function. **O Pixel da Meta não entra** (os anúncios da Meta levam a instalar o app, que já tem o kit da Meta) | O atributo `data-conversao` em **todos** os botões novos | Teste que conta os botões por tipo, antes e depois |
 | Segurança | Cabeçalhos, política de conteúdo em modo de teste, nada embutido no HTML | A maquete tem de vir de arquivo próprio do site | Console sem aviso da política |
 | Direita para a esquerda | Árabe e hebraico | A maquete espelha a viagem; os textos já espelham | `direcao-css.test.js` e fotos |
 | Testes | 29 arquivos de teste | Continuam todos | `npm test`, `npm run idiomas`, `npm run lint`, `npm run build` |
