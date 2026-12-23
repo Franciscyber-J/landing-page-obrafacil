@@ -10,6 +10,7 @@ import {
     sobrasNoServidor, textoDasSobras,
 } from './pacote.mjs';
 import { etapaDe, separar } from './etapas.mjs';
+import { enderecoNoServidor } from './no-ar.mjs';
 import { SITE, absoluto } from '../../src/seo/paginas.js';
 
 test('pacote: CRC-32 do formato zip', () => {
@@ -152,4 +153,17 @@ test('etapas do envio: arquivos primeiro, páginas depois, e o que uma página p
     assert.deepEqual(faltam, [['telas/falta.webp', 'pt-br/index.html']]);
     assert.equal(fs.readFileSync(path.join(pasta, 'saida', '1_arquivos', 'assets', 'a.js'), 'utf8'), 'a');
     fs.rmSync(pasta, { recursive: true, force: true });
+});
+
+test('conferência do servidor contra o pacote: cada arquivo no endereço em que o servidor o entrega', () => {
+    assert.equal(enderecoNoServidor('pt-br/index.html'), 'https://appobrafacil.expertbr.com/pt-br/');
+    assert.equal(enderecoNoServidor('ja-jp/ヘルプ.html'), `https://appobrafacil.expertbr.com/ja-jp/${encodeURIComponent('ヘルプ')}`);
+    assert.equal(enderecoNoServidor('assets/index-abc.js'), 'https://appobrafacil.expertbr.com/assets/index-abc.js');
+    assert.match(enderecoNoServidor('404/pt-br.html'), /\/pt-br\/conferencia-de-endereco-que-nao-existe$/);
+    for (const n of ['.htaccess', 'pt-br/.htaccess', 'assets/.htaccess', 'index.html']) assert.equal(enderecoNoServidor(n), null, n);
+});
+
+test('assets/: guardados por 1 ano (o nome tem o código do conteúdo) e enviados na primeira etapa', () => {
+    assert.match(fs.readFileSync(path.join(RAIZ, 'public', 'assets', '.htaccess'), 'utf8'), /Header set Cache-Control "public, max-age=31536000, immutable"/);
+    assert.equal(etapaDe('assets/.htaccess'), '1_arquivos');
 });

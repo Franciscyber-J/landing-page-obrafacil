@@ -10,6 +10,9 @@
 //   node ferramentas/paginas/retrato.mjs gravar [pasta do dist] [arquivo]     grava o retrato (padrão: retrato/no-ar.json.br)
 //   node ferramentas/paginas/retrato.mjs comparar [pasta do dist] [arquivo]   confere o dist contra o retrato
 //   node ferramentas/paginas/retrato.mjs no-ar [arquivo]                      confere os sitemaps do site no ar contra o retrato
+//   node ferramentas/paginas/retrato.mjs copiar-ar <arquivo>                  baixa página por página do site NO AR (uns 10 minutos,
+//                                                                             só leitura) e grava o retrato dele, com os textos
+//   node ferramentas/paginas/retrato.mjs textos <pasta do dist> <arquivo>     frases que as páginas no ar têm e as novas não têm
 //
 // Antes de publicar uma troca: gerar o site de hoje (main) com o conteúdo de hoje, "gravar"; gerar o site novo com o
 // mesmo conteúdo, "comparar" sem problema; e "no-ar", para saber que o retrato é mesmo o do site publicado.
@@ -21,7 +24,7 @@ import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../../src/seo/paginas.js';
-import { enderecoDoArquivo, lerPagina, lerSitemap } from './conferir.mjs';
+import { decodificar, enderecoDoArquivo, lerPagina, lerSitemap } from './conferir.mjs';
 import { SITEMAP_DE_IDIOMA } from '../../src/seo/sitemap.js';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -56,19 +59,34 @@ export function redirecionamentos(texto) {
     return texto.split('\n').map((l) => l.trim()).filter((l) => /^(Redirect(Match|Permanent|Temp)?|RewriteRule|ErrorDocument)\b/i.test(l));
 }
 
+function retratoDaPagina(html) {
+    const p = lerPagina(html);
+    return {
+        idioma: p.lang, titulo: p.titulo, descricao: p.descricao, canonico: p.canonicais, noindex: p.noindex,
+        idiomas: resumo(JSON.stringify(p.alternativos.map((a) => `${a.hreflang} ${a.href}`).sort())), nIdiomas: p.alternativos.length,
+        dados: resumo(JSON.stringify(p.jsonld.map((b) => dadosEmOrdem(JSON.parse(b))))), tipos: tiposDosDados(p.jsonld),
+        h1: p.h1, letras: p.texto.length, links: p.links.map((l) => l.slice(SITE.length)).sort(), pdfs: p.pdfs.length,
+        conversoes: contarConversoes(html),
+    };
+}
+
+// O que a pessoa lê na página (e os textos de figura e de leitor de tela), trecho por trecho. O texto partido por
+// <span> (títulos animados) volta inteiro: só o começo e o fim de bloco separam um trecho do outro.
+const EM_LINHA = /^\/?(?:a|abbr|b|bdi|br|em|i|small|span|strong|sub|sup|u|wbr|mark|time)$/i;
+export function frasesDaPagina(html) {
+    const corpo = html.slice(html.indexOf('<div id="root"')).replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/g, ' ').replace(/<!--[\s\S]*?-->/g, '');
+    const limpo = (s) => decodificar(s).replace(/[\s\u00a0]+/g, ' ').trim();
+    const frases = new Set();
+    for (const m of corpo.matchAll(/\s(?:alt|aria-label|placeholder|title)="([^"]+)"/g)) frases.add(limpo(m[1]));
+    for (const f of corpo.replace(/<(\/?[a-z0-9]+)\b[^>]*>/gi, (_, nome) => (EM_LINHA.test(nome) ? (/^br$/i.test(nome) ? ' ' : '') : '\n')).split('\n')) frases.add(limpo(f));
+    return [...frases].filter((f) => /[\p{L}\p{N}]/u.test(f));
+}
+
 export function tirarRetrato(dist) {
     const paginas = {};
     for (const relativo of paginasDe(dist).sort()) {
         if (relativo === 'index.html') continue; // o molde da entrada: não é uma página do site
-        const html = fs.readFileSync(path.join(dist, relativo), 'utf8');
-        const p = lerPagina(html);
-        paginas[enderecoDoArquivo(relativo).slice(SITE.length)] = {
-            idioma: p.lang, titulo: p.titulo, descricao: p.descricao, canonico: p.canonicais, noindex: p.noindex,
-            idiomas: resumo(JSON.stringify(p.alternativos.map((a) => `${a.hreflang} ${a.href}`).sort())), nIdiomas: p.alternativos.length,
-            dados: resumo(JSON.stringify(p.jsonld.map((b) => dadosEmOrdem(JSON.parse(b))))), tipos: tiposDosDados(p.jsonld),
-            h1: p.h1, letras: p.texto.length, links: p.links.map((l) => l.slice(SITE.length)).sort(), pdfs: p.pdfs.length,
-            conversoes: contarConversoes(html),
-        };
+        paginas[enderecoDoArquivo(relativo).slice(SITE.length)] = retratoDaPagina(fs.readFileSync(path.join(dist, relativo), 'utf8'));
     }
     const sitemap = fs.readdirSync(dist).filter((n) => SITEMAP_DE_IDIOMA.test(n)).sort()
         .flatMap((n) => lerSitemap(fs.readFileSync(path.join(dist, n), 'utf8')).map((e) => e.loc.slice(SITE.length)));
@@ -158,6 +176,42 @@ async function sitemapsNoAr() {
     return todos;
 }
 
+// O retrato do site no ar, página por página: as do sitemap e as que não vão para o Google (as do retrato guardado).
+// Também anota a resposta de cada endereço (tem de ser 200; as "/404/<idioma>" são pedidas por um endereço que não existe).
+async function copiarDoAr(guardado) {
+    const enderecos = [...new Set([...await sitemapsNoAr(), ...Object.keys(guardado.paginas)])];
+    const paginas = {}; const textos = {}; const respostas = []; let feitas = 0;
+    const pedir = async (url) => {
+        const real = url.startsWith('/404/') ? `/${url.slice(5)}/conferencia-de-endereco-que-nao-existe` : url;
+        for (let vez = 1; ; vez++) {
+            try {
+                const r = await fetch(SITE + real, { redirect: 'manual', headers: { 'user-agent': 'conferencia-do-site' } });
+                const html = await r.text();
+                if ((r.status === 429 || r.status >= 500) && vez < 5) throw new Error(`resposta ${r.status}`);
+                if (r.status !== (real === url ? 200 : 404)) respostas.push(`${decodeURI(url)}: resposta ${r.status} ${r.headers.get('location') ?? ''}`);
+                if (html.includes('<div id="root"')) { paginas[url] = retratoDaPagina(html); textos[url] = frasesDaPagina(html); }
+                else respostas.push(`${decodeURI(url)}: página em branco ou sem o site (${html.length} letras)`);
+                return;
+            } catch (erro) {
+                if (vez >= 5) { respostas.push(`${decodeURI(url)}: ${erro.message}`); return; }
+                await new Promise((ok) => setTimeout(ok, 3000 * vez));
+            }
+        }
+    };
+    const fila = enderecos.slice();
+    await Promise.all(Array.from({ length: 6 }, async () => {
+        for (let url = fila.shift(); url; url = fila.shift()) {
+            await pedir(url);
+            if (++feitas % 500 === 0) console.log(`${feitas} de ${enderecos.length}`);
+        }
+    }));
+    const ler = async (nome) => (await fetch(`${SITE}/${nome}`, { headers: { 'user-agent': 'conferencia-do-site' } })).text();
+    return {
+        respostas, textos, paginas, htaccess: guardado.htaccess, sitemap: await sitemapsNoAr(), robots: await ler('robots.txt'),
+        llms: [...(await ler('llms.txt')).matchAll(/\]\((https:[^)]+)\)/g)].map((m) => m[1]),
+    };
+}
+
 async function principal([acao, ...resto]) {
     const mostrar = (lista, n = 60) => lista.slice(0, n).forEach((p) => console.error(`  ${p}`));
     if (acao === 'gravar') {
@@ -186,7 +240,29 @@ async function principal([acao, ...resto]) {
         console.log(`No ar: ${ar.length} endereços; no retrato: ${r.sitemap.length}; diferenças: ${faltam.length + sobram.length}.`);
         return faltam.length + sobram.length ? 1 : 0;
     }
-    console.error('Uso: retrato.mjs gravar|comparar|no-ar (ver o começo do arquivo)');
+    if (acao === 'copiar-ar' && resto[0]) {
+        const r = await copiarDoAr(lerRetrato(RETRATO));
+        guardarRetrato(resto[0], r);
+        mostrar(r.respostas);
+        console.log(`Site no ar copiado: ${Object.keys(r.paginas).length} páginas, ${r.sitemap.length} no sitemap, ${r.respostas.length} resposta(s) fora do esperado. ${resto[0]}`);
+        return r.respostas.length ? 1 : 0;
+    }
+    if (acao === 'textos' && resto[1]) {
+        const dist = path.resolve(resto[0]);
+        const { textos } = lerRetrato(resto[1]);
+        const novas = new Map(paginasDe(dist).map((f) => [enderecoDoArquivo(f).slice(SITE.length), f]));
+        const juntar = (s) => s.replace(/[\s"“”«»„]/g, '').toLowerCase();
+        const sumiu = new Map(); let sem = 0;
+        for (const [url, frases] of Object.entries(textos)) {
+            if (!novas.has(url)) { sem++; continue; }
+            const tem = juntar(frasesDaPagina(fs.readFileSync(path.join(dist, novas.get(url)), 'utf8')).join('\n'));
+            for (const f of frases) if (!tem.includes(juntar(f))) sumiu.set(f, [...(sumiu.get(f) ?? []), url]);
+        }
+        for (const [f, urls] of [...sumiu].sort((x, y) => y[1].length - x[1].length)) console.log(`${urls.length}\t${decodeURI(urls[0])}\t${f}`);
+        console.log(`Textos: ${sumiu.size} trecho(s) do site no ar fora do lugar de antes; ${sem} página(s) sem par.`);
+        return 0;
+    }
+    console.error('Uso: retrato.mjs gravar|comparar|no-ar|copiar-ar|textos (ver o começo do arquivo)');
     return 2;
 }
 

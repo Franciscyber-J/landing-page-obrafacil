@@ -443,6 +443,42 @@ for (const [pagina, caminho] of [['início', '/pt-br/'], ['artigo', '/pt-br/ajud
   linha(faltam.length === 0, `CSP libera a conversa com o Max                (${pagina}): ${faltam.length ? `falta ${faltam.join(', ')}` : 'sim'}`);
 }
 
+// O site novo (23/12/2026): nada de fora antes do aceite dos cookies, os arquivos que as páginas pedem no lugar e o
+// tempo que o navegador os guarda.
+console.log('\nPágina inicial: medição só depois do aceite, WhatsApp gravado na página e arquivos no lugar');
+{
+  const pedidos = new Map(); // arquivo → página que pede
+  for (const { codigo } of IDIOMAS) {
+    const caminho = caminhoInicio(codigo);
+    const { corpo } = await pedir(caminho);
+    linha(!/<script[^>]+src="https?:/.test(corpo), `nenhum script de fora na página pronta         ${caminho}`);
+    linha(/<script src="\/assets\/tema-[0-9a-f]+\.js"/.test(corpo) && /<script src="\/assets\/tag-google-[0-9a-f]+\.js"/.test(corpo), `scripts da cabeça com o código no nome        ${caminho}`);
+    linha(/https:\/\/wa\.me\/\d{10,}/.test(corpo), `número do WhatsApp gravado na página           ${caminho}`);
+    const doSite = [...corpo.matchAll(/(?:src|href|content)="(?:https:\/\/appobrafacil\.expertbr\.com)?(\/[^"?#]+\.(?:js|css|webp|png|jpg|svg|ico|woff2))"/g)].map((m) => m[1]);
+    linha(doSite.some((a) => a === `/compartilhar/${codigo}.jpg`), `imagem do link no idioma                       ${caminho}`);
+    for (const a of doSite) if (!pedidos.has(a)) pedidos.set(a, caminho);
+  }
+  const perdidos = []; const semCacheLongo = [];
+  for (const [arquivo, pagina] of pedidos) {
+    const r = await pedir(arquivo, { metodo: 'HEAD' });
+    if (r.status !== 200) perdidos.push(`${arquivo} (HTTP ${r.status}, pedido por ${pagina})`);
+    else if (arquivo.startsWith('/assets/') && !/immutable/.test(r.cabecalhos.get('cache-control') ?? '')) semCacheLongo.push(`${arquivo} (${r.cabecalhos.get('cache-control') ?? 'ausente'})`);
+  }
+  linha(!perdidos.length, `arquivos pedidos pelas ${IDIOMAS.length} páginas iniciais       (${pedidos.size} conferidos${perdidos.length ? `; faltam: ${perdidos.slice(0, 5).join(', ')}` : ''})`);
+  linha(!semCacheLongo.length, `arquivos de assets/ guardados por 1 ano        (${semCacheLongo.slice(0, 3).join(', ') || 'immutable'})`);
+}
+
+console.log('\nOferta, modelos e contato');
+{
+  const black = await pedir('/black');
+  linha(black.status === 200 && black.corpo.includes(PRONTA) && /<meta name="robots" content="noindex/.test(black.corpo), `/black abre pronta e fora do Google            (HTTP ${black.status})`);
+  await paginaPronta('modelos grátis pt-BR', '/pt-br/modelos-gratis');
+  const modelo = await pedir('/pt-br/modelos-gratis/contrapiso');
+  const pdf = /href="(\/modelos-pdf\/[^"]+\.pdf)"/.exec(modelo.corpo)?.[1] ?? null;
+  const r = pdf ? await pedir(pdf, { metodo: 'HEAD' }) : null;
+  linha(r?.status === 200 && /pdf/.test(r.cabecalhos.get('content-type') ?? ''), `PDF do modelo                                  ${pdf ?? 'sem link na página'}  (HTTP ${r?.status ?? '-'})`);
+}
+
 // Fontes dos PDFs do app: o app web (outro endereço) só baixa com a liberação de origem.
 console.log('\nFontes dos PDFs do app');
 {

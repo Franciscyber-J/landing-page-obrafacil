@@ -11,7 +11,7 @@ import { SITE, arquivoDoNaoEncontrado } from '../../src/seo/paginas.js';
 import { lerHtaccessDoIdioma } from './servidor.mjs';
 import { ROBOS, SITEMAP_DE_IDIOMA } from '../../src/seo/sitemap.js';
 
-const decodificar = (texto) => texto
+export const decodificar = (texto) => texto
     .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
 function atributo(etiqueta, nome) {

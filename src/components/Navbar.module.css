@@ -41,6 +41,8 @@
 .pilula {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
   padding-inline: 15px;
   border: 1.5px solid transparent;
