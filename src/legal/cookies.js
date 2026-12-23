@@ -1,5 +1,8 @@
-// Escolha de cookies da pessoa (fica no navegador) e o modo de consentimento do Google.
-// A tag (public/tag-google.js) já começa sem gravar nada; aqui só se muda depois da escolha.
+// Escolha de cookies da pessoa (fica no navegador). Nada do Google é baixado antes do aceite: quem liga e desliga a
+// medição é public/tag-google.js (window.obrafacilMedicao); aqui se guarda a escolha, se avisa a medição e se registra o
+// aceite (registroDoAceite.js).
+
+import { registrarAceite } from './registroDoAceite.js';
 
 const CHAVE = 'obrafacil:cookies';
 export const EVENTO_ABRIR = 'obrafacil:cookies-abrir';
@@ -18,13 +21,11 @@ export function aplicarEscolha(aceito) {
     } catch {
         // sem permissão para guardar: vale só nesta visita
     }
-    const valor = aceito ? 'granted' : 'denied';
-    if (typeof window.gtag === 'function') {
-        window.gtag('consent', 'update', {
-            ad_storage: valor, ad_user_data: valor, ad_personalization: valor, analytics_storage: valor,
-        });
-        window.gtag('set', 'ads_data_redaction', !aceito);
-    }
+    registrarAceite(aceito);
+    const medicao = window.obrafacilMedicao;
+    if (aceito) medicao?.ligar();
+    // A tag que já estava na página só sai de verdade com a página aberta de novo, agora sem ela.
+    else if (medicao?.desligar()) window.location.reload();
 }
 
 // Reabre o aviso (link "Cookies" do rodapé).

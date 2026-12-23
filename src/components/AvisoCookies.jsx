@@ -1,12 +1,13 @@
-// Aviso de cookies: a tag do Google (public/tag-google.js) começa sem gravar nada e só passa a
-// gravar quando a pessoa aceita. Recusar é tão fácil quanto aceitar, e a escolha pode ser mudada
-// depois pelo link "Cookies" do rodapé (evento obrafacil:cookies-abrir).
+// Aviso de cookies: nada do Google é baixado antes de a pessoa aceitar (public/tag-google.js). Recusar é tão fácil quanto
+// aceitar, e a escolha pode ser mudada depois pelo link "Cookies" do rodapé (evento obrafacil:cookies-abrir): retirar o
+// aceite apaga os cookies de medição e abre a página de novo sem a tag.
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { caminhoLegal } from '../i18n/idiomas.js';
 import { useIdioma } from '../i18n/RotaDoIdioma.jsx';
 import { EVENTO_ABRIR, aplicarEscolha, lerEscolha } from '../legal/cookies.js';
+import { reenviarPendente } from '../legal/registroDoAceite.js';
 import { useMontado } from '../useNavegador.js';
 import styles from './AvisoCookies.module.css';
 
@@ -19,6 +20,7 @@ export default function AvisoCookies() {
 
     useEffect(() => {
         const abrir = () => setAberto(true);
+        reenviarPendente();
         window.addEventListener(EVENTO_ABRIR, abrir);
         return () => window.removeEventListener(EVENTO_ABRIR, abrir);
     }, []);
