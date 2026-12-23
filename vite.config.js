@@ -171,10 +171,40 @@ function fontesDasEscritas() {
   }
 }
 
+// Os scripts que rodam antes do site (public/tema.js e public/tag-google.js) saem no build também com o código do conteúdo no
+// nome (assets/tema-<código>.js), e é esse nome que as páginas pedem. A Hostinger guarda os .js por 7 dias (no navegador e na
+// rede dela): com o nome de sempre, quem já visitou o site continuaria com o script antigo, inclusive o da medição.
+function scriptsDaCabeca() {
+  const nomes = ['tema.js', 'tag-google.js']
+  const saidas = nomes.map((nome) => {
+    const fonte = fs.readFileSync(path.join('public', nome))
+    const codigo = crypto.createHash('sha256').update(fonte).digest('hex').slice(0, 10)
+    return { nome, fonte, fileName: `assets/${nome.replace('.js', '')}-${codigo}.js` }
+  })
+  return {
+    name: 'scripts-da-cabeca',
+    apply: 'build',
+    generateBundle() {
+      for (const { fileName, fonte } of saidas) this.emitFile({ type: 'asset', fileName, source: fonte })
+    },
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        for (const { nome, fileName } of saidas) {
+          const novo = html.replace(new RegExp(`src="(\\.?/)${nome.replace('.', '\\.')}"`), `src="$1${fileName}"`)
+          if (novo === html) throw new Error(`index.html sem o script /${nome}`)
+          html = novo
+        }
+        return html
+      },
+    },
+  }
+}
+
 // https://vite.dev/config/
 // Prévia para ver de fora (VITE_PREVIA=sim npx vite build --outDir <pasta>): endereços relativos.
 // O site de verdade continua com base "/".
 export default defineConfig({
   base: process.env.VITE_PREVIA === 'sim' ? './' : '/',
-  plugins: [react(), ajudaLocal(), legalLocal(), bandeiras(), fontesDasEscritas()],
+  plugins: [react(), ajudaLocal(), legalLocal(), bandeiras(), fontesDasEscritas(), scriptsDaCabeca()],
 })
