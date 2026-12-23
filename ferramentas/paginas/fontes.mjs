@@ -8,6 +8,7 @@ import { IDIOMAS_AJUDA } from '../../src/ajuda/idiomas.js';
 import {
     artigoDoIdiomaValido, artigoParaPagina, caminhoDoCabecalho, caminhoDosArtigos, indiceValido, lerIndicePublicado,
 } from '../../src/ajuda/formato.js';
+import { whatsappValido } from '../../src/atendimento/grupos.js';
 import { DOCUMENTOS, PROJETO, lerCampos, textoNaCadeia, versoesDoDocumento } from '../../src/legal/firestore.js';
 import { cadeia } from '../../src/i18n/idiomas.js';
 import { compararVersoes, versaoValida } from '../../src/legal/escolha.js';
@@ -159,6 +160,31 @@ function legalLocal(pasta) {
 
 export async function lerLegal({ local = null } = {}) {
     return local ? legalLocal(local) : legalDoFirestore();
+}
+
+// ---------- Atendimento ----------
+// O número do WhatsApp e os grupos de países, gravados em cada página pronta: o navegador de quem visita não precisa chamar
+// o Firestore para isso (src/atendimento/estado.js). Só o que o site usa sai daqui: { whatsapp, paises }, ou null quando não
+// há número válido (a página lê no navegador, como antes).
+export async function lerAtendimento({ local = null, ler = lerJson } = {}) {
+    if (local) {
+        const dados = JSON.parse(fs.readFileSync(local, 'utf8'));
+        const whatsapp = whatsappValido(dados.whatsapp);
+        return whatsapp ? { whatsapp, paises: dados.paises ?? null } : null;
+    }
+    const documento = async (nome) => {
+        try {
+            return lerCampos((await ler(`${BASE}/configuracoes/${nome}`)).fields);
+        } catch (erro) {
+            if (/HTTP 404/.test(erro.message)) return null;
+            throw erro;
+        }
+    };
+    const [suporte, paises] = await Promise.all([documento('suporte_publico'), documento('atendimento_paises')]);
+    const whatsapp = whatsappValido(suporte?.whatsapp);
+    if (!whatsapp) return null;
+    const grupos = paises && Object.fromEntries(['so_whatsapp', 'os_dois', 'so_chat', 'padrao'].filter((k) => k in paises).map((k) => [k, paises[k]]));
+    return { whatsapp, paises: grupos };
 }
 
 // O que fazer com o que foi lido: erros (o build para) e avisos. Central e Termos são obrigatórios; só com

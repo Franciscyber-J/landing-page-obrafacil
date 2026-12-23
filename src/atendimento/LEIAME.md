@@ -5,7 +5,7 @@ com o Max no próprio site. Contrato com o servidor: `gestao_obras/docs/agencia_
 
 **Conversa desligada enquanto o App Check do site não estiver preenchido** em `configuracao.js` (`appId` e
 `recaptchaEnterprise`): aí todos os países ficam com o WhatsApp, como o site era antes, e nada do Firebase, do mapa
-dos fusos nem dos grupos é baixado (só o número do WhatsApp). O site nunca chama o servidor sem o App Check.
+dos fusos nem dos grupos é baixado. O site nunca chama o servidor sem o App Check.
 
 | Grupo | O que aparece (com a conversa ligada) |
 | --- | --- |
@@ -21,9 +21,11 @@ dos fusos nem dos grupos é baixado (só o número do WhatsApp). O site nunca ch
    fusos da IANA por `ferramentas/atendimento/fusos.mjs`); só quando o fuso não diz o país (Etc/UTC), a região do idioma
    do navegador; sem nada, o grupo padrão (`os_dois`). Nada de localizar pela internet.
 3. Os grupos e o número do WhatsApp vêm dos documentos públicos `configuracoes/atendimento_paises` e
-   `configuracoes/suporte_publico` (só o campo `whatsapp`; o Francis muda no painel, sem versão nova do site). Leitura pela API pública do Firestore,
-   sem SDK, quando o navegador está livre, guardada no navegador por 12 horas. Sem os documentos, ou se a leitura
-   falhar, valem os valores iniciais de `grupos.js` (os mesmos do servidor e do app).
+   `configuracoes/suporte_publico` (só o campo `whatsapp`), **lidos na geração do site** e gravados em cada página pronta
+   (`ferramentas/paginas/fontes.mjs`, `lerAtendimento`; decisão do Francis de 23/12/2026: nada de fora carrega antes do aceite
+   dos cookies). **Trocou o número ou os grupos no painel: gere e publique o site de novo.** Se a geração não conseguir ler o
+   número, ela avisa e a página faz como antes: o navegador lê o Firestore pela API pública, sem SDK, e guarda por 12 horas.
+   Sem os documentos, valem os valores iniciais de `grupos.js` (os mesmos do servidor e do app).
 
 ## A conversa
 

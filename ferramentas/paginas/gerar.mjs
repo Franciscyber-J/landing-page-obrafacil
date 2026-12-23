@@ -14,6 +14,7 @@
 //
 // Sem ler a Central ou os Termos, o build para com erro (nada é gravado). Testes no computador (nunca para publicar):
 //   node ferramentas/paginas/gerar.mjs --ajuda-local <saída do publicador> --legal-local <gestao_obras/legal>
+//     [--atendimento-local <arquivo.json com whatsapp e paises>]
 //   node ferramentas/paginas/gerar.mjs --sem-firestore   (sem internet: só as páginas que não dependem do Firestore)
 
 import fs from 'node:fs';
@@ -35,7 +36,7 @@ import { arquivoDoSitemap, gerarIndiceDeSitemaps, gerarRobots, gerarSitemap } fr
 import { gerarLlms } from '../../src/seo/llms.js';
 import { caminhoDoModelo, modelosDoIdioma, problemasDoIdioma } from '../../src/modelos/modelos.js';
 import { gerarPdfs } from '../modelos/pdf.mjs';
-import { conferirFontes, lerAjuda, lerLegal } from './fontes.mjs';
+import { conferirFontes, lerAjuda, lerAtendimento, lerLegal } from './fontes.mjs';
 import { arquivoDaCampanha, conferirDist } from './conferir.mjs';
 import { ORIGEM } from './origem.mjs';
 import { htaccessDoIdioma, regrasDaCentral } from './servidor.mjs';
@@ -123,7 +124,7 @@ async function principal() {
 
     const ajudaLocal = opcao('--ajuda-local');
     const legalLocal = opcao('--legal-local');
-    if (ajudaLocal || legalLocal) console.warn('\nATENÇÃO: conteúdo de pastas locais (teste). Este dist NÃO é para publicar.\n');
+    if (ajudaLocal || legalLocal || opcao('--atendimento-local')) console.warn('\nATENÇÃO: conteúdo de pastas locais (teste). Este dist NÃO é para publicar.\n');
 
     // Sem a Central ou sem os Termos o build para: publicar assim tiraria os artigos do sitemap e deixaria páginas
     // velhas no servidor. Só com --sem-firestore (teste sem internet) ele segue, avisando.
@@ -148,6 +149,20 @@ async function principal() {
         for (const erro of erros) console.error(`ERRO: ${erro}`);
         throw new Error('o conteúdo do Firestore não foi lido ou está incompleto (lista acima); nada foi gravado');
     }
+
+    // O número do WhatsApp e os grupos de países, em todas as páginas. Sem eles o site funciona (o navegador lê).
+    const atendimentoLocal = opcao('--atendimento-local');
+    let atendimento = null;
+    if (atendimentoLocal || !(ajudaLocal || legalLocal || semFirestore)) {
+        try {
+            atendimento = await lerAtendimento({ local: atendimentoLocal });
+        } catch (erro) {
+            console.warn(`AVISO: número do WhatsApp não lido (${erro.message}).`);
+        }
+    }
+    if (atendimento) console.log('Atendimento: número do WhatsApp e grupos de países gravados nas páginas.');
+    else console.warn('AVISO: páginas sem o número do WhatsApp gravado: o navegador de cada visitante vai ler o Firestore, antes do aceite dos cookies.');
+    const comAtendimento = (dados) => (atendimento ? { ...dados, atendimento } : dados);
 
     const modelos = lerModelos();
     if (modelos.problemas.length) {
@@ -310,13 +325,13 @@ async function principal() {
         gravados.add(arquivo);
         let html;
         try {
-            html = renderizar({ caminho: p.cabeca.caminho, codigo: p.pagina.codigo, dados: p.dadosRender ?? p.dados ?? null });
+            html = renderizar({ caminho: p.cabeca.caminho, codigo: p.pagina.codigo, dados: comAtendimento(p.dadosRender ?? p.dados ?? null) });
         } catch (erro) {
             throw new Error(`Não foi possível desenhar ${p.cabeca.caminho}: ${erro.message}`, { cause: erro });
         }
         const destino = path.join(DIST, ...arquivo.split('/'));
         fs.mkdirSync(path.dirname(destino), { recursive: true });
-        fs.writeFileSync(destino, montarPagina(modelo, { cabeca: p.cabeca, html, dadosIniciais: p.dados ?? null }));
+        fs.writeFileSync(destino, montarPagina(modelo, { cabeca: p.cabeca, html, dadosIniciais: comAtendimento(p.dados ?? null) }));
     }
     // Página "não encontrada" de cada idioma: desenhada num endereço que não existe (/pt-br/404), com os dados que
     // dizem ao site que é ela (src/naoEncontrado.js), fora das pastas dos idiomas (404/pt-br.html).
@@ -325,7 +340,7 @@ async function principal() {
         const caminho = caminhoDoDesenhoNaoEncontrado(codigo);
         let html;
         try {
-            html = renderizar({ caminho, codigo, dados: { naoEncontrado: { codigo, caminho } } });
+            html = renderizar({ caminho, codigo, dados: comAtendimento({ naoEncontrado: { codigo, caminho } }) });
         } catch (erro) {
             throw new Error(`Não foi possível desenhar a página "não encontrada" de ${codigo}: ${erro.message}`, { cause: erro });
         }
@@ -335,7 +350,7 @@ async function principal() {
         const destino = path.join(DIST, ...arquivo.split('/'));
         fs.mkdirSync(path.dirname(destino), { recursive: true });
         const cabeca = cabecaDoNaoEncontrado({ t: tradutor(codigo), codigo });
-        fs.writeFileSync(destino, montarPagina(modelo, { cabeca, html, dadosIniciais: { naoEncontrado: { codigo } } }));
+        fs.writeFileSync(destino, montarPagina(modelo, { cabeca, html, dadosIniciais: comAtendimento({ naoEncontrado: { codigo } }) }));
     }
     for (const { codigo, texto } of htaccessDosIdiomas) {
         const pasta = path.join(DIST, codigo.toLowerCase());
@@ -392,10 +407,11 @@ async function principal() {
     // De onde veio o conteúdo deste dist, para o pacote da Hostinger (npm run pacote) recusar um dist de teste.
     // Fica em dist-ssr (não vai para o servidor) e é refeito a cada build.
     fs.writeFileSync(ORIGEM, JSON.stringify({
-        conteudo: ajudaLocal || legalLocal || semFirestore ? 'teste' : 'firestore',
+        conteudo: ajudaLocal || legalLocal || atendimentoLocal || semFirestore ? 'teste' : 'firestore',
         geradoEm: new Date().toISOString(),
         commit: commitAtual(),
         paginas: paginas.length,
+        whatsappGravado: Boolean(atendimento),
         idiomasDaCentral: Object.keys(ajuda?.indices ?? {}),
     }, null, 2));
 }

@@ -8,7 +8,7 @@ import { SITE, absoluto, arquivoDaPagina } from '../../src/seo/paginas.js';
 import { spawnSync } from 'node:child_process';
 import os from 'node:os';
 import { arquivoDaCampanha, conferirCampanha, conferirDist, conferirIndiceDeSitemaps, conferirLinks, conferirLlms, conferirPagina, conferirRobots, conferirSitemap, conferirSitemaps, enderecoDoArquivo, enderecoDoLink, lerPagina } from './conferir.mjs';
-import { conferirFontes, lerAjuda } from './fontes.mjs';
+import { conferirFontes, lerAjuda, lerAtendimento } from './fontes.mjs';
 import { IDIOMAS } from '../../src/i18n/idiomas.js';
 import { IDIOMAS_AJUDA } from '../../src/ajuda/idiomas.js';
 import { ORIGEM, RAIZ } from './origem.mjs';
@@ -341,4 +341,22 @@ test('dist/ gerado: todas as páginas prontas, sitemap, robots.txt e llms.txt se
     const { problemas, paginas } = conferirDist(DIST);
     assert.deepEqual(problemas.slice(0, 20), []);
     assert.ok(paginas >= 8 * 4, `${paginas} páginas`);
+});
+
+test('atendimento: só o número e os grupos vão para a página; sem número válido, nada é gravado', async () => {
+    const respostas = (suporte, paises) => async (url) => {
+        const dados = url.endsWith('/suporte_publico') ? suporte : paises;
+        if (!dados) throw new Error('HTTP 404 ao ler');
+        return { fields: dados };
+    };
+    const texto = (v) => ({ stringValue: v });
+    const lista = (v) => ({ arrayValue: { values: v.map(texto) } });
+    assert.deepEqual(
+        await lerAtendimento({ ler: respostas({ whatsapp: texto('5511999999999'), outro: texto('x') }, { so_chat: lista(['JP']), padrao: texto('os_dois'), quem: texto('y') }) }),
+        { whatsapp: '5511999999999', paises: { so_chat: ['JP'], padrao: 'os_dois' } },
+    );
+    assert.deepEqual(await lerAtendimento({ ler: respostas({ whatsapp: texto('5511999999999') }, null) }), { whatsapp: '5511999999999', paises: null });
+    assert.equal(await lerAtendimento({ ler: respostas({ whatsapp: texto('abc') }, null) }), null);
+    assert.equal(await lerAtendimento({ ler: respostas(null, null) }), null);
+    await assert.rejects(lerAtendimento({ ler: async () => { throw new Error('HTTP 500'); } }), /500/);
 });

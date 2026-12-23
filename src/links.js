@@ -11,8 +11,8 @@ export const assinarAnual = (codigo) => comIdioma('/cadastro?checkout=anual', co
 export const assinarObraUnicaMensal = (codigo) => comIdioma('/cadastro?checkout=obra_unica', codigo);
 export const assinarObraUnicaAnual = (codigo) => comIdioma('/cadastro?checkout=obra_unica_anual', codigo);
 export const WINDOWS = 'https://appobrafacil.expertbr.com/download/Instalador_ObraFacil_Windows.exe';
-// Número do WhatsApp do suporte. O site lê também o documento configuracoes/suporte_publico (src/atendimento/estado.js): se o
-// Francis trocar o número no painel, o site segue o novo sem versão nova; este é o que vale até a leitura.
+// Número do WhatsApp do suporte, para quando o documento configuracoes/suporte_publico não foi lido. O número do documento é
+// gravado nas páginas na geração do site (src/atendimento/estado.js): trocou no painel, gere e publique o site de novo.
 export const WHATSAPP = '5562992666759';
 export const ID_GOOGLE_PLAY = 'com.expertbr.obrafacil';
 export const APP_STORE_ID = '6760675010';

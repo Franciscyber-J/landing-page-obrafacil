@@ -6,14 +6,17 @@
 // (grupoDaPagina), pelos valores iniciais; só depois de a página abrir o site lê o fuso do navegador, o documento dos
 // grupos e o número do WhatsApp, e ajusta. Os dois primeiros desenhos saem iguais (sem erro de hidratação).
 //
-// Custo: os dois documentos (configuracoes/atendimento_paises e configuracoes/suporte_publico) são lidos pela API pública do
-// Firestore, sem SDK, quando o navegador está livre, e ficam guardados no navegador por 12 horas: no máximo duas
-// leituras por visitante a cada 12 horas. Nada da conversa é guardado aqui.
+// Os dois documentos (configuracoes/atendimento_paises e configuracoes/suporte_publico) são lidos na geração do site e já vêm em
+// cada página pronta (dadosIniciais().atendimento, ferramentas/paginas/fontes.mjs): o navegador não chama o Google só para
+// saber o número, porque nada de fora carrega antes do aceite dos cookies (decisão do Francis, 23/12/2026). Página sem o
+// número gravado (a geração não conseguiu ler) faz como antes: lê pela API pública do Firestore, sem SDK, quando o
+// navegador está livre, e guarda por 12 horas. Nada da conversa é guardado aqui.
 
 import { useSyncExternalStore } from 'react';
 import { WHATSAPP } from '../links.js';
 import { fusoDoNavegador } from '../i18n/formatos.js';
 import { idioma } from '../i18n/idiomas.js';
+import { dadosIniciais } from '../dadosIniciais.js';
 import { lerCampos, PROJETO } from '../legal/firestore.js';
 import { CONFIG_INICIAL, grupoDaPagina, lerConfiguracao, visitante, whatsappValido } from './grupos.js';
 import { conversaLigada } from './configuracao.js';
@@ -26,7 +29,7 @@ const BASE = `https://firestore.googleapis.com/v1/projects/${PROJETO}/databases/
 const CACHE = 'atendimento:v2:configuracao';
 const VALIDADE_MS = 12 * 60 * 60 * 1000;
 
-const INICIAL = Object.freeze({ calculado: false, pais: null, grupo: null, whatsapp: WHATSAPP, aberto: false, origem: null });
+const INICIAL = Object.freeze({ calculado: false, pais: null, grupo: null, whatsapp: null, aberto: false, origem: null });
 let estado = INICIAL;
 const ouvintes = new Set();
 
@@ -40,11 +43,18 @@ function assinar(ouvir) {
     return () => ouvintes.delete(ouvir);
 }
 
+// { whatsapp, paises } com que a página foi gerada, ou null (página sem o número gravado).
+function gravado() {
+    const dados = dadosIniciais()?.atendimento;
+    const whatsapp = whatsappValido(dados?.whatsapp);
+    return whatsapp ? { whatsapp, paises: dados.paises ?? null } : null;
+}
+
 // { grupo, pais, whatsapp, aberto }. codigo: o idioma da página (para o grupo antes de o navegador dizer o país).
 export function useAtendimento(codigo) {
     const s = useSyncExternalStore(assinar, () => estado, () => INICIAL);
     const grupo = !CONVERSA ? 'so_whatsapp' : s.grupo ?? grupoDaPagina(idioma(codigo)?.pais);
-    return { grupo, pais: s.pais, whatsapp: s.whatsapp, aberto: s.aberto, origem: s.origem };
+    return { grupo, pais: s.pais, whatsapp: s.whatsapp ?? gravado()?.whatsapp ?? WHATSAPP, aberto: s.aberto, origem: s.origem };
 }
 
 // O país do visitante (ISO-2) para o servidor, ou null enquanto não calculado ou desconhecido.
@@ -117,21 +127,22 @@ export function iniciarAtendimento() {
     const fuso = fusoDoNavegador();
     const idiomas = Array.isArray(navigator.languages) && navigator.languages.length ? [...navigator.languages] : [navigator.language];
 
-    const guardado = lerCache();
+    const daPagina = gravado();
+    const guardado = daPagina ? null : lerCache();
     // O guardado só vale se foi lido com a conversa no mesmo estado (ligada ou desligada) deste build.
     const valido = guardado && guardado.comConversa === CONVERSA ? guardado : null;
 
     // Conversa desligada: só o número do WhatsApp interessa (nem o mapa dos fusos nem os grupos são baixados).
     if (!CONVERSA) {
-        if (valido) {
-            mudar({ calculado: true, whatsapp: whatsappValido(valido.whatsapp) ?? WHATSAPP });
+        if (daPagina || valido) {
+            mudar({ calculado: true, whatsapp: daPagina?.whatsapp ?? whatsappValido(valido.whatsapp) });
             return;
         }
         quandoLivre(async () => {
             try {
                 const numero = whatsappValido((await lerDocumento('suporte_publico'))?.whatsapp);
                 gravarCache({ comConversa: false, paises: null, whatsapp: numero });
-                mudar({ calculado: true, whatsapp: numero ?? WHATSAPP });
+                mudar({ calculado: true, whatsapp: numero });
             } catch {
                 // Sem internet ou Firestore fora: continua o número de src/links.js.
             }
@@ -142,8 +153,12 @@ export function iniciarAtendimento() {
     import('./fusos.js').then(({ paisDoFuso }) => {
         const aplicar = (config, numero) => {
             const { pais, grupo } = visitante({ fuso, idiomas }, paisDoFuso, config);
-            mudar({ calculado: true, pais, grupo, whatsapp: numero ?? WHATSAPP });
+            mudar({ calculado: true, pais, grupo, whatsapp: numero });
         };
+        if (daPagina) {
+            aplicar(lerConfiguracao(daPagina.paises), daPagina.whatsapp);
+            return;
+        }
         aplicar(valido ? lerConfiguracao(valido.paises) : CONFIG_INICIAL, whatsappValido(valido?.whatsapp));
         if (valido) return;
         quandoLivre(async () => {
