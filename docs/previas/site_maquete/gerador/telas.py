@@ -1,5 +1,5 @@
 """Telas do app para a prévia: o celular inteiro (786 x 1704) e o notebook (1920 x 1200), em webp.
-  python3 gerador/telas.py <pasta site_206 que o teste do gestao_obras grava (branch prints-site-206)>"""
+  python3 gerador/telas.py <pasta site_206 que o teste do gestao_obras grava (branch telas-site-29)>"""
 import os, sys
 from PIL import Image
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../telas')

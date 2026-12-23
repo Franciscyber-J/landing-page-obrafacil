@@ -13,7 +13,7 @@ janela, planos no mensal e de lado no celular, uma grade só. Nada aqui é o sit
 
 Tudo sai do gerador, com os textos, preços, idiomas e regras do próprio site (`src/`):
 
-1. Telas: teste `test_visual/site_206` do gestao_obras (branch `prints-site-206`), depois `python3 gerador/telas.py <pasta site_206>`.
+1. Telas: teste `test_visual/site_206` do gestao_obras (branch `telas-site-29`), depois `python3 gerador/telas.py <pasta site_206>`.
    `telas.json` diz em quais telas há foto atrás da barra de status (hora e ícones em branco).
 2. Central: em `gestao_obras/ferramentas/ajuda`, `node bin/publicar.mjs --saida <pasta>`.
 3. `MODULOS=<node_modules do site> AJUDA=<pasta do passo 2> FONTES=<pasta @fontsource-variable> sh gerador/ger.sh`

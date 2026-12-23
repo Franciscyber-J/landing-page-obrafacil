@@ -3,7 +3,7 @@
 const fs = require('node:fs'); const path = require('node:path');
 const M = process.env.MODULOS; const { chromium } = require(path.join(M, 'playwright'));
 const TRES = process.env.TRES; // três.js inteiro num arquivo (window.THREE)
-const TAM = { abre: [1100, 885], camadas: [900, 1148], etapas: [600, 484], dia: [600, 542], conferir: [600, 400], contas: [600, 480], equipe: [600, 524], plano: [660, 460], lote: [900, 682], pequeno: [660, 460], varios: [660, 460], g0: [420, 380], g1: [420, 380], g2: [420, 380], g3: [420, 380] };
+const TAM = { abre: [1100, 885], camadas: [900, 1148], etapas: [600, 484], dia: [600, 542], conferir: [600, 400], contas: [600, 480], equipe: [600, 524], plano: [660, 460], lote: [900, 682], pequeno: [660, 460], varios: [660, 460], g0: [560, 380], g1: [560, 380], g2: [560, 380], g3: [560, 380] };
 (async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage();
   p.on('pageerror', (e) => console.log('ERRO', e.message));

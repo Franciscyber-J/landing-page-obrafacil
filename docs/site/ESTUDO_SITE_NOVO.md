@@ -16,7 +16,7 @@ Este estudo não muda nada no site. A prévia está em `docs/previas/site_maquet
 3. **O maior achado para o Google:** a página inicial não tem nenhum link direto para um artigo da Central nem para um
    modelo grátis. Ela só leva às duas páginas de entrada. Isso ajuda a explicar as 1.700 páginas "detectadas, mas não
    indexadas". O site novo pode resolver sem mexer em endereço.
-4. **Um alerta para ver logo, mesmo sem site novo:** a proteção da Hostinger respondeu "Checking your browser" (erro 403,
+4. **Um alerta (resolvido em 23/12/2026: o Google não recebe o 403):** a proteção da Hostinger respondeu "Checking your browser" (erro 403,
    com ordem de não indexar) para parte das minhas leituras, inclusive no `robots.txt`. Ver "Alerta da Hostinger".
 5. **Textos atrasados:** o site não fala da IA conectada, do chat de IA, do "Pedir à IA", do Personalizar com o atalho
    Sócio nem de criar a obra pelo projeto. Estão na lista de sugestões, para você aprovar.
@@ -150,6 +150,7 @@ Ao ler umas 50 páginas seguidas, parte das respostas veio com a tela "Checking 
 ordem `noindex, nofollow`. Aconteceu com `/robots.txt`, `/black`, `/pt-br/perfil`, um artigo e 6 dos 29 mapas do site.
 
 - **O que é certo:** a proteção contra robôs da rede da Hostinger está ligada e age em leituras seguidas.
+- **Resolvido em 23/12/2026:** conferido que o Google não recebe o 403; não há o que mexer. O resto deste item fica como registro.
 - **O que não sei:** se ela deixa passar o Google. O normal é deixar. O Search Console não mostra o motivo "bloqueada (403)", o que é
   bom sinal.
 - **O risco:** os robôs das IAs (ChatGPT, Claude, Perplexity), que o `robots.txt` libera de propósito, podem estar batendo nela.
@@ -207,7 +208,7 @@ quem está com a página aberta ainda pede por eles.
 
 ## 6. O que falta para os 29 idiomas
 
-- **Telas:** o teste `test_visual/site_206` (gestao_obras, branch `prints-site-206`) desenha as telas do app a partir do código. Hoje saem
-  4 idiomas. Para os outros, exportar os dados e acrescentar as escritas (hebraico, hindi, tailandês, coreano e chinês).
+- **Telas:** o teste `test_visual/site_206` (gestao_obras, branch `telas-site-29`) desenha as telas do app a partir do código. **Feito em
+  23/12/2026:** as telas dos 29 idiomas estão prontas, claras e escuras, para o celular e o notebook.
 - **Letra do título:** a Geologica cobre o alfabeto latino, o grego e o cirílico. Árabe, japonês e as outras escritas usam a Noto, como hoje.
 - **Conferência por idioma:** título grande sem palavra cortada (alemão, húngaro e grego são os mais longos).
