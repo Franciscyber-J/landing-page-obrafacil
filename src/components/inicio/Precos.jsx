@@ -10,7 +10,7 @@ import { partesDoNumero } from '../../i18n/formatos.js';
 import { idDaSecao } from '../../i18n/idiomas.js';
 import { useIdioma } from '../../i18n/RotaDoIdioma.jsx';
 import { assinarAnual, assinarMensal, assinarObraUnicaAnual, assinarObraUnicaMensal } from '../../links.js';
-import { Palco } from '../maquete/Maquete.jsx';
+import { MaqueteViva } from '../maquete/Maquete.jsx';
 import { COM_MOVIMENTO } from '../../movimento.js';
 import styles from './Inicio.module.css';
 import { useLinkComecar } from '../../useNavegador.js';
@@ -167,7 +167,7 @@ export default function Precos() {
                 <div ref={faixa} className={styles.planos}>
                     {planos.map((plano) => (
                         <article key={plano.id} className={`${styles.plano} ${plano.id === 'pro' ? styles.pro : ''}`} aria-labelledby={`plano-${plano.id}`}>
-                            <Palco nome={plano.maquete} className={styles.maqueteDoPlano} />
+                            <MaqueteViva nome={plano.maquete} className={styles.maqueteDoPlano} />
                             <h3 id={`plano-${plano.id}`}>{plano.nome}{plano.selo}</h3>
                             <p className={styles.descricao}>{t(`pricing.${plano.id}.desc`)}</p>
                             <Preco p={p} valor={plano.valor} periodo={plano.precos && periodo} depois={depois} />

@@ -23,6 +23,6 @@
 
 /* Com o desenho 3D no lugar (ou a caminho, public/tema.js), a imagem pronta não aparece por baixo. */
 .palco[data-pronto] img,
-:root[data-maquete='esperando'] .viva img {
+:root[data-maquete='esperando'] .espera img {
   visibility: hidden;
 }

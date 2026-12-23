@@ -78,7 +78,8 @@ Token do Gerenciador de Arquivos: gerado pelo conector na hora e gravado em `F\e
 3. No navegador, com a memória limpa (janela anônima):
    - antes de tocar no aviso de cookies, a rede só tem o próprio site (nada de `googletagmanager`, `google-analytics` nem
      `firestore`); depois de Aceitar, a tag do Google entra; em "Cookies" no rodapé, Recusar tira;
-   - `/pt-br/`, `/en-us/`, `/ar-sa/` e `/ja-jp/`: a maquete sobe, "Começar grátis", troca de idioma, claro e escuro;
+   - `/pt-br/`, `/en-us/`, `/ar-sa/` e `/ja-jp/`: a maquete sobe, as pequenas giram ao rolar, a do fim se monta até
+     a obra pronta, "Começar grátis", troca de idioma, claro e escuro;
    - **prints da Central** (a rede daqui não abre o Storage, então só dá para ver no ar ou no computador):
      `/pt-br/ajuda/assinar-rdo` e o mesmo artigo em `ar-sa` e `ja-jp`, no celular e no computador. O print enche a moldura, a
      marcação (seta e contorno) cai no lugar certo e o canto do print não passa do canto do aparelho;
@@ -86,7 +87,7 @@ Token do Gerenciador de Arquivos: gerado pelo conector na hora e gravado em `F\e
    - `/black` no computador (no celular ele leva à loja, como hoje);
    - Termos e Política abrem e o link "Cookies" funciona;
    - uma compra até a tela da Stripe, sem pagar: os botões dos três planos, no mensal e no anual.
-4. No iPhone do Francis: rolar a página inicial inteira, devagar e rápido. A maquete não treme.
+4. No iPhone do Francis: rolar a página inicial inteira, devagar e rápido, descendo e subindo. As maquetes giram sem tremer.
 
 ## 6. Voltar atrás (perto de 1 minuto)
 

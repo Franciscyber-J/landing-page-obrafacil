@@ -1,11 +1,11 @@
-// Última chamada da página inicial: o terreno vazio com o contorno do próximo prédio, o cadastro e o atendimento (WhatsApp,
+// Última chamada da página inicial: o terreno vazio que vira a obra pronta enquanto a maquete gira, o cadastro e o atendimento (WhatsApp,
 // conversa com o Max ou os dois, pelo país: useContato).
 import { useTranslation } from 'react-i18next';
 import { useContato } from '../atendimento/useContato.js';
 import { comDestaque } from '../../texto.jsx';
 import { useIdioma } from '../../i18n/RotaDoIdioma.jsx';
 import { useLinkComecar } from '../../useNavegador.js';
-import { Palco } from '../maquete/Maquete.jsx';
+import { MaqueteViva } from '../maquete/Maquete.jsx';
 import styles from './Inicio.module.css';
 
 export default function Chamada() {
@@ -17,7 +17,7 @@ export default function Chamada() {
     return (
         <section className="secao" aria-labelledby="chamada-titulo">
             <div className={`container ${styles.chamada}`}>
-                <Palco nome="lote" className={styles.lote} />
+                <MaqueteViva nome="fim" className={styles.lote} />
                 <div className={styles.convite}>
                     <h2 id="chamada-titulo" className="secao-titulo">{comDestaque(t('chamada.titulo'))}</h2>
                     <p className={styles.texto}>{t('chamada.texto')}</p>

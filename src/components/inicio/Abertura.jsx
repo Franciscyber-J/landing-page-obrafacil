@@ -20,7 +20,7 @@ export default function Abertura() {
         <section className={styles.abertura} aria-labelledby="abertura-titulo">
             <div className={`container ${styles.aberturaGrade}`}>
                 <h1 id="abertura-titulo">{comDestaque(t('hero.titulo'))}</h1>
-                <MaqueteViva nome="abre" className={styles.maqueteDaAbertura} logo />
+                <MaqueteViva espera nome="abre" className={styles.maqueteDaAbertura} logo />
                 <div className={styles.chamadaDaAbertura}>
                     <p className={styles.texto}>{t('hero.subtitulo')}</p>
                     <div className={styles.botoes}>

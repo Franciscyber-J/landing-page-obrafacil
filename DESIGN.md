@@ -87,8 +87,10 @@ As medidas do app 2.0.6: botão em pílula, barra do topo em pílula de 60, cart
 - **Aparelhos** (`src/components/aparelho`): celular e notebook desenhados em CSS, com as telas inteiras do app no idioma e no tema
   da página. Quem abre no iPhone, iPad ou Mac vê a pílula da câmera; os outros, o furo (`data-moldura`, `public/tema.js`, a mesma
   regra de `src/ajuda/moldura.js`). O notebook aparece a partir de 1024 px, pelo CSS.
-- **Maquete** (`src/components/maquete`): duas partes vivas em 3D (a abertura e as camadas), sempre dentro do fluxo da página, sobre
-  a imagem pronta (`public/maquete`). Em todo o resto é só imagem. A maquete não tem texto, bandeira nem traço de um país.
+- **Maquete** (`src/components/maquete`): viva em 3D na página inicial, sempre dentro do fluxo da página, sobre a imagem pronta
+  (`public/maquete`). A abertura se monta; as camadas se separam; as pequenas (recursos e planos) giram com a rolagem; a do fim
+  gira e vai do lote vazio à obra pronta. Nos papéis e nas outras páginas é só imagem. A maquete é acabada dos quatro lados e no
+  telhado, e não tem texto, bandeira nem traço de um país.
 - Conversa do "antes" (`ConversaSimulada.jsx`): o aplicativo de mensagens do país do idioma
   (`src/i18n/aplicativoDeMensagens.js`). Ao lado, o Portal do Cliente responde às mesmas perguntas.
 - Papéis: figura neutra de maquete com luz fixa sobre a laje; o botão abre a tela daquele papel numa janela (Esc, fechar, foco).
@@ -102,6 +104,10 @@ As medidas do app 2.0.6: botão em pílula, barra do topo em pílula de 60, cart
 - **Nada muda de lugar ao rolar.** O script só desenha dentro do espaço que a maquete já ocupa; o tamanho é medido uma vez por
   largura de tela (a barra do Safari do iPhone que encolhe não refaz nada). Nenhum elemento `position: fixed` nem `sticky` leva
   a maquete. Foi a causa da tremida que o Francis viu no iPhone em 23/12/2026.
+- **O giro** (pedido do Francis, 23/12/2026) é função só da posição da rolagem: uma volta inteira enquanto o lugar cruza a tela, mais
+  devagar perto do meio, onde a maquete está no ângulo de leitura. Um amortecimento de 80 ms tira o tranco do dedo; descer e
+  subir passam pelos mesmos ângulos. Só o que está à vista é desenhado. O quadro de cada cena (`EST`, em `cena.js`) cabe a maquete
+  em qualquer ângulo: mudou a cena, medir de novo com `fotos.cjs limites` (prévia, branch `site-analise-estudio`).
 - O 3D (three.js) é baixado só quando a maquete chega perto da tela, depois do texto.
 - Marcação nos prints da Central (`PrintComMarcacao.jsx`): a mesma do app, parada no estado final com "menos movimento".
 

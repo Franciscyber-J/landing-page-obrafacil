@@ -23,13 +23,11 @@ export function Desenho({ nome, className = '', largura, altura, logo = false })
     ));
 }
 
-export function Palco({ nome, className = '' }) {
-    return <div className={`${styles.palco} ${className}`} aria-hidden="true"><Desenho nome={nome} /></div>;
-}
-
-export function MaqueteViva({ nome, className = '', logo = false }) {
+// espera: enquanto o desenho 3D não chega, a imagem pronta fica escondida (a abertura e as camadas, que começam desmontadas).
+// As que só giram (cena.js, GIRO) mostram a imagem, que é o ângulo de leitura delas.
+export function MaqueteViva({ nome, className = '', logo = false, espera = false }) {
     return (
-        <div className={`${styles.palco} ${styles.viva} ${className}`} data-palco={nome} aria-hidden="true">
+        <div className={`${styles.palco} ${espera ? styles.espera : ''} ${className}`} data-palco={nome} aria-hidden="true">
             <Desenho nome={nome} logo={logo} />
             <canvas />
         </div>
