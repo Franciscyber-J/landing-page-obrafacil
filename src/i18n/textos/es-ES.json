@@ -240,7 +240,7 @@
         "assuntosVazio": "Todavía no hay artículos para este perfil. Consulta todos los temas o contacta con soporte.",
         "perfilGrupo": "Mostrar temas para",
         "perfil_todos": "Todos",
-        "perfil_gestor": "Gestor",
+        "perfil_gestor": "Jefe de obra",
         "perfil_equipe": "Equipo",
         "perfil_cliente": "Cliente",
         "artigos_one": "{{count}} artículo",
@@ -265,7 +265,7 @@
         "trilha": "Estás en",
         "outrosAssuntos": "Otros temas",
         "paraPublico": "Para {{lista}}",
-        "publico_gestor": "gestor",
+        "publico_gestor": "jefe de obra",
         "publico_equipe": "equipo",
         "publico_cliente": "cliente",
         "e": "y",
@@ -346,7 +346,7 @@
             "En obras con un 70 % o más, cuando termina el acceso el cliente todavía tiene 15 días para descargar lo que tenía disponible."
         ],
         "telaPortal": "Portal del Cliente con las novedades de la obra",
-        "telaAcesso": "Pantalla en la que el gerente elige lo que el cliente puede ver"
+        "telaAcesso": "Pantalla en la que el jefe de obra elige lo que el cliente puede ver"
     },
     "recursos": {
         "titulo": "Todo lo que la obra necesita, **en la misma app**",
@@ -393,11 +393,11 @@
     },
     "equipe": {
         "titulo": "Cada uno ve lo que necesita",
-        "texto": "Invita a ingenieros, al equipo y al cliente a la obra. Quien es dueño de la obra decide quién entra y lo que cada función puede ver y hacer.",
+        "texto": "Invita a ingenieros, al equipo y al cliente a la obra. El jefe de obra, que la creó en la app, decide quién entra y lo que cada función puede ver y hacer.",
         "papeis": {
             "gestor": {
-                "nome": "Gerente",
-                "desc": "Dueño de la obra. Invita a las personas y decide los permisos."
+                "nome": "Jefe de obra",
+                "desc": "Creó la obra en la app y puede hacer todo en ella. Invita a las personas y decide los permisos."
             },
             "engenheiro": {
                 "nome": "Ingeniero",

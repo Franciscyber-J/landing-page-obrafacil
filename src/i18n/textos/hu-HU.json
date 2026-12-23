@@ -234,13 +234,13 @@
         "tipo_conceito": "Alapfogalmak",
         "assuntosTitulo": "Böngészés témakörök szerint",
         "assuntosPerfil_todos": "Minden témakör a Súgóközpontban.",
-        "assuntosPerfil_gestor": "Témakörök projektvezetőknek és irányítóknak.",
+        "assuntosPerfil_gestor": "Témakörök építésvezetőknek.",
         "assuntosPerfil_equipe": "Témakörök a helyszíni csapatnak és munkatársaknak.",
         "assuntosPerfil_cliente": "Témakörök megrendelőknek és ügyfeleknek.",
         "assuntosVazio": "Ehhez a szerepkörhöz még nincsenek cikkek. Böngéssz az összes témakör között, vagy lépj kapcsolatba a támogatással.",
         "perfilGrupo": "Témakörök megjelenítése erre:",
         "perfil_todos": "Mindenki",
-        "perfil_gestor": "Projektvezető",
+        "perfil_gestor": "Építésvezető",
         "perfil_equipe": "Munkacsapat",
         "perfil_cliente": "Megrendelő",
         "artigos_one": "{{count}} útmutató",
@@ -264,7 +264,7 @@
         "trilha": "Itt állsz",
         "outrosAssuntos": "További témakörök",
         "paraPublico": "Célközönség: {{lista}}",
-        "publico_gestor": "projektvezetők",
+        "publico_gestor": "építésvezetők",
         "publico_equipe": "csapattagok",
         "publico_cliente": "megrendelők",
         "e": "és",
@@ -344,7 +344,7 @@
             "A legalább 70%-os készültségű projekteknél a megrendelőnek a hozzáférés lejárta után még 15 napja van a megosztott fájlok letöltésére."
         ],
         "telaPortal": "Ügyfélportál az építkezés legfrissebb adataival",
-        "telaAcesso": "Képernyő, ahol a projektvezető beállítja, mit láthat a megrendelő"
+        "telaAcesso": "Képernyő, ahol az építésvezető beállítja, mit láthat a megrendelő"
     },
     "recursos": {
         "titulo": "Minden, amire a projektednek szüksége van, **egyetlen helyen**",
@@ -391,11 +391,11 @@
     },
     "equipe": {
         "titulo": "Mindenki csak azt látja, amire valóban szüksége van",
-        "texto": "Hívj meg mérnököket, munkatársakat és ügyfeleket a projektbe. A projekt létrehozója határozza meg, ki csatlakozhat, és milyen jogosultságokkal rendelkezik az egyes szerepkörökben.",
+        "texto": "Hívj meg mérnököket, munkatársakat és ügyfeleket a projektbe. Az építésvezető, aki a projektet az appban létrehozta, dönti el, ki csatlakozhat, és melyik szerepkör mit láthat és tehet.",
         "papeis": {
             "gestor": {
-                "nome": "Projektvezető",
-                "desc": "Teljes hozzáférés: projekteket hoz létre és konfigurál, kezeli a pénzügyeket, meghívja a csapatot és generálja az összes jelentést."
+                "nome": "Építésvezető",
+                "desc": "Ő hozta létre a projektet az appban, és mindent megtehet benne. Meghívja az embereket, és beállítja a jogosultságokat."
             },
             "engenheiro": {
                 "nome": "Mérnök",

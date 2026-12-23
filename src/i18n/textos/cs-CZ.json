@@ -395,11 +395,11 @@
     },
     "equipe": {
         "titulo": "Každý vidí jen to, co skutečně potřebuje",
-        "texto": "Pozvěte na stavbu inženýry, pracovníky i klienty. Tvůrce stavby sám určuje, kdo se připojí a jaká oprávnění jednotlivé role mají.",
+        "texto": "Pozvěte na stavbu inženýry, pracovníky i klienty. Stavbyvedoucí, který stavbu v aplikaci založil, určuje, kdo se připojí a jaká oprávnění jednotlivé role mají.",
         "papeis": {
             "gestor": {
                 "nome": "Stavbyvedoucí",
-                "desc": "Plný přístup: vytváří a nastavuje stavby, spravuje finance, zve tým a generuje všechny reporty."
+                "desc": "Zakládá stavbu v aplikaci a může v ní všechno. Zve lidi a určuje oprávnění."
             },
             "engenheiro": {
                 "nome": "Inženýr",

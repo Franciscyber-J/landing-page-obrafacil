@@ -29,7 +29,9 @@
         "erroTitulo": "No se pudo cargar el Centro de Ayuda",
         "erroTexto": "Revisa tu conexión a internet e inténtalo de nuevo.",
         "printAlt": "Pantalla de la app en el paso {{n}}: {{titulo}}",
-        "appTitulo": "Hazlo al mismo tiempo en la app"
+        "appTitulo": "Hazlo al mismo tiempo en la app",
+        "perfil_gestor": "Administrador de obra",
+        "publico_gestor": "administrador de obra"
     },
     "legal": {
         "erro": "No se pudo cargar el texto en este momento. Revise su conexión."
@@ -50,7 +52,8 @@
     "cliente": {
         "texto": "El cliente recibe una invitación por correo y sigue la obra en el Portal del Cliente sin pagar nada: fotos, reportes diarios, cronograma y el resumen de las finanzas.",
         "msg2": "¿El viernes que viene ya van a estar los pisos?",
-        "msg3": "Hola. Le pido al maestro de obra que las mande."
+        "msg3": "Hola. Le pido al maestro de obra que las mande.",
+        "telaAcesso": "Pantalla en la que el administrador de obra elige lo que el cliente puede ver"
     },
     "recursos": {
         "itens": {
@@ -76,9 +79,13 @@
         "papeis": {
             "equipe": {
                 "desc": "Registra el día a día: reportes, fotos y asistencia."
+            },
+            "gestor": {
+                "nome": "Administrador de obra"
             }
         },
-        "tela": "Reporte diario con la lista del equipo y la asistencia de cada uno"
+        "tela": "Reporte diario con la lista del equipo y la asistencia de cada uno",
+        "texto": "Invita a ingenieros, al equipo y al cliente a la obra. El administrador de obra, que la creó en la app, decide quién entra y lo que cada función puede ver y hacer."
     },
     "pricing": {
         "gratis": {

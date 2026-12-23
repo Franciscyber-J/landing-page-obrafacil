@@ -395,7 +395,7 @@
         "papeis": {
             "gestor": {
                 "nome": "Projektleiter",
-                "desc": "Voller Zugriff: erstellt Projekte, verwaltet Finanzen, lädt Teammitglieder ein und generiert alle Berichte."
+                "desc": "Hat das Projekt in der App angelegt und kann darin alles. Lädt die Beteiligten ein und legt die Rechte fest."
             },
             "engenheiro": {
                 "nome": "Bauleiter",

@@ -234,13 +234,13 @@
         "tipo_conceito": "Khái niệm cơ bản",
         "assuntosTitulo": "Duyệt theo chủ đề",
         "assuntosPerfil_todos": "Tất cả chủ đề trong Trung tâm trợ giúp.",
-        "assuntosPerfil_gestor": "Chủ đề dành cho người quản lý công trình.",
+        "assuntosPerfil_gestor": "Chủ đề dành cho chỉ huy trưởng.",
         "assuntosPerfil_equipe": "Chủ đề dành cho đội ngũ làm việc tại công trình.",
         "assuntosPerfil_cliente": "Chủ đề dành cho khách hàng chủ đầu tư.",
         "assuntosVazio": "Chưa có bài viết nào cho đối tượng này. Xem tất cả chủ đề hoặc liên hệ hỗ trợ.",
         "perfilGrupo": "Hiển thị chủ đề cho",
         "perfil_todos": "Tất cả",
-        "perfil_gestor": "Người quản lý",
+        "perfil_gestor": "Chỉ huy trưởng",
         "perfil_equipe": "Đội ngũ",
         "perfil_cliente": "Khách hàng",
         "artigos_other": "{{count}} bài viết hướng dẫn",
@@ -263,7 +263,7 @@
         "trilha": "Bạn đang ở",
         "outrosAssuntos": "Chủ đề khác",
         "paraPublico": "Dành cho {{lista}}",
-        "publico_gestor": "người quản lý",
+        "publico_gestor": "chỉ huy trưởng",
         "publico_equipe": "thành viên đội ngũ",
         "publico_cliente": "khách hàng",
         "e": "và",
@@ -342,7 +342,7 @@
             "Đối với công trình đạt từ 70% trở lên, khi hết hạn truy cập khách hàng vẫn có 15 ngày để tải xuống các tệp đã được chia sẻ."
         ],
         "telaPortal": "Cổng khách hàng với các cập nhật mới nhất về công trình",
-        "telaAcesso": "Màn hình nơi người quản lý phân quyền nội dung khách hàng được xem"
+        "telaAcesso": "Màn hình nơi chỉ huy trưởng phân quyền nội dung khách hàng được xem"
     },
     "recursos": {
         "titulo": "Tất cả những gì công trình cần **ở cùng một nơi**",
@@ -389,11 +389,11 @@
     },
     "equipe": {
         "titulo": "Mỗi người chỉ thấy những gì họ cần",
-        "texto": "Mời kỹ sư, đội ngũ thi công và khách hàng vào công trình. Chủ công trình quyết định ai tham gia và quyền hạn của từng vai trò.",
+        "texto": "Mời kỹ sư, đội ngũ thi công và khách hàng vào công trình. Chỉ huy trưởng, người tạo công trình trong ứng dụng, quyết định ai tham gia và quyền hạn của từng vai trò.",
         "papeis": {
             "gestor": {
-                "nome": "Người quản lý",
-                "desc": "Toàn quyền: tạo và thiết lập công trình, quản lý tài chính, mời đội ngũ và xuất tất cả báo cáo."
+                "nome": "Chỉ huy trưởng",
+                "desc": "Người tạo công trình trong ứng dụng và được làm mọi thứ. Mời mọi người tham gia và thiết lập quyền."
             },
             "engenheiro": {
                 "nome": "Kỹ sư",

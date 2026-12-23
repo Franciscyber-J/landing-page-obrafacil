@@ -393,11 +393,11 @@
     },
     "equipe": {
         "titulo": "Cada um vê o que precisa",
-        "texto": "Convide engenheiros, a equipe e o cliente para a obra. Quem é dono da obra decide quem entra e o que cada papel pode ver e fazer.",
+        "texto": "Convide engenheiros, a equipe e o cliente para a obra. O gestor, que criou a obra no app, decide quem entra e o que cada papel pode ver e fazer.",
         "papeis": {
             "gestor": {
                 "nome": "Gestor",
-                "desc": "Dono da obra. Convida as pessoas e decide as permissões."
+                "desc": "Criou a obra no app e pode tudo nela. Convida as pessoas e decide as permissões."
             },
             "engenheiro": {
                 "nome": "Engenheiro",

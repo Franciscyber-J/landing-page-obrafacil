@@ -240,7 +240,7 @@
         "assuntosVazio": "Bu profil için henüz makale yok. Tüm konuları inceleyin veya destek ekibiyle iletişime geçin.",
         "perfilGrupo": "Konuları şunun için göster:",
         "perfil_todos": "Tümü",
-        "perfil_gestor": "Yönetici",
+        "perfil_gestor": "Şantiye şefi",
         "perfil_equipe": "Ekip",
         "perfil_cliente": "Müşteri",
         "artigos_one": "1 makale",
@@ -264,7 +264,7 @@
         "trilha": "Bulunduğunuz yer:",
         "outrosAssuntos": "Diğer konular",
         "paraPublico": "Şunun için: {{lista}}",
-        "publico_gestor": "yöneticiler",
+        "publico_gestor": "şantiye şefleri",
         "publico_equipe": "ekip üyeleri",
         "publico_cliente": "müşteriler",
         "e": "ve",
@@ -344,7 +344,7 @@
             "%70 veya üzeri tamamlanmış şantiyelerde erişim sona erdiğinde müşterinin paylaşılanları indirmek için 15 günlük ek süresi kalır."
         ],
         "telaPortal": "En son şantiye güncellemeleriyle Müşteri Portalı",
-        "telaAcesso": "Yöneticinin müşterinin göreceklerini seçtiği ekran"
+        "telaAcesso": "Şantiye şefinin müşterinin göreceklerini seçtiği ekran"
     },
     "recursos": {
         "titulo": "Şantiyenizin ihtiyaç duyduğu her şey **tek bir yerde**",
@@ -391,11 +391,11 @@
     },
     "equipe": {
         "titulo": "Herkes tam olarak ihtiyacı olanı görür",
-        "texto": "Mühendisleri, ekibinizi ve müşteriyi şantiyeye davet edin. Şantiye sahibi kimin katılacağını ve her rolün neleri görebileceğini belirler.",
+        "texto": "Mühendisleri, ekibinizi ve müşteriyi şantiyeye davet edin. Şantiyeyi uygulamada oluşturan şantiye şefi, kimin katılacağını ve her rolün neleri görüp yapabileceğini belirler.",
         "papeis": {
             "gestor": {
-                "nome": "Yönetici",
-                "desc": "Tam erişim: şantiyeleri oluşturur, finansmanı yönetir, ekibi davet eder ve tüm raporları alır."
+                "nome": "Şantiye şefi",
+                "desc": "Şantiyeyi uygulamada oluşturur ve içinde her şeyi yapabilir. Kişileri davet eder, yetkileri belirler."
             },
             "engenheiro": {
                 "nome": "Mühendis",

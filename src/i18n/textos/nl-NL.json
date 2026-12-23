@@ -234,13 +234,13 @@
         "tipo_conceito": "Basisconcepten",
         "assuntosTitulo": "Bladeren op onderwerp",
         "assuntosPerfil_todos": "Alle onderwerpen in het Helpcentrum.",
-        "assuntosPerfil_gestor": "Onderwerpen voor projectbeheerders.",
+        "assuntosPerfil_gestor": "Onderwerpen voor projectleiders.",
         "assuntosPerfil_equipe": "Onderwerpen voor de bouwploeg op de locatie.",
         "assuntosPerfil_cliente": "Onderwerpen voor de klant van het project.",
         "assuntosVazio": "Er zijn nog geen artikelen voor dit profiel. Bekijk alle onderwerpen of neem contact op met ondersteuning.",
         "perfilGrupo": "Toon onderwerpen voor",
         "perfil_todos": "Iedereen",
-        "perfil_gestor": "Beheerder",
+        "perfil_gestor": "Projectleider",
         "perfil_equipe": "Bouwploeg",
         "perfil_cliente": "Klant",
         "artigos_one": "{{count}} handleiding",
@@ -264,7 +264,7 @@
         "trilha": "Je bent hier",
         "outrosAssuntos": "Andere onderwerpen",
         "paraPublico": "Voor {{lista}}",
-        "publico_gestor": "beheerders",
+        "publico_gestor": "projectleiders",
         "publico_equipe": "teamleden",
         "publico_cliente": "klanten",
         "e": "en",
@@ -344,7 +344,7 @@
             "Bij projecten die voor 70% of meer voltooid zijn, heeft de klant bij afloop van de toegang nog 15 dagen om te downloaden wat was vrijgegeven."
         ],
         "telaPortal": "Klantportaal met de nieuwste projectupdates",
-        "telaAcesso": "Scherm waarop de beheerder instelt wat de klant mag zien"
+        "telaAcesso": "Scherm waarop de projectleider instelt wat de klant mag zien"
     },
     "recursos": {
         "titulo": "Alles wat je project nodig heeft **op één plek**",
@@ -391,11 +391,11 @@
     },
     "equipe": {
         "titulo": "Iedereen ziet wat nodig is",
-        "texto": "Nodig ingenieurs, de bouwploeg en klanten uit voor het project. De projecteigenaar bepaalt wie deelneemt en wat de rechten per rol zijn.",
+        "texto": "Nodig ingenieurs, de bouwploeg en klanten uit voor het project. De projectleider, die het project in de app heeft aangemaakt, bepaalt wie meedoet en wat elke rol mag zien en doen.",
         "papeis": {
             "gestor": {
-                "nome": "Beheerder",
-                "desc": "Volledige toegang: projecten aanmaken en inrichten, financiën beheren, het team uitnodigen en alle rapporten genereren."
+                "nome": "Projectleider",
+                "desc": "Heeft het project in de app aangemaakt en kan er alles in. Nodigt mensen uit en bepaalt de rechten."
             },
             "engenheiro": {
                 "nome": "Ingenieur",
