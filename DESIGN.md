@@ -115,7 +115,7 @@ As medidas do app 2.0.6: botão em pílula, barra do topo em pílula de 60, cart
 
 | Imagem | Origem |
 | --- | --- |
-| `public/telas/<idioma>/<nome>_<claro\|escuro>.webp` | Telas inteiras do app 2.0.6, desenhadas por ele mesmo com a obra de demonstração de cada idioma (`gestao_obras`, branch `telas-site-29`, `test_visual/site_206`, com o LEIAME de lá). Entram com `python3 ferramentas/telas/telas.py <pasta>`; lista e tamanhos em `src/telas.js` |
+| `public/telas/<idioma>/<nome>_<claro\|escuro>.webp` | Telas inteiras do app 2.0.6, desenhadas por ele mesmo com a obra de demonstração de cada idioma (`gestao_obras`, branch `telas-site-botoes`, `test_visual/site_206`; como refazer: `docs/site/TELAS_DO_APP.md`). Entram com `python3 ferramentas/telas/telas.py <pasta>`; lista e tamanhos em `src/telas.js` |
 | Fotos de obra dentro dessas telas | Desenhos 3D nossos (`test_visual/site_206/fotos3d`), não fotografias: sem licença de terceiros. Podem ser trocados por fotos do Francis |
 | `public/maquete/*.webp` | A maquete do próprio site, desenhada por `src/components/maquete/cena.js` |
 | `public/logo-obrafacil.webp`, `public/logo-obrafacil-escuro.webp` | Logotipo do ObraFácil, para o papel e para a noite azul |

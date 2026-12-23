@@ -1,21 +1,24 @@
 # Telas do app no site: como refazer os 29 idiomas numa rodada
 
-O site mostra telas inteiras do app, desenhadas pelo próprio código dele (gestao_obras, `test_visual/site_206`, branch
-`telas-site-29`). Quando o visual do app muda na `main` do gestao_obras, refazer tudo leva uns 45 minutos de fila e 10 de conferência.
+O site mostra telas inteiras do app, desenhadas pelo próprio código dele (gestao_obras, `test_visual/site_206`). Quando o visual do
+app muda na `main` do gestao_obras, refazer tudo leva uns 30 minutos de fila e 10 de conferência.
 
-1. **Trazer a `main` para a branch das telas** (gestao_obras). A branch tem dois ajustes no app só para as telas saírem certas e
-   **nunca vai para a `main`**:
+A branch pronta para a rodada dos botões novos é a **`telas-site-botoes`** (23/12/2026): é a `telas-site-29` já junta com a
+`botoes-das-folhas` (2.0.6+56). Ela não muda nada em `lib/`, só acrescenta o teste, e **não precisa ir para a `main`**.
+
+1. **Trazer a `main`** (depois que a `botoes-das-folhas` estiver nela, só entra o que veio a mais):
    ```
    git fetch origin
-   git switch telas-site-29
+   git switch telas-site-botoes
    git merge origin/main
+   git diff --stat origin/main -- lib
+   git push
    ```
-   Conflito só é esperado em `cronograma_futurista_tab.dart` e `financeiro_filtros.dart`: fica a versão da `main` e, por cima, o
-   ajuste (sem o `Flexible` do medidor; a letra Inter no filtro), se a `main` ainda não tiver resolvido. Depois `git push`.
-2. **Rodar tudo:** fila, arquivo `NNNN_telas_site29.txt` com `telas-site-29`. Sem o `so.json`, saem os 29 idiomas. No
-   `telas_telas-site-29.log`: `telas saida 0` e nenhum `[E]`; as linhas `AVISO` dizem o que olhar.
+   O `diff` tem de sair vazio: as telas são as do app da `main`, sem retoque.
+2. **Rodar tudo:** fila, arquivo `NNNN_telas_sitebotoes.txt` com `telas-site-botoes`. Sem o `so.json`, saem os 29 idiomas. No
+   `telas_telas-site-botoes.log`: `telas saida 0` e nenhum `[E]`; as linhas `AVISO` dizem o que olhar.
    Só uma parte: `test_visual/site_206/so.json` com `{"*": ["resumo"], "ko-KR": ["folha"]}` numa branch de passagem.
-3. **Trazer as imagens:** `D:\Downloads\000_claude\telas\telas-site-29\site_206\<idioma>`, 66 por idioma.
+3. **Trazer as imagens:** `D:\Downloads\000_claude\telas\telas-site-botoes\site_206\<idioma>`, 66 por idioma.
 4. **Pôr no site** (na branch do site):
    ```
    python3 ferramentas/telas/telas.py <pasta site_206>
