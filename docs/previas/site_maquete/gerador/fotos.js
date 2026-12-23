@@ -16,7 +16,7 @@
   function de(n){return n==='fim'?M.doFim(1):n==='camadas'?M.estado(n,{E:1}):M.estado(n,EST[n])}
   /* giro: graus a mais no ângulo de leitura (para conferir a volta inteira) */
   window.foto=function(n,w,h,dpr,giro,p){var e=p===undefined?de(n):M.doFim(p);M.tema();e.yaw+=giro||0;if(/^g/.test(n))e.lar=e.alt*w/h;
-    M.montar(e,0,e.outro||n==='fim'?null:prontas[n]||(prontas[n]=M.arrumada(e)));M.enquadrar(w,h,e);
+    M.montar(e,0,e.outro||n==='fim'?null:prontas[n]||(prontas[n]=M.arrumada(e)));M.enquadrar(w,h,e);M.traco(w,dpr);
     M.R.setPixelRatio(dpr);M.R.setSize(w,h,false);M.R.setScissorTest(false);M.R.setViewport(0,0,w,h);M.R.shadowMap.needsUpdate=true;M.R.render(M.cena,M.cam);return M.R.domElement.toDataURL('image/png')};
   var prontas={};
   /* o quadro em que a maquete cabe inteira em qualquer ângulo da volta */

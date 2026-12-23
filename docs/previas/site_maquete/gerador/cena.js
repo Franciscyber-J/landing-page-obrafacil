@@ -22,7 +22,9 @@
   R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.setClearColor(0,0);
   var ceu=new THREE.HemisphereLight(0xffffff,0xb9c4cf,1.75),sol=new THREE.DirectionalLight(0xffffff,2.1),SOL=[40*g,49*g];
   sol.castShadow=true;sol.shadow.mapSize.setScalar(window.EM_FOTOS?4096:cel?1536:2048);sol.shadow.normalBias=.03;sol.shadow.bias=-.0004;sol.shadow.radius=cel?2.5:3.5;cena.add(ceu,sol,sol.target);
-  sol.position.set(Math.sin(SOL[0])*Math.cos(SOL[1]),Math.sin(SOL[1]),Math.cos(SOL[0])*Math.cos(SOL[1])).multiplyScalar(70);(function(c){c.left=c.bottom=-19;c.right=c.top=19;c.near=1;c.far=150;c.updateProjectionMatrix()})(sol.shadow.camera);
+  /* a mesma luz com a sombra na medida das maquetes pequenas: uma das duas acesa por vez */
+  var solP=new THREE.DirectionalLight(0xffffff,2.1);solP.castShadow=true;solP.shadow.mapSize.setScalar(cel?640:1024);solP.shadow.normalBias=.05;solP.shadow.bias=-.0006;solP.shadow.radius=1.6;solP.visible=false;cena.add(solP,solP.target);
+  sol.position.set(Math.sin(SOL[0])*Math.cos(SOL[1]),Math.sin(SOL[1]),Math.cos(SOL[0])*Math.cos(SOL[1])).multiplyScalar(70);[sol,solP].forEach(function(l){var c=l.shadow.camera;c.left=c.bottom=-19;c.right=c.top=19;c.near=1;c.far=150;c.updateProjectionMatrix()});solP.position.copy(sol.position);
 
   /* material das caixas: borda de 1 px desenhada no shader; janelas acendem no tema escuro */
   var U={uTraco:{value:new THREE.Color()},uForca:{value:.5},uNoite:{value:0},uDpr:{value:1}};
@@ -88,20 +90,28 @@
   var matL=new THREE.LineBasicMaterial({transparent:true,opacity:.55}),matP=new THREE.MeshLambertMaterial({color:0xffffff}),matO=new THREE.MeshLambertMaterial({color:0xe8811f}),matA=new THREE.MeshLambertMaterial({color:0x2f6aa3});
   /* o contato com o chão: um escurecido macio embaixo do pé, para ninguém flutuar */
   var matS=(function(){var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d'),d=x.createRadialGradient(64,64,6,64,64,64);d.addColorStop(0,'rgba(16,38,61,.55)');d.addColorStop(.45,'rgba(16,38,61,.24)');d.addColorStop(1,'rgba(16,38,61,0)');x.fillStyle=d;x.fillRect(0,0,128,128);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false})})();
-  function capsula(r,a,b,m){var d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]),c=new THREE.Mesh(new THREE.CapsuleGeometry(r,d.length(),6,18),m||matP);c.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);c.quaternion.setFromUnitVectors(UM,d.normalize());return c}
+  /* de perto (os papéis, só imagem) o boneco sai com as curvas finas; na maquete, onde tem uns 20 px, com poucas faces */
+  var fino=!!window.EM_FOTOS;
+  function capsula(r,a,b,m){var d=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]),c=new THREE.Mesh(new THREE.CapsuleGeometry(r,d.length(),fino?6:2,fino?18:7),m||matP);c.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);c.quaternion.setFromUnitVectors(UM,d.normalize());return c}
+  /* as peças de um boneco (ou de uma árvore) numa malha só por material: menos trabalho por quadro */
+  function juntar(g){var por=new Map(),n=new THREE.Group();g.updateMatrixWorld(true);
+    g.children.forEach(function(m){if(m.contato)return;var ge=m.geometry.clone().applyMatrix4(m.matrix);if(!por.has(m.material))por.set(m.material,[]);por.get(m.material).push(ge)});
+    g.children.filter(function(m){return m.contato}).forEach(function(m){n.add(m)});
+    por.forEach(function(ges,mat){var p=[],no=[],ix=[],b=0;ges.forEach(function(ge){var a=ge.attributes.position,q=ge.index;p.push.apply(p,a.array);no.push.apply(no,ge.attributes.normal.array);for(var i=0;i<q.count;i++)ix.push(q.getX(i)+b);b+=a.count});
+      var u=new THREE.BufferGeometry();u.setAttribute('position',new THREE.Float32BufferAttribute(p,3));u.setAttribute('normal',new THREE.Float32BufferAttribute(no,3));u.setIndex(ix);var m=new THREE.Mesh(u,mat);m.castShadow=m.receiveShadow=true;n.add(m)});return n}
   function figura(o){o=o||{};var g=new THREE.Group();
     var perfil=[[0,.64],[.09,.645],[.138,.69],[.15,.78],[.148,.9],[.168,1.08],[.19,1.26],[.182,1.35],[.13,1.42],[.055,1.455],[0,1.46]].map(function(p){return new THREE.Vector2(p[0],p[1])});
-    var corpo=new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(perfil).getPoints(60),40),matP);corpo.scale.z=.74;
-    var cab=new THREE.Mesh(new THREE.SphereGeometry(.118,30,22),matP);cab.position.y=1.6;cab.scale.y=1.08;
-    var pe=new THREE.Mesh(new THREE.CircleGeometry(.34,40),matS);pe.rotation.x=-Math.PI/2;pe.position.y=.006;pe.renderOrder=2;pe.contato=true;
-    g.add(corpo,cab,pe);[-1,1].forEach(function(l){var p=new THREE.Mesh(new THREE.CylinderGeometry(.079,.054,.72,26),matP),q=new THREE.Mesh(new THREE.SphereGeometry(.057,20,14),matP);p.position.set(l*.071,.4,0);p.rotation.z=l*.012;q.position.set(l*.068,.045,.018);q.scale.set(1,.8,1.5);g.add(p,q)});
+    var corpo=new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(perfil).getPoints(fino?60:14),fino?40:14),matP);corpo.scale.z=.74;
+    var cab=new THREE.Mesh(new THREE.SphereGeometry(.118,fino?30:12,fino?22:9),matP);cab.position.y=1.6;cab.scale.y=1.08;
+    var pe=new THREE.Mesh(new THREE.CircleGeometry(.34,fino?40:14),matS);pe.rotation.x=-Math.PI/2;pe.position.y=.006;pe.renderOrder=2;pe.contato=true;
+    g.add(corpo,cab,pe);[-1,1].forEach(function(l){var p=new THREE.Mesh(new THREE.CylinderGeometry(.079,.054,.72,fino?26:8),matP),q=new THREE.Mesh(new THREE.SphereGeometry(.057,fino?20:7,fino?14:5),matP);p.position.set(l*.071,.4,0);p.rotation.z=l*.012;q.position.set(l*.068,.045,.018);q.scale.set(1,.8,1.5);g.add(p,q)});
     var br={solto:[[.182,1.3,.02],[.215,1.06,.03],[.19,.84,.08]],segura:[[.182,1.3,.02],[.215,1.08,.08],[.11,1.05,.25]],aponta:[[.182,1.3,.02],[.33,1.17,.16],[.5,1.33,.27]]};
     [[-1,o.e||'solto'],[1,o.d||'solto']].forEach(function(l){var p=br[l[1]].map(function(q){return[q[0]*l[0],q[1],q[2]]});g.add(capsula(.043,p[0],p[1]),capsula(.038,p[1],p[2]))});
-    if(o.capacete){var h=new THREE.Mesh(new THREE.SphereGeometry(.137,30,14,0,Math.PI*2,0,Math.PI/2),o.capacete==='branco'?matP:matO);h.position.y=1.625;h.scale.y=.92;var ab=new THREE.Mesh(new THREE.CylinderGeometry(.158,.158,.016,34),h.material);ab.position.set(0,1.628,.024);g.add(h,ab)}
+    if(o.capacete){var h=new THREE.Mesh(new THREE.SphereGeometry(.137,fino?30:12,fino?14:5,0,Math.PI*2,0,Math.PI/2),o.capacete==='branco'?matP:matO);h.position.y=1.625;h.scale.y=.92;var ab=new THREE.Mesh(new THREE.CylinderGeometry(.158,.158,.016,fino?34:12),h.material);ab.position.set(0,1.628,.024);g.add(h,ab)}
     if(o.traz==='prancheta'){var t=new THREE.Mesh(new THREE.BoxGeometry(.25,.33,.022),matA);t.position.set(0,1.12,.28);t.rotation.x=-.5;g.add(t)}
     if(o.traz==='rolo'){var c2=capsula(.036,[-.235,.62,.1],[-.2,1.12,.13]);g.add(c2)}
     if(o.traz==='celular'){var ce=new THREE.Mesh(new THREE.BoxGeometry(.085,.165,.016),matA);ce.position.set(.1,1.12,.28);ce.rotation.x=-.45;g.add(ce)}
-    g.traverse(function(m){if(m.isMesh&&!m.contato)m.castShadow=m.receiveShadow=true});return g}
+    return juntar(g)}
   function pessoa(o,x,y,z,ry,e){var g=figura(o);g.position.set(x,y,z);g.rotation.y=ry||0;g.scale.setScalar(e||.72);return g}
 
   /* terreno: folhas de papel empilhadas, em curva de nível */
@@ -111,7 +121,7 @@
     g.add(folha([[a,b],[a,-1.6],[a-1.6,-.4,a-1.4,2,a-2.1,3.2],[a-3,4.4,1.4,4.2,.4,b]],-.02,.24));g.add(folha([[a,b],[a,.6],[a-1,1.4,a-.9,2.8,a-1.4,4],[a-2,5.2,3.4,5,2.7,b]],.22,.24));g.add(folha([[a,b],[a,2.8],[a-.6,3.4,a-.5,4.2,a-.9,5],[a-1.3,5.7,5.6,5.8,5,b]],.46,.24));
     var eixo=[];for(var i=0;i<5;i++)eixo.push((i-2)*V,0,-5.4,(i-2)*V,0,4.6);for(i=0;i<4;i++)eixo.push(-6.2,0,(i-1.5)*V,5.6,0,(i-1.5)*V);var ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(eixo,3));var l=new THREE.LineSegments(ge,matE);l.position.y=.004;g.add(l);
     [[7,.7,-5.6,1],[6.2,.7,-4.8,.7],[-7.2,0,5.4,.9],[6.9,.7,-3.6,.8],[-7.4,0,3.6,.65]].forEach(function(t){g.add(arvore(t[0],t[1]-0,t[2],t[3]))});return g}
-  var matE=new THREE.LineBasicMaterial({color:0xe8811f,transparent:true,opacity:.75}),gBola=new THREE.SphereGeometry(.62,20,14),gTr=new THREE.CylinderGeometry(.035,.035,1,6);
+  var matE=new THREE.LineBasicMaterial({color:0xe8811f,transparent:true,opacity:.75}),gBola=new THREE.SphereGeometry(.62,18,12),gTr=new THREE.CylinderGeometry(.035,.035,1,6);
   function arvore(x,y,z,e){var g=new THREE.Group(),b=new THREE.Mesh(gBola,matT),t=new THREE.Mesh(gTr,matT);b.position.y=1.35;t.position.y=.45;b.castShadow=b.receiveShadow=true;g.add(b,t);g.position.set(x,y,z);g.scale.setScalar(e);return g}
 
   /* ---------- montagem ---------- */
@@ -184,22 +194,24 @@
   /* a do fim se monta enquanto gira: o lote com o contorno, a grua trazendo as peças, os andares assentando, a obra pronta */
   function doFim(p){var m=prende((p-.1)/.42,0,1);return estado('fim',{A:suave(m),S:.55*suave(m*2.2)*(1-suave((p-.36)/.2)),fan:1-suave((p-.34)/.14),gr:1-suave((p-.56)/.12)})}
   function estado(n,mais){return Object.assign({yaw:-37,pi:22,A:1,E:0,D:0,F:0,P:0,K:0,S:0,gr:0,fan:0,alt:12,lar:17,cy:3,luz:.3},EST[n]||{},mais)}
-  var noite=0;function tema(){var e=raiz.getAttribute('data-theme')==='dark';U.uTraco.value.set(e?0x0a1725:0x0f3a63);U.uForca.value=e?.62:.5;noite=e?1:0;ceu.intensity=e?.95:1.75;ceu.color.set(e?0x9fc0e6:0xffffff);ceu.groundColor.set(e?0x16283c:0xb9c4cf);sol.intensity=e?.85:2.1;sol.color.set(e?0xbfd6f2:0xffffff);matL.color.set(e?0x0a1725:0x0f3a63);matF.color.set(e?0xf2953a:0x0f3a63);matE.color.set(e?0xf2953a:0xe8811f);matO.emissive.set(e?0x6b3408:0);matA.emissive.set(e?0x12385f:0);U.uNoite.value=noite}
+  var noite=0;function tema(){var e=raiz.getAttribute('data-theme')==='dark';U.uTraco.value.set(e?0x0a1725:0x0f3a63);U.uForca.value=e?.62:.5;noite=e?1:0;ceu.intensity=e?.95:1.75;ceu.color.set(e?0x9fc0e6:0xffffff);ceu.groundColor.set(e?0x16283c:0xb9c4cf);sol.intensity=solP.intensity=e?.85:2.1;sol.color.set(e?0xbfd6f2:0xffffff);solP.color.copy(sol.color);matL.color.set(e?0x0a1725:0x0f3a63);matF.color.set(e?0xf2953a:0x0f3a63);matE.color.set(e?0xf2953a:0xe8811f);matO.emissive.set(e?0x6b3408:0);matA.emissive.set(e?0x12385f:0);U.uNoite.value=noite}
 
   /* desenha a cena de agora num quadro de w por h, com a maquete inteira dentro */
   var CF=new THREE.Vector3(),CU=new THREE.Vector3(),bw=0,bh=0;
   function enquadrar(w,h,s){var k=Math.min(w/s.lar,h/s.alt);cam.left=-w/2/k;cam.right=w/2/k;cam.top=h/2/k;cam.bottom=-h/2/k;cam.updateProjectionMatrix();
     var p=s.pi*g;CF.set(0,Math.sin(p),Math.cos(p));cam.position.copy(CF).multiplyScalar(120);cam.up.set(0,1,0);cam.lookAt(0,0,0);cam.updateMatrixWorld();
     grupo.rotation.y=s.yaw*g;grupo.position.set(0,-s.cy,0)}
-  function pintar(w,h,dpr,sombra){if(w>bw||h>bh){bw=Math.max(w,bw);bh=Math.max(h,bh);R.setPixelRatio(dpr);R.setSize(bw,bh,false)}U.uDpr.value=dpr;R.setViewport(0,bh-h,w,h);R.setScissor(0,bh-h,w,h);R.setScissorTest(true);if(sombra)R.shadowMap.needsUpdate=true;R.render(cena,cam)}
+  function pintar(w,h,dpr,sombra){solP.visible=!window.EM_FOTOS&&w<340;sol.visible=!solP.visible;U.uDpr.value=dpr*prende(w/420,.45,1);w=Math.round(w*dpr);h=Math.round(h*dpr);if(w>bw||h>bh){bw=Math.max(w,bw);bh=Math.max(h,bh);R.setPixelRatio(1);R.setSize(bw,bh,false)}R.setViewport(0,bh-h,w,h);R.setScissor(0,bh-h,w,h);R.setScissorTest(true);if(sombra)R.shadowMap.needsUpdate=true;R.render(cena,cam)}
 
   /* ---------- os lugares da página ---------- */
   var dpr=Math.min(devicePixelRatio||1,2),larg=0,alto=0,L=vivos.map(function(e){return{e:e,n:e.dataset.palco,t:$('canvas',e)[0],visto:false,s:null}});
-  function medir(){var w=raiz.clientWidth;if(w===larg)return;larg=w;alto=raiz.clientHeight;L.forEach(function(l){l.w=l.t.clientWidth;l.h=l.t.clientHeight;l.t.width=Math.round(l.w*dpr);l.t.height=Math.round(l.h*dpr);l.x=l.t.getContext('2d');l.sujo=true;
+  function medir(){var w=raiz.clientWidth;if(w===larg)return;larg=w;alto=raiz.clientHeight;L.forEach(function(l){l.w=l.t.clientWidth;l.h=l.t.clientHeight;
+      /* as pequenas têm mais pontos do que a tela mostra: o traço fica fino e limpo ao girar */
+      l.d=l.w<200?prende((devicePixelRatio||1)*1.5,2,3):l.w<340?2:dpr;l.t.width=Math.round(l.w*l.d);l.t.height=Math.round(l.h*l.d);l.x=l.t.getContext('2d');l.sujo=true;
       /* perto do fim da página o lugar não chega a sair por cima: a volta se completa no fim da rolagem */
       if(GIRO[l.n]){var q=l.e.getBoundingClientRect(),fim=(alto-(q.top+scrollY-raiz.scrollHeight+alto))/(alto+q.height);l.resto=.5/(prende(fim,.6,1)-.5)}})}
   /* a do fim não tem relógio: é a mesma descendo e subindo */
-  function desenhar(l,s){montar(s,l.n==='fim'?0:tempo,l.m);enquadrar(l.w,l.h,s);pintar(l.w,l.h,dpr,true);l.x.clearRect(0,0,l.t.width,l.t.height);l.x.drawImage(R.domElement,0,0,l.t.width,l.t.height,0,0,l.t.width,l.t.height);l.sujo=false}
+  function desenhar(l,s){montar(s,l.n==='fim'?0:tempo,l.m);enquadrar(l.w,l.h,s);pintar(l.w,l.h,l.d,true);l.x.clearRect(0,0,l.t.width,l.t.height);l.x.drawImage(R.domElement,0,0,l.t.width,l.t.height,0,0,l.t.width,l.t.height);l.sujo=false}
   /* a abertura monta o prédio uma vez; no computador a grua continua girando devagar, no celular ela para */
   var tempo=0,ini=0,MONTA=2.6;
   function cenaDe(l,dt){
@@ -219,7 +231,7 @@
     L.forEach(function(l){if(!l.visto&&!l.sujo)return;if(l.n==='abre'&&l.visto)ini+=dt;var c=cenaDe(l,passou);if(c){desenhar(l,c.s);viva=viva||c.viva&&l.visto}});
     if(viva||rolou-->0)requestAnimationFrame(quadro);else ligado=false}
   function acorda(){if(!ligado&&!document.hidden){ligado=true;ult=performance.now();requestAnimationFrame(quadro)}}
-  window.Maquete={cam:cam,cena:cena,grupo:grupo,gP:gP,itP:itP,mP:mP,COR:COR,malha:malha,folha:folha,arvore:arvore,pessoa:pessoa,figura:figura,estado:estado,montar:montar,arrumada:arrumada,outros:outros,outro:outro,volta:volta,doFim:doFim,EST:EST,enquadrar:enquadrar,pintar:pintar,tema:tema,R:R,lugares:L};
+  window.Maquete={cam:cam,cena:cena,grupo:grupo,gP:gP,itP:itP,mP:mP,COR:COR,malha:malha,folha:folha,arvore:arvore,pessoa:pessoa,figura:figura,estado:estado,montar:montar,arrumada:arrumada,outros:outros,outro:outro,volta:volta,doFim:doFim,EST:EST,enquadrar:enquadrar,pintar:pintar,traco:function(w,d){U.uDpr.value=d},tema:tema,R:R,lugares:L};
   if(window.EM_FOTOS)return;
   B.tema=function(){tema();L.forEach(function(l){l.sujo=true;l.p=undefined});acorda()};
   R.domElement.addEventListener('webglcontextlost',function(e){e.preventDefault();L=[];semDesenho()});
