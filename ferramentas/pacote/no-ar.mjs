@@ -29,6 +29,13 @@ export function enderecoNoServidor(nome) {
     return `${SITE}/${nome.split('/').map(encodeURIComponent).join('/')}`;
 }
 
+// A Hostinger entrega os PNG e JPG recomprimidos (outro tamanho, a mesma imagem): neles vale a assinatura do formato e um
+// tamanho que não seja o de um arquivo cortado.
+const ASSINATURAS = [[0x89, 0x50, 0x4e, 0x47], [0xff, 0xd8, 0xff], [0x52, 0x49, 0x46, 0x46]];
+export function imagemRecomprimida(nome, dados, tamanho) {
+    return /\.(png|jpe?g)$/i.test(nome) && dados.length > tamanho * 0.2 && ASSINATURAS.some((a) => a.every((b, i) => dados[i] === b));
+}
+
 async function baixar(url) {
     for (let vez = 1; ; vez++) {
         try {
@@ -56,12 +63,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         if (url && dela && (!etapa || etapa === dela)) fila.push({ nome, url, tamanho: dados.length, codigo: codigo(dados) });
     });
     const total = fila.length;
-    const errados = []; let feitos = 0;
+    const errados = []; let feitos = 0; let recomprimidas = 0;
     await Promise.all(Array.from({ length: 6 }, async () => {
         for (let a = fila.shift(); a; a = fila.shift()) {
             const { status, dados } = await baixar(a.url);
             const certo = a.nome.startsWith('404/') ? 404 : 200;
-            if (status !== certo || codigo(dados) !== a.codigo) errados.push({ ...a, porque: `HTTP ${status}, ${dados.length} de ${a.tamanho} bytes` });
+            if (status === certo && codigo(dados) !== a.codigo && imagemRecomprimida(a.nome, dados, a.tamanho)) recomprimidas++;
+            else if (status !== certo || codigo(dados) !== a.codigo) errados.push({ ...a, porque: `HTTP ${status}, ${dados.length} de ${a.tamanho} bytes` });
             if (++feitos % 1000 === 0) console.log(`${feitos} de ${total}`);
         }
     }));
@@ -77,6 +85,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         });
         console.log(`Gravados para enviar de novo: ${errados.length} arquivo(s) em ${saida}`);
     }
-    console.log(errados.length ? `ERRO: ${errados.length} de ${total} arquivo(s) no ar diferentes do pacote.` : `No ar igual ao pacote: ${total} arquivo(s) conferidos, um por um.`);
+    console.log(errados.length ? `ERRO: ${errados.length} de ${total} arquivo(s) no ar diferentes do pacote.` : `No ar igual ao pacote: ${total} arquivo(s) conferidos, um por um (${recomprimidas} imagem(ns) recomprimida(s) pelo servidor).`);
     process.exitCode = errados.length ? 1 : 0;
 }

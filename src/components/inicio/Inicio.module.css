@@ -209,6 +209,10 @@
 .passo {
   scroll-margin-top: 96px;
 }
+.legendaDaTela {
+  margin-top: 4px;
+  text-align: center;
+}
 .cabecaDoPasso {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));

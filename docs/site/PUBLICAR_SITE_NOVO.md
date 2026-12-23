@@ -1,18 +1,25 @@
 # Publicar o site novo ("A maquete"): passo a passo
 
-Escrito em 23/12/2026. **Nada disto foi executado.** Cada passo que muda algo pede o "sim" do Francis. Quem executa é o Claude, pela
-fila do computador dele. Pastas citadas: `F` = `D:\Downloads\000_claude`.
+Escrito em 23/12/2026. **Nada disto foi executado.** O Francis autorizou a publicação em 23/12, 10h50 ("Faz o site completo, publica,
+e me avisa"). Quem executa é o Claude da conversa principal, pela fila do computador dele. Pastas citadas: `F` = `D:\Downloads\000_claude`.
 
 O que está no ar hoje: commit `f23c519`, pacote `D:\Projetos\pacotes_site\site_obrafacil_2026-12-19_f23c519.zip`. O retrato dos
 endereços (`ferramentas/paginas/retrato/no-ar.json.br`) saiu **desse pacote** e bate com o sitemap publicado: 7.199 de 7.199.
-O `.htaccess` da raiz **não muda** nesta troca.
+O `.htaccess` da raiz **não muda** nesta troca (a CSP, os cabeçalhos e os redirecionamentos já servem ao site novo, conferido com a
+CSP ligada de verdade). O que entra é um `.htaccess` pequeno dentro de `assets/`: 1 ano de cache para os arquivos com código no nome.
+
+**Atenção ao envio.** Em 23/12 a conferência arquivo por arquivo achou **7 páginas em branco no ar** (resposta 200 com 0 letras, modelos
+grátis em indonésio), embora o envio de 19/12 tenha terminado com `RESULTADO: tudo enviado`. Por isso cada etapa agora termina com o
+`no-ar.mjs`, que baixa tudo de volta e compara com o pacote. O log do envio sozinho não basta.
 
 ## 1. Antes
 
-1. Telas do app da versão que vai estar nas lojas, nos 29 idiomas: `docs/site/TELAS_DO_APP.md`.
+1. As telas do app já estão prontas para hoje: visual novo, sem o "Pedir à IA" (só existe na 2.0.6; as lojas têm a 2.0.5). No
+   lançamento da 2.0.6 elas são refeitas (`docs/site/TELAS_DO_APP.md`). Não é preciso esperar.
 2. Ensaio verde (não publica): fila, arquivo `NNNN_site_ensaio.txt` com `site-maquete`. O `F\site_pacote.log` termina com
    `pacote saida 0`. O pacote sai em `D:\Projetos\pacotes_site_teste`.
-3. "Sim" do Francis para juntar e publicar.
+3. Conferir que o commit do ensaio é o topo da `site-maquete`. O pacote do ensaio e o da `main` saem do mesmo commit depois do passo 4:
+   se for preciso ganhar tempo, o do ensaio serve, com o log dele conferido como no item 2.2.
 4. Juntar por avanço direto (a `site-maquete` já parte da `main` e traz a `site-gestor-e-icone`):
    ```
    git fetch origin
@@ -39,6 +46,8 @@ O `.htaccess` da raiz **não muda** nesta troca.
    node ferramentas/paginas/retrato.mjs comparar
    ```
    O primeiro tem de dar `diferenças: 0` (o retrato é mesmo o do site publicado). O segundo, `nenhum endereço ... perdido`.
+   Para a prova completa, página por página (uns 10 minutos, só leitura): `retrato.mjs copiar-ar F\ar.json.br`,
+   `retrato.mjs comparar dist F\ar.json.br` e `retrato.mjs textos dist F\ar.json.br` (frases que saíram do lugar).
    Qualquer outra coisa: não publicar e olhar a lista. Artigo da Central publicado ou mudado depois de 19/12 aparece em "Páginas
    novas" ou como título/descrição mudados: é o único tipo de diferença aceitável, conferido um a um.
 4. Separar as duas etapas (na mesma pasta):
@@ -63,8 +72,12 @@ Token do Gerenciador de Arquivos: gerado pelo conector na hora e gravado em `F\e
 1. **Primeira etapa, só soma arquivos** (ninguém percebe): pôr a pasta `etapas_<commit>\1_arquivos` como
    `F\obrafacil_publicar\dist` (renomear) e a fila `NNNN_hostinger_of-enviar.txt` com `of-enviar`. O
    `F\expertbr_troca\troca_of-enviar.log` termina com `RESULTADO: tudo enviado`. Com falhas: repetir antes de seguir.
-2. Conferir 5 arquivos no ar, com resposta 200: um `/assets/tema-<código>.js`, um `/assets/tag-google-<código>.js`, o
-   `/assets/index-<código>.js` que a página nova pede, `/telas/pt-BR/etapas_claro.webp` e `/maquete/abre_claro.webp`.
+2. Conferir a primeira etapa inteira no ar, arquivo por arquivo (na pasta `D:\Projetos\landing_page_claude`, uns 5 minutos):
+   ```
+   node ferramentas/pacote/no-ar.mjs <zip> 1_arquivos F\obrafacil_publicar\faltam_1
+   ```
+   Tem de terminar com `No ar igual ao pacote`. Se faltar algum, a pasta `faltam_1` sai pronta: enviar só ela (como `dist`) e repetir.
+   **Não passar à segunda etapa com arquivo faltando.** `imagem(ns) recomprimida(s) pelo servidor` é normal (PNG da Hostinger).
 3. **Segunda etapa, a troca** (perto de 1 minuto): renomear a `dist` de volta para `1_arquivos`, pôr `2_paginas` como `dist` e a
    fila de novo com `of-enviar`. Todos os idiomas de uma vez.
 4. Se o `_apagar.txt` tiver linhas (não é esperado): copiar para `F\obrafacil_publicar\apagar.txt` e a fila com `of-limpar`.
@@ -73,9 +86,12 @@ Token do Gerenciador de Arquivos: gerado pelo conector na hora e gravado em `F\e
 
 ## 5. Conferir no ar
 
-1. Fila com `of-conferir`: o `F\expertbr_troca\troca_of-conferir.log` termina com `Tudo certo.`
-2. `node ferramentas/paginas/retrato.mjs no-ar`: `no ar e fora do retrato` só com artigos novos; nenhum `no retrato e fora do ar`.
-3. No navegador, com a memória limpa (janela anônima):
+1. `node ferramentas/pacote/no-ar.mjs <zip> 2_paginas F\obrafacil_publicar\faltam_2`: `No ar igual ao pacote`. Se faltar página, enviar
+   a pasta `faltam_2` (como `dist`) na hora e repetir. É a conferência que pega página em branco.
+2. Fila com `of-conferir` (o verificador já é o do site novo: medição só depois do aceite, arquivos das 29 páginas iniciais, cache de
+   `assets/`, `/black`, modelos): o `F\expertbr_troca\troca_of-conferir.log` termina com `Tudo certo.`
+3. `node ferramentas/paginas/retrato.mjs no-ar`: `no ar e fora do retrato` só com artigos novos; nenhum `no retrato e fora do ar`.
+4. No navegador, com a memória limpa (janela anônima):
    - antes de tocar no aviso de cookies, a rede só tem o próprio site (nada de `googletagmanager`, `google-analytics` nem
      `firestore`); depois de Aceitar, a tag do Google entra; em "Cookies" no rodapé, Recusar tira;
    - `/pt-br/`, `/en-us/`, `/ar-sa/` e `/ja-jp/`: a maquete sobe, as pequenas giram ao rolar, a do fim se monta até
@@ -87,12 +103,13 @@ Token do Gerenciador de Arquivos: gerado pelo conector na hora e gravado em `F\e
    - `/black` no computador (no celular ele leva à loja, como hoje);
    - Termos e Política abrem e o link "Cookies" funciona;
    - uma compra até a tela da Stripe, sem pagar: os botões dos três planos, no mensal e no anual.
-4. No iPhone do Francis: rolar a página inicial inteira, devagar e rápido, descendo e subindo. As maquetes giram sem tremer.
+5. No iPhone do Francis: rolar a página inicial inteira, devagar e rápido, descendo e subindo. As maquetes giram sem tremer.
 
 ## 6. Voltar atrás (perto de 1 minuto)
 
 Os arquivos antigos continuam no servidor. Basta mandar as páginas antigas por cima: renomear `volta_f23c519\2_paginas` para
-`F\obrafacil_publicar\dist`, fila com `of-enviar`, depois `of-conferir`. Nenhum endereço muda. Os artigos novos da Central, se houver,
+`F\obrafacil_publicar\dist`, fila com `of-enviar`, depois `node ferramentas/pacote/no-ar.mjs <zip de 19/12> 2_paginas` (o `of-conferir` novo acusa o site antigo, é
+esperado). Nenhum endereço muda. Os artigos novos da Central, se houver,
 continuam abrindo com a página nova até a próxima geração.
 
 ## 7. Depois

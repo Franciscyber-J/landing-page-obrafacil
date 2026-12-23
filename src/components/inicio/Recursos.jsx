@@ -20,7 +20,7 @@ export default function Recursos() {
                     <h2 id="recursos-titulo" className="secao-titulo">{comDestaque(t('recursos.titulo'))}</h2>
                     <MaqueteViva espera nome="camadas" className={styles.maqueteDosRecursos} />
                 </div>
-                {RECURSOS.filter((r) => r.tela).map(({ id, tela, larga, alt, vinheta }) => (
+                {RECURSOS.filter((r) => r.tela).map(({ id, tela, larga, alt, vinheta }, i) => (
                     <article key={id} id={`parte-${id}`} className={styles.passo}>
                         <div className={styles.cabecaDoPasso}>
                             <MaqueteViva nome={vinheta} className={styles.vinheta} />
@@ -28,6 +28,7 @@ export default function Recursos() {
                             <p className={styles.texto}>{t(`recursos.itens.${id}.texto`)}</p>
                         </div>
                         <Aparelhos codigo={codigo} celular={tela} notebook={larga} alt={t(alt)} />
+                        {i === 0 && <p className={`${styles.legenda} ${styles.legendaDaTela}`}>{t('hero.legendaTela')}</p>}
                     </article>
                 ))}
                 <ul className={styles.mais}>

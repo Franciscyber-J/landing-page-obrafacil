@@ -10,7 +10,7 @@ import {
     sobrasNoServidor, textoDasSobras,
 } from './pacote.mjs';
 import { etapaDe, separar } from './etapas.mjs';
-import { enderecoNoServidor } from './no-ar.mjs';
+import { enderecoNoServidor, imagemRecomprimida } from './no-ar.mjs';
 import { SITE, absoluto } from '../../src/seo/paginas.js';
 
 test('pacote: CRC-32 do formato zip', () => {
@@ -161,6 +161,15 @@ test('conferência do servidor contra o pacote: cada arquivo no endereço em que
     assert.equal(enderecoNoServidor('assets/index-abc.js'), 'https://appobrafacil.expertbr.com/assets/index-abc.js');
     assert.match(enderecoNoServidor('404/pt-br.html'), /\/pt-br\/conferencia-de-endereco-que-nao-existe$/);
     for (const n of ['.htaccess', 'pt-br/.htaccess', 'assets/.htaccess', 'index.html']) assert.equal(enderecoNoServidor(n), null, n);
+});
+
+test('imagem recomprimida pelo servidor não é erro; em branco, cortada ou página de erro no lugar dela, sim', () => {
+    const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47]), Buffer.alloc(800)]);
+    assert.equal(imagemRecomprimida('logo.png', png, 1000), true);
+    assert.equal(imagemRecomprimida('logo.png', Buffer.alloc(0), 1000), false);
+    assert.equal(imagemRecomprimida('logo.png', png, 100000), false);
+    assert.equal(imagemRecomprimida('logo.png', Buffer.from('<!doctype html>'.repeat(60)), 1000), false);
+    assert.equal(imagemRecomprimida('pt-br/index.html', png, 1000), false);
 });
 
 test('assets/: guardados por 1 ano (o nome tem o código do conteúdo) e enviados na primeira etapa', () => {
