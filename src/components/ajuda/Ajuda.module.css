@@ -39,7 +39,7 @@
    10 px para dentro da barra do topo e do rodapé). */
 .container {
     width: 100%;
-    max-width: var(--largura);
+    max-width: calc(var(--largura) + 2 * var(--margem));
     margin: 0 auto;
     padding: 0 var(--margem);
 }

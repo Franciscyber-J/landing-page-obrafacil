@@ -14,7 +14,7 @@
 .conteudo {
   position: relative;
   z-index: 1;
-  max-width: var(--largura);
+  max-width: calc(var(--largura) + 2 * var(--margem));
   margin: 0 auto;
   padding: 24px var(--margem) 96px;
 }
