@@ -140,3 +140,6 @@ h1,h2{font-weight:720;letter-spacing:-.022em;line-height:.98}h1{font-size:clamp(
 .parte{grid-template-columns:minmax(0,1fr)}.parte span{grid-column:1}.nota.av{margin-top:32px;max-width:none}.terra .legenda{color:var(--terra2)}.terra cite small{color:var(--terra2)}
 .figura{justify-self:start;align-self:end;max-width:none}[dir=rtl] .figura{transform:scaleX(-1);margin-inline-start:0}.gente li{grid-template-rows:clamp(150px,17vw,232px) auto 1fr}[lang=ja-JP] .fim h2{font-size:clamp(2.1rem,4.4vw,4.1rem)}
 @media(max-width:820px){.figura{height:clamp(120px,38vw,200px)}.gente li{grid-template-rows:clamp(120px,38vw,200px) auto 1fr}}
+
+/* O rodapé é azul-marinho nos dois temas: o logotipo claro sempre. */
+.terra .logo .c{display:none}.terra .logo .e{display:block}
