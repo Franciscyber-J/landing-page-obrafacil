@@ -160,7 +160,7 @@
       if(c>ini)break;
       if(c>fi){var u=prende((ini-c)/(ini-fi),0,1),t=suave(u);if(parado)u=t=t>.5?1:0;
         if(!longe)return{i:i,t:t,l:{x:mist(a.x,b.x,t),y:mist(a.y,b.y,t),w:mist(a.w,b.w,t),h:mist(a.h,b.h,t)},k:1};
-        var ya=(a.top+a.bot)/2,yb=(b.top+b.bot)/2,y=mist(ya,yb,t),naB=y>b.top,naA=y<a.bot,kA=prende((a.bot-y)/(a.h/2),0,1),kB=prende((y-b.top)/(b.h/2),0,1),lg=naB||!naA&&t>.5?b:a,min=v?Math.min(1,v.w/Math.min(lg.w,lg.h*1.3)):0,x;
+        var ya=(a.top+a.bot)/2,yb=(b.top+b.bot)/2,y=mist(ya,yb,t),naB=y>b.top,naA=y<a.bot,fg=u>.98?0:44*(1-u),kA=prende((a.bot-y)/(a.h/2),0,1),kB=prende((y-b.top-fg)/(b.h/2),0,1),lg=naB||!naA&&t>.5?b:a,min=v?Math.min(1,v.w/Math.min(lg.w,lg.h*1.3)):0,x;
         if(v)x=naA?mist(v.x,a.x,suave(kA)):naB?mist(v.x,b.x,suave(kB)):v.x;else x=lg.x;
         return{i:i,t:suave(prende(u*1.25-.25,0,1)),l:{x:x,y:H/2-y,w:lg.w,h:lg.h},k:Math.max(.0001,min,naA?kA:naB?kB:0)}}}
     return{i:i,t:0,l:L[i],k:1}}
