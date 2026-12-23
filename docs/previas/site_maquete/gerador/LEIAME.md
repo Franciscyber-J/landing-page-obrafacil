@@ -22,11 +22,15 @@ Tudo sai do gerador, com os textos, preços, idiomas e regras do próprio site (
 4. Mudou a maquete: `three.min.js` sai do pacote `three` só com o que `cena.js` usa (esbuild, `export { ... } from 'three'`,
    formato iife, nome `THREE`), e as imagens prontas de `reserva/` saem de `gerador/fotos.cjs` (a mesma cena e a mesma luz).
 
-- `cena.js`: a maquete. Cada lugar vivo (`.palco.vivo`: abertura e entrada dos recursos) tem a própria tela no fluxo da
+- `cena.js`: a maquete. Cada lugar vivo (`.palco.vivo`: abertura, entrada dos recursos e as que
+  giram, `.gira`) tem a própria tela no fluxo da
   página: quem move o desenho na rolagem é o navegador, e o script só desenha o que é de dentro. O tamanho é medido uma vez
-  por largura; a barra do navegador, que muda a altura, não mexe em nada. O resto (vinhetas, planos, papéis, lote) é imagem.
+  por largura; a barra do navegador, que muda a altura, não mexe em nada. Os papéis são imagem.
   `?parado` (menos movimento) e `?sem3d` mostram as imagens de `reserva/`.
-- `fotos.js`: os estados que só existem como imagem (vinhetas, três planos, papéis, lote).
+- As que giram (`GIRO`: recursos, planos e a do fim) dão uma volta com a rolagem. `EST` guarda o ângulo de leitura e o quadro em
+  que a maquete cabe inteira em qualquer ângulo: mudou a cena, `node gerador/fotos.cjs limites` dá os números novos.
+  `node gerador/fotos.cjs volta <nome>` grava oito ângulos; `volta fim .1 .3 .5` grava pontos da montagem.
+- `fotos.js`: os estados que só existem como imagem (papéis e o lote da página que não existe).
 - `inicio.css`: aparelhos, abertura, cliente, recursos, papéis, planos, rodapé e larguras. `estilo.css`: base e páginas de
   leitura, com as medidas do app no alto e a grade (`--margem`, `--vao`, `--sec`, `--cab`): uma margem só, doze colunas,
   a segunda metade sempre na coluna 7.

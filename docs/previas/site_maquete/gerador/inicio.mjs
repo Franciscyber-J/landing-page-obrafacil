@@ -8,7 +8,7 @@ const PASSOS = [['cronograma', 'etapas', 'etapas', 'pc_etapas', 'hero.telas.cron
 export function inicio(c) {
   const { T } = c;
   const it = (id) => `<h3>${T(`recursos.itens.${id}.titulo`)}</h3><p class="txt">${T(`recursos.itens.${id}.texto`)}</p>`;
-  const passo = ([id, vin, cel, pc, alt]) => `<article class="passo" id="p-${id}"><div class="pas-c">${c.maquete(vin, 'vin', 'aria-hidden="true" loading="lazy"')}${it(id)}</div>${c.aparelhos(cel, pc, T(alt))}</article>`;
+  const passo = ([id, vin, cel, pc, alt]) => `<article class="passo" id="p-${id}"><div class="pas-c">${c.vivo(vin, 'gira vin')}${it(id)}</div>${c.aparelhos(cel, pc, T(alt))}</article>`;
   const resposta = (tela, k, pergunta) => `<figure class="resp-t">${c.fone(tela, T(k))}<figcaption>${T(k)}<q>${T(pergunta)}</q></figcaption></figure>`;
   const corpo = `<main>
 <section class="abre"><div class="m"><h1>${T('hero.titulo')}</h1>${c.vivo('abre', 'grande')}<div class="pe"><p class="txt">${T('hero.subtitulo')}</p><div class="bts">${c.botao(T('hero.comecar'))}<a class="b" href="#precos">${T('hero.verPlanos')}</a></div><p class="legenda">${T('hero.semCartao')}</p><div class="baixar"><span class="legenda">${T('footer.baixar')}</span>${c.lojas}</div></div></div>
@@ -28,7 +28,7 @@ ${PASSOS.map(passo).join('\n')}
 
 <section class="pre" id="precos"><div class="m"><div class="cab"><h2>${T('pricing.title')}</h2>${c.periodo}</div>${planos(c)}${c.avisos}</div></section>
 <section class="faq" id="perguntas"><div class="m"><div class="esq"><h2>${T('faq.title')}</h2><p class="txt">${T('faq.mais')}</p><a class="b" href="${c.arq('central')}">${T('faq.verAjuda')}</a></div><div class="lista">${c.perguntas}</div></div></section>
-<section class="fim"><div class="m"><div class="palco lote" aria-hidden="true">${c.maquete('lote', '', 'loading="lazy"')}</div><div class="a"><h2>${T('chamada.titulo')}</h2><p class="txt">${T('chamada.texto')}</p>${c.botao(T('chamada.acao'))}${c.duvida}</div></div></section>
+<section class="fim"><div class="m">${c.vivo('fim', 'gira lote')}<div class="a"><h2>${T('chamada.titulo')}</h2><p class="txt">${T('chamada.texto')}</p>${c.botao(T('chamada.acao'))}${c.duvida}</div></div></section>
 </main>`;
   pagina('index', c, { titulo: 'ObraFácil: a maquete', corpo, em3d: true });
 }

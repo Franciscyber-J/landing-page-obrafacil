@@ -5,7 +5,11 @@
    Onde ela mora: cada lugar da página (.vivo) tem a PRÓPRIA tela, no fluxo da página. Quem move a tela na rolagem é o
    navegador; aqui só se desenha o que é de dentro (a montagem, a grua, as camadas). Um desenhista só, fora da página
    (WebGL), desenha e copia para a tela do lugar. O tamanho é medido uma vez por largura: a barra do navegador do celular,
-   que muda a altura da janela no meio da rolagem, não mexe em nada. A luz é uma só, parada, em todos os lugares. */
+   que muda a altura da janela no meio da rolagem, não mexe em nada. A luz é uma só, parada, em todos os lugares.
+
+   As maquetes pequenas e a do fim giram em torno de si mesmas com a rolagem (GIRO): uma volta inteira enquanto o lugar cruza
+   a tela, mais devagar perto do meio, onde ficam no ângulo de leitura. O giro é função só da posição, com um amortecimento
+   curto: descer e subir passam pelos mesmos ângulos. Nada disso mexe no lugar nem no tamanho da tela. */
 (function(){
   'use strict';
   var B=window.Base,$=B.$,raiz=document.documentElement,q=location.search,vivos=$('.palco.vivo'),R;
@@ -58,7 +62,9 @@
         cx(3,'laje',mx,4*HA+.07,mz,fw+.42,.14,fd+.42,{an:4,tipo:'cob'});[[mx,mz+fd/2+.13,fw+.42,.1],[mx,mz-fd/2-.13,fw+.42,.1],[mx+fw/2+.13,mz,.1,fd+.3],[mx-fw/2-.13,mz,.1,fd+.3]].forEach(function(b){cx(3,'parede',b[0],4*HA+.26,b[1],b[2],.3,b[3],{an:4,tipo:'cob'})});
         cx(3,'interno',X(3)+.3,4*HA+.5,Z(1)-.3,1.5,.8,1.1,{an:4,tipo:'cob'});for(var s=0;s<4;s++)cx(3,'azul',X(2)+.55+s*.36,4*HA+.27,Z(1)+.95,.3,.05,.9,{an:4,tipo:'cob'});
         /* guarda-corpo dos terraços */
-        cx(3,'vidro',X(1)-.06,2*HA+.32+0,0,.05,.5,6.6,{an:2,tipo:'cob'});cx(3,'laje',X(.5),2*HA+.05,0,V,.06,6.7,{an:2,tipo:'cob'});cx(3,'vidro',X(3),3*HA+.32,Z(3)-.02,4.4,.5,.05,{an:3,tipo:'cob'});cx(3,'laje',X(3),3*HA+.05,Z(2.5),4.4,.06,V,{an:3,tipo:'cob'})}
+        cx(3,'laje',X(.5),2*HA+.05,0,V,.06,6.7,{an:2,tipo:'cob'});cx(3,'laje',X(3),3*HA+.05,Z(2.5),4.4,.06,V,{an:3,tipo:'cob'});
+        /* em volta de todos os lados abertos: a maquete é vista por trás também */
+        [[2,X(0),0,.05,6.6],[2,X(.5),Z(3),V,.05],[2,X(.5),Z(0),V,.05],[3,X(1),0,.05,6.6],[3,X(2.5),Z(3),3*V,.05],[3,X(1.5),Z(0),V,.05],[3,X(4),Z(2.5),.05,V]].forEach(function(b){cx(3,'vidro',b[1],b[0]*HA+.25,b[2],b[3],.36,b[4],{an:b[0],tipo:'cob'})})}
     }
     /* grua: mastro e lança de caixinhas; gira em torno do mastro */
     var gx=-6.1,gz=-3.6,topo=9.4;for(var m=0;m<13;m++){var yy=m*.72+.36;[[-.17,-.17],[.17,-.17],[-.17,.17],[.17,.17]].forEach(function(c){cx(4,'ferro',gx+c[0],yy,gz+c[1],.05,.72,.05,{tipo:'grua'})});cx(4,'ferro',gx,yy+.34,gz+.17,.36,.04,.04,{tipo:'grua'});cx(4,'ferro',gx,yy+.34,gz-.17,.36,.04,.04,{tipo:'grua'});cx(4,'ferro',gx,yy,gz+.17,.46,.03,.03,{tipo:'grua',rz:m%2?.95:-.95});cx(4,'ferro',gx+.17,yy,gz,.03,.03,.46,{tipo:'grua',rx:m%2?.95:-.95})}
@@ -66,6 +72,16 @@
     G('ferro',4.2,topo,.14,9.6,.05,.05);G('ferro',4.2,topo,-.14,9.6,.05,.05);G('ferro',3.6,topo+.34,0,8.4,.05,.05);for(m=0;m<16;m++)G('ferro',-.2+m*.55,topo+.17,.07,.03,.42,.03,{rz:m%2?.7:-.7});G('ferro',-1.5,topo,0,3,.07,.34);G('pilar',-2.5,topo-.25,0,.8,.6,.5);G('ferro',0,topo+.7,0,.07,1.4,.07);G('ferro',-1.25,topo+.75,0,2.8,.03,.03,{rz:-.52});G('ferro',3,topo+.86,0,6.2,.03,.03,{rz:-.17,});G('interno',.35,topo-.32,.36,.5,.55,.45);
     G('laranja',6.4,topo-1,0,.03,2,.03,{cabo:1});G('parede',6.4,topo-2.4,0,2.1,.95,.12,{cabo:2});
     return L}
+
+  /* os outros prédios: o pequeno e o conjunto */
+  function volumes(tipo){var L=[];function cx(cor,x,y,z,w,h,d,o){L.push(Object.assign({cam:0,cor:cor,x:x,y:y,z:z,w:w,h:h,d:d,ordem:L.length},o||{}))}
+    function bloco(x,z,nx,nz,n,vv,hh){for(var a=0;a<n;a++){cx('laje',x,a*hh+hh-.04,z,nx*vv+.16,.08,nz*vv+.16);cx('interno',x,a*hh+hh/2,z,nx*vv-.2,hh-.08,nz*vv-.2);for(var i=0;i<nx;i++){[1,-1].forEach(function(s){cx('vidro',x+(i-(nx-1)/2)*vv,a*hh+hh*.52,z+s*(nz*vv/2-.08),vv*.66,hh*.56,.06,{luz:(i*7+a*3+nx)%3?1:0})})}for(var k=0;k<nz;k++){[1,-1].forEach(function(s){cx('vidro',x+s*(nx*vv/2-.08),a*hh+hh*.52,z+(k-(nz-1)/2)*vv,.06,hh*.56,vv*.66,{luz:(k*5+a)%2})})}}cx('parede',x,n*hh+.06,z,nx*vv+.16,.12,nz*vv+.16)}
+    if(tipo==='pequeno'){bloco(0,0,2,2,1,1.5,1.35);cx('laje',2.2,.04,.6,1.5,.08,2);cx('laje',2.2,1.35,.6,1.5,.08,2);cx('pilar',2.85,.68,1.5,.09,1.3,.09);cx('pilar',2.85,.68,-.3,.09,1.3,.09);return L}
+    /* vários: torre, lâmina, galpão, pavilhão, escalonado, ponte */
+    bloco(-3.6,-1.6,2,2,8,.95,.72);bloco(.3,-2.6,5,2,4,.9,.78);bloco(4.7,-1.2,2,3,6,.95,.74);bloco(-3.4,2.6,3,2,2,1,.85);bloco(3.6,3.3,2,2,1,1.3,1.1);
+    cx('interno',.3,.75,1.9,3.4,1.5,2.6);for(var i=0;i<4;i++)cx('parede',-.97+i*.85,1.62,1.9,.8,.24,2.7,{rz:.16});for(i=0;i<3;i++)cx('vidro',-.8+i*1.1,.6,3.21,.8,1,.06,{luz:1});
+    return L}
+
 
   /* gente de maquete: uma figura só, neutra (cabeça redonda, corpo liso, sem rosto, cabelo nem roupa). O que muda é o que
      ela traz: capacete, prancheta, rolo de projeto, celular. */
@@ -100,16 +116,34 @@
 
   /* ---------- montagem ---------- */
   var itP=predio(),mP=malha(itP),grupo=new THREE.Group(),gP=new THREE.Group();mP.instanceMatrix.setUsage(THREE.DynamicDrawUsage);var chao=terreno();gP.add(chao,mP);grupo.add(gP);cena.add(grupo);
+  /* lista de materiais: cada tipo de peça deitado e arrumado no chão */
+  (function(){var de=function(tp){return itP.filter(function(o){return o.tipo===tp})};
+    de('pilar').forEach(function(o,i){o.k=[-10.3+(i%33)*.32,.12,-6.5+Math.floor(i/33)*1.8,1.5708,0]});
+    de('par').forEach(function(o,i){var l=[[-9.2,-2.1],[-7,-2.1],[-3.9,-2.1]][i%3];o.k=[l[0],.06+Math.floor(i/3)*.12,l[1],1.5708,o.w<o.d?1.5708:0]});
+    de('deg').forEach(function(o,i){o.k=[-1.6+(i%3)*.28,.08+Math.floor(i/3)*.14,-2.3,0,0]});
+    de('laje').forEach(function(o,i){o.k=[5.7+i*.12,.1+i*.3,-4+i*.12,0,0]});de('cob').forEach(function(o,i){o.k=[4.2+(i%4)*1.1,1.5+i*.09,-3.4+(i%3)*.5,0,0]});
+    de('tubo').forEach(function(o,i){o.k=[-10.3+(i%4)*.2+(o.h>1?0:3.4+Math.floor(i/8)*1.2),.08+(o.h>1?Math.floor(i/4)*.12:(i%8)*.05),o.h>1?-2.1+3.1:.45+(i%8)*.17-.35,o.h>1?1.5708:0,0]});
+    var ps={};itP.forEach(function(o){if(o.tipo==='fach')(ps[o.pid]=ps[o.pid]||[]).push(o)});
+    Object.keys(ps).forEach(function(k,i){var cp=ps[k],bx=-9.3+(i%10)*2.07,bz=2.55+Math.floor(i/10)*1.62;cp.forEach(function(o){var u=o.nx?1:0,ref=cp.reduce(function(s,z){return s+(u?z.z:z.x)},0)/cp.length,du=(u?o.z:o.x)-ref;o.k=[bx+du,.08,bz+(HA/2-(o.y-Math.floor(o.an)*HA)),1.5708,u?1.5708:0]})})})();
+  function doTipo(t){var l=volumes(t),m=malha(l);l.forEach(function(o,i){E.set(0,0,o.rz||0);Q.setFromEuler(E);m.setMatrixAt(i,M4.compose(P.set(o.x,o.y,o.z),Q,S.set(o.w,o.h,o.d)))});return m}
+  var outros={};function outro(n,filhos){var g=new THREE.Group();filhos.forEach(function(f){g.add(f)});g.visible=false;grupo.add(g);outros[n]=g}
   /* fantasma: o contorno do que ainda vai existir */
   var fan=[];[[0,0,0,8.8,2*HA,6.6],[1.1,2*HA,0,6.6,HA,6.6],[2.2,3*HA,-1.1,4.4,HA,4.4]].forEach(function(b){var g=new THREE.EdgesGeometry(new THREE.BoxGeometry(b[3],b[4],b[5]));g.translate(b[0],b[1]+b[4]/2,b[2]);var p=g.attributes.position.array;for(var i=0;i<p.length;i++)fan.push(p[i]);for(i=1;i<b[4]/HA;i++){var y=b[1]+i*HA,w=b[3]/2,d=b[5]/2;fan.push(-w+b[0],y,d+b[2],w+b[0],y,d+b[2],w+b[0],y,d+b[2],w+b[0],y,-d+b[2])}});
   var gf=new THREE.BufferGeometry();gf.setAttribute('position',new THREE.Float32BufferAttribute(fan,3));var matF=new THREE.LineDashedMaterial({dashSize:.24,gapSize:.17,transparent:true,opacity:0}),fant=new THREE.LineSegments(gf,matF);fant.computeLineDistances();gP.add(fant);
   /* pessoas do prédio: nas lajes e no chão */
   var CP={capacete:'laranja'},PR={capacete:'branco',traz:'prancheta',e:'segura',d:'segura'};
   var povo=[[CP,-2.6,0,2.2,.3],[{},-1.9,0,2.5,-.3],[PR,.6,0,2.4,0],[CP,-3.2,1,1.9,.2],[{capacete:'branco'},.4,1,2.2,-.5],[CP,2.6,1,2.3,.4],[PR,-.4,2,2,.2],[CP,2.2,2,2.4,-.3],[CP,3.4,3,.6,.3],[CP,-6.6,0,1.6,.6],[PR,5.4,0,-3.6,-.5]].map(function(p){var o=pessoa(p[0],p[1],0,p[3],p[4]);o.an=p[2];o.fora=Math.abs(p[1])>5;gP.add(o);return o});
+  outro('pequeno',[doTipo('pequeno'),folha([[-3.2,-2.6],[3.2,-2.6],[3.2,2.6],[-3.2,2.6]],-.3,.3),arvore(-2.5,0,1.7,.75),pessoa({},2.3,.08,1.9,.3,.66)]);
+  outro('varios',[doTipo('varios'),folha([[-6.4,-5],[6.7,-5],[6.7,5],[-6.4,5]],-.3,.3),arvore(-5.6,0,.4,.6),arvore(-1.2,0,-4.2,.6),arvore(6.1,0,1.6,.7),arvore(1.9,0,4.3,.55),pessoa(CP,-.9,0,4,.3,.5),pessoa({},5.6,0,3.4,-.3,.5)]);
+  /* as peças arrumadas de uma vez, para as cenas em que só o giro muda: nada é refeito na rolagem */
+  function arrumada(s){var m=new THREE.InstancedMesh(mP.geometry,mP.material,itP.length);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.visible=false;
+    itP.forEach(function(o,i){m.setColorAt(i,C.set(s.P&&o.pid===2&&o.tipo==='fach'&&o.cor==='parede'?COR.laranja:COR[o.cor]))});pecas(s,0,m);gP.add(m);return m}
   var ex=[0,5.6,10.6,14.2,0];
-  function montar(s,agora){var i,o,n=itP.length;var aG=s.gr,giro=-.62+Math.sin(agora*.22)*.07*(parado?0:1)+(1-s.A)*.5,cg=Math.cos(giro),sg=Math.sin(giro),gx=-6.1,gz=-3.6;
+  function pecas(s,agora,mP){var i,o,n=itP.length;var aG=s.gr,giro=-.62+Math.sin(agora*.22)*.07*(parado?0:1)+(1-s.A)*.5,cg=Math.cos(giro),sg=Math.sin(giro),gx=-6.1,gz=-3.6,avanco=s.A<.8?s.A*1.28:1.024+(s.A-.8)*2.3; /* com A=1, até a última peça da cobertura está no lugar */
     for(i=0;i<n;i++){o=itP[i];var x=o.x,y=o.y,z=o.z,rx=o.rx||0,ry=0,rz=o.rz||0,k=1;
-      if(o.cam===4){if(aG<.02){k=.0001}else{var sobe=(1-suave(aG))*-13;if(o.tipo==='lanca'){var lx=o.x,lz=o.z;if(o.cabo===2)y+=(1-s.A)*-3.2+Math.sin(agora*.6)*.06*(parado?0:1);if(o.cabo===1){var des=(1-s.A)*3.2;S.y=0;y-=des/2;o._h=o.h+des}x=gx+lx*cg+lz*sg;z=gz-lx*sg+lz*cg;ry=giro}y+=sobe;if(sobe<-12.9)k=.0001}}
+      if(o.cam===4){if(aG<.02){k=.0001}else{if(o.tipo==='lanca'){var lx=o.x*aG,lz=o.z*aG;if(o.cabo===2)y+=(1-s.A)*-3.2+Math.sin(agora*.6)*.06*(parado?0:1);if(o.cabo===1){var des=(1-s.A)*3.2;S.y=0;y-=des/2;o._h=o.h+des}x=gx+lx*cg+lz*sg;z=gz-lx*sg+lz*cg;ry=giro}
+        /* a grua se recolhe no próprio lugar (nunca atravessa o chão) */
+        if(aG<1){y*=aG;k=aG}}}
       else{
         var ad=o.an>=1?Math.floor(o.an):0;
         y+=ex[o.cam]*s.E;                                   /* camadas abertas */
@@ -117,19 +151,38 @@
         if(s.S>0)y+=s.S*ad*1.45;                            /* andares separados */
         if(o.tipo==='fach'){var fo=s.P*(.75+((o.pid*37)%7)*.05);if(o.pid===2)fo+=s.P*1.7;x+=o.nx*fo;z+=o.nz*fo;if(s.D>0&&o.nz===1&&(s.S>.01||o.an<3))y+=s.D*(o.an===3?0:0),k=1-s.D*.9999*(o.nz===1?1:0)}
         /* montagem: as peças chegam de cima, de baixo para cima no prédio */
-        var od=(ad*.72+o.cam*.5+(o.ordem%23)/60+(o.x>1&&o.z<0?.5:0)+(o.cam>1?.25:0))/4.6,pr=prende((s.A*1.28-od)/.26,0,1);if(pr<1){var q2=1-sai(pr);y+=q2*4.2;if(pr<=.02)k=.0001;else k*=Math.min(1,.35+pr*1.4)}
+        var od=(ad*.72+o.cam*.5+(o.ordem%23)/60+(o.x>1&&o.z<0?.5:0)+(o.cam>1?.25:0))/4.6,pr=prende((avanco-od)/.26,0,1);if(pr<1){var q2=1-sai(pr);y+=q2*4.2;if(pr<=.02)k=.0001;else k*=Math.min(1,.35+pr*1.4)}
         if(s.K>0&&o.k){var at=prende(s.K*1.5-((o.ordem*13)%50)/100,0,1);at=suave(at);var arco=Math.sin(at*Math.PI)*2.4;x=mist(x,o.k[0],at);y=mist(y,o.k[1],at)+arco;z=mist(z,o.k[2],at);rx=o.k[3]*at;ry=o.k[4]*at}
       }
       if(rx||ry||rz){E.set(rx,ry,rz,'YXZ');if(o.k&&s.K>0){QA.setFromAxisAngle(XV,rx);QB.setFromAxisAngle(UM,ry);Q.copy(QA).multiply(QB)}else Q.setFromEuler(E)}else Q.identity();
       mP.setMatrixAt(i,M4.compose(P.set(x,y,z),Q,S.set(o.w*k,(o._h||o.h)*k,o.d*k)))}
-    mP.instanceMatrix.needsUpdate=true;
+    mP.instanceMatrix.needsUpdate=true}
+  /* s: o estado; pronta: a malha já arrumada desta cena (senão, a que se mexe) */
+  function montar(s,agora,pronta){Object.keys(outros).forEach(function(k){outros[k].visible=s.outro===k});gP.visible=!s.outro;if(s.outro)return;
+    gP.children.forEach(function(m){if(m.isInstancedMesh)m.visible=m===(pronta||mP)});if(!pronta)pecas(s,agora,mP);
     povo.forEach(function(p){p.visible=(p.fora||Math.max(s.D,s.F,s.S)>.35&&(s.F<.3||p.an<2)&&s.A>.5)&&s.K<.5;p.position.y=p.an*HA+.02+s.S*p.an*1.45});
     matF.opacity=s.fan*.95;fant.visible=s.fan>.02;chao.visible=s.K<.5;chao.position.y=-s.K*3}
 
   /* ---------- estados ---------- */
   var EST={
     abre:{yaw:-37,pi:22,A:.8,gr:1,alt:16.6,lar:20.6,cy:4.6,luz:.4},
-    camadas:{yaw:-37,pi:22,A:1,alt:26.6,lar:20.6,cy:9.5,luz:.3}};
+    camadas:{yaw:-37,pi:22,A:1,alt:26.6,lar:20.6,cy:9.5,luz:.3},
+    /* as que giram: o ângulo daqui é o de leitura; o quadro (alt, lar, cy) cabe a maquete em qualquer ângulo da volta
+       (gerador/fotos.cjs limites) */
+    etapas:{A:.46,fan:1,gr:1,yaw:-30,alt:18.4,lar:20.6,cy:5.07},
+    dia:{yaw:-32,pi:34,F:1,alt:20.7,lar:20.2,cy:4.89},
+    conferir:{yaw:-52,pi:18,P:1,alt:12.3,lar:20.2,cy:2.49},
+    contas:{yaw:-20,pi:57,K:1,alt:24.8,lar:29.3,cy:0.08},
+    equipe:{yaw:-28,pi:17,D:1,S:1,alt:17.8,lar:20.2,cy:5.43},
+    pequeno:{outro:'pequeno',pi:25,alt:5.1,lar:8.5,cy:0.48},
+    plano:{yaw:-37,pi:25,alt:13.8,lar:20.2,cy:2.21},
+    varios:{outro:'varios',pi:25,alt:11.7,lar:17.1,cy:2.08},
+    fim:{yaw:-37,pi:22,alt:18.4,lar:20.7,cy:5.07}};
+  var GIRO={etapas:1,dia:1,conferir:1,contas:1,equipe:1,pequeno:1,plano:1,varios:1,fim:1};
+  /* a volta: p vai de 0 (o lugar entra por baixo) a 1 (sai por cima); no meio, o ângulo de leitura, e perto dele mais devagar */
+  function volta(p){var u=prende(p,0,1)-.5;return 360*(.4*u+2.4*u*u*u)}
+  /* a do fim se monta enquanto gira: o lote com o contorno, a grua trazendo as peças, os andares assentando, a obra pronta */
+  function doFim(p){var m=prende((p-.1)/.42,0,1);return estado('fim',{A:suave(m),S:.55*suave(m*2.2)*(1-suave((p-.36)/.2)),fan:1-suave((p-.34)/.14),gr:1-suave((p-.56)/.12)})}
   function estado(n,mais){return Object.assign({yaw:-37,pi:22,A:1,E:0,D:0,F:0,P:0,K:0,S:0,gr:0,fan:0,alt:12,lar:17,cy:3,luz:.3},EST[n]||{},mais)}
   var noite=0;function tema(){var e=raiz.getAttribute('data-theme')==='dark';U.uTraco.value.set(e?0x0a1725:0x0f3a63);U.uForca.value=e?.62:.5;noite=e?1:0;ceu.intensity=e?.95:1.75;ceu.color.set(e?0x9fc0e6:0xffffff);ceu.groundColor.set(e?0x16283c:0xb9c4cf);sol.intensity=e?.85:2.1;sol.color.set(e?0xbfd6f2:0xffffff);matL.color.set(e?0x0a1725:0x0f3a63);matF.color.set(e?0xf2953a:0x0f3a63);matE.color.set(e?0xf2953a:0xe8811f);matO.emissive.set(e?0x6b3408:0);matA.emissive.set(e?0x12385f:0);U.uNoite.value=noite}
 
@@ -142,22 +195,31 @@
 
   /* ---------- os lugares da página ---------- */
   var dpr=Math.min(devicePixelRatio||1,2),larg=0,alto=0,L=vivos.map(function(e){return{e:e,n:e.dataset.palco,t:$('canvas',e)[0],visto:false,s:null}});
-  function medir(){var w=raiz.clientWidth;if(w===larg)return;larg=w;alto=raiz.clientHeight;L.forEach(function(l){l.w=l.t.clientWidth;l.h=l.t.clientHeight;l.t.width=Math.round(l.w*dpr);l.t.height=Math.round(l.h*dpr);l.x=l.t.getContext('2d');l.sujo=true})}
-  function desenhar(l,s){montar(s,tempo);enquadrar(l.w,l.h,s);pintar(l.w,l.h,dpr,true);l.x.clearRect(0,0,l.t.width,l.t.height);l.x.drawImage(R.domElement,0,0,l.t.width,l.t.height,0,0,l.t.width,l.t.height);l.sujo=false}
+  function medir(){var w=raiz.clientWidth;if(w===larg)return;larg=w;alto=raiz.clientHeight;L.forEach(function(l){l.w=l.t.clientWidth;l.h=l.t.clientHeight;l.t.width=Math.round(l.w*dpr);l.t.height=Math.round(l.h*dpr);l.x=l.t.getContext('2d');l.sujo=true;
+      /* perto do fim da página o lugar não chega a sair por cima: a volta se completa no fim da rolagem */
+      if(GIRO[l.n]){var q=l.e.getBoundingClientRect(),fim=(alto-(q.top+scrollY-raiz.scrollHeight+alto))/(alto+q.height);l.resto=.5/(prende(fim,.6,1)-.5)}})}
+  /* a do fim não tem relógio: é a mesma descendo e subindo */
+  function desenhar(l,s){montar(s,l.n==='fim'?0:tempo,l.m);enquadrar(l.w,l.h,s);pintar(l.w,l.h,dpr,true);l.x.clearRect(0,0,l.t.width,l.t.height);l.x.drawImage(R.domElement,0,0,l.t.width,l.t.height,0,0,l.t.width,l.t.height);l.sujo=false}
   /* a abertura monta o prédio uma vez; no computador a grua continua girando devagar, no celular ela para */
   var tempo=0,ini=0,MONTA=2.6;
-  function cenaDe(l){
+  function cenaDe(l,dt){
+    if(GIRO[l.n]){var q=l.e.getBoundingClientRect(),alvo=prende((alto-q.top)/(alto+q.height),0,1);if(alvo>.5)alvo=.5+Math.min(.5,(alvo-.5)*l.resto);
+      /* fora da vista, já nasce no ângulo certo; à vista, sai do ângulo da imagem pronta; depois, um amortecimento de uns 80 ms */
+      if(l.q===undefined)l.q=q.bottom>0&&q.top<alto?.5:alvo;l.q=l.q+(alvo-l.q)*(1-Math.exp(-dt/.08));if(Math.abs(alvo-l.q)<.0004)l.q=alvo;
+      if(l.q===l.p&&!l.sujo)return null;l.p=l.q;
+      var b=l.n==='fim'?doFim(l.q):l.b||(l.b=estado(l.n)),c=Object.assign({},b,{yaw:b.yaw+volta(l.q)});if(l.n!=='fim'&&!b.outro&&!l.m)l.m=arrumada(b);
+      return{s:c,viva:l.q!==alvo}}
     if(l.n==='abre'){var m=prende(ini/MONTA,0,1);return{s:estado('abre',{A:.8*sai(m)}),viva:m<1||!cel}}
     /* as camadas: abrem quando a maquete entra e as peças sobem e somem quando ela sai */
     var r=l.e.getBoundingClientRect(),p=prende((alto-r.top)/(alto+r.height),0,1),e=suave((p-.22)/.26),f=suave((p-.6)/.24);
     if(l.p!==undefined&&Math.abs(l.p-p)<.0008&&!l.sujo)return null;l.p=p;l.t.style.opacity=(1-f*f).toFixed(3);
     return{s:estado('camadas',{E:e,A:1-f*.55}),viva:false}}
   var ligado=false,ult=0,rolou=0;
-  function quadro(t){if(document.hidden){ligado=false;return}var dt=Math.min(.05,(t-ult)/1000);ult=t;tempo+=dt;var viva=false;
-    L.forEach(function(l){if(!l.visto&&!l.sujo)return;if(l.n==='abre'&&l.visto)ini+=dt;var c=cenaDe(l);if(c){desenhar(l,c.s);viva=viva||c.viva&&l.visto}});
+  function quadro(t){if(document.hidden){ligado=false;return}var passou=Math.min(.25,(t-ult)/1000),dt=Math.min(.05,passou);ult=t;tempo+=dt;var viva=false;
+    L.forEach(function(l){if(!l.visto&&!l.sujo)return;if(l.n==='abre'&&l.visto)ini+=dt;var c=cenaDe(l,passou);if(c){desenhar(l,c.s);viva=viva||c.viva&&l.visto}});
     if(viva||rolou-->0)requestAnimationFrame(quadro);else ligado=false}
   function acorda(){if(!ligado&&!document.hidden){ligado=true;ult=performance.now();requestAnimationFrame(quadro)}}
-  window.Maquete={cam:cam,cena:cena,grupo:grupo,gP:gP,itP:itP,mP:mP,COR:COR,malha:malha,folha:folha,arvore:arvore,pessoa:pessoa,figura:figura,estado:estado,montar:montar,enquadrar:enquadrar,pintar:pintar,tema:tema,R:R,lugares:L};
+  window.Maquete={cam:cam,cena:cena,grupo:grupo,gP:gP,itP:itP,mP:mP,COR:COR,malha:malha,folha:folha,arvore:arvore,pessoa:pessoa,figura:figura,estado:estado,montar:montar,arrumada:arrumada,outros:outros,outro:outro,volta:volta,doFim:doFim,EST:EST,enquadrar:enquadrar,pintar:pintar,tema:tema,R:R,lugares:L};
   if(window.EM_FOTOS)return;
   B.tema=function(){tema();L.forEach(function(l){l.sujo=true;l.p=undefined});acorda()};
   R.domElement.addEventListener('webglcontextlost',function(e){e.preventDefault();L=[];semDesenho()});
@@ -167,5 +229,5 @@
   var olho=new IntersectionObserver(function(es){es.forEach(function(x){L.forEach(function(l){if(l.e===x.target)l.visto=x.isIntersecting})});acorda()},{rootMargin:'20% 0px'});L.forEach(function(l){olho.observe(l.e)});
   /* tudo pronto antes de aparecer: tamanho, materiais e sombras de todos os lugares, com um quadro desenhado em cada um */
   tema();medir();montar(estado('abre',{A:0}),0);R.compile(cena,cam);
-  L.forEach(function(l){var c=cenaDe(l);desenhar(l,c.s);l.e.classList.add('pronto')});acorda();
+  L.forEach(function(l){var c=cenaDe(l,0);desenhar(l,c.s);l.e.classList.add('pronto')});acorda();
 })();

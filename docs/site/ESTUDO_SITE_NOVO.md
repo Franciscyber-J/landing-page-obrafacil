@@ -188,6 +188,12 @@ Peça nova da etapa 1, antes de qualquer desenho:
 
 Cada texto novo entra nos 29 idiomas, escrito por idioma, e no `CHECKLIST_IDIOMAS_NOVOS.md`.
 
+## Aprovação
+
+Francis, 23/12/2026, 09h35: gostou da prévia ("muito melhor"), a maquete **não treme mais** no iPhone dele, e aprovou os bonecos,
+os aparelhos e os detalhes. Pediu uma coisa a mais, já feita: as maquetes pequenas giram em torno de si mesmas com a rolagem, e a do
+fim gira enquanto se monta até a obra pronta.
+
 ## 5. Plano da troca, com a volta atrás
 
 | Etapa | O que sai | Só passa se | Volta atrás |
