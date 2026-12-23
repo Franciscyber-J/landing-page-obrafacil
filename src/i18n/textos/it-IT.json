@@ -393,11 +393,11 @@
     },
     "equipe": {
         "titulo": "Ognuno vede esattamente ciò di cui ha bisogno",
-        "texto": "Invita nel cantiere i tecnici, la squadra e il committente. Chi è responsabile del cantiere decide chi può accedere e quali permessi assegnare a ciascun ruolo.",
+        "texto": "Invita nel cantiere i tecnici, la squadra e il committente. Il responsabile, che ha creato il cantiere nell'app, decide chi può accedere e quali permessi assegnare a ciascun ruolo.",
         "papeis": {
             "gestor": {
                 "nome": "Responsabile",
-                "desc": "Accesso completo: crea e configura i cantieri, gestisce le finanze, invita i collaboratori e genera tutti i report."
+                "desc": "Ha creato il cantiere nell'app e può fare tutto. Invita le persone e decide i permessi."
             },
             "engenheiro": {
                 "nome": "Tecnico",

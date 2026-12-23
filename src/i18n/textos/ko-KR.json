@@ -234,13 +234,13 @@
         "tipo_conceito": "기본 개념",
         "assuntosTitulo": "주제별 살펴보기",
         "assuntosPerfil_todos": "도움말 센터의 모든 주제.",
-        "assuntosPerfil_gestor": "현장 관리자를 위한 주제.",
+        "assuntosPerfil_gestor": "현장소장을 위한 주제.",
         "assuntosPerfil_equipe": "현장 작업팀을 위한 주제.",
         "assuntosPerfil_cliente": "건축주를 위한 주제.",
         "assuntosVazio": "이 대상에 해당하는 도움말이 아직 없습니다. 전체 주제를 확인하거나 지원팀에 문의하세요.",
         "perfilGrupo": "대상별 주제 보기:",
         "perfil_todos": "전체",
-        "perfil_gestor": "관리자",
+        "perfil_gestor": "현장소장",
         "perfil_equipe": "현장팀",
         "perfil_cliente": "건축주",
         "artigos_other": "{{count}}개의 가이드 글",
@@ -263,7 +263,7 @@
         "trilha": "현재 위치:",
         "outrosAssuntos": "다른 주제",
         "paraPublico": "대상: {{lista}}",
-        "publico_gestor": "현장 관리자",
+        "publico_gestor": "현장소장",
         "publico_equipe": "현장 작업자",
         "publico_cliente": "건축주",
         "e": "및",
@@ -342,7 +342,7 @@
             "공정률이 70% 이상인 현장은 액세스 기간이 끝나더라도 건축주가 공유된 자료를 15일간 추가로 다운로드할 수 있습니다."
         ],
         "telaPortal": "최신 공사 현황을 보여주는 건축주 포털 화면",
-        "telaAcesso": "관리자가 건축주 열람 범위를 설정하는 화면"
+        "telaAcesso": "현장소장이 건축주 열람 범위를 설정하는 화면"
     },
     "recursos": {
         "titulo": "현장에 필요한 모든 기능을 **한곳에서**",
@@ -389,11 +389,11 @@
     },
     "equipe": {
         "titulo": "역할에 꼭 필요한 정보만 제공",
-        "texto": "엔지니어, 현장 작업자, 건축주를 현장에 초대하세요. 현장 생성자가 참여 멤버와 역할별 접근 권한을 직접 지정합니다.",
+        "texto": "엔지니어, 현장 작업자, 건축주를 현장에 초대하세요. 앱에서 현장을 만든 현장소장이 참여 멤버와 역할별 권한을 정합니다.",
         "papeis": {
             "gestor": {
-                "nome": "관리자",
-                "desc": "모든 권한: 현장 생성 및 설정, 재무 관리, 팀원 초대 및 모든 보고서 출력 가능."
+                "nome": "현장소장",
+                "desc": "앱에서 현장을 만든 사람으로, 모든 작업을 할 수 있습니다. 멤버를 초대하고 권한을 정합니다."
             },
             "engenheiro": {
                 "nome": "엔지니어",

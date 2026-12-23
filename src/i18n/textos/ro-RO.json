@@ -234,13 +234,13 @@
         "tipo_conceito": "Concepte de bază",
         "assuntosTitulo": "Răsfoiți după subiect",
         "assuntosPerfil_todos": "Toate subiectele din Centrul de ajutor.",
-        "assuntosPerfil_gestor": "Subiecte pentru managerii de lucrări.",
+        "assuntosPerfil_gestor": "Subiecte pentru șefii de șantier.",
         "assuntosPerfil_equipe": "Subiecte pentru echipa de pe șantier.",
         "assuntosPerfil_cliente": "Subiecte pentru clienți și beneficiari.",
         "assuntosVazio": "Nu există încă articole pentru acest profil. Vedeți toate subiectele sau contactați asistența.",
         "perfilGrupo": "Afișați subiecte pentru",
         "perfil_todos": "Toate",
-        "perfil_gestor": "Manager de lucrare",
+        "perfil_gestor": "Șef de șantier",
         "perfil_equipe": "Echipă",
         "perfil_cliente": "Beneficiar",
         "artigos_one": "{{count}} articol de ghid",
@@ -265,7 +265,7 @@
         "trilha": "Vă aflați la",
         "outrosAssuntos": "Alte subiecte",
         "paraPublico": "Pentru {{lista}}",
-        "publico_gestor": "manageri",
+        "publico_gestor": "șefi de șantier",
         "publico_equipe": "membrii echipei",
         "publico_cliente": "clienți",
         "e": "și",
@@ -346,7 +346,7 @@
             "La lucrările finalizate în proporție de 70% sau mai mult, la expirarea accesului clientul are încă 15 zile la dispoziție pentru a descărca fișierele partajate."
         ],
         "telaPortal": "Portalul clientului cu cele mai recente actualizări din șantier",
-        "telaAcesso": "Ecranul în care managerul alege ce are dreptul să vadă clientul"
+        "telaAcesso": "Ecranul în care șeful de șantier alege ce are dreptul să vadă clientul"
     },
     "recursos": {
         "titulo": "Tot ce are nevoie lucrarea dvs. **într-un singur loc**",
@@ -393,11 +393,11 @@
     },
     "equipe": {
         "titulo": "Fiecare vede doar ce este necesar",
-        "texto": "Invitați ingineri, echipa de execuție și clienți în lucrare. Titularul lucrării stabilește cine participă și permisiunile fiecărui rol.",
+        "texto": "Invitați ingineri, echipa de execuție și clienți în lucrare. Șeful de șantier, care a creat lucrarea în aplicație, stabilește cine participă și permisiunile fiecărui rol.",
         "papeis": {
             "gestor": {
-                "nome": "Manager de lucrare",
-                "desc": "Acces complet: creează și configurează lucrări, gestionează finanțele, invită echipa și generează toate rapoartele."
+                "nome": "Șef de șantier",
+                "desc": "A creat lucrarea în aplicație și poate face totul în ea. Invită oamenii și stabilește permisiunile."
             },
             "engenheiro": {
                 "nome": "Inginer",

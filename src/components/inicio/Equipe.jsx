@@ -1,4 +1,4 @@
-// Papéis na obra: quem é dono convida e decide o que cada um vê e faz.
+// Papéis na obra: o gestor (quem criou a obra no app) convida e decide o que cada um vê e faz.
 // Movimento: os números dos papéis viram como placas, e o celular entra girando em 3D.
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';

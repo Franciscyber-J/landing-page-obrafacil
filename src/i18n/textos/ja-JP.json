@@ -234,13 +234,13 @@
         "tipo_conceito": "基本知識",
         "assuntosTitulo": "カテゴリから探す",
         "assuntosPerfil_todos": "ヘルプセンターのすべてのカテゴリ。",
-        "assuntosPerfil_gestor": "施工管理者向けの記事。",
+        "assuntosPerfil_gestor": "現場監督向けの記事。",
         "assuntosPerfil_equipe": "現場作業員向けの記事。",
         "assuntosPerfil_cliente": "施主向けの記事。",
         "assuntosVazio": "このカテゴリの記事はまだありません。すべてのトピックを見るか、サポートまでお問い合わせください。",
         "perfilGrupo": "対象者を選択",
         "perfil_todos": "すべて",
-        "perfil_gestor": "管理者",
+        "perfil_gestor": "現場監督",
         "perfil_equipe": "現場チーム",
         "perfil_cliente": "施主",
         "artigos_other": "{{count}}件の記事",
@@ -263,7 +263,7 @@
         "trilha": "現在の位置：",
         "outrosAssuntos": "その他のカテゴリ",
         "paraPublico": "対象：{{lista}}",
-        "publico_gestor": "施工管理者",
+        "publico_gestor": "現場監督",
         "publico_equipe": "現場作業員",
         "publico_cliente": "施主",
         "e": "および",
@@ -342,7 +342,7 @@
             "進捗70%以上の工事では、アクセス期限終了後も15日間、共有されたファイルのダウンロードが可能です。"
         ],
         "telaPortal": "最新の現場進捗を表示した施主ポータル画面",
-        "telaAcesso": "管理者が施主の閲覧権限を設定する画面"
+        "telaAcesso": "現場監督が施主の閲覧権限を設定する画面"
     },
     "recursos": {
         "titulo": "現場に必要な機能を**ひとつの場所に**",
@@ -389,11 +389,11 @@
     },
     "equipe": {
         "titulo": "担当者ごとに最適な画面を提供",
-        "texto": "技術者、現場作業員、施主を工事に招待。工事の作成者がメンバーの参加と各権限を適切に設定できます。",
+        "texto": "技術者、現場作業員、施主を工事に招待。アプリで工事を作成した現場監督が、参加メンバーと役割ごとの権限を決めます。",
         "papeis": {
             "gestor": {
-                "nome": "管理者",
-                "desc": "フルアクセス権限：工事の作成・編集、収支管理、メンバー招待、すべての帳票出力が可能。"
+                "nome": "現場監督",
+                "desc": "アプリで工事を作成した人です。すべての操作ができ、メンバーの招待と権限の設定を行います。"
             },
             "engenheiro": {
                 "nome": "技術者",

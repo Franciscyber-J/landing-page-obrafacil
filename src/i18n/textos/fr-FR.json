@@ -240,7 +240,7 @@
         "assuntosVazio": "Il n'y a pas encore d'article pour ce profil. Consultez tous les thèmes ou contactez l'assistance.",
         "perfilGrupo": "Afficher les thèmes pour",
         "perfil_todos": "Tous",
-        "perfil_gestor": "Gestionnaire",
+        "perfil_gestor": "Conducteur de travaux",
         "perfil_equipe": "Équipe",
         "perfil_cliente": "Client final",
         "artigos_one": "{{count}} article d'aide",
@@ -265,7 +265,7 @@
         "trilha": "Vous êtes ici",
         "outrosAssuntos": "Autres thèmes",
         "paraPublico": "Pour {{lista}}",
-        "publico_gestor": "gestionnaires",
+        "publico_gestor": "conducteurs de travaux",
         "publico_equipe": "membres de l'équipe",
         "publico_cliente": "clients finaux",
         "e": "et",
@@ -346,7 +346,7 @@
             "Sur les chantiers achevés à 70 % ou plus, lorsque l'accès prend fin, le client dispose encore de 15 jours pour télécharger les éléments partagés."
         ],
         "telaPortal": "Portail client avec les dernières actualités du chantier",
-        "telaAcesso": "Écran où le gestionnaire choisit ce que le client peut consulter"
+        "telaAcesso": "Écran où le conducteur de travaux choisit ce que le client peut consulter"
     },
     "recursos": {
         "titulo": "Tout ce dont votre chantier a besoin **au même endroit**",
@@ -393,11 +393,11 @@
     },
     "equipe": {
         "titulo": "Chacun voit ce dont il a besoin",
-        "texto": "Invitez les ingénieurs, l'équipe et le client sur le chantier. Le propriétaire du chantier décide qui accède et ce que chaque rôle peut voir et faire.",
+        "texto": "Invitez les ingénieurs, l'équipe et le client sur le chantier. Le conducteur de travaux, qui a créé le chantier dans l'application, décide qui accède et ce que chaque rôle peut voir et faire.",
         "papeis": {
             "gestor": {
-                "nome": "Gestionnaire",
-                "desc": "Accès complet : crée et configure les chantiers, gère les finances, invite l'équipe et génère tous les rapports."
+                "nome": "Conducteur de travaux",
+                "desc": "A créé le chantier dans l'application et peut tout y faire. Invite les personnes et définit leurs droits."
             },
             "engenheiro": {
                 "nome": "Ingénieur",

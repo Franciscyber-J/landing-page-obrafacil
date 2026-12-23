@@ -155,7 +155,7 @@
         }
     },
     "equipe": {
-        "texto": "Convide engenheiros, a equipa e o cliente para a obra. Quem é dono da obra decide quem entra e o que cada função pode ver e fazer.",
+        "texto": "Convide engenheiros, a equipa e o cliente para a obra. O gestor, que criou a obra na aplicação, decide quem entra e o que cada função pode ver e fazer.",
         "papeis": {
             "engenheiro": {
                 "desc": "Acompanha e alimenta a obra com as permissões que lhe der."
@@ -166,6 +166,9 @@
             },
             "cliente": {
                 "desc": "Acompanha pelo Portal do Cliente o que disponibilizar."
+            },
+            "gestor": {
+                "desc": "Criou a obra na aplicação e pode tudo nela. Convida as pessoas e decide as permissões."
             }
         },
         "tela": "Diário de obra com a lista da equipa e a presença de cada um"

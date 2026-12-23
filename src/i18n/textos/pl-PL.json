@@ -395,11 +395,11 @@
     },
     "equipe": {
         "titulo": "Każdy widzi dokładnie to, czego potrzebuje",
-        "texto": "Zaproś na budowę inżynierów, pracowników i inwestora. Właściciel budowy decyduje, kto ma dostęp i jakie uprawnienia posiada dana rola.",
+        "texto": "Zaproś na budowę inżynierów, pracowników i inwestora. Kierownik, który założył budowę w aplikacji, decyduje, kto ma dostęp i jakie uprawnienia ma każda rola.",
         "papeis": {
             "gestor": {
                 "nome": "Kierownik",
-                "desc": "Pełny dostęp: tworzy i konfiguruje budowy, zarządza finansami, zaprasza zespół i pobiera wszystkie raporty."
+                "desc": "Zakłada budowę w aplikacji i może w niej wszystko. Zaprasza ludzi i ustala uprawnienia."
             },
             "engenheiro": {
                 "nome": "Inżynier",

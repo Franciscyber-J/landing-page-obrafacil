@@ -234,13 +234,13 @@
         "tipo_conceito": "基本概念",
         "assuntosTitulo": "依主題瀏覽",
         "assuntosPerfil_todos": "說明中心內的所有主題。",
-        "assuntosPerfil_gestor": "適合工程管理者的專題文章。",
+        "assuntosPerfil_gestor": "適合工程負責人的專題文章。",
         "assuntosPerfil_equipe": "適合案場施工團隊的專題文章。",
         "assuntosPerfil_cliente": "適合工程業主的專題文章。",
         "assuntosVazio": "此分類下目前尚無文章。歡迎查看所有主題或與客服支援團隊聯絡。",
         "perfilGrupo": "顯示主題對象：",
         "perfil_todos": "全部",
-        "perfil_gestor": "管理者",
+        "perfil_gestor": "工程負責人",
         "perfil_equipe": "施工團隊",
         "perfil_cliente": "業主",
         "artigos_other": "{{count}} 篇指南文章",
@@ -263,7 +263,7 @@
         "trilha": "您目前的位置：",
         "outrosAssuntos": "其他主題",
         "paraPublico": "適用對象：{{lista}}",
-        "publico_gestor": "工程管理者",
+        "publico_gestor": "工程負責人",
         "publico_equipe": "施工團隊成員",
         "publico_cliente": "工程業主",
         "e": "與",
@@ -342,7 +342,7 @@
             "針對完成率達 70% 或以上的工程，存取權限到期後業主仍享有 15 天的下載寬限期。"
         ],
         "telaPortal": "呈現最新工程現況之業主專區畫面",
-        "telaAcesso": "管理者設定業主檢視權限之操作畫面"
+        "telaAcesso": "工程負責人設定業主檢視權限的操作畫面"
     },
     "recursos": {
         "titulo": "案場所需的一切管理工具 **一手掌握**",
@@ -389,11 +389,11 @@
     },
     "equipe": {
         "titulo": "讓每位工作夥伴各司其職",
-        "texto": "邀請工程師、施工團隊與業主加入案場。工程管理者可全權決定參與成員與各角色的權限設定。",
+        "texto": "邀請工程師、施工團隊與業主加入案場。在 App 中建立工程的工程負責人，決定誰能加入，以及各角色的權限。",
         "papeis": {
             "gestor": {
-                "nome": "管理者",
-                "desc": "最高存取權限：建立與配置工程、管理收支財務、邀請團隊成員並匯出所有報告。"
+                "nome": "工程負責人",
+                "desc": "在 App 中建立工程的人，可以執行所有操作，並邀請成員、設定權限。"
             },
             "engenheiro": {
                 "nome": "工程師",

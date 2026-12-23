@@ -389,11 +389,11 @@
     },
     "equipe": {
         "titulo": "Setiap orang melihat apa yang dibutuhkan",
-        "texto": "Undang insinyur, tim lapangan, dan klien ke dalam proyek. Pemilik proyek menentukan siapa yang bergabung dan hak akses masing-masing peran.",
+        "texto": "Undang insinyur, tim lapangan, dan klien ke dalam proyek. Pengelola, yang membuat proyek di aplikasi, menentukan siapa yang bergabung dan hak akses masing-masing peran.",
         "papeis": {
             "gestor": {
                 "nome": "Pengelola",
-                "desc": "Akses penuh: membuat dan mengatur proyek, mengelola keuangan, mengundang tim, dan menghasilkan semua laporan."
+                "desc": "Membuat proyek di aplikasi dan dapat melakukan semuanya. Mengundang orang dan mengatur hak akses."
             },
             "engenheiro": {
                 "nome": "Insinyur",

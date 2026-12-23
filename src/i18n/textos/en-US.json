@@ -391,11 +391,11 @@
     },
     "equipe": {
         "titulo": "Everyone sees what they need",
-        "texto": "Invite engineers, your team and the client to the project. The project owner decides who joins and what each role can see and do.",
+        "texto": "Invite engineers, your team and the client to the project. The manager, who created the project in the app, decides who joins and what each role can see and do.",
         "papeis": {
             "gestor": {
                 "nome": "Manager",
-                "desc": "Owns the project. Invites people and sets permissions."
+                "desc": "Created the project in the app and can do everything in it. Invites people and sets permissions."
             },
             "engenheiro": {
                 "nome": "Engineer",
