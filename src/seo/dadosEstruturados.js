@@ -7,12 +7,13 @@ import { PERGUNTAS, RECURSOS } from '../inicio.js';
 import { IDIOMAS, caminhoAjuda, caminhoInicio, caminhoSuporte } from '../i18n/idiomas.js';
 import { precosDoIdioma } from '../i18n/pricing.js';
 import { EMAIL_SUPORTE, WINDOWS, appStore, googlePlay } from '../links.js';
+import { imagemDoLink } from './imagemDoLink.js';
 import { NOME, SITE, absoluto, caminhoDaPagina } from './paginas.js';
 import { caminhoDoPdf } from '../modelos/modelos.js';
 
 const ORGANIZACAO = `${SITE}/#organizacao`;
 const SITE_ID = `${SITE}/#site`;
-export const IMAGEM = { caminho: '/logo.png', largura: 1298, altura: 708 };
+const LOGOTIPO = { caminho: '/logo.png', largura: 1298, altura: 708 };
 
 function organizacao(codigo) {
     return {
@@ -20,7 +21,7 @@ function organizacao(codigo) {
         '@id': ORGANIZACAO,
         name: NOME,
         url: `${SITE}/`,
-        logo: { '@type': 'ImageObject', url: absoluto(IMAGEM.caminho), width: IMAGEM.largura, height: IMAGEM.altura },
+        logo: { '@type': 'ImageObject', url: absoluto(LOGOTIPO.caminho), width: LOGOTIPO.largura, height: LOGOTIPO.altura },
         email: EMAIL_SUPORTE,
         contactPoint: [{
             '@type': 'ContactPoint',
@@ -79,7 +80,7 @@ function aplicativo(t, codigo) {
         operatingSystem: 'Android, iOS, Windows, Web',
         url: absoluto(caminhoInicio(codigo)),
         inLanguage: codigo,
-        image: absoluto(IMAGEM.caminho),
+        image: absoluto(imagemDoLink(codigo)),
         screenshot: ['etapas', 'rdo_dia', 'financeiro', 'portal'].map((tela) => absoluto(`/telas/${idiomaDasTelas(codigo)}/${tela}_claro.webp`)),
         downloadUrl: [googlePlay(codigo), appStore(), WINDOWS],
         featureList: RECURSOS.map(({ id }) => t(`recursos.itens.${id}.titulo`)),

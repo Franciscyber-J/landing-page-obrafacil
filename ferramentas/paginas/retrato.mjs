@@ -88,10 +88,11 @@ export function tirarRetrato(dist) {
 
 const MESMOS = { titulo: 'título', descricao: 'descrição', idioma: 'idioma', noindex: 'noindex', idiomas: 'versões nos outros idiomas (hreflang)', dados: 'dados estruturados' };
 
-// Tudo o que o site de hoje tem e o novo perdeu ou mudou. aceitos: mudanças combinadas, {campo: [trecho do endereço]}.
+// Tudo o que o site de hoje tem e o novo perdeu ou mudou. aceitos: mudanças combinadas, {campo: [trecho do endereço]}; a
+// medição de um botão é o campo "conversoes:<tipo>", e "@inicio" quer dizer a página inicial de cada idioma.
 export function compararRetratos(antes, depois, { aceitos = {} } = {}) {
     const problemas = [];
-    const aceito = (campo, url) => (aceitos[campo] ?? []).some((t) => url.includes(t));
+    const aceito = (campo, url) => (aceitos[campo] ?? []).some((t) => (t === '@inicio' ? /^\/[a-z]{2}-[a-z]{2}\/$/.test(url) : url.includes(t)));
     for (const [url, a] of Object.entries(antes.paginas)) {
         const d = depois.paginas[url];
         if (!d) {
@@ -109,7 +110,7 @@ export function compararRetratos(antes, depois, { aceitos = {} } = {}) {
         const tem = new Set(d.links);
         const perdidos = a.links.filter((l) => !tem.has(l) && !aceito('links', url));
         if (perdidos.length) problemas.push(`${decodeURI(url)}: perdeu ${perdidos.length} link(s): ${perdidos.slice(0, 3).map(decodeURI).join(', ')}`);
-        for (const tipo of Object.keys(a.conversoes ?? {})) if (!d.conversoes?.[tipo]) problemas.push(`${decodeURI(url)}: perdeu a medição "${tipo}"`);
+        for (const tipo of Object.keys(a.conversoes ?? {})) if (!d.conversoes?.[tipo] && !aceito(`conversoes:${tipo}`, url)) problemas.push(`${decodeURI(url)}: perdeu a medição "${tipo}"`);
         if (d.pdfs < a.pdfs) problemas.push(`${decodeURI(url)}: perdeu PDF (${a.pdfs} → ${d.pdfs})`);
     }
     const noSitemap = new Set(depois.sitemap);

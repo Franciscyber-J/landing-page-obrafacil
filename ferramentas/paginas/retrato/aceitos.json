@@ -1,4 +1,13 @@
 {
   "para_que_serve": "Mudanças combinadas entre o site de hoje e o novo, por campo e trecho do endereço (retrato.mjs comparar). Cada uma com o motivo.",
-  "mudancas": {}
+  "motivos": {
+    "dados": "Início de cada idioma: nos dados do aplicativo mudaram só as imagens (a de compartilhamento, agora uma por idioma, e as telas do app 2.0.6). Preços, perguntas, nome, descrição e recursos são os mesmos.",
+    "conversoes:assinar_anual": "Os planos abrem no mensal (pedido do Francis de 23/12/2026): o botão do anual aparece, com a mesma medição, quando a pessoa escolhe Anual.",
+    "conversoes:assinar_obra_unica_anual": "O mesmo, no Obra Única."
+  },
+  "mudancas": {
+    "dados": ["@inicio"],
+    "conversoes:assinar_anual": ["@inicio"],
+    "conversoes:assinar_obra_unica_anual": ["@inicio"]
+  }
 }

@@ -4,7 +4,8 @@
 // quando a pessoa navega para outra (src/i18n/RotaDoIdioma.jsx).
 
 import { IDIOMAS, idioma } from '../i18n/idiomas.js';
-import { IMAGEM, dadosEstruturados } from './dadosEstruturados.js';
+import { dadosEstruturados } from './dadosEstruturados.js';
+import { ALTURA_DO_CARTAO, LARGURA_DO_CARTAO, imagemDoLink } from './imagemDoLink.js';
 import { NOME, absoluto, alternativosDaPagina, caminhoDaPagina, indexavel } from './paginas.js';
 import { descricaoDaPagina, tituloDaPagina } from './textos.js';
 
@@ -38,7 +39,7 @@ export function cabecaDaPagina({ t, pagina, dados = {} }) {
         alternativos: alternativosDaPagina(pagina),
         og: {
             tipo: pagina.tipo === 'artigo' ? 'article' : 'website',
-            imagem: absoluto(IMAGEM.caminho),
+            imagem: absoluto(imagemDoLink(pagina.codigo)),
             imagemAlt: t('seo.imagemAlt'),
         },
         jsonld: dadosEstruturados({ t, pagina, url, titulo, descricao, dados }),
@@ -77,8 +78,8 @@ export function etiquetasDaCabeca(c) {
         ['og:locale', localeOg(c.codigo)],
         ...IDIOMAS.filter((i) => i.codigo !== c.codigo).map((i) => ['og:locale:alternate', localeOg(i.codigo)]),
         ['og:image', c.og.imagem],
-        ['og:image:width', String(IMAGEM.largura)],
-        ['og:image:height', String(IMAGEM.altura)],
+        ['og:image:width', String(LARGURA_DO_CARTAO)],
+        ['og:image:height', String(ALTURA_DO_CARTAO)],
         ['og:image:alt', c.og.imagemAlt],
     ];
     for (const [nome, valor] of og) linhas.push(`<meta property="${nome}" content="${e(valor)}" data-build />`);
