@@ -10,7 +10,6 @@ import { IDIOMAS, caminhoArtigo } from '../../i18n/idiomas.js';
 import AjudaBusca from './AjudaBusca.jsx';
 import IconeModulo from './IconeModulo.jsx';
 import TextoDoPasso from './TextoDoPasso.jsx';
-import PrintComMarcacao from './PrintComMarcacao.jsx';
 import MolduraDoCelular from './MolduraDoCelular.jsx';
 import { BandaSuporte, Carregando, ErroAoCarregar, NaoEncontrado, Trilha } from './Estados.jsx';
 import useTituloDaPagina from './useTituloDaPagina.js';
@@ -121,14 +120,11 @@ export default function AjudaArtigo({ codigo, idioma, indice, preparado, rotas, 
                                             />
                                         </div>
                                         {print && (
-                                            <MolduraDoCelular>
-                                                <PrintComMarcacao
-                                                    key={print.endereco}
-                                                    src={print.endereco}
-                                                    alt={t('ajuda.printAlt', { n: i + 1, titulo: p.titulo })}
-                                                    marcacao={print.marcacao}
-                                                />
-                                            </MolduraDoCelular>
+                                            <MolduraDoCelular
+                                                src={print.endereco}
+                                                alt={t('ajuda.printAlt', { n: i + 1, titulo: p.titulo })}
+                                                marcacao={print.marcacao}
+                                            />
                                         )}
                                     </div>
                                 </li>

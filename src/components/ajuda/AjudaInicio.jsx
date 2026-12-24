@@ -25,6 +25,8 @@ export default function AjudaInicio({ indice, preparado, rotas }) {
         .filter((m) => m.quantos > 0);
     const guias = indice.artigos.filter((a) => a.tipo === 'fluxo' && a.prioritario).slice(0, 3);
     const essenciais = indice.artigos.filter((a) => a.tipo !== 'fluxo' && a.prioritario).slice(0, 6);
+    // Todos do mesmo assunto: o mesmo ícone em cada linha não diz nada, e sai.
+    const comIcone = new Set(essenciais.map((a) => a.modulo)).size > 1;
     const sugestoes = [1, 2, 3, 4].map((n) => t(`ajuda.sugestao${n}`)).filter(Boolean);
     const endereco = (a) => rotas.artigo(a.slug);
 
@@ -101,7 +103,7 @@ export default function AjudaInicio({ indice, preparado, rotas }) {
                         <div className={styles.gradeLinhas}>
                             {essenciais.map((a) => (
                                 <Link key={a.id} to={endereco(a)} className={styles.linha}>
-                                    <span className={styles.iconeCaixaPequena}><IconeModulo nome={modulos.get(a.modulo)?.icone} size={18} /></span>
+                                    {comIcone && <span className={styles.iconeCaixaPequena}><IconeModulo nome={modulos.get(a.modulo)?.icone} size={18} /></span>}
                                     <span className={styles.linhaTexto}>{a.titulo}</span>
                                     <ChevronRight size={18} aria-hidden="true" className={`${styles.linhaSeta} seta`} />
                                 </Link>

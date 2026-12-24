@@ -83,7 +83,7 @@ export function zoomFinal(area, alvo) {
 // Medidas que acompanham o tamanho do print na tela (as do app): escala, traço do contorno e folga em volta do alvo.
 export function medidas(area) {
     const escala = Math.min(area.largura, area.altura) / 360;
-    return { escala, traco: limitar(2.5 * escala, 1.5, 3.5), folga: limitar(4 * escala, 3, 8) };
+    return { escala, traco: limitar(2.5 * escala, 1.5, 3.5), folga: limitar(4 * escala, 3, 8), circuloAte: 150 * escala };
 }
 
 // Quanto o destaque ocupa a partir do centro do alvo (meia largura e meia altura), para um alvo de
@@ -97,7 +97,7 @@ export function extensaoDoDestaque(largura, altura, marcacao, m) {
     let x = 0;
     let y = 0;
     for (const camada of camadas) {
-        const forma = formaDoAlvo({ x: 0, y: 0, largura, altura }, camada.folga);
+        const forma = formaDoAlvo({ x: 0, y: 0, largura, altura }, camada.folga, m.circuloAte);
         const meioTraco = camada.traco / 2;
         x = Math.max(x, (forma.tipo === 'circulo' ? forma.raio : forma.largura / 2) + meioTraco);
         y = Math.max(y, (forma.tipo === 'circulo' ? forma.raio : forma.altura / 2) + meioTraco);
@@ -147,11 +147,12 @@ export function geometria(area, marcacao, entrada) {
     };
 }
 
-// Forma que contorna o alvo: círculo para alvo quase quadrado (ícone), cápsula para o resto (botão, campo).
-export function formaDoAlvo(alvo, folga) {
+// Forma que contorna o alvo: círculo para alvo quase quadrado e pequeno (ícone, até circuloAte de lado), cápsula para o resto (botão,
+// campo, cartão inteiro: num cartão, o círculo cortava o que estava nos cantos).
+export function formaDoAlvo(alvo, folga, circuloAte = Infinity) {
     const r = { x: alvo.x - folga, y: alvo.y - folga, largura: alvo.largura + 2 * folga, altura: alvo.altura + 2 * folga };
     const razao = alvo.largura / alvo.altura;
-    if (razao > 0.7 && razao < 1.45) {
+    if (razao > 0.7 && razao < 1.45 && Math.max(alvo.largura, alvo.altura) <= circuloAte) {
         return {
             tipo: 'circulo',
             cx: r.x + r.largura / 2,
@@ -237,17 +238,41 @@ export function seta(area, alvo, folga, escala, entrada, pulso, parado) {
     };
 }
 
+// Força do véu: mais leve que a das fotos, para o resto da tela continuar legível (a do app).
+export const FORCA_DO_VEU = 0.72;
+
+// O pulso roda três vezes e para: o anel fica no lugar, sem piscar ao lado do texto.
+export const VOLTAS_DO_PULSO = 3;
+
+// O toque: a ponta do dedo sobre o alvo (no lugar da seta, desde a 2.1.0). No alvo comprido (um botão, uma linha), perto do fim:
+// o nome fica livre.
+export function toque(alvo, escala, entrada, pulso, parado) {
+    const chegada = 1 - entrada;
+    const aperto = parado ? 0 : Math.sin(pulso * Math.PI);
+    const raio = limitar(17 * escala, 9, 26) * (1.25 - 0.25 * entrada) * (1 - 0.14 * aperto);
+    const comprido = alvo.largura > alvo.altura * 2.2;
+    return {
+        cx: (comprido ? alvo.x + alvo.largura - Math.min(alvo.largura * 0.16, raio * 1.9) : alvo.x + alvo.largura / 2) + 10 * escala * chegada,
+        cy: alvo.y + alvo.altura / 2 + 14 * escala * chegada,
+        raio,
+        traco: limitar(2 * escala, 1.2, 2.6),
+        fundo: (0.22 + 0.16 * aperto) * entrada,
+        opacidade: 0.95 * entrada,
+    };
+}
+
 // ---------- Desenho de um quadro ----------
 
 // area: tamanho do print na tela, em pixels. quadro: { entrada (linear), pulso }. parado: "reduzir movimento".
-// Devolve tudo o que o componente aplica: zoom da imagem, véu, contorno (com a onda) e seta, ou null por efeito.
-export function desenhoDaMarcacao(area, marcacao, quadro, parado = false) {
+// faixas: quanto a tela do aparelho passa do print em cima e embaixo (o véu cobre também).
+// Devolve tudo o que o componente aplica: zoom da imagem, véu, contorno (com a onda) e toque, ou null por efeito.
+export function desenhoDaMarcacao(area, marcacao, quadro, parado = false, faixas = { topo: 0, base: 0 }) {
     if (!marcacao || !(area.largura > 0) || !(area.altura > 0)) return null;
     const entrada = easeOutCubic(parado ? 1 : quadro.entrada);
     const pulso = parado ? 0 : quadro.pulso;
     const geo = geometria(area, marcacao, entrada);
-    const { escala, traco, folga } = medidas(area); // traços proporcionais ao print na tela
-    const forma = caminhoDaForma(formaDoAlvo(geo.alvo, folga));
+    const { escala, traco, folga, circuloAte } = medidas(area); // traços proporcionais ao print na tela
+    const forma = caminhoDaForma(formaDoAlvo(geo.alvo, folga, circuloAte));
     const visivelNaEntrada = limitar(entrada, 0.4, 1);
 
     return {
@@ -259,7 +284,7 @@ export function desenhoDaMarcacao(area, marcacao, quadro, parado = false) {
             }
             : null,
         veu: tem(marcacao, 'escurecer')
-            ? { d: `M0 0H${num(area.largura)}V${num(area.altura)}H0Z${forma}`, opacidade: entrada }
+            ? { d: `M0 ${num(-faixas.topo)}H${num(area.largura)}V${num(area.altura + faixas.base)}H0Z${forma}`, opacidade: entrada * FORCA_DO_VEU }
             : null,
         circulo: tem(marcacao, 'circulo')
             ? {
@@ -269,10 +294,10 @@ export function desenhoDaMarcacao(area, marcacao, quadro, parado = false) {
                 opacidade: visivelNaEntrada,
                 // Onda que sai do contorno e some (só com animação).
                 onda: !parado && pulso > 0
-                    ? { d: caminhoDaForma(formaDoAlvo(geo.alvo, folga + 14 * escala * pulso)), opacidade: (1 - pulso) * 0.8 }
+                    ? { d: caminhoDaForma(formaDoAlvo(geo.alvo, folga + 14 * escala * pulso, circuloAte)), opacidade: (1 - pulso) * 0.8 }
                     : null,
             }
             : null,
-        seta: tem(marcacao, 'seta') ? seta(area, geo.alvo, folga, escala, entrada, pulso, parado) : null,
+        toque: tem(marcacao, 'seta') ? toque(geo.alvo, escala, entrada, pulso, parado) : null,
     };
 }

@@ -14,8 +14,8 @@
     --aj-icone: var(--tinta);
     --aj-nota: var(--bg-tertiary);
     --aj-celular: #0b0b0b;
-    /* Tela da moldura do celular: faixas de status e de gestos pretas, como num aparelho de verdade, nos dois temas. */
-    --aj-celular-tela: #000;
+    --marcacao: #154f84;
+    /* A hora e os ícones da moldura: claros sobre a faixa escura, escuros sobre a clara. */
     --aj-celular-status: #f4f4f5;
     --aj-celular-camera: #16181c;
 
@@ -847,19 +847,14 @@
 .etiquetas {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 8px 22px;
 }
 
 .etiqueta {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 32px;
-    padding: 0 12px;
-    border-radius: var(--raio);
-    border: var(--borda) solid var(--aj-linha);
-    background: var(--aj-vidro);
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 500;
     color: var(--text-secondary);
 }
@@ -918,8 +913,8 @@
     flex: none;
     width: 44px;
     height: 44px;
-    border-radius: 50%;
-    border: 2px solid var(--laranja);
+    border-radius: 14px;
+    border: 1.5px solid var(--contorno);
     background: none;
     color: var(--tinta);
     font-family: var(--fonte-titulo);
@@ -977,40 +972,66 @@
     text-underline-offset: 3px;
 }
 
-/* Moldura de celular do print (MolduraDoCelular.jsx, src/ajuda/moldura.js): corpo do aparelho, faixa de status
-   desenhada, o print e a barra de gestos. As medidas da faixa seguem a largura da moldura (cqw), para a moldura
-   ficar igual em qualquer tamanho. Dois estilos, por data-moldura: "furo" (padrão) e "pilula". */
+/* Moldura de celular do print (MolduraDoCelular.jsx, src/ajuda/moldura.js): o corpo fino, com o aro de metal, e a tela de ponta a
+   ponta. As faixas da hora e dos gestos são a primeira e a última linha do próprio print, esticadas. As medidas seguem
+   a largura da moldura (--l), para ela ficar igual em qualquer tamanho (as do app). Dois estilos, por data-moldura:
+   "furo" (padrão) e "pilula". */
 .celular {
+    --l: 264px;
+    --p: calc(var(--l) * 0.9488);
     flex: none;
-    width: 220px;
-    padding: 7px;
-    border-radius: 30px;
+    width: var(--l);
+    padding: calc(var(--l) * 0.0256);
+    border-radius: calc(var(--l) * 0.149);
     background: var(--aj-celular);
-    /* a mesma borda de metal dos aparelhos da página inicial (components/aparelho) */
-    box-shadow: inset 0 0 0 1px #5d646d, inset 0 0 0 2px #a9b0b8, inset 0 0 0 3px #30353b, var(--sombra-forte);
-    container-type: inline-size;
+    box-shadow: inset 0 0 0 1px #8b949d, inset 0 0 0 2px #3a4047, 0 10px 26px rgba(16, 38, 61, 0.16);
 }
 
 .celularTela {
+    position: relative;
     overflow: hidden;
-    border-radius: 23px;
-    background: var(--aj-celular-tela);
-    color: var(--aj-celular-status);
+    border-radius: calc(var(--l) * 0.1233);
+}
+
+.celularTopo,
+.celularBase {
+    background-repeat: no-repeat;
+    background-size: 100% 60000%;
 }
 
 .celularTopo {
-    position: relative;
+    height: calc(var(--p) * 0.1);
+    background-position: 0 0;
+}
+
+.celularBase {
+    height: calc(var(--p) * 0.05);
+    background-position: 0 100%;
+}
+
+.celularStatus,
+.celularGestosFaixa {
+    position: absolute;
+    inset-inline: 0;
     display: flex;
     align-items: center;
+    color: var(--aj-celular-status);
+}
+
+.celularStatus[data-cor='escura'],
+.celularGestosFaixa[data-cor='escura'] {
+    color: var(--aj-celular-camera);
+}
+
+.celularStatus {
+    top: 0;
     justify-content: space-between;
-    height: 10.5cqw;
+    height: calc(var(--p) * 0.1);
     /* A faixa é sempre da esquerda para a direita (dir="ltr" no componente): início = esquerda. */
-    padding-block: 0;
-    padding-inline: 8.5cqw 7.5cqw;
-    font-size: 5.1cqw;
+    padding-inline: calc(var(--p) * 0.085) calc(var(--p) * 0.075);
+    font-size: calc(var(--p) * 0.049);
     font-weight: 600;
     line-height: 1;
-    letter-spacing: 0.01em;
     font-variant-numeric: tabular-nums;
 }
 
@@ -1019,7 +1040,7 @@
 }
 
 .celularIcones {
-    width: 19cqw;
+    width: calc(var(--p) * 0.18);
     height: auto;
     fill: currentColor;
 }
@@ -1029,44 +1050,50 @@
     position: absolute;
     top: 50%;
     inset-inline-start: 50%;
-    width: 4.6cqw;
-    height: 4.6cqw;
+    width: calc(var(--p) * 0.048);
+    height: calc(var(--p) * 0.048);
     border-radius: 999px;
-    background: var(--aj-celular-camera);
-    box-shadow: inset 0 0 0 0.5cqw rgba(255, 255, 255, 0.07);
+    background: var(--aj-celular);
     transform: translate(-50%, -50%);
 }
 
-.celular[data-moldura='pilula'] .celularTopo {
-    height: 13.5cqw;
-    padding-inline: 10cqw 8cqw;
+.celular[data-moldura='pilula'] .celularTopo,
+.celular[data-moldura='pilula'] .celularStatus {
+    height: calc(var(--p) * 0.125);
+}
+
+.celular[data-moldura='pilula'] .celularStatus {
+    padding-inline: calc(var(--p) * 0.1) calc(var(--p) * 0.08);
 }
 
 .celular[data-moldura='pilula'] .celularCamera {
-    width: 30cqw;
-    height: 8.4cqw;
-    box-shadow: none;
+    width: calc(var(--p) * 0.28);
+    height: calc(var(--p) * 0.078);
 }
 
-.celularBase {
-    display: flex;
-    align-items: center;
+.celularGestosFaixa {
+    bottom: 0;
     justify-content: center;
-    height: 7cqw;
+    height: calc(var(--p) * 0.05);
 }
 
 .celularGestos {
-    width: 33cqw;
-    height: 1.7cqw;
+    width: calc(var(--p) * 0.33);
+    height: calc(var(--p) * 0.014);
     border-radius: 999px;
     background: currentColor;
     opacity: 0.85;
 }
 
-/* Print do passo (PrintComMarcacao.jsx): o espaço já tem a proporção do print antes de a imagem chegar.
-   O recorte prende o zoom e o véu da marcação; os cantos arredondados são os da tela da moldura. */
+/* Print do passo (PrintComMarcacao.jsx): o espaço já tem a proporção do print antes de a imagem chegar. O recorte prende o zoom; o véu
+   da marcação passa dele, até as pontas da tela do aparelho. */
 .print {
     position: relative;
+}
+
+.printRecorte {
+    width: 100%;
+    height: 100%;
     overflow: hidden;
 }
 
@@ -1082,6 +1109,7 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    overflow: visible;
     pointer-events: none;
 }
 
@@ -1097,12 +1125,9 @@
     stroke: var(--marcacao-contorno);
 }
 
-/* Seta: contorno claro por baixo e a cor por cima (paint-order), como no app. */
-.marcacaoSeta {
+/* O toque: a ponta do dedo sobre o alvo. */
+.marcacaoToque {
     fill: var(--marcacao);
-    stroke: var(--marcacao-contorno);
-    stroke-linejoin: round;
-    paint-order: stroke;
 }
 
 .secaoArtigo {
@@ -1364,6 +1389,50 @@
     }
 }
 
+/* ── Tela larga: linhas cheias (3 guias, 15 assuntos, 6 essenciais), sem vão no fim ──────── */
+@media (min-width: 1100px) {
+    .gradeGuias,
+    .gradeLinhas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .gradeAssuntos {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .assunto {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .assuntoTexto {
+        flex: 1;
+    }
+
+    .assuntoTotal {
+        margin-top: auto;
+        padding-top: 6px;
+    }
+
+    .buscaGrande {
+        max-width: 760px;
+    }
+
+    .listaArtigos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .listaArtigos li,
+    .listaArtigos .itemArtigo {
+        height: 100%;
+    }
+
+    .listaArtigos .itemArtigoTexto {
+        align-self: flex-start;
+    }
+}
+
 /* ── Celular ────────────────────────────────────────────────────────────── */
 @media (max-width: 640px) {
     .heroiConteudo {
@@ -1392,6 +1461,64 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
+    /* As buscas comuns em duas colunas do mesmo tamanho (antes, em escadinha). */
+    .sugestoes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        grid-auto-rows: 1fr;
+        align-items: stretch;
+    }
+
+    .sugestoes > span {
+        grid-column: 1 / -1;
+        margin: 0;
+    }
+
+    .sugestoes .chip {
+        justify-content: center;
+        padding: 6px 10px;
+        text-align: center;
+    }
+
+    /* Os assuntos em blocos de duas colunas, com a mesma altura: o ícone, o nome e quantos artigos (como no app). */
+    .gradeAssuntos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .assunto {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .assuntoTexto {
+        flex: 1;
+        width: 100%;
+    }
+
+    .assuntoNome {
+        overflow-wrap: anywhere;
+        hyphens: auto;
+    }
+
+    .assuntoDescricao {
+        display: none;
+    }
+
+    .assuntoTotal {
+        margin-top: auto;
+    }
+
+    .guiaResumo {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
+    }
+
     .suporte {
         padding-block: 26px;
     }
@@ -1409,28 +1536,38 @@
         gap: 14px;
     }
 
+    /* O número ao lado do título; o texto e o print na largura toda. */
     .passo {
-        gap: 14px;
+        display: block;
+        padding-bottom: 44px;
     }
 
     .passo::before {
-        inset-inline-start: 17px;
-        top: 44px;
+        display: none;
     }
 
     .numero {
+        position: absolute;
+        inset-inline-start: 0;
+        top: 0;
         width: 36px;
         height: 36px;
+        border-radius: 11px;
         font-size: 15px;
     }
 
     .passoTitulo {
+        display: flex;
+        align-items: center;
+        min-height: 36px;
+        margin: 0 0 12px;
+        padding-inline-start: 50px;
         font-size: 20px;
-        margin-top: 4px;
     }
 
     .celular {
-        width: 200px;
+        --l: min(288px, 100vw - 2 * var(--margem));
+        margin-inline: auto;
     }
 
     .cartaoNavegacao {

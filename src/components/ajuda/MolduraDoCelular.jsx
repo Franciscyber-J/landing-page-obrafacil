@@ -1,10 +1,11 @@
-// Moldura de celular em volta do print do passo (src/ajuda/moldura.js): corpo do aparelho, faixa de status
-// desenhada (hora, câmera e ícones) e barra de gestos. O print fica inteiro entre as duas faixas: a moldura nunca
-// cobre a tela do app, e a marcação animada continua medindo só o print.
+// Moldura de celular em volta do print do passo (src/ajuda/moldura.js): o corpo fino do aparelho e a tela de ponta a ponta. A hora, a
+// câmera, os ícones e a barra de gestos ficam por cima da continuação do print (a primeira e a última linha dele); o print
+// fica inteiro entre as duas faixas, e a marcação animada continua medindo só ele.
 // Tudo o que é da moldura é enfeite (aria-hidden): para o leitor de tela existe só o texto alternativo do print.
 // O primeiro desenho (build e hidratação) é sempre o estilo "furo"; o do aparelho de quem abre entra logo depois.
-import { useSyncExternalStore } from 'react';
-import { HORA_DA_MOLDURA, estiloDaMoldura } from '../../ajuda/moldura.js';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { HORA_DA_MOLDURA, claridadeDasPontas, estiloDaMoldura } from '../../ajuda/moldura.js';
+import PrintComMarcacao from './PrintComMarcacao.jsx';
 import styles from './Ajuda.module.css';
 
 const semMudanca = () => () => {};
@@ -20,18 +21,30 @@ function IconesDeStatus() {
     );
 }
 
-export default function MolduraDoCelular({ children }) {
+export default function MolduraDoCelular({ src, alt, marcacao }) {
     const estilo = useSyncExternalStore(semMudanca, () => estiloDaMoldura(), () => 'furo');
+    const [pontas, setPontas] = useState({ topo: 1, base: 1 });
+    useEffect(() => {
+        let valendo = true;
+        claridadeDasPontas(src).then((c) => { if (valendo && c) setPontas(c); });
+        return () => { valendo = false; };
+    }, [src]);
+    // Com o véu da marcação, as faixas também escurecem: a hora fica clara.
+    const veu = marcacao?.efeitos.includes('escurecer');
+    const cor = (claridade) => (!veu && claridade > 0.18 ? 'escura' : 'clara');
+    const faixa = { backgroundImage: `url("${src}")` };
     return (
         <figure className={styles.celular} data-moldura={estilo}>
             <div className={styles.celularTela}>
-                <div className={styles.celularTopo} aria-hidden="true" dir="ltr">
+                <div className={styles.celularTopo} style={faixa} aria-hidden="true" />
+                <PrintComMarcacao key={src} src={src} alt={alt} marcacao={marcacao} moldura={estilo} />
+                <div className={styles.celularBase} style={faixa} aria-hidden="true" />
+                <div className={styles.celularStatus} data-cor={cor(pontas.topo)} aria-hidden="true" dir="ltr">
                     <span className={styles.celularHora}>{HORA_DA_MOLDURA}</span>
                     <span className={styles.celularCamera} />
                     <IconesDeStatus />
                 </div>
-                {children}
-                <div className={styles.celularBase} aria-hidden="true">
+                <div className={styles.celularGestosFaixa} data-cor={cor(pontas.base)} aria-hidden="true">
                     <span className={styles.celularGestos} />
                 </div>
             </div>

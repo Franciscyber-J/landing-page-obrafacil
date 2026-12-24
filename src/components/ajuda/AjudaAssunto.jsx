@@ -45,7 +45,7 @@ export default function AjudaAssunto({ indice, preparado, rotas, atual, pedido }
                     <li key={a.id}>
                         <Link to={rotas.artigo(a.slug)} className={styles.itemArtigo}>
                             <span className={styles.itemArtigoTexto}>
-                                <span className={styles.itemArtigoTipo}>{t(`ajuda.tipo_${a.tipo}`)}</span>
+                                {a.tipo !== 'funcao' && <span className={styles.itemArtigoTipo}>{t(`ajuda.tipo_${a.tipo}`)}</span>}
                                 <span className={styles.itemArtigoTitulo}>{a.titulo}</span>
                                 <span className={styles.itemArtigoResumo}>{a.resumo}</span>
                             </span>

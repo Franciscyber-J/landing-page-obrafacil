@@ -8,7 +8,7 @@
 // - Com "reduzir movimento" no aparelho, a marcação aparece parada, já no estado final.
 // - Passo sem marcação (ou com marcação inválida): só o print, como antes.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { DURACAO_ENTRADA, desenhoDaMarcacao, quadroNoTempo } from '../../ajuda/marcacao.js';
+import { DURACAO_ENTRADA, DURACAO_PULSO, VOLTAS_DO_PULSO, desenhoDaMarcacao, quadroNoTempo } from '../../ajuda/marcacao.js';
 import styles from './Ajuda.module.css';
 
 // Proporção dos prints da Central (tela fixa do roteiro dos prints, 1080 × 2400). Vale até a imagem chegar;
@@ -65,7 +65,11 @@ function observarNaTela(elemento, aviso) {
 
 const INICIO = { entrada: 0, pulso: 0 };
 
-export default function PrintComMarcacao({ src, alt, marcacao }) {
+// Parte da largura do print que a tela do aparelho passa dele em cima (a faixa da hora) e embaixo (a da barra de gestos): o véu cobre as
+// duas. As mesmas medidas do CSS (.celularTopo e .celularBase).
+const FAIXAS = { furo: { topo: 0.1, base: 0.05 }, pilula: { topo: 0.125, base: 0.05 } };
+
+export default function PrintComMarcacao({ src, alt, marcacao, moldura = null }) {
     const caixa = useRef(null);
     const parado = useSyncExternalStore(assinarMovimento, lerMenosMovimento, () => false);
     const [area, setArea] = useState(null);
@@ -124,29 +128,34 @@ export default function PrintComMarcacao({ src, alt, marcacao }) {
             if (inicio === null) inicio = agora;
             const pulso = agora - inicio;
             entradaCorrida.current = Math.min(DURACAO_ENTRADA, jaCorrida + pulso);
-            setQuadro(quadroNoTempo(entradaCorrida.current, pulso));
-            pedido = requestAnimationFrame(passo);
+            const acabou = pulso >= DURACAO_PULSO * VOLTAS_DO_PULSO;
+            setQuadro(quadroNoTempo(entradaCorrida.current, acabou ? 0 : pulso));
+            if (!acabou) pedido = requestAnimationFrame(passo);
         };
         pedido = requestAnimationFrame(passo);
         return () => cancelAnimationFrame(pedido);
     }, [animar]);
 
-    const desenho = marcacao && carregou && area ? desenhoDaMarcacao(area, marcacao, quadro, parado) : null;
+    const parte = moldura ? FAIXAS[moldura] : null;
+    const faixasDaTela = parte && area ? { topo: parte.topo * area.largura, base: parte.base * area.largura } : undefined;
+    const desenho = marcacao && carregou && area ? desenhoDaMarcacao(area, marcacao, quadro, parado, faixasDaTela) : null;
     const zoom = desenho?.zoom && desenho.zoom.escala !== 1
         ? { transform: `scale(${desenho.zoom.escala})`, transformOrigin: desenho.zoom.origem }
         : undefined;
 
     return (
         <div ref={caixa} className={styles.print} style={{ aspectRatio: proporcao }}>
-            <img
-                ref={refDaImagem}
-                src={src}
-                alt={alt}
-                loading="lazy"
-                decoding="async"
-                style={zoom}
-                onLoad={(e) => aoCarregar(e.currentTarget)}
-            />
+            <div className={styles.printRecorte}>
+                <img
+                    ref={refDaImagem}
+                    src={src}
+                    alt={alt}
+                    loading="lazy"
+                    decoding="async"
+                    style={zoom}
+                    onLoad={(e) => aoCarregar(e.currentTarget)}
+                />
+            </div>
             {desenho && (
                 <svg
                     className={styles.marcacao}
@@ -167,15 +176,11 @@ export default function PrintComMarcacao({ src, alt, marcacao }) {
                             <path className={styles.marcacaoCor} d={desenho.circulo.d} strokeWidth={desenho.circulo.traco} strokeOpacity={desenho.circulo.opacidade} />
                         </g>
                     )}
-                    {desenho.seta && (
-                        <path
-                            className={styles.marcacaoSeta}
-                            d={desenho.seta.d}
-                            transform={desenho.seta.transform}
-                            strokeWidth={desenho.seta.tracoContorno}
-                            strokeOpacity={desenho.seta.opacidade}
-                            fillOpacity={desenho.seta.opacidade}
-                        />
+                    {desenho.toque && (
+                        <g>
+                            <circle className={styles.marcacaoToque} cx={desenho.toque.cx} cy={desenho.toque.cy} r={desenho.toque.raio} fillOpacity={desenho.toque.fundo} />
+                            <circle className={styles.marcacaoContorno} cx={desenho.toque.cx} cy={desenho.toque.cy} r={desenho.toque.raio} fill="none" strokeWidth={desenho.toque.traco} strokeOpacity={desenho.toque.opacidade} />
+                        </g>
                     )}
                 </svg>
             )}
