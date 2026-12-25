@@ -1,5 +1,5 @@
 // Print do passo com a marcação animada por cima (Fase 12), igual à do app a partir da 1.9.2: escurecer o
-// resto, contorno pulsando, seta apontando e zoom no alvo. As contas ficam em src/ajuda/marcacao.js.
+// resto, contorno pulsando, o toque no alvo e zoom no alvo. As contas ficam em src/ajuda/marcacao.js.
 //
 // - A imagem não muda: a marcação é um SVG por cima, decorativo (aria-hidden); o texto alternativo é o da imagem.
 // - O espaço do print é reservado antes de a imagem chegar (todos os prints são 1080 × 2400), sem pulo na página.

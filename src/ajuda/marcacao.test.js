@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {
     DURACAO_ENTRADA,
     DURACAO_PULSO,
+    FORCA_DO_VEU,
     caminhoDaForma,
     desenhoDaMarcacao,
     easeOutCubic,
@@ -124,9 +125,9 @@ test('escurecer: véu no print inteiro com um furo em volta do alvo', () => {
     perto(furo[0], x + 18); // começa depois do canto arredondado de 18 px...
     perto(furo[1], y); // ...na borda de cima do alvo (com a folga)
     perto(furo[2], x + LINHA.largura * 206 + 6 - 18); // e vai até o outro canto
-    assert.equal(d.veu.opacidade, 1);
+    assert.equal(d.veu.opacidade, FORCA_DO_VEU);
     assert.equal(d.circulo, null);
-    assert.equal(d.seta, null);
+    assert.equal(d.toque, null);
 });
 
 test('círculo: ícone ganha círculo; botão ou linha ganha cápsula (raio até 18 px)', () => {
@@ -161,39 +162,34 @@ test('círculo no lugar do alvo, com onda só durante o pulso', () => {
     assert.equal(desenhoDaMarcacao(CELULAR, quadrado, { entrada: 0, pulso: 0 }).circulo.opacidade, 0.4);
 });
 
-test('seta: ponta encostada no alvo, no lado com mais espaço (em cima/embaixo pesam mais)', () => {
-    // Alvo no alto do print: a seta fica embaixo, apontando para cima.
-    const alto = desenhoDaMarcacao(CELULAR, { x: 0.4, y: 0.05, largura: 0.2, altura: 0.03, efeitos: ['seta'] }, FINAL);
-    assert.equal(alto.seta.lado, 'baixo');
-    const folga = 3;
-    const espaco = folga + 6 * (206 / 360);
-    perto(alto.seta.ponta.x, 0.5 * 206);
-    perto(alto.seta.ponta.y, 0.08 * CELULAR.altura + espaco);
-    assert.equal(Math.abs(alto.seta.graus), 180);
-    assert.equal(alto.seta.comprimento, 26);
+test('toque: no meio do ícone; no botão comprido, perto do fim, com o nome livre', () => {
+    const icone = desenhoDaMarcacao(CELULAR, { x: 0.4, y: 0.05, largura: 0.1, altura: 0.04, efeitos: ['seta'] }, FINAL);
+    perto(icone.toque.cx, 0.45 * 206);
+    perto(icone.toque.cy, 0.07 * CELULAR.altura);
+    perto(icone.toque.raio, 17 * (206 / 360));
 
-    // Alvo embaixo: seta em cima, apontando para baixo (sem giro).
-    const baixo = desenhoDaMarcacao(CELULAR, { x: 0.05, y: 0.93, largura: 0.43, altura: 0.045, efeitos: ['seta'] }, FINAL);
-    assert.equal(baixo.seta.lado, 'cima');
-    perto(baixo.seta.ponta.y, 0.93 * CELULAR.altura - espaco);
-    assert.equal(baixo.seta.graus, 0);
-
-    // Faixa que ocupa a altura toda junto da borda esquerda: seta à direita, apontando para a esquerda.
-    const lateral = desenhoDaMarcacao(CELULAR, { x: 0, y: 0, largura: 0.2, altura: 1, efeitos: ['seta'] }, FINAL);
-    assert.equal(lateral.seta.lado, 'direita');
-    perto(lateral.seta.ponta.x, 0.2 * 206 + espaco);
-    perto(lateral.seta.ponta.y, CELULAR.altura / 2);
-    assert.equal(((lateral.seta.graus % 360) + 360) % 360, 90); // -270° = 90° (mesma conta do app)
+    const botao = { x: 0.05, y: 0.9, largura: 0.9, altura: 0.05 };
+    const linha = desenhoDaMarcacao(CELULAR, { ...botao, efeitos: ['seta'] }, FINAL);
+    const fim = (botao.x + botao.largura) * 206;
+    assert.ok(linha.toque.cx > (botao.x + botao.largura / 2) * 206);
+    assert.ok(linha.toque.cx + linha.toque.raio < fim, 'o toque fica dentro do botão');
+    perto(linha.toque.cy, (botao.y + botao.altura / 2) * CELULAR.altura);
 });
 
-test('seta chega de longe na entrada e balança no pulso', () => {
+test('o toque chega na entrada e encosta no pulso', () => {
     const m = { x: 0.4, y: 0.05, largura: 0.2, altura: 0.03, efeitos: ['seta'] };
-    const fim = desenhoDaMarcacao(CELULAR, m, FINAL).seta;
-    const comeco = desenhoDaMarcacao(CELULAR, m, { entrada: 0, pulso: 0 }).seta;
-    perto(comeco.ponta.y - fim.ponta.y, 18 * (206 / 360));
+    const fim = desenhoDaMarcacao(CELULAR, m, FINAL).toque;
+    const comeco = desenhoDaMarcacao(CELULAR, m, { entrada: 0, pulso: 0 }).toque;
+    perto(comeco.cy - fim.cy, 14 * (206 / 360));
     assert.equal(comeco.opacidade, 0);
-    const balanco = desenhoDaMarcacao(CELULAR, m, { entrada: 1, pulso: 0.25 }).seta;
-    perto(balanco.ponta.y - fim.ponta.y, 5 * (206 / 360));
+    const encostado = desenhoDaMarcacao(CELULAR, m, { entrada: 1, pulso: 0.5 }).toque;
+    perto(encostado.raio, fim.raio * 0.86);
+    assert.ok(encostado.fundo > fim.fundo);
+});
+
+test('o véu cobre também as faixas da hora e dos gestos do aparelho', () => {
+    const d = desenhoDaMarcacao(CELULAR, LINHA, FINAL, false, { topo: 20, base: 10 });
+    assert.ok(d.veu.d.startsWith(`M0 -20H206V${Math.round((CELULAR.altura + 10) * 100) / 100}H0Z`));
 });
 
 test('acompanha a largura do print: no dobro do tamanho, tudo dobra (traços com limites do app)', () => {
@@ -204,7 +200,7 @@ test('acompanha a largura do print: no dobro do tamanho, tudo dobra (traços com
     perto(g.alvo.y, p.alvo.y * 2, 0.02);
     perto(g.alvo.largura, p.alvo.largura * 2, 0.02);
     assert.equal(g.zoom.origem, p.zoom.origem);
-    assert.equal(g.seta.lado, p.seta.lado);
+    perto(g.toque.cx, p.toque.cx * 2, 0.02);
     // Traço: 2,5 × (412/360) = 2,86 (no celular, o mínimo de 1,5).
     perto(g.circulo.traco, 2.5 * (412 / 360));
     assert.equal(p.circulo.traco, 1.5);
@@ -212,12 +208,12 @@ test('acompanha a largura do print: no dobro do tamanho, tudo dobra (traços com
 
 test('os 4 efeitos juntos (artigo de exemplo gratis-x-pro, passo 1, mais o véu)', () => {
     const d = desenhoDaMarcacao(CELULAR, { ...ICONE, efeitos: ['zoom', 'circulo', 'seta', 'escurecer'] }, FINAL);
-    assert.ok(d.zoom && d.veu && d.circulo && d.seta);
+    assert.ok(d.zoom && d.veu && d.circulo && d.toque);
     // O furo do véu é a mesma forma do contorno.
     assert.ok(d.veu.d.endsWith(d.circulo.d));
 });
 
-test('reduzir movimento: marcação parada no estado final (sem onda nem balanço)', () => {
+test('reduzir movimento: marcação parada no estado final (sem onda, e o toque parado)', () => {
     const m = { ...ICONE, efeitos: ['escurecer', 'circulo', 'seta', 'zoom'] };
     assert.deepEqual(quadroNoTempo(0, 0, true), { entrada: 1, pulso: 0 });
     assert.deepEqual(quadroNoTempo(123, 777, true), { entrada: 1, pulso: 0 });
@@ -226,8 +222,8 @@ test('reduzir movimento: marcação parada no estado final (sem onda nem balanç
     const fimSemPulso = desenhoDaMarcacao(CELULAR, m, FINAL);
     assert.deepEqual(parado, fimSemPulso);
     assert.equal(parado.circulo.onda, null);
-    assert.equal(parado.veu.opacidade, 1);
-    assert.equal(parado.seta.opacidade, 1);
+    assert.equal(parado.veu.opacidade, FORCA_DO_VEU);
+    perto(parado.toque.opacidade, 0.95);
     perto(parado.zoom.escala, 0.5 / 0.292);
 });
 

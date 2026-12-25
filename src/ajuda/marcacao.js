@@ -3,15 +3,15 @@
 //
 // O print chega limpo do Storage; o passo publicado traz o campo "marcacao": onde fica o alvo, em proporção do
 // print (0 = borda de cima ou da esquerda, 1 = de baixo ou da direita), e os efeitos (escurecer, circulo, seta,
-// zoom). O site desenha por cima, em SVG, sem mexer na imagem.
+// zoom). O site desenha por cima, em SVG, sem mexer na imagem. O efeito "seta" é o lugar do toque: desde a 2.1.0, é desenhado como a ponta do dedo.
 //
-// Aqui só contas, sem tela: leitura conferida do campo, geometria (zoom, forma do contorno, lado da seta) e o
+// Aqui só contas, sem tela: leitura conferida do campo, geometria (zoom, forma do contorno, lugar do toque) e o
 // desenho de cada quadro da animação. O componente (components/ajuda/PrintComMarcacao.jsx) só aplica o resultado.
 // Os números (tempos, curva, espessuras, folgas, tamanhos) são os do app; mudar lá é mudar aqui.
 
 export const EFEITOS = Object.freeze(['escurecer', 'circulo', 'seta', 'zoom']);
 
-// Entrada (uma vez): o véu escurece, o zoom aproxima e a seta chega. Pulso (repete): onda do contorno e balanço da seta.
+// Entrada (uma vez): o véu escurece, o zoom aproxima e o toque chega. Pulso (repete três vezes): onda do contorno e o toque encostando.
 export const DURACAO_ENTRADA = 700;
 export const DURACAO_PULSO = 1600;
 
@@ -177,65 +177,6 @@ export function caminhoDaForma(forma) {
         + `V${num(y + a - r)}A${num(r)} ${num(r)} 0 0 1 ${num(x + l - r)} ${num(y + a)}`
         + `H${num(x + r)}A${num(r)} ${num(r)} 0 0 1 ${num(x)} ${num(y + a - r)}`
         + `V${num(y + r)}A${num(r)} ${num(r)} 0 0 1 ${num(x + r)} ${num(y)}Z`;
-}
-
-// Seta: lado com mais espaço (em cima, embaixo, à esquerda ou à direita do alvo), ponta encostada no alvo.
-// Em cima/embaixo pesa 1,4× (a seta não cobre o texto da mesma linha). Empate fica com o primeiro da lista.
-const LADOS = [
-    { nome: 'cima', dx: 0, dy: -1 },
-    { nome: 'baixo', dx: 0, dy: 1 },
-    { nome: 'esquerda', dx: -1, dy: 0 },
-    { nome: 'direita', dx: 1, dy: 0 },
-];
-
-export function seta(area, alvo, folga, escala, entrada, pulso, parado) {
-    const comprimento = limitar(44 * escala, 26, 64);
-    const largura = comprimento * 0.62;
-    const balanco = parado ? 0 : Math.sin(pulso * 2 * Math.PI) * 5 * escala;
-    const chegada = (1 - entrada) * 18 * escala;
-    const espaco = folga + 6 * escala + balanco + chegada;
-
-    const espacos = {
-        cima: alvo.y,
-        baixo: area.altura - (alvo.y + alvo.altura),
-        esquerda: alvo.x,
-        direita: area.largura - (alvo.x + alvo.largura),
-    };
-    const candidatos = LADOS.map((l) => ({ ...l, livre: espacos[l.nome] }));
-    const cabem = candidatos.filter((l) => l.livre >= comprimento + espaco);
-    const lado = (cabem.length > 0 ? cabem : candidatos).reduce((a, b) => {
-        const va = a.dy !== 0 ? a.livre * 1.4 : a.livre;
-        const vb = b.dy !== 0 ? b.livre * 1.4 : b.livre;
-        return va >= vb ? a : b;
-    });
-
-    const cx = alvo.x + alvo.largura / 2;
-    const cy = alvo.y + alvo.altura / 2;
-    const ponta = {
-        cima: { x: cx, y: alvo.y - espaco },
-        baixo: { x: cx, y: alvo.y + alvo.altura + espaco },
-        esquerda: { x: alvo.x - espaco, y: cy },
-        direita: { x: alvo.x + alvo.largura + espaco, y: cy },
-    }[lado.nome];
-
-    // Seta desenhada apontando para baixo (ponta em 0,0) e girada para a direção certa.
-    const cabeca = comprimento * 0.48;
-    const haste = largura * 0.36;
-    const d = `M0 0L${num(-largura / 2)} ${num(-cabeca)}L${num(-haste / 2)} ${num(-cabeca)}`
-        + `L${num(-haste / 2)} ${num(-comprimento)}L${num(haste / 2)} ${num(-comprimento)}`
-        + `L${num(haste / 2)} ${num(-cabeca)}L${num(largura / 2)} ${num(-cabeca)}Z`;
-    const graus = ((Math.atan2(-lado.dy, -lado.dx) - Math.PI / 2) * 180) / Math.PI;
-
-    return {
-        lado: lado.nome,
-        ponta,
-        comprimento,
-        graus,
-        d,
-        transform: `translate(${num(ponta.x)} ${num(ponta.y)}) rotate(${num(graus)})`,
-        tracoContorno: limitar(3 * escala, 2, 4),
-        opacidade: limitar(entrada, 0, 1),
-    };
 }
 
 // Força do véu: mais leve que a das fotos, para o resto da tela continuar legível (a do app).
