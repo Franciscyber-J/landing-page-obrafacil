@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { ESTILOS_DA_MOLDURA, HORA_DA_MOLDURA, estiloDaMoldura } from './moldura.js';
+import { ESTILOS_DA_MOLDURA, HORA_DA_MOLDURA, estiloDaMoldura, pontaDaLinha } from './moldura.js';
 
 const nav = (userAgent, maxTouchPoints = 0) => ({ userAgent, maxTouchPoints });
 
@@ -41,4 +41,14 @@ test('public/tema.js escolhe a mesma moldura para cada aparelho', () => {
         vm.runInNewContext(codigo, { window, document: { documentElement: raiz } });
         assert.equal(atributos['data-moldura'], estiloDaMoldura(nav(userAgent)), userAgent);
     }
+});
+
+test('a faixa da hora: lisa sobre uma tela do app, mesmo com letra cortada na linha; a imagem continua numa foto', () => {
+    const fundo = [242, 244, 249], cartao = [255, 255, 255], letra = [16, 18, 20];
+    const linha = (cor) => Array.from({ length: 64 }, (_, i) => cor(i));
+    const tela = pontaDaLinha(linha((i) => (i < 4 || i > 59 ? fundo : i % 7 === 0 ? letra : cartao)));
+    assert.equal(tela.fundo.length, 8);
+    assert.ok(!tela.fundo.includes(letra));
+    assert.ok(tela.claridade > 0.8);
+    assert.equal(pontaDaLinha(linha((i) => (i < 50 ? [127, 166, 216] : [217, 108, 58]))).fundo, null);
 });

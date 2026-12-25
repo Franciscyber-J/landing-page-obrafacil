@@ -4,11 +4,12 @@
 // Tudo o que é da moldura é enfeite (aria-hidden): para o leitor de tela existe só o texto alternativo do print.
 // O primeiro desenho (build e hidratação) é sempre o estilo "furo"; o do aparelho de quem abre entra logo depois.
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { HORA_DA_MOLDURA, claridadeDasPontas, estiloDaMoldura } from '../../ajuda/moldura.js';
+import { HORA_DA_MOLDURA, estiloDaMoldura, pontasDoPrint } from '../../ajuda/moldura.js';
 import PrintComMarcacao from './PrintComMarcacao.jsx';
 import styles from './Ajuda.module.css';
 
 const semMudanca = () => () => {};
+const CLARA = { claridade: 1, fundo: null };
 
 // Sinal, Wi-Fi e bateria: desenho genérico, igual nos dois estilos.
 function IconesDeStatus() {
@@ -23,28 +24,31 @@ function IconesDeStatus() {
 
 export default function MolduraDoCelular({ src, alt, marcacao }) {
     const estilo = useSyncExternalStore(semMudanca, () => estiloDaMoldura(), () => 'furo');
-    const [pontas, setPontas] = useState({ topo: 1, base: 1 });
+    const [pontas, setPontas] = useState({ topo: CLARA, base: CLARA });
     useEffect(() => {
         let valendo = true;
-        claridadeDasPontas(src).then((c) => { if (valendo && c) setPontas(c); });
+        pontasDoPrint(src).then((c) => { if (valendo && c) setPontas(c); });
         return () => { valendo = false; };
     }, [src]);
     // Com o véu da marcação, as faixas também escurecem: a hora fica clara.
     const veu = marcacao?.efeitos.includes('escurecer');
     const cor = (claridade) => (!veu && claridade > 0.18 ? 'escura' : 'clara');
-    const faixa = { backgroundImage: `url("${src}")` };
+    const faixa = ({ fundo }) => ({
+        backgroundImage: fundo ? `linear-gradient(to right, ${fundo.map((c) => `rgb(${c.join(' ')})`).join(', ')})` : `url("${src}")`,
+        ...(fundo && { backgroundSize: '100% 100%' }),
+    });
     return (
         <figure className={styles.celular} data-moldura={estilo}>
             <div className={styles.celularTela}>
-                <div className={styles.celularTopo} style={faixa} aria-hidden="true" />
+                <div className={styles.celularTopo} style={faixa(pontas.topo)} aria-hidden="true" />
                 <PrintComMarcacao key={src} src={src} alt={alt} marcacao={marcacao} moldura={estilo} />
-                <div className={styles.celularBase} style={faixa} aria-hidden="true" />
-                <div className={styles.celularStatus} data-cor={cor(pontas.topo)} aria-hidden="true" dir="ltr">
+                <div className={styles.celularBase} style={faixa(pontas.base)} aria-hidden="true" />
+                <div className={styles.celularStatus} data-cor={cor(pontas.topo.claridade)} aria-hidden="true" dir="ltr">
                     <span className={styles.celularHora}>{HORA_DA_MOLDURA}</span>
                     <span className={styles.celularCamera} />
                     <IconesDeStatus />
                 </div>
-                <div className={styles.celularGestosFaixa} data-cor={cor(pontas.base)} aria-hidden="true">
+                <div className={styles.celularGestosFaixa} data-cor={cor(pontas.base.claridade)} aria-hidden="true">
                     <span className={styles.celularGestos} />
                 </div>
             </div>
