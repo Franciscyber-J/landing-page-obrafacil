@@ -39,7 +39,7 @@ Fora do quadro, de propósito:
 
 ## O ajudante
 
-Três perguntas de duas respostas; a resposta é o menor plano que dá conta (`planoIndicado`).
+Três perguntas de duas respostas. Abre com "Duas ou mais" e "Usar no dia a dia", para a primeira sugestão ser o PRO; a resposta é o menor plano que dá conta (`planoIndicado`).
 
 | Obras | O que quer primeiro | Logo nos PDFs | Plano |
 | --- | --- | --- | --- |
