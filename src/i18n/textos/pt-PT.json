@@ -224,6 +224,29 @@
             ],
             "ctaMensal": "Subscrever o Obra Única mensal",
             "ctaAnual": "Subscrever o Obra Única anual"
+        },
+        "comparar": {
+            "titulo": "Que plano combina com a sua obra?",
+            "obras": "Obras em simultâneo",
+            "tempoGratisNota": "Depois, a conta fica só de leitura e nada é apagado",
+            "tempoPago": "Enquanto tiver subscrição",
+            "marca": "Nos seus PDF",
+            "marcaGratis": "Marca de água",
+            "marcaPago": "O seu logótipo",
+            "espaco": "Fotografias e ficheiros",
+            "convitesGratisNota": "um engenheiro, uma pessoa da equipa e um cliente",
+            "contasPagoNota": "prestações e o fluxo de caixa dos próximos 30 dias",
+            "dossieNota": "O PDF de encerramento, com o diário fotográfico",
+            "zip": "RDO em ZIP e ficheiros sem internet",
+            "acessoNota": "Disponibiliza mais recursos no portal",
+            "p1": "Quantas obras em simultâneo?",
+            "p2": "O que quer fazer primeiro?",
+            "p2a": "Conhecer a aplicação",
+            "p3": "Precisa do seu logótipo nos PDF?",
+            "rGratis": "Tem 30 dias para experimentar com 1 obra, sem pagar. Depois, decide se subscreve.",
+            "rGratisVarias": "Experimente durante 30 dias com uma das suas obras, sem pagar. Para gerir todas em simultâneo, o plano é o PRO.",
+            "rUnica": "Tem tudo do PRO para uma obra ativa de cada vez. Terminou? Arquive-a e comece a próxima.",
+            "rMarca": "No plano grátis, os PDF saem com marca de água."
         }
     },
     "faq": {

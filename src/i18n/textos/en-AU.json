@@ -130,5 +130,10 @@
     },
     "cliente": {
         "andamento": "Progress and dates for every stage"
+    },
+    "pricing": {
+        "comparar": {
+            "contasPagoNota": "instalments and cash flow for the next 30 days"
+        }
     }
 }

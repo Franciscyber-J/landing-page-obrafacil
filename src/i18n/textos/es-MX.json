@@ -129,6 +129,16 @@
             ],
             "ctaMensal": "Suscribirme a Obra Única mensual",
             "ctaAnual": "Suscribirme a Obra Única anual"
+        },
+        "comparar": {
+            "titulo": "¿Qué plan va con tu obra?",
+            "pdf": "Reportes PDF",
+            "contasPagoNota": "parcialidades y flujo de caja de los próximos 30 días",
+            "dossie": "Expediente de la obra",
+            "zip": "Reportes diarios en ZIP y archivos sin conexión",
+            "acessoPagoNota": "pago único por obra",
+            "p3a": "Por ahora, no",
+            "rUnica": "Tiene todo lo de PRO para una obra activa a la vez. ¿Ya la terminaste? Archívala y empieza la siguiente."
         }
     },
     "faq": {
