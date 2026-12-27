@@ -41,7 +41,9 @@ test('toda chave usada pelo quadro e pelo ajudante existe, e nenhuma sobra', () 
 
 test('o ajudante aponta o menor plano que dá conta', () => {
     const plano = (obras, momento, logo) => planoIndicado({ obras, momento, logo }).plano;
-    assert.equal(planoIndicado(RESPOSTAS_INICIAIS).plano, 'gratis');
+    assert.equal(planoIndicado(RESPOSTAS_INICIAIS).plano, 'pro');
+    for (const p of PERGUNTAS_DO_AJUDANTE) assert.ok(p.respostas.some(([valor]) => valor === RESPOSTAS_INICIAIS[p.id]), p.id);
+    assert.equal(plano('uma', 'conhecer', 'nao'), 'gratis');
     assert.equal(plano('varias', 'conhecer', 'nao'), 'gratis');
     assert.equal(plano('uma', 'usar', 'nao'), 'obraUnica');
     assert.equal(plano('uma', 'conhecer', 'sim'), 'obraUnica');

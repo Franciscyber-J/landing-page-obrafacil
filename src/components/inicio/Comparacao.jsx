@@ -91,12 +91,10 @@ export default function Comparacao({ planos, seletor }) {
     const { t } = useTranslation();
     const [respostas, setRespostas] = useState(RESPOSTAS_INICIAIS);
     const [par, setPar] = useState({ a: 'gratis', b: 'pro' });
-    const [marcado, setMarcado] = useState(null);
+    const marcado = planoIndicado(respostas).plano;
     const responder = (novas) => {
-        const { plano } = planoIndicado(novas);
         setRespostas(novas);
-        setMarcado(plano);
-        setPar(parDoPlano(plano));
+        setPar(parDoPlano(planoIndicado(novas).plano));
     };
     // O lado de cada plano no celular; sem lado, a coluna some lá (o CSS decide pela largura, o HTML é o mesmo).
     const doPlano = (id) => ({
