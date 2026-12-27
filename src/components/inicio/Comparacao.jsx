@@ -78,8 +78,8 @@ function Celula({ linha, plano, ...resto }) {
 function Escolha({ planos, valor, rotulo, aoTrocar }) {
     return (
         <label>
-            <span className="somente-leitor">{rotulo}</span>
-            <select value={valor} onChange={(e) => aoTrocar(e.target.value)}>
+            <span aria-hidden="true">{planos.find((p) => p.id === valor).nomeCurto}</span>
+            <select aria-label={rotulo} value={valor} onChange={(e) => aoTrocar(e.target.value)}>
                 {planos.map((p) => <option key={p.id} value={p.id}>{p.nomeCurto}</option>)}
             </select>
             <ChevronDown size={18} strokeWidth={2} aria-hidden="true" />
