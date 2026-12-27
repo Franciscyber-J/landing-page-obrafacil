@@ -95,6 +95,9 @@ As medidas do app 2.0.6: botão em pílula, barra do topo em pílula de 60, cart
   (`src/i18n/aplicativoDeMensagens.js`). Ao lado, o Portal do Cliente responde às mesmas perguntas.
 - Papéis: figura neutra de maquete com luz fixa sobre a laje; o botão abre a tela daquele papel numa janela (Esc, fechar, foco).
 - Preços: mensal ao abrir, "Mais escolhido" no PRO; no celular, uma fila com setas e pontos.
+- Comparação dos planos (`Comparacao.jsx`, `docs/COMPARACAO_PLANOS.md`): só as linhas em que os planos diferem, fios em vez de
+  caixas, o repetido em cinza e o traço laranja no plano que o ajudante apontou. No celular, dois planos frente a frente. O alto
+  do quadro acompanha a leitura, e o espaço de cima dele é o da barra do topo.
 - Central de Ajuda, Modelos, Termos, Conta e `/black`: o mesmo papel, cartões de contorno, ícone em quadrado arredondado de contorno.
 
 ## Movimento
