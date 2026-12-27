@@ -37,6 +37,9 @@
 //            assunto     → /pt-br/ajuda/assunto/<assunto>
 //            termos      → /pt-br/termos-de-uso       (Termos de Uso)
 //            privacidade → /pt-br/politica-de-privacidade (Política de Privacidade)
+//            ia          → /pt-br/ia-para-obra (página da IA conectada). Opcional e sem herança da base: a página, a faixa
+//                          da inicial, o item do menu e a linha da comparação só aparecem no idioma que tem a palavra
+//                          (ela entra junto com os textos "ia.*" do idioma)
 //            pagamento   → /pt-br/pagamento-confirmado/<compra> (volta do pagamento pelo navegador)
 //            compras     → a palavra de cada compra nesse endereço: pro (assinatura PRO), acesso (Acesso
 //                          Cliente da obra), downloads (pacote de downloads extras), armazenamento (+20 GB)
@@ -56,7 +59,7 @@ export const IDIOMAS = [
     {
         codigo: 'pt-BR', nome: 'Português (Brasil)', curto: 'PT-BR', pais: 'BR', moeda: 'brl',
         rotas: {
-            modelos: 'modelos-gratis', diario: 'diario-de-obra-rdo',
+            modelos: 'modelos-gratis', diario: 'diario-de-obra-rdo', ia: 'ia-para-obra',
             ajuda: 'ajuda', assunto: 'assunto', termos: 'termos-de-uso', privacidade: 'politica-de-privacidade',
             pagamento: 'pagamento-confirmado',
             compras: { pro: 'pro', acesso: 'acesso-cliente', downloads: 'downloads-extras', armazenamento: 'mais-20-gb' },

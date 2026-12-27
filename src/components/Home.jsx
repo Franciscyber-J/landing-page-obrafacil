@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import Abertura from './inicio/Abertura';
 import Cliente from './inicio/Cliente';
 import Recursos from './inicio/Recursos';
+import FaixaDaIa from './ia/FaixaDaIa.jsx';
 import Equipe from './inicio/Equipe';
 import Depoimentos from './inicio/Depoimentos';
 import Precos from './inicio/Precos';
@@ -46,11 +47,12 @@ export default function Home() {
     return (
         <>
             {/* Ordem pensada para a venda: o que é e a tela real; o diferencial (o cliente acompanha);
-                o que faz; quem usa; a prova (depoimentos) logo antes do preço; as dúvidas; a chamada. */}
+                o que faz (e a IA que faz junto); quem usa; a prova (depoimentos) logo antes do preço; as dúvidas; a chamada. */}
             <main ref={principal}>
                 <Abertura />
                 <Cliente />
                 <Recursos />
+                <FaixaDaIa />
                 <Equipe />
                 <Depoimentos />
                 <Precos />

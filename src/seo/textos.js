@@ -23,6 +23,7 @@ export function tituloDaPagina(t, pagina, dados = {}) {
         case 'suporte': return t('suporte.metaTitulo');
         case 'perfil': return t('perfil.metaTitulo');
         case 'pagamento': return t('pagamento.metaTitulo');
+        case 'ia': return t('ia.metaTitulo');
         case 'modelos': return t('modelos.indice.metaTitulo');
         case 'modelo': return dados.modelo?.tipo === 'diario'
             ? t('modelos.diario.metaTitulo')
@@ -45,6 +46,7 @@ export function descricaoDaPagina(t, pagina, dados = {}) {
         case 'suporte': return t('suporte.metaDescricao');
         case 'perfil': return t('perfil.metaDescricao');
         case 'pagamento': return t('pagamento.metaDescricao');
+        case 'ia': return t('ia.metaDescricao');
         case 'modelos': return t('modelos.indice.metaDescricao');
         case 'modelo': return dados.modelo?.tipo === 'diario'
             ? t('modelos.diario.metaDescricao')

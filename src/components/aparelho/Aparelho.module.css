@@ -58,10 +58,24 @@
 [data-theme='dark'] .tela {
   background: #1c1c1e;
 }
-.tela > img {
+.tela > img,
+.folha > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* celular que troca de tela: todas no mesmo lugar, a ativa à vista */
+.folha {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 420ms var(--suave), visibility 0s 420ms;
+}
+.folha[data-ativa] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 420ms var(--suave);
 }
 .status {
   position: absolute;

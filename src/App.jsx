@@ -11,6 +11,7 @@ import PerfilPagina from './components/conta/PerfilPagina';
 import SuportePagina from './components/conta/SuportePagina';
 import ModelosPagina from './components/modelos/ModelosPagina.jsx';
 import ModeloPagina from './components/modelos/ModeloPagina.jsx';
+import IaPagina from './components/ia/IaPagina.jsx';
 import Atendimento from './components/atendimento/Atendimento.jsx';
 import BlackPagina from './components/campanhas/BlackPagina.jsx';
 import AvisoCookies from './components/AvisoCookies';
@@ -59,6 +60,7 @@ function Pagina({ codigo, lido }) {
   if (lido.pagina === 'pagamento') return <PagamentoPagina codigo={codigo} compra={lido.compra} />;
   if (lido.pagina === 'perfil') return <PerfilPagina codigo={codigo} />;
   if (lido.pagina === 'suporte') return <SuportePagina codigo={codigo} />;
+  if (lido.pagina === 'ia') return <IaPagina key={codigo} codigo={codigo} />;
   if (lido.pagina === 'modelos') return <ModelosPagina key={codigo} codigo={codigo} />;
   if (lido.pagina === 'modelo') return <ModeloPagina key={`${codigo}:${lido.slug}`} codigo={codigo} slug={lido.slug} />;
   return <AjudaPagina key={codigo} codigo={codigo} tipo={lido.pagina === 'ajuda' ? 'inicio' : lido.pagina} modulo={lido.modulo} slug={lido.slug} />;
@@ -173,11 +175,12 @@ function Site() {
   if (lido.pagina === 'campanha') return <Campanha codigo={codigo} nome={lido.campanha} />;
 
   return (
-    // A chamada "Começar grátis" do rodapé não aparece para quem já é cliente (volta do pagamento e Perfil).
+    // A chamada "Começar grátis" do rodapé não aparece para quem já é cliente (volta do pagamento e Perfil) nem na
+    // página da IA, que o plano grátis não tem.
     <Moldura
       codigo={codigo}
       comAlternativos={lido.pagina !== 'nao-encontrado'}
-      chamadaNoRodape={!['inicio', 'pagamento', 'perfil'].includes(lido.pagina)}
+      chamadaNoRodape={!['inicio', 'pagamento', 'perfil', 'ia'].includes(lido.pagina)}
     >
       <Pagina codigo={codigo} lido={lido} />
     </Moldura>

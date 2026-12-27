@@ -45,12 +45,13 @@ function Icones() {
     );
 }
 
-export function Celular({ codigo, tela, alt }) {
+// A moldura do celular em volta do que estiver na tela (as imagens, uma ou mais).
+function Moldura({ capa, children }) {
     return (
-        <div className={COM_CAPA.includes(tela) ? `${styles.celular} ${styles.capa}` : styles.celular}>
+        <div className={capa ? `${styles.celular} ${styles.capa}` : styles.celular}>
             <div className={styles.corpo}>
                 <div className={styles.tela}>
-                    <Tela codigo={codigo} nome={tela} alt={alt} largura={LARGURA_DA_TELA} altura={ALTURA_DA_TELA} />
+                    {children}
                     <div className={styles.status} aria-hidden="true">
                         <b>12:00</b>
                         <Icones />
@@ -60,6 +61,29 @@ export function Celular({ codigo, tela, alt }) {
                 </div>
             </div>
         </div>
+    );
+}
+
+export function Celular({ codigo, tela, alt }) {
+    return (
+        <Moldura capa={COM_CAPA.includes(tela)}>
+            <Tela codigo={codigo} nome={tela} alt={alt} largura={LARGURA_DA_TELA} altura={ALTURA_DA_TELA} />
+        </Moldura>
+    );
+}
+
+// Um celular só com várias telas, uma à vista por vez (a conversa da página da IA). telas: [{ tela, alt }]. As outras
+// ficam carregadas por baixo, sem aparecer para o leitor de tela. children: o que vai por cima da tela (o contorno).
+export function CelularQueTroca({ codigo, telas, ativa, children }) {
+    return (
+        <Moldura capa={COM_CAPA.includes(telas[ativa].tela)}>
+            {telas.map(({ tela, alt }, n) => (
+                <div key={tela} className={styles.folha} data-ativa={n === ativa || undefined}>
+                    <Tela codigo={codigo} nome={tela} alt={alt} largura={LARGURA_DA_TELA} altura={ALTURA_DA_TELA} />
+                </div>
+            ))}
+            {children}
+        </Moldura>
     );
 }
 

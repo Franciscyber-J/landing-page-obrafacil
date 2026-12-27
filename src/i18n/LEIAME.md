@@ -30,6 +30,9 @@ O idioma é o começo do endereço e as palavras vêm do cadastro:
 | `/pt-br/modelos-gratis/alvenaria-estrutural` | `/en-us/free-templates/structural-masonry` | `/es-es/plantillas-gratis/fabrica-estructural` |
 | `/pt-br/modelos-gratis/diario-de-obra-rdo` | `/en-us/free-templates/construction-daily-report` | `/es-es/plantillas-gratis/parte-diario-de-obra` |
 
+Página da IA (`/pt-br/ia-para-obra`, `docs/PAGINA_DA_IA.md`): a palavra é `rotas.ia`, opcional e sem herança da base. Sem ela, o
+idioma não tem a página, a faixa da inicial, os links nem a linha da comparação, e `npm run idiomas` não pede os textos `ia.*`.
+
 Modelos grátis (`src/modelos/LEIAME.md`): a palavra da lista é `rotas.modelos` e a do diário de obra é `rotas.diario`
 (cadastro); o endereço de cada checklist é o nome do modelo no idioma, como o app escreve (`slugDoTexto`). O papel dos
 PDFs vem do campo `papel` do cadastro (`'carta'` em en-US, en-CA e es-MX; sem o campo, A4), como o app faz pelo país.

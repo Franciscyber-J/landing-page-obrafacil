@@ -4,6 +4,7 @@
 
 import { idiomaDasTelas } from '../telas.js';
 import { PERGUNTAS, RECURSOS } from '../inicio.js';
+import { PERGUNTAS_DA_IA } from '../ia.js';
 import { IDIOMAS, caminhoAjuda, caminhoInicio, caminhoSuporte } from '../i18n/idiomas.js';
 import { precosDoIdioma } from '../i18n/pricing.js';
 import { EMAIL_SUPORTE, WINDOWS, appStore, googlePlay } from '../links.js';
@@ -95,14 +96,15 @@ function aplicativo(t, codigo) {
     };
 }
 
-function perguntas(t, base) {
+// lista: [[pergunta, resposta]], os mesmos textos que a página mostra.
+function perguntas(base, lista) {
     return {
         ...base,
         '@type': 'FAQPage',
-        mainEntity: PERGUNTAS.map((n) => ({
+        mainEntity: lista.map(([pergunta, resposta]) => ({
             '@type': 'Question',
-            name: t(`faq.q${n}`),
-            acceptedAnswer: { '@type': 'Answer', text: t(`faq.a${n}`) },
+            name: pergunta,
+            acceptedAnswer: { '@type': 'Answer', text: resposta },
         })),
     };
 }
@@ -180,7 +182,7 @@ export function dadosEstruturados({ t, pagina: p, url, titulo, descricao, dados 
     const grafo = [organizacao(codigo), site()];
     const base = pagina('WebPage', { url, titulo, descricao, codigo });
     if (p.tipo === 'inicio') {
-        grafo.push(aplicativo(t, codigo), { ...perguntas(t, base), about: { '@id': `${url}#app` } });
+        grafo.push(aplicativo(t, codigo), { ...perguntas(base, PERGUNTAS.map((n) => [t(`faq.q${n}`), t(`faq.a${n}`)])), about: { '@id': `${url}#app` } });
     } else if (p.tipo === 'assunto' || p.tipo === 'artigo') {
         const itens = [{ nome: t('ajuda.titulo'), url: absoluto(caminhoAjuda(codigo)) }];
         if (p.tipo === 'artigo' && dados.modulo) {
@@ -188,6 +190,17 @@ export function dadosEstruturados({ t, pagina: p, url, titulo, descricao, dados 
         }
         itens.push({ nome: p.tipo === 'artigo' ? dados.entrada.titulo : dados.modulo.nome, url });
         grafo.push({ ...base, breadcrumb: { '@id': `${url}#trilha` } }, trilha(url, itens));
+    } else if (p.tipo === 'ia') {
+        const inicio = { nome: NOME, url: absoluto(caminhoInicio(codigo)) };
+        grafo.push(
+            aplicativo(t, codigo),
+            {
+                ...perguntas(base, PERGUNTAS_DA_IA.map((id) => [t(`ia.faq.itens.${id}.p`), t(`ia.faq.itens.${id}.r`)])),
+                about: { '@id': `${inicio.url}#app` },
+                breadcrumb: { '@id': `${url}#trilha` },
+            },
+            trilha(url, [inicio, { nome: titulo, url }]),
+        );
     } else if (p.tipo === 'modelos') {
         grafo.push(...modelos(t, { url, codigo, base, dados }));
     } else if (p.tipo === 'modelo') {

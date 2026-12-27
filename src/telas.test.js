@@ -53,7 +53,7 @@ test('IDIOMAS_COM_TELAS = as pastas de public/telas, cada uma só com as telas d
 });
 
 test('COM_CAPA: só telas de celular que existem', () => {
-    for (const tela of COM_CAPA) assert.ok(TELAS.includes(tela), tela);
+    for (const tela of COM_CAPA) assert.ok(TELAS.includes(tela) || Object.hasOwn(TELAS_NOVAS, tela), tela);
 });
 
 test('todo idioma do cadastro tem as telas no próprio idioma', () => {

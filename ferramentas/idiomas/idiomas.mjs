@@ -39,6 +39,13 @@ function idiomaDaChave(chave) {
     return Object.hasOwn(CAMPANHAS, nome) ? CAMPANHAS[nome] : null;
 }
 
+// Textos da página da IA (ia.* e a linha dela na comparação dos planos): só são pedidos no idioma que tem a palavra do
+// endereço da página (rotas.ia em registro.js). Sem a palavra, o site não mostra nada disso naquele idioma.
+const DA_PAGINA_DA_IA = /^(ia\..+|pricing\.comparar\.ia(Nota)?)$/;
+function semAPaginaDaIa(chave, codigo) {
+    return DA_PAGINA_DA_IA.test(chave) && !idioma(codigo)?.rotas.ia;
+}
+
 const CATEGORIAS = ['zero', 'one', 'two', 'few', 'many', 'other'];
 const SUFIXO_PLURAL = new RegExp(`^(.*)_(${CATEGORIAS.join('|')})$`);
 // Palavras dos endereços (rotas do cadastro): na escrita do idioma, pela mesma regra do slug dos artigos
@@ -179,13 +186,13 @@ function pluraisDaReferencia(ref) {
 }
 
 // Chaves que o idioma precisa ter: as do pt-BR, trocando cada plural pelas categorias do idioma (sem as das
-// campanhas de outro idioma, que nem entram no pacote para tradução).
+// campanhas de outro idioma e as da página da IA onde ela não existe, que nem entram no pacote para tradução).
 function chavesNecessarias(ref, plurais, codigo) {
     const cats = categoriasDe(codigo);
     const lista = [];
     const feitos = new Set();
     for (const chave of ref.keys()) {
-        if ((idiomaDaChave(chave) ?? codigo) !== codigo) continue;
+        if ((idiomaDaChave(chave) ?? codigo) !== codigo || semAPaginaDaIa(chave, codigo)) continue;
         const m = chave.match(SUFIXO_PLURAL);
         if (m && plurais.has(m[1])) {
             if (feitos.has(m[1])) continue;
@@ -297,6 +304,12 @@ function conferirCadastro(erros) {
             if (!valor) erros.push(`${onde}: falta rotas.${campo}${i.base ? ' (nem na base)' : ''}`);
             else if (!palavraDeEnderecoValida(valor)) erros.push(`${onde}: rotas.${campo} "${valor}" só pode ter letras da escrita do idioma (minúsculas onde ela tem maiúscula), as marcas dela, números e hífen entre as palavras, em NFC (sem espaço, pontuação nem barra)`);
             else if (campo === 'ajuda' && PARECE_PREFIXO.test(valor)) erros.push(`${onde}: rotas.ajuda "${valor}" parece código de idioma; use uma palavra maior`);
+        }
+        // Página da IA: opcional (o idioma sem a palavra ainda não tem a página) e diferente das outras primeiras palavras.
+        if (i.rotas.ia) {
+            if (!palavraDeEnderecoValida(i.rotas.ia)) erros.push(`${onde}: rotas.ia "${i.rotas.ia}" não é uma palavra de endereço válida`);
+            const outras = (o) => [o.rotas.ajuda, o.rotas.termos, o.rotas.privacidade, o.rotas.pagamento, o.rotas.perfil, o.rotas.suporte, o.rotas.modelos];
+            if (IDIOMAS.some((o) => outras(o).includes(i.rotas.ia))) erros.push(`${onde}: rotas.ia "${i.rotas.ia}" é igual a outra palavra de endereço de algum idioma`);
         }
         if (i.rotas.ajuda && i.rotas.ajuda === i.rotas.assunto) erros.push(`${onde}: rotas.ajuda e rotas.assunto não podem ser iguais`);
         const doIdioma = [i.rotas.ajuda, i.rotas.termos, i.rotas.privacidade].filter(Boolean);

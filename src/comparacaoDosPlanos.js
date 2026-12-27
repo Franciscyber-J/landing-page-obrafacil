@@ -23,6 +23,8 @@ export const LINHAS = [
     { id: 'convites', celulas: nosPagos({ valor: 'convitesGratis', nota: 'convitesGratisNota' }, { valor: 'semLimite' }) },
     { id: 'checklists', celulas: nosPagos({ valor: 'checklistsGratis', nota: 'checklistsGratisNota' }, { valor: 'semLimite', nota: 'checklistsPagoNota' }) },
     { id: 'contas', celulas: nosPagos(NAO, { valor: 'contasPago', nota: 'contasPagoNota' }) },
+    // Só no idioma que tem a página da IA (Comparacao.jsx).
+    { id: 'ia', nota: 'iaNota', celulas: nosPagos(NAO, SIM) },
     { id: 'dossie', nota: 'dossieNota', celulas: nosPagos(NAO, SIM) },
     { id: 'zip', celulas: nosPagos(NAO, SIM) },
     { id: 'acesso', nota: 'acessoNota', celulas: nosPagos(NAO, { valor: 'acessoPago', nota: 'acessoPagoNota' }) },

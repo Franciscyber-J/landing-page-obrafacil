@@ -1,4 +1,4 @@
-// Artigos da Central que as páginas do site apontam pelo id (Perfil, volta do pagamento e Suporte).
+// Artigos da Central que as páginas do site apontam pelo id (Perfil, volta do pagamento, Suporte e IA).
 //
 // O endereço de um artigo tem o nome dele no idioma (/fr-fr/aide/annuler-l-abonnement), e esse nome só existe na
 // Central publicada. O build das páginas prontas (ferramentas/paginas/gerar.mjs) lê a Central e entrega a cada uma
@@ -20,6 +20,14 @@ export const ARTIGOS_DO_SITE = [
     'cartao-do-plano',
     'contratar-armazenamento',
     'downloads-extras',
+    // Página da IA (src/components/ia): entram na Central com a versão 2.1.0 do app; o build para até lá.
+    'ia-chat-no-app',
+    'ia-conectar-chatgpt',
+    'ia-conectar-claude',
+    'ia-conectar-gemini',
+    'ia-conectar-outras',
+    'ia-o-que-pode-fazer',
+    'ia-seguranca-e-chaves',
     'pagamentos-e-reembolso',
 ];
 

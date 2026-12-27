@@ -22,7 +22,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { CAMPANHAS, COMPRAS, DOCUMENTOS_LEGAIS, IDIOMAS, palavraDeEnderecoValida } from '../../src/i18n/idiomas.js';
+import { CAMPANHAS, COMPRAS, DOCUMENTOS_LEGAIS, IDIOMAS, caminhoIa, palavraDeEnderecoValida } from '../../src/i18n/idiomas.js';
 import { idiomaDoConteudo } from '../../src/ajuda/idiomas.js';
 import { slugDoModulo } from '../../src/ajuda/enderecos.js';
 import { conferirEnderecosAntigos } from '../../src/ajuda/antigos.js';
@@ -180,17 +180,19 @@ async function principal() {
     for (const { codigo } of IDIOMAS) {
         const idiomaConteudo = idiomaDoConteudo(codigo);
         const indice = ajuda?.indices[idiomaConteudo];
-        // Suporte, Perfil e volta do pagamento apontam artigos da Central: cada página recebe o endereço deles no
+        // Suporte, Perfil, volta do pagamento e IA apontam artigos da Central: cada página recebe o endereço deles no
         // idioma dela (src/ajuda/artigosDoSite.js), para o link já sair no HTML com o endereço final.
         let daConta = null;
         if (indice) {
             const { enderecos, faltando } = enderecosDosArtigosDoSite(indice, idiomaConteudo);
-            for (const id of faltando) artigosDoSiteFaltando.push(`artigo ${id} (usado pelas páginas Suporte, Perfil ou volta do pagamento) não está publicado em ${idiomaConteudo}`);
+            for (const id of faltando) artigosDoSiteFaltando.push(`artigo ${id} (usado pelas páginas Suporte, Perfil, volta do pagamento ou IA) não está publicado em ${idiomaConteudo}`);
             daConta = { ajuda: { enderecos } };
         }
         paginas.push({ pagina: { tipo: 'inicio', codigo }, lastmod: dataCodigo });
         paginas.push({ pagina: { tipo: 'suporte', codigo }, dados: daConta, lastmod: dataCodigo });
         paginas.push({ pagina: { tipo: 'perfil', codigo }, dados: daConta });
+        // IA conectada: só nos idiomas que têm a palavra do endereço (rotas.ia), com os artigos dela na Central.
+        if (caminhoIa(codigo)) paginas.push({ pagina: { tipo: 'ia', codigo }, dados: daConta, lastmod: dataCodigo });
         for (const compra of [null, ...COMPRAS]) paginas.push({ pagina: { tipo: 'pagamento', codigo, compra }, dados: daConta });
 
         // Modelos grátis: a lista e cada modelo. A página pronta leva só o idioma (o site baixa os dados dele antes de

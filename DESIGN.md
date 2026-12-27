@@ -98,6 +98,9 @@ As medidas do app 2.0.6: botão em pílula, barra do topo em pílula de 60, cart
 - Comparação dos planos (`Comparacao.jsx`, `docs/COMPARACAO_PLANOS.md`): só as linhas em que os planos diferem, fios em vez de
   caixas, o repetido em cinza e o traço laranja no plano que o ajudante apontou. No celular, dois planos frente a frente. O alto
   do quadro acompanha a leitura, e o espaço de cima dele é o da barra do topo.
+- Página da IA (`src/components/ia`): a conversa de um lado, o celular do outro e o **fio laranja** que liga a resposta ao lugar do
+  app em que o resultado aparece. A conversa é desenho nosso (pedido em contorno, resposta em texto), sem imitar outro produto
+  nem usar logotipo de terceiros. Passa uma vez pelas três cenas e para; tem botão de pausa.
 - Central de Ajuda, Modelos, Termos, Conta e `/black`: o mesmo papel, cartões de contorno, ícone em quadrado arredondado de contorno.
 
 ## Movimento

@@ -31,11 +31,14 @@ A barra embaixo de "Fotos e arquivos" está em escala verdadeira (250 MB perto d
 
 Fora do quadro, de propósito:
 
-- **IA conectada** (Obra Única e PRO, `iaVendaPlanos`): só existe para o usuário a partir da 2.1.0, que ainda não está nas lojas.
-  Quando estiver, entra como uma linha a mais.
 - **+20 GB**: já está nas notas embaixo do quadro.
 - **Trazer dados de outra conta**: tem exceções (não vale na cortesia nem no teste) que não cabem numa linha.
 - **O que é igual nos três** (portal do cliente, uso sem internet, cronograma, RDO): a comparação só mostra o que muda.
+
+## A linha da IA
+
+**IA conectada**: o Grátis não tem; o Obra Única e o PRO têm (`iaVendaPlanos` no app). Entrou em 27/12/2026 para subir com a
+2.1.0. Só aparece no idioma que tem a página da IA (`rotas.ia`), junto com os textos dela: `docs/PAGINA_DA_IA.md`.
 
 ## O ajudante
 

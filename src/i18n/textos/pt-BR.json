@@ -190,6 +190,8 @@
             "contas": "Contas a pagar e a receber",
             "contasPago": "Com aviso de vencimento",
             "contasPagoNota": "parcelas e o fluxo de caixa dos próximos 30 dias",
+            "ia": "IA conectada",
+            "iaNota": "O Claude ou o ChatGPT consulta e registra nas suas obras",
             "dossie": "Dossiê da obra",
             "dossieNota": "O PDF de fechamento, com o diário fotográfico",
             "zip": "RDOs em ZIP e arquivos sem internet",
@@ -211,6 +213,240 @@
             "rUnica": "Tem tudo do PRO para uma obra ativa por vez. Terminou? Arquive e comece a próxima.",
             "rPro": "Só no PRO as obras ativas não têm limite.",
             "rMarca": "No grátis, os PDFs saem com marca d’água."
+        }
+    },
+    "ia": {
+        "nome": "IA conectada",
+        "menu": "IA",
+        "metaTitulo": "IA para obra: Claude e ChatGPT no ObraFácil",
+        "metaDescricao": "Peça o diário de obra, as contas a pagar e o cronograma numa conversa com o Claude ou o ChatGPT. A IA consulta e registra no ObraFácil, com as suas permissões.",
+        "titulo": "Conte como foi o dia.\nA IA preenche o diário da obra.",
+        "texto": "Ligue o Claude ou o ChatGPT à sua conta do ObraFácil e peça como pediria a alguém da equipe. A IA consulta e registra nas suas obras, e o resultado aparece no app.",
+        "verComo": "Ver como ligar",
+        "soPagos": "Nos planos Obra Única e PRO. O Grátis não tem.",
+        "demo": {
+            "escolher": "Exemplos de pedido",
+            "pausar": "Pausar o exemplo",
+            "continuar": "Continuar o exemplo",
+            "voce": "Você",
+            "ia": "A sua IA",
+            "pensando": "Consultando os dados da obra…",
+            "aviso": "Conversa de exemplo. As telas são do app, com dados de exemplo.",
+            "cenas": {
+                "diario": {
+                    "aba": "Diário",
+                    "pedido": "Faça o diário de hoje do Jardim das Acácias: concretagem da laje do 2º pavimento, 6 pessoas, sol o dia todo.",
+                    "resposta": "Pronto. Deixei o RDO de hoje como rascunho, com a laje, as 6 pessoas e o tempo ensolarado. Confira e publique no app.",
+                    "registro": "Rascunho no Diário",
+                    "tela": "Diário da obra no app, com o rascunho do RDO feito pela IA"
+                },
+                "contas": {
+                    "aba": "Contas",
+                    "pedido": "Quanto eu tenho para pagar nos próximos 30 dias no Jardim das Acácias?",
+                    "resposta": "R$ 5.520,00, em duas contas: R$ 3.840,00 da empreitada da alvenaria, no dia 25, e R$ 1.680,00 da locação de andaimes, no dia 1º.",
+                    "registro": "O número do Financeiro",
+                    "tela": "Financeiro da obra no app, com o que há para pagar nos próximos 30 dias"
+                },
+                "cronograma": {
+                    "aba": "Cronograma",
+                    "pedido": "A alvenaria chegou em 80%. Marque e me diga se a obra está no prazo.",
+                    "resposta": "Marquei 80% na Alvenaria. A obra está com 78% feitos em 79% do prazo. Faltam 40 dias para a entrega.",
+                    "registro": "Alvenaria em 80%",
+                    "tela": "Cronograma da obra no app, com a etapa Alvenaria em 80%"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "Um dia de obra, um pedido de cada vez",
+            "texto": "Você escreve ou fala do seu jeito. Se faltar alguma informação, ela pode perguntar.",
+            "momentos": {
+                "cedo": {
+                    "hora": "6h40",
+                    "quando": "antes de sair",
+                    "pedido": "O que está atrasado e o que vence esta semana?",
+                    "volta": "Ela consulta o cronograma e as contas e responde numa lista, obra por obra."
+                },
+                "canteiro": {
+                    "hora": "10h15",
+                    "quando": "no canteiro",
+                    "pedido": "Abra uma ocorrência: infiltração na parede da suíte, prioridade alta.",
+                    "volta": "A ocorrência entra na obra, com a prioridade que você disse."
+                },
+                "loja": {
+                    "hora": "13h30",
+                    "quando": "na loja de material",
+                    "pedido": "Quanto já gastei na alvenaria?",
+                    "volta": "Ela soma o que está lançado na etapa e responde com o valor."
+                },
+                "fim": {
+                    "hora": "17h10",
+                    "quando": "fim do expediente",
+                    "pedido": "Faça o diário: reboco da fachada, 4 pedreiros, chuva depois das três.",
+                    "volta": "O RDO fica como rascunho no Diário. Você confere, põe as fotos e publica."
+                },
+                "noite": {
+                    "hora": "20h",
+                    "quando": "em casa",
+                    "pedido": "Escreva um resumo da semana para eu mandar ao cliente.",
+                    "volta": "O texto volta pronto na conversa. Quem manda é você."
+                }
+            },
+            "ligadas": "Já vem ligado",
+            "ligadasTexto": "Ver as obras e o financeiro, diário de obra, cronograma, ocorrências, lembretes, checklists, relatórios e PDF.",
+            "desligadas": "Você liga se quiser",
+            "desligadasTexto": "Lançar no financeiro, almoxarifado e suprimentos, equipe e folha, fotos e arquivos, convidar pessoas, apagar, conta e dados pessoais.",
+            "artigo": "Tudo o que a IA pode fazer"
+        },
+        "ligar": {
+            "titulo": "Três passos para ligar",
+            "texto": "A ligação vale por até 180 dias. Depois de 30 dias sem uso, é preciso ligar de novo.",
+            "passos": {
+                "copiar": {
+                    "titulo": "Copie o endereço",
+                    "texto": "No app, abra Perfil, Conta e IA conectada. Cole o endereço na sua IA, como conector personalizado.",
+                    "tela": "Tela IA conectada do app, com o endereço para copiar e os passos do Claude"
+                },
+                "permitir": {
+                    "titulo": "Entre e toque em Permitir",
+                    "texto": "A página é do ObraFácil e mostra o que a IA vai poder fazer. A sua senha nunca vai para a IA.",
+                    "tela": "Página do ObraFácil em que a pessoa permite o acesso da IA"
+                },
+                "pronto": {
+                    "titulo": "Conectada",
+                    "texto": "O app avisa que deu certo. Volte à conversa e faça o primeiro pedido.",
+                    "tela": "Tela IA conectada do app, avisando que o Claude foi conectado"
+                }
+            },
+            "qualTitulo": "Qual IA você usa?",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "Aceita um conector personalizado até no plano gratuito. Você liga pelo site e depois usa também no app do Claude, no celular.",
+                    "artigo": "Ligar o Claude"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "Você liga pelo site, no computador. A opção depende do seu plano e da sua conta no ChatGPT.",
+                    "artigo": "Ligar o ChatGPT"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "O Google está liberando aos poucos, por país e plano. Se a opção ainda não aparece na sua conta, é preciso esperar.",
+                    "artigo": "Ligar o Gemini"
+                },
+                "outra": {
+                    "nome": "Outra IA",
+                    "texto": "Funciona se ela aceitar conector MCP com login. Se o ObraFácil não a conhece, a página de permitir avisa.",
+                    "artigo": "Ligar outra IA"
+                }
+            },
+            "marcas": "Claude, ChatGPT e Gemini são marcas das empresas donas delas. O ObraFácil não é parceiro nem é endossado por elas."
+        },
+        "controle": {
+            "titulo": "A IA entra com o seu crachá",
+            "texto": "Em cada obra, ela vê e faz só o que você pode ver e fazer. Onde você é engenheiro, ela para onde o engenheiro para.",
+            "tela": "Tela IA conectada do app, com o botão Desconectar e as Chaves da IA",
+            "teste": {
+                "titulo": "O que não volta atrás espera o seu sim",
+                "pedido": "Apague o RDO repetido do dia 12.",
+                "previa": "Vou apagar o RDO de 12 de dezembro do Jardim das Acácias, com 4 fotos. Isto não volta atrás.",
+                "nao": "Não fazer",
+                "sim": "Sim, pode fazer",
+                "ficou": "Nada foi apagado. O RDO continua no Diário.",
+                "apagou": "RDO apagado. Está anotado em O que a IA fez.",
+                "deNovo": "Ver de novo",
+                "aviso": "Exemplo, com a chave Apagar ligada. Ela vem desligada. Apagar uma obra, um lançamento, uma compra ou a conta pede também o seu sim dentro do app."
+            },
+            "pontos": {
+                "chaves": {
+                    "titulo": "Chaves que só você muda",
+                    "texto": "Ligue e desligue cada grupo no app, na hora. A IA não consegue ligar uma chave."
+                },
+                "registro": {
+                    "titulo": "Tudo o que ela fez, anotado",
+                    "texto": "O app guarda por 180 dias o que a IA criou, mudou ou apagou, com a obra e o dia."
+                },
+                "desligar": {
+                    "titulo": "Desconectar é um toque",
+                    "texto": "A IA perde o acesso na mesma hora. O que ela já registrou continua na obra."
+                },
+                "dinheiro": {
+                    "titulo": "Pagamento ela não faz",
+                    "texto": "A IA consulta e, se você ligar a chave, lança. Pagar continua com você."
+                },
+                "equipe": {
+                    "titulo": "A IA dos convidados depende de você",
+                    "texto": "Engenheiro, equipe e cliente só usam a IA deles na sua obra se você liberar, por obra e por função."
+                }
+            },
+            "artigo": "Segurança e chaves da IA"
+        },
+        "voz": {
+            "titulo": "Mão suja de cimento? Fale.",
+            "texto": "O ObraFácil também tem um chat de IA dentro do app. Segure o microfone e conte o que aconteceu no canteiro ou, já parado, no carro. O texto aparece para você conferir antes de enviar.",
+            "tela": "Chat de IA dentro do app, com o pedido do diário, três fotos e o rascunho criado",
+            "pontos": {
+                "fotos": {
+                    "titulo": "Mande as fotos junto",
+                    "texto": "Até 20 por vez. Elas vão para o RDO, não para a IA."
+                },
+                "chave": {
+                    "titulo": "Usa a sua chave de API",
+                    "texto": "É um código da sua conta na Anthropic (Claude) ou na OpenAI (ChatGPT). Elas cobram pelo uso, e você põe um teto por mês no app."
+                },
+                "internet": {
+                    "titulo": "Precisa de internet",
+                    "texto": "A voz é reconhecida pelo próprio celular. No Windows, você escreve."
+                }
+            },
+            "artigo": "Como usar o chat de IA no app"
+        },
+        "planos": {
+            "titulo": "Já vem no Obra Única e no PRO",
+            "texto": "O ObraFácil não cobra a mais pela IA. O plano Grátis não tem.",
+            "unica": "Uma obra por vez",
+            "pro": "Obras sem limite"
+        },
+        "faq": {
+            "titulo": "Antes de ligar",
+            "itens": {
+                "pagar": {
+                    "p": "Preciso pagar a IA?",
+                    "r": "Depende dela. O Claude aceita o conector até no plano gratuito, com os limites de uso dele. No ChatGPT, a opção depende do plano e da conta. No chat dentro do app, a Anthropic ou a OpenAI cobra pelo que você usar, com o teto que você escolher. O ObraFácil não cobra a mais."
+                },
+                "plano": {
+                    "p": "Qual plano do ObraFácil eu preciso ter?",
+                    "r": "O Obra Única ou o PRO. O Grátis não tem a IA conectada."
+                },
+                "ve": {
+                    "p": "A IA vê tudo da minha conta?",
+                    "r": "Não. Ela vê só o que você pode ver em cada obra e só nos grupos que estão com a chave ligada. As fotos ela não vê. O que ela consulta vai para a empresa da IA que você escolheu, para ela responder."
+                },
+                "treino": {
+                    "p": "Meus dados treinam a IA?",
+                    "r": "Quem responde por isso é a empresa da IA. No Claude e no ChatGPT, em conta pessoal, você escolhe nas configurações se as suas conversas podem ser usadas para melhorar o modelo. A regra pode mudar: confira na página de cada uma."
+                },
+                "erro": {
+                    "p": "E se a IA entender errado?",
+                    "r": "O diário nasce como rascunho, e só você vê até publicar. O resto você corrige no app, como qualquer registro. Confira sempre os números antes de decidir: IA pode errar."
+                },
+                "equipe": {
+                    "p": "A minha equipe pode usar?",
+                    "r": "Pode, se você liberar. Você escolhe por obra e por função. Cada convidado usa a IA dele, com o que ele já pode ver e fazer naquela obra."
+                },
+                "internet": {
+                    "p": "Funciona sem internet?",
+                    "r": "A IA precisa de internet. O resto do app continua funcionando sem ela, e você registra à mão como sempre."
+                }
+            },
+            "claude": "Privacidade no Claude",
+            "chatgpt": "Privacidade no ChatGPT"
+        },
+        "faixa": {
+            "titulo": "Você fala, a IA registra na obra",
+            "texto": "Ligue o Claude ou o ChatGPT ao ObraFácil e peça o diário, as contas e o cronograma numa conversa. No Obra Única e no PRO.",
+            "acao": "Ver a IA na obra",
+            "legenda": "Conversa de exemplo, com dados de exemplo"
         }
     },
     "popup": {

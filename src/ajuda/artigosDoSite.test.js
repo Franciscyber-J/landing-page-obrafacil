@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ARTIGOS_DO_SITE, caminhoDoArtigoDoSite, enderecosDosArtigosDoSite } from './artigosDoSite.js';
+import { IAS } from '../ia.js';
 import { definirDadosIniciais } from '../dadosIniciais.js';
 
 const CONTA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'components', 'conta');
@@ -38,7 +39,7 @@ test('página pronta: o link leva ao endereço do artigo no idioma; sem os dados
     }
 });
 
-test('as páginas da conta só apontam artigos da lista, e sempre por caminhoDoArtigoDoSite', () => {
+test('as páginas da conta e da IA só apontam artigos da lista, e sempre por caminhoDoArtigoDoSite', () => {
     const usados = new Set();
     for (const nome of fs.readdirSync(CONTA).filter((n) => n.endsWith('.jsx'))) {
         const codigo = fs.readFileSync(path.join(CONTA, nome), 'utf8');
@@ -48,6 +49,10 @@ test('as páginas da conta só apontam artigos da lista, e sempre por caminhoDoA
         const mapa = /const ARTIGO = \{([\s\S]*?)\};/.exec(codigo);
         if (mapa) for (const m of mapa[1].matchAll(/: '([^']+)'/g)) usados.add(m[1]);
     }
+    // A página da IA aponta os dela pelo componente Artigo e por src/ia.js.
+    const daIa = fs.readFileSync(new URL('../components/ia/IaPagina.jsx', import.meta.url), 'utf8');
+    for (const m of daIa.matchAll(/<Artigo codigo=\{codigo\} id="([^"]+)"/g)) usados.add(m[1]);
+    for (const { artigo } of IAS) usados.add(artigo);
     assert.ok(usados.size >= 8, `ids achados nas páginas: ${[...usados].join(', ')}`);
     for (const id of usados) assert.ok(ARTIGOS_DO_SITE.includes(id), `${id} não está em ARTIGOS_DO_SITE`);
     for (const id of ARTIGOS_DO_SITE) assert.ok(usados.has(id), `${id} está em ARTIGOS_DO_SITE mas nenhuma página usa`);

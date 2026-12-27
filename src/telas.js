@@ -12,7 +12,7 @@ export const LARGURA_LARGA = 1920;
 export const ALTURA_LARGA = 1200;
 
 // Telas com foto escura atrás da barra de status: a hora e os ícones saem em branco.
-export const COM_CAPA = ['resumo', 'papel_engenheiro', 'papel_equipe'];
+export const COM_CAPA = ['resumo', 'papel_engenheiro', 'papel_equipe', 'ia_diario'];
 
 // Idiomas que já têm as telas em public/telas/<idioma>/ (todas as de TELAS). Idioma novo entra aqui quando os prints
 // dele forem copiados (docs/CHECKLIST_IDIOMAS_NOVOS.md do gestao_obras, B6); até lá, mostra as telas do primeiro
@@ -28,10 +28,13 @@ export const IDIOMAS_COM_TELAS = [
 // public/telas/<idioma>/<nome>_<claro|escuro>.webp (mesmo tamanho das outras) e a tela de TELAS que aparece no lugar, com o texto
 // alternativo dela, nos idiomas que ainda não têm. Nunca o print de outro idioma: a tela é sempre a do idioma da
 // página. Quando o print de um idioma for copiado, basta pôr o idioma na lista (o teste confere o arquivo); quando
-// todos os de IDIOMAS_COM_TELAS tiverem, a tela passa para TELAS e sai daqui. Hoje nenhuma: a `checklist` (app
-// 2.0.1) passou para TELAS em 20/11/2026, com os 29 idiomas.
+// todos os de IDIOMAS_COM_TELAS tiverem, a tela passa para TELAS e sai daqui.
 // Exemplo: novaTela: { idiomas: ['pt-BR'], noLugar: { tela: 'etapas', alt: 'hero.telas.cronograma' } }
-export const TELAS_NOVAS = {};
+// As ia_* são da página da IA, que só existe no idioma com rotas.ia: o print entra junto com a página do idioma.
+const SO_NA_PAGINA_DA_IA = { idiomas: ['pt-BR'], noLugar: { tela: 'rdo_dia', alt: 'hero.telas.diario' } };
+export const TELAS_NOVAS = Object.fromEntries(
+    ['ia_diario', 'ia_ligar', 'ia_permitir', 'ia_ligada', 'ia_chaves', 'ia_chat'].map((tela) => [tela, SO_NA_PAGINA_DA_IA]),
+);
 
 import { publico } from './publico.js';
 import { cadeia } from './i18n/idiomas.js';

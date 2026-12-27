@@ -3,7 +3,7 @@
 // mesmos textos, preços e endereços do site: muda sozinho quando eles mudam.
 // Inglês primeiro (o idioma internacional do site) e depois português (o idioma de referência).
 
-import { IDIOMAS, INTERNACIONAL, REFERENCIA, caminhoAjuda, caminhoInicio, caminhoLegal, caminhoModelos, caminhoSuporte, idioma } from '../i18n/idiomas.js';
+import { IDIOMAS, INTERNACIONAL, REFERENCIA, caminhoAjuda, caminhoIa, caminhoInicio, caminhoLegal, caminhoModelos, caminhoSuporte, idioma } from '../i18n/idiomas.js';
 import { caminhoDoModelo, gruposComModelos, modeloPeloId, DIARIO } from '../modelos/modelos.js';
 import { casasNaTela, precosDoIdioma } from '../i18n/pricing.js';
 import { formatarNumero } from '../i18n/formatos.js';
@@ -12,6 +12,7 @@ import { idiomaDoConteudo } from '../ajuda/idiomas.js';
 import { criarRotas } from '../ajuda/enderecos.js';
 import { NOME, absoluto } from './paginas.js';
 import { PERGUNTAS, RECURSOS } from '../inicio.js';
+import { PERGUNTAS_DA_IA } from '../ia.js';
 
 const PAPEIS = ['gestor', 'engenheiro', 'equipe', 'cliente'];
 
@@ -61,6 +62,14 @@ function secaoDoIdioma(t, codigo, indice, modelos) {
     titulo(t('seo.llms.papeis'));
     s.push(limpo(t('equipe.texto')), '');
     for (const id of PAPEIS) s.push(`- **${limpo(t(`equipe.papeis.${id}.nome`))}**: ${limpo(t(`equipe.papeis.${id}.desc`))}`);
+
+    // Só no idioma que tem a página da IA (rotas.ia).
+    if (caminhoIa(codigo)) {
+        titulo(t('ia.nome'));
+        s.push(limpo(t('ia.metaDescricao')), '', limpo(t('ia.soPagos')), '');
+        s.push(`- [${limpo(t('ia.metaTitulo'))}](${absoluto(caminhoIa(codigo))})`);
+        for (const id of PERGUNTAS_DA_IA) s.push(`- **${limpo(t(`ia.faq.itens.${id}.p`))}** ${limpo(t(`ia.faq.itens.${id}.r`))}`);
+    }
 
     titulo(t('seo.llms.planos'));
     s.push(`- **${limpo(t('pricing.gratis.nome'))}** (${limpo(t('pricing.gratisPreco'))}): ${limpo(t('pricing.gratis.desc'))} ${lista(t('pricing.gratis.itens', { returnObjects: true })).map(limpo).join('; ')}.`);

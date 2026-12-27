@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { IDIOMAS, caminhoAjuda, caminhoInicio, caminhoModelos, idioma } from '../i18n/idiomas.js';
+import { IDIOMAS, caminhoAjuda, caminhoIa, caminhoInicio, caminhoModelos, idioma } from '../i18n/idiomas.js';
 import { useIdioma, useTrocarIdioma } from '../i18n/RotaDoIdioma.jsx';
 import { login } from '../links.js';
 import { publico } from '../publico.js';
@@ -151,6 +151,8 @@ export default function Navbar() {
 
     const links = [
         { para: caminhoInicio(codigo, 'recursos'), texto: t('nav.recursos') },
+        // Só no idioma que já tem a página da IA.
+        ...(caminhoIa(codigo) ? [{ para: caminhoIa(codigo), texto: t('ia.menu') }] : []),
         { para: caminhoInicio(codigo, 'precos'), texto: t('nav.precos') },
         { para: caminhoModelos(codigo), texto: t('modelos.nav') },
         { para: caminhoAjuda(codigo), texto: t('nav.ajuda') },

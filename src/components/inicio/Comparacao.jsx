@@ -8,6 +8,8 @@ import { Check, ChevronDown, Minus } from 'lucide-react';
 import {
     ESPACO_MB, LINHAS, PERGUNTAS_DO_AJUDANTE, PLANOS, RESPOSTAS_INICIAIS, iguais, parDoPlano, planoIndicado, trocarLado,
 } from '../../comparacaoDosPlanos.js';
+import { caminhoIa } from '../../i18n/idiomas.js';
+import { useIdioma } from '../../i18n/RotaDoIdioma.jsx';
 import styles from './Comparacao.module.css';
 
 const c = (chave) => `pricing.comparar.${chave}`;
@@ -89,6 +91,9 @@ function Escolha({ planos, valor, rotulo, aoTrocar }) {
 
 export default function Comparacao({ planos, seletor }) {
     const { t } = useTranslation();
+    // A linha da IA entra no idioma junto com a página dela (rotas.ia, com os textos).
+    const paginaDaIa = caminhoIa(useIdioma());
+    const linhas = LINHAS.filter((l) => l.id !== 'ia' || paginaDaIa);
     const [respostas, setRespostas] = useState(RESPOSTAS_INICIAIS);
     const [par, setPar] = useState({ a: 'gratis', b: 'pro' });
     const marcado = planoIndicado(respostas).plano;
@@ -128,7 +133,7 @@ export default function Comparacao({ planos, seletor }) {
                     </div>
                 </div>
                 <div role="rowgroup">
-                    {LINHAS.map((linha) => (
+                    {linhas.map((linha) => (
                         <div key={linha.id} role="row" className={styles.linha} data-igual-nos-pagos={iguais(linha, 'obraUnica', 'pro') || undefined}>
                             <div role="rowheader" className={styles.rotulo}>
                                 {t(c(linha.id))}
