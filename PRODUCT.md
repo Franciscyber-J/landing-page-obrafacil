@@ -17,8 +17,7 @@ Quem toca obra no dia a dia e precisa prestar contas ao cliente (confirmado pelo
 O dono da obra (pessoa física construindo a própria casa) não é o público que o site precisa convencer; ele entra
 como cliente convidado, pelo Portal do Cliente.
 
-O site atende visitantes do Brasil e de fora, em 8 idiomas (pt-BR, pt-PT, en-US, en-GB, en-AU, en-CA, es-ES,
-es-MX), muitos chegando por anúncio pago, quase sempre pelo celular.
+O site atende visitantes do Brasil e de fora, em 29 idiomas (a lista é a de `src/i18n/registro.js`), muitos chegando por anúncio pago, quase sempre pelo celular.
 
 ## Product Purpose
 
@@ -53,18 +52,19 @@ engenheiro, equipe e cliente.
 
 ## Capabilities and Constraints
 
-- Plano grátis sem prazo (limites de obras, relatórios e armazenamento). PRO mensal e anual (renovação
-  automática), expansão de armazenamento +20 GB, compras avulsas (Acesso Cliente da obra, pacotes de downloads
-  extras). O PRO tem 10 GB.
-- Período grátis de 30 dias só por oferta (campanha/notificação no app). O site não pode prometer teste grátis de
-  30 dias para todos (confirmado pelo Francis em 18/10/2026).
-- Preço "de/por" do PRO: o Francis confirmou em 18/10/2026 que o PRO já foi cobrado no valor "de".
+- Três planos. Grátis: 30 dias para conhecer, com os limites do plano; depois a conta fica só para leitura e nada é
+  apagado. Obra Única: todas as funções do PRO em uma obra ativa por vez. PRO: obras sem limite. Os dois pagos têm 10 GB,
+  mensal ou anual, com renovação automática. O que muda entre eles, com a fonte no app: `docs/COMPARACAO_PLANOS.md`.
+- À parte, nos planos pagos: expansão de +20 GB (assinatura) e Acesso Cliente (taxa única por obra). Há também os pacotes
+  de downloads extras.
+- O teste do PRO com 30 dias grátis é outra coisa: só por oferta no app, e o site não o promete (Francis, 18/10/2026).
+- Preços de `src/i18n/pricing.js`, na moeda de cada idioma, sem preço "de" inventado.
 - Exclusão de conta: suspensa 30 dias, depois apagada; registros de aceite guardados 5 anos. Atraso de pagamento:
-  a conta volta ao plano grátis, nada é apagado. Não há criptografia de ponta a ponta. (Termos e Política 2.0.)
-- Termos e Política vêm do Firestore (documentos_legais), nos 8 idiomas; os endereços antigos
+  o plano termina no fim do período pago; se os 30 dias do grátis já passaram, a conta fica só para leitura, e nada é apagado. Não há criptografia de ponta a ponta. (Termos e Política 2.2.)
+- Termos e Política vêm do Firestore (documentos_legais), nos 29 idiomas; os endereços antigos
   /termos-de-uso/ e /politicas-de-privacidade/ estão nas lojas e não podem mudar.
-- Sem fontes, scripts ou imagens de terceiros novos (política de segurança do .htaccess); tag do Google Ads só com
-  consentimento.
+- Sem fontes, scripts ou imagens de terceiros novos (política de segurança do .htaccess); Google Analytics e Google Ads só
+  com consentimento: antes do aceite, nada do Google é baixado.
 - Tema claro e escuro; celular de 390 px sem rolagem lateral; área de toque de 44 px; contraste 4,5:1.
 
 ## Brand Commitments
@@ -87,7 +87,7 @@ engenheiro, equipe e cliente.
 
 - Mostrar o app de verdade, não promessa: cada recurso aparece com a tela real.
 - Nada no site diz mais do que os Termos e a Política dizem.
-- O mesmo site em 8 idiomas: texto, endereços, preços e telas no idioma de quem visita.
+- O mesmo site em 29 idiomas: texto, endereços, preços e telas no idioma de quem visita.
 - Leve no celular e barato de manter (sem leitura a mais no Firebase).
 
 ## Accessibility & Inclusion
