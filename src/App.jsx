@@ -38,7 +38,8 @@ function comConsulta(caminho, search) {
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (!hash) window.scrollTo(0, 0);
+    // Na hora: a rolagem suave do CSS faria a página nova passar voando até o topo.
+    if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname, hash]);
   return null;
 }
