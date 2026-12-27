@@ -62,10 +62,25 @@
     return ligada;
   }
 
+  function aceiteDoTextoErrado() {
+    if (/^(pt|en|es)\b/i.test(document.documentElement.lang || 'pt')) return false;
+    var versao = '';
+    try { versao = (JSON.parse(window.localStorage.getItem('obrafacil:aceite')) || {}).versao || ''; } catch { versao = ''; }
+    return versao < '2026-12-27';
+  }
+
   window.obrafacilMedicao = { ligar: ligar, desligar: desligar };
 
   var escolha = null;
   try { escolha = window.localStorage.getItem('obrafacil:cookies'); } catch { escolha = null; }
+  // De 23 a 27/12/2026 o aviso dizia, em 21 idiomas, que o site só usava cookies essenciais (decisão do Francis,
+  // 27/12/2026, 19h49: pedir de novo). Quem aceitou naquele texto, ou antes de haver registro do aceite, volta a "sem
+  // escolha": nada do Google é ligado, os cookies de medição saem e o aviso abre de novo, com o texto certo. Português,
+  // inglês e espanhol sempre tiveram o texto certo, e a recusa continua valendo em todos.
+  if (escolha === 'aceito' && aceiteDoTextoErrado()) {
+    try { window.localStorage.removeItem('obrafacil:cookies'); } catch { /* sem permissão para guardar: não havia escolha */ }
+    escolha = null;
+  }
   if (escolha === 'aceito') ligar();
   else if (/(^|;\s*)_(ga|gid|gat|gcl|gac)/.test(document.cookie)) apagarCookies();
 
