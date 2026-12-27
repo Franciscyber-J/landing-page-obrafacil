@@ -91,7 +91,7 @@
         "toggleMonthly": "Měsíčně",
         "toggleAnnual": "Ročně",
         "periodoRotulo": "Zúčtovací období",
-        "economia": "Ušetříte {{simbolo}}{{valor}}",
+        "economia": "Ušetříte {{preco}}",
         "perMonth": "/měsíc",
         "periodAnnual": "/rok",
         "gratis": {
@@ -123,8 +123,8 @@
                 "Všechny funkce měsíčního plánu PRO",
                 "Cena garantována na celých 12 měsíců"
             ],
-            "comparacao": "Při měsíční platbě stojí 12 měsíců {{simbolo}}{{valor}}",
-            "equivale": "Odpovídá {{simbolo}}{{valor}} měsíčně",
+            "comparacao": "Při měsíční platbě stojí 12 měsíců {{preco}}",
+            "equivale": "Odpovídá {{preco}} měsíčně",
             "ctaMensal": "Předplatit PRO měsíčně",
             "ctaAnual": "Předplatit PRO ročně",
             "nome": "PRO"
@@ -382,7 +382,7 @@
     },
     "cookies": {
         "titulo": "Správa souborů cookie",
-        "texto": "Tento web používá nezbytné soubory cookie, které vám umožňují bezpečné přihlášení a uložení vašich předvoleb.",
+        "texto": "Pomocí Google Analytics a Google Ads měříme návštěvnost webu a výsledky našich reklam. Soubory cookie ukládají, jen když s tím souhlasíte.",
         "saibaMais": "Více se dozvíte v Zásadách ochrany osobních údajů.",
         "aceitar": "Přijmout",
         "recusar": "Odmítnout",

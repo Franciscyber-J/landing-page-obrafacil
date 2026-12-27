@@ -107,11 +107,11 @@
                 "Checklists ilimitados, plantillas propias y varios checklists en un solo PDF",
                 "Acceso Cliente disponible para cada obra"
             ],
-            "comparacao": "Pagando mes a mes, 12 meses cuestan {{simbolo}}{{valor}}",
-            "equivale": "Equivale a {{simbolo}}{{valor}} al mes"
+            "comparacao": "Pagando mes a mes, 12 meses cuestan {{preco}}",
+            "equivale": "Equivale a {{preco}} al mes"
         },
         "lojas": "Si te suscribes desde el celular, el precio y el cobro son los de Google Play o la App Store.",
-        "economia": "Ahorra {{simbolo}}{{valor}}",
+        "economia": "Ahorra {{preco}}",
         "obraUnica": {
             "nome": "Obra Única",
             "nomeMensal": "Obra Única mensual",

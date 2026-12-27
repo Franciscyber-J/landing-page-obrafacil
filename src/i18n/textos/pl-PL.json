@@ -91,7 +91,7 @@
         "toggleMonthly": "Miesięcznie",
         "toggleAnnual": "Rocznie",
         "periodoRotulo": "Okres rozliczeniowy",
-        "economia": "Oszczędzasz {{simbolo}}{{valor}}",
+        "economia": "Oszczędzasz {{preco}}",
         "perMonth": "/mies.",
         "periodAnnual": "/rok",
         "gratis": {
@@ -123,8 +123,8 @@
                 "Wszystko z planu PRO miesięcznego",
                 "Gwarancja stałej ceny przez 12 miesięcy"
             ],
-            "comparacao": "Płacąc co miesiąc, 12 miesięcy kosztuje {{simbolo}}{{valor}}",
-            "equivale": "Odpowiednik {{simbolo}}{{valor}} miesięcznie",
+            "comparacao": "Płacąc co miesiąc, 12 miesięcy kosztuje {{preco}}",
+            "equivale": "Odpowiednik {{preco}} miesięcznie",
             "ctaMensal": "Wybierz PRO miesięczny",
             "ctaAnual": "Wybierz PRO roczny",
             "nome": "PRO"
@@ -382,7 +382,7 @@
     },
     "cookies": {
         "titulo": "Zarządzanie plikami cookie",
-        "texto": "Ta strona używa niezbędnych plików cookie, aby umożliwić bezpieczne logowanie i zapamiętanie Twoich ustawień.",
+        "texto": "Korzystamy z Google Analytics i Google Ads, aby mierzyć odwiedziny na stronie i wyniki naszych reklam. Pliki cookie są zapisywane tylko za Twoją zgodą.",
         "saibaMais": "Dowiedz się więcej w Polityce prywatności.",
         "aceitar": "Zaakceptuj",
         "recusar": "Odrzuć",

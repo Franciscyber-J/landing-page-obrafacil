@@ -91,7 +91,7 @@
         "toggleMonthly": "Maandelijks",
         "toggleAnnual": "Jaarlijks",
         "periodoRotulo": "Facturatieperiode",
-        "economia": "Bespaar {{simbolo}}{{valor}}",
+        "economia": "Bespaar {{preco}}",
         "perMonth": "/maand",
         "periodAnnual": "/jaar",
         "gratis": {
@@ -123,8 +123,8 @@
                 "Alle functies van PRO maandelijks",
                 "Prijs vastgezet voor 12 maanden"
             ],
-            "comparacao": "Bij maandelijkse betaling kost 12 maanden {{simbolo}}{{valor}}",
-            "equivale": "Staat gelijk aan {{simbolo}}{{valor}} per maand",
+            "comparacao": "Bij maandelijkse betaling kost 12 maanden {{preco}}",
+            "equivale": "Staat gelijk aan {{preco}} per maand",
             "ctaMensal": "Abonneer op PRO maandelijks",
             "ctaAnual": "Abonneer op PRO jaarlijks",
             "nome": "PRO"
@@ -132,7 +132,7 @@
         "renovacao": "Automatische verlenging. Altijd opzegbaar waar je je hebt geabonneerd.",
         "lojas": "Bij een abonnement via je telefoon lopen prijzen en facturatie volgens de voorwaarden van Google Play of de App Store.",
         "addons": "Bij de betaalde abonnementen: +20 GB opslag (apart abonnement) en Klanttoegang, die meer opent in het portaal (eenmalige vergoeding per project).",
-        "selo": "Beste keuze",
+        "selo": "Voordeligste prijs",
         "gratisPreco": "30 dagen om te ontdekken",
         "obraUnica": {
             "nome": "Eén Project",
@@ -378,7 +378,7 @@
     },
     "cookies": {
         "titulo": "Cookiebeheer",
-        "texto": "Deze website gebruikt essentiële cookies om inloggen mogelijk te maken en voorkeuren veilig op te slaan.",
+        "texto": "We gebruiken Google Analytics en Google Ads om de bezoeken aan de site en het resultaat van onze advertenties te meten. Ze plaatsen alleen cookies als je dat accepteert.",
         "saibaMais": "Lees meer in het Privacybeleid.",
         "aceitar": "Accepteren",
         "recusar": "Weigeren",

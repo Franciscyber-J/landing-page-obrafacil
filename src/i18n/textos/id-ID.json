@@ -91,7 +91,7 @@
         "toggleMonthly": "Bulanan",
         "toggleAnnual": "Tahunan",
         "periodoRotulo": "Periode penagihan",
-        "economia": "Hemat {{simbolo}}{{valor}}",
+        "economia": "Hemat {{preco}}",
         "perMonth": "/bulan",
         "periodAnnual": "/tahun",
         "gratis": {
@@ -123,8 +123,8 @@
                 "Semua fitur dalam PRO bulanan",
                 "Harga terkunci selama 12 bulan"
             ],
-            "comparacao": "Jika membayar bulanan, 12 bulan berbiaya {{simbolo}}{{valor}}",
-            "equivale": "Setara dengan {{simbolo}}{{valor}} per bulan",
+            "comparacao": "Jika membayar bulanan, 12 bulan berbiaya {{preco}}",
+            "equivale": "Setara dengan {{preco}} per bulan",
             "ctaMensal": "Berlangganan PRO bulanan",
             "ctaAnual": "Berlangganan PRO tahunan",
             "nome": "PRO"
@@ -376,7 +376,7 @@
     },
     "cookies": {
         "titulo": "Pengelolaan cookie",
-        "texto": "Situs ini menggunakan cookie esensial untuk memungkinkan Anda masuk dan menyimpan preferensi dengan aman.",
+        "texto": "Kami memakai Google Analytics dan Google Ads untuk mengukur kunjungan ke situs dan hasil iklan kami. Keduanya hanya menyimpan cookie jika Anda setuju.",
         "saibaMais": "Pelajari selengkapnya di Kebijakan Privasi.",
         "aceitar": "Setujui",
         "recusar": "Tolak",

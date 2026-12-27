@@ -91,7 +91,7 @@
         "toggleMonthly": "Mensual",
         "toggleAnnual": "Anual",
         "periodoRotulo": "Forma de pago",
-        "economia": "Ahorra {{valor}} {{simbolo}}",
+        "economia": "Ahorra {{preco}}",
         "perMonth": "/mes",
         "periodAnnual": "/año",
         "gratis": {
@@ -123,8 +123,8 @@
                 "Todo lo del PRO mensual",
                 "Precio fijo durante 12 meses"
             ],
-            "comparacao": "Pagando mes a mes, 12 meses cuestan {{valor}} {{simbolo}}",
-            "equivale": "Equivale a {{valor}} {{simbolo}} al mes",
+            "comparacao": "Pagando mes a mes, 12 meses cuestan {{preco}}",
+            "equivale": "Equivale a {{preco}} al mes",
             "ctaMensal": "Suscribirme a PRO mensual",
             "ctaAnual": "Suscribirme a PRO anual",
             "nome": "PRO"

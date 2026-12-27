@@ -91,7 +91,7 @@
         "toggleMonthly": "월간",
         "toggleAnnual": "연간",
         "periodoRotulo": "청구 주기",
-        "economia": "{{simbolo}}{{valor}} 절약",
+        "economia": "{{preco}} 절약",
         "perMonth": "/월",
         "periodAnnual": "/년",
         "gratis": {
@@ -123,8 +123,8 @@
                 "PRO 월간 플랜의 모든 기능 포함",
                 "12개월 동안 동일한 할인 요금 적용"
             ],
-            "comparacao": "매월 결제 시 12개월 총비용은 {{simbolo}}{{valor}}입니다",
-            "equivale": "월 {{simbolo}}{{valor}} 수준",
+            "comparacao": "매월 결제 시 12개월 총비용은 {{preco}}입니다",
+            "equivale": "월 {{preco}} 수준",
             "ctaMensal": "PRO 월간 구독하기",
             "ctaAnual": "PRO 연간 구독하기",
             "nome": "PRO"
@@ -132,7 +132,7 @@
         "renovacao": "자동 갱신됩니다. 구독하신 플랫폼에서 언제든지 해지할 수 있습니다.",
         "lojas": "스마트폰에서 구독하시는 경우, 요금 및 결제는 Google Play 또는 App Store의 약관을 따릅니다.",
         "addons": "유료 플랜 옵션: +20 GB 추가 저장 공간(별도 구독) 및 포털 기능을 확장하는 건축주 액세스(현장당 1회 결제).",
-        "selo": "인기 선택",
+        "selo": "가장 경제적",
         "gratisPreco": "30일 동안 체험",
         "obraUnica": {
             "nome": "단일 현장",
@@ -376,7 +376,7 @@
     },
     "cookies": {
         "titulo": "쿠키 설정",
-        "texto": "본 웹사이트는 안전한 로그인과 설정 저장을 위해 필수 쿠키를 사용합니다.",
+        "texto": "사이트 방문과 광고 성과를 측정하기 위해 Google Analytics와 Google Ads를 사용합니다. 쿠키는 동의하신 경우에만 저장됩니다.",
         "saibaMais": "자세한 내용은 개인정보처리방침에서 확인하세요.",
         "aceitar": "동의",
         "recusar": "거부",

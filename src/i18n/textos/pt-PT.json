@@ -178,7 +178,7 @@
         "duvida": "Ficou com dúvidas? Fale connosco no WhatsApp."
     },
     "pricing": {
-        "economia": "Poupe {{valor}} {{simbolo}}",
+        "economia": "Poupe {{preco}}",
         "gratis": {
             "desc": "Para começar e conhecer a aplicação.",
             "itens": [
@@ -201,8 +201,8 @@
             ],
             "ctaMensal": "Subscrever o PRO mensal",
             "ctaAnual": "Subscrever o PRO anual",
-            "comparacao": "Pagando mês a mês, 12 meses custam {{valor}} {{simbolo}}",
-            "equivale": "Equivale a {{valor}} {{simbolo}} por mês"
+            "comparacao": "Pagando mês a mês, 12 meses custam {{preco}}",
+            "equivale": "Equivale a {{preco}} por mês"
         },
         "renovacao": "Renovação automática. Cancele quando quiser, no mesmo local onde subscreveu.",
         "lojas": "Ao subscrever pelo telemóvel, o preço e a cobrança são os da Google Play ou da App Store.",

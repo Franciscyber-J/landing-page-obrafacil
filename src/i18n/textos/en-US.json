@@ -91,7 +91,7 @@
         "toggleMonthly": "Monthly",
         "toggleAnnual": "Annual",
         "periodoRotulo": "Billing period",
-        "economia": "Save {{simbolo}}{{valor}}",
+        "economia": "Save {{preco}}",
         "perMonth": "/month",
         "periodAnnual": "/year",
         "gratis": {
@@ -123,8 +123,8 @@
                 "Everything in PRO monthly",
                 "Price locked for 12 months"
             ],
-            "comparacao": "Paying monthly, 12 months cost {{simbolo}}{{valor}}",
-            "equivale": "Works out to {{simbolo}}{{valor}} a month",
+            "comparacao": "Paying monthly, 12 months cost {{preco}}",
+            "equivale": "Works out to {{preco}} a month",
             "ctaMensal": "Subscribe to PRO monthly",
             "ctaAnual": "Subscribe to PRO annual",
             "nome": "PRO"

@@ -91,7 +91,7 @@
         "toggleMonthly": "Havi",
         "toggleAnnual": "Éves",
         "periodoRotulo": "Számlázási időszak",
-        "economia": "Megtakarítás: {{simbolo}}{{valor}}",
+        "economia": "Megtakarítás: {{preco}}",
         "perMonth": "/hó",
         "periodAnnual": "/év",
         "gratis": {
@@ -123,8 +123,8 @@
                 "A havi PRO csomag összes funkciója",
                 "Garantált ár a teljes 12 hónapra"
             ],
-            "comparacao": "Havi fizetéssel 12 hónap {{simbolo}}{{valor}} összegbe kerül",
-            "equivale": "Megfelel havi {{simbolo}}{{valor}} díjnak",
+            "comparacao": "Havi fizetéssel 12 hónap {{preco}} összegbe kerül",
+            "equivale": "Megfelel havi {{preco}} díjnak",
             "ctaMensal": "Előfizetés havi PRO-ra",
             "ctaAnual": "Előfizetés éves PRO-ra",
             "nome": "PRO"
@@ -378,7 +378,7 @@
     },
     "cookies": {
         "titulo": "Sütik kezelése",
-        "texto": "Ez a webhely elengedhetetlen sütiket használ a biztonságos bejelentkezéshez és a beállításaid megjegyzéséhez.",
+        "texto": "A Google Analytics és a Google Ads segítségével mérjük a webhely látogatottságát és a hirdetéseink eredményét. Csak akkor mentenek sütiket, ha elfogadod.",
         "saibaMais": "Tudj meg többet az Adatvédelmi tájékoztatóban.",
         "aceitar": "Elfogadás",
         "recusar": "Elutasítás",

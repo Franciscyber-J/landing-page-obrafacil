@@ -91,7 +91,7 @@
         "toggleMonthly": "Hằng tháng",
         "toggleAnnual": "Hằng năm",
         "periodoRotulo": "Kỳ thanh toán",
-        "economia": "Tiết kiệm {{simbolo}}{{valor}}",
+        "economia": "Tiết kiệm {{preco}}",
         "perMonth": "/tháng",
         "periodAnnual": "/năm",
         "gratis": {
@@ -123,8 +123,8 @@
                 "Tất cả tính năng trong gói PRO hằng tháng",
                 "Khóa giá cố định trong suốt 12 tháng"
             ],
-            "comparacao": "Nếu thanh toán từng tháng, 12 tháng có giá {{simbolo}}{{valor}}",
-            "equivale": "Tương đương {{simbolo}}{{valor}} mỗi tháng",
+            "comparacao": "Nếu thanh toán từng tháng, 12 tháng có giá {{preco}}",
+            "equivale": "Tương đương {{preco}} mỗi tháng",
             "ctaMensal": "Đăng ký PRO hằng tháng",
             "ctaAnual": "Đăng ký PRO hằng năm",
             "nome": "PRO"
@@ -132,7 +132,7 @@
         "renovacao": "Tự động gia hạn. Hủy bất cứ lúc nào tại nơi bạn đã đăng ký.",
         "lojas": "Khi đăng ký trên điện thoại, giá và quy trình thanh toán tuân theo quy định của Google Play hoặc App Store.",
         "addons": "Ở các gói trả phí: +20 GB dung lượng lưu trữ (gói đăng ký riêng) và Truy cập khách hàng để mở thêm tính năng trên cổng thông tin (phí một lần cho mỗi công trình).",
-        "selo": "Lựa chọn tốt nhất",
+        "selo": "Giá tốt nhất",
         "gratisPreco": "30 ngày để trải nghiệm",
         "obraUnica": {
             "nome": "Một Công Trình",
@@ -376,7 +376,7 @@
     },
     "cookies": {
         "titulo": "Quản lý cookie",
-        "texto": "Trang web này sử dụng cookie thiết yếu để cho phép bạn đăng nhập và lưu các tùy chọn một cách an toàn.",
+        "texto": "Chúng tôi dùng Google Analytics và Google Ads để đo lượt truy cập trang web và hiệu quả quảng cáo của mình. Cookie chỉ được lưu khi bạn chấp nhận.",
         "saibaMais": "Tìm hiểu thêm trong Chính sách quyền riêng tư.",
         "aceitar": "Chấp nhận",
         "recusar": "Từ chối",

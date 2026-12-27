@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { getPricing } from '../../i18n/pricing.js';
 import { partesDoNumero } from '../../i18n/formatos.js';
-import { idDaSecao } from '../../i18n/idiomas.js';
+import { idDaSecao, idioma } from '../../i18n/idiomas.js';
 import { useIdioma } from '../../i18n/RotaDoIdioma.jsx';
 import { assinarAnual, assinarMensal, assinarObraUnicaAnual, assinarObraUnicaMensal } from '../../links.js';
 import { MaqueteViva } from '../maquete/Maquete.jsx';
@@ -103,7 +103,10 @@ export default function Precos() {
     const ir = (indice) => irPara(faixa.current, indice);
     const p = getPricing(codigo);
     const { depois, espaco } = lugarDoSimbolo(codigo, p.currency);
+    // O preço numa linha só (comparação e frases), com o símbolo do mesmo lado do cartão. Nas frases, entre marcas de direção
+    // (U+2066 e U+2069): sem elas, o árabe e o hebraico trocariam o símbolo e o número de lado.
     const emLinha = (valor) => (depois ? [valor, p.symbol] : [p.symbol, valor]).join(espaco ? '\u00a0' : '');
+    const naFrase = (valor) => ({ preco: idioma(codigo)?.direcao === 'rtl' ? `\u2066${emLinha(valor)}\u2069` : emLinha(valor) });
     const periodo = anual ? t('pricing.periodAnnual') : t('pricing.perMonth');
 
     const planos = [
@@ -142,7 +145,7 @@ export default function Precos() {
             precoCurto: emLinha(valor),
             prazo: precos ? periodo : t('pricing.gratisPreco'),
             conta: plano.conta ?? (anual
-                ? <><b>{t('pricing.pro.equivale', { simbolo: p.symbol, valor: precos.monthlyEquiv })}</b>{t('pricing.pro.comparacao', { simbolo: p.symbol, valor: precos.fromAnnual })}</>
+                ? <><b>{t('pricing.pro.equivale', naFrase(precos.monthlyEquiv))}</b>{t('pricing.pro.comparacao', naFrase(precos.fromAnnual))}</>
                 : t('pricing.renovacao')),
             principais: itens.slice(0, 3),
             resto: [...itens.slice(3), ...doAnual].filter((item, i, todos) => todos.indexOf(item) === i),
@@ -158,7 +161,7 @@ export default function Precos() {
                         <button type="button" aria-pressed={!anual} onClick={() => setAnual(false)}>{t('pricing.toggleMonthly')}</button>
                         <button type="button" aria-pressed={anual} onClick={() => setAnual(true)}>
                             {t('pricing.toggleAnnual')}
-                            <small>{t('pricing.economia', { simbolo: p.symbol, valor: p.annualSavings })}</small>
+                            <small>{t('pricing.economia', naFrase(p.annualSavings))}</small>
                         </button>
                     </div>
                 </div>
