@@ -105,6 +105,9 @@
   letter-spacing: 0;
   line-height: 1.3;
 }
+:root[data-escrita=arabe] .indicado {
+  line-height: 1.55;
+}
 @media (prefers-reduced-motion: no-preference) {
   .indicado {
     animation: assenta var(--tempo) var(--suave);
@@ -169,6 +172,9 @@
   font-weight: 420;
   line-height: 1.25;
   letter-spacing: -.02em;
+}
+:root[data-escrita=arabe] .nome {
+  line-height: 1.6;
 }
 .plano .preco {
   font-size: 1.12rem;
@@ -349,33 +355,41 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--vao);
   }
+  /* o nome fica num texto comum, que quebra em duas linhas se precisar; a lista do aparelho cobre a pílula, invisível */
   .trocar label {
     position: relative;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-height: 48px;
+    padding-block: 4px;
+    padding-inline: 14px 10px;
+    border: 2px solid var(--contorno);
+    border-radius: 24px;
+    font-size: 1rem;
+    line-height: 1.15;
+    font-weight: 560;
   }
   .trocar select {
-    appearance: none;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    min-height: 48px;
-    padding-inline: 18px 38px;
-    border: 2px solid var(--contorno);
-    border-radius: var(--pilula);
-    background: none;
-    color: inherit;
-    font: inherit;
-    font-weight: 560;
-    text-overflow: ellipsis;
+    height: 100%;
+    opacity: 0;
+    font-size: 16px;               /* menor que isso, o iPhone aproxima a tela ao tocar */
     cursor: pointer;
   }
   .trocar option {
     background: var(--janela);
     color: var(--tinta);
   }
+  .trocar label:has(select:focus-visible) {
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
+  }
   .trocar svg {
-    position: absolute;
-    inset-block-start: 15px;
-    inset-inline-end: 15px;
-    pointer-events: none;
+    flex: none;
   }
   .cabeca .linha {
     align-items: start;
@@ -415,6 +429,12 @@
   .acoes a {
     padding-inline: 12px;
     border-radius: 27px;
+  }
+}
+
+@media (max-width: 389px) {
+  .trocar label {
+    padding-inline: 12px 8px;
   }
 }
 
