@@ -44,11 +44,13 @@ test('com a function: envia os quatro campos; se falhar, fica pendente e vai dep
 });
 
 // A tag do Google numa página de mentira: o que é baixado e o que fica de cookie em cada escolha.
-function pagina({ escolha = null, cookies = '' } = {}) {
+function pagina({ escolha = null, cookies = '', idioma = 'pt-BR', versao = null } = {}) {
     const baixados = []; const ouvintes = {}; const jarra = new Map(cookies.split(';').filter(Boolean).map((c) => c.trim().split('=')));
     const local = guardaDeTeste();
     if (escolha) local.setItem('obrafacil:cookies', escolha);
+    if (versao) local.setItem('obrafacil:aceite', JSON.stringify({ codigo: 'x', versao, escolha }));
     const document = {
+        documentElement: { lang: idioma },
         head: { appendChild: (s) => baixados.push(s.src) }, createElement: () => ({}), addEventListener: (t, f) => { ouvintes[t] = f; },
         get cookie() { return [...jarra].map(([k, v]) => `${k}=${v}`).join('; '); },
         set cookie(v) { if (/1970/.test(v)) jarra.delete(v.split('=')[0]); else jarra.set(...v.split(';')[0].split('=')); },
@@ -83,6 +85,23 @@ test('retirar o aceite apaga os cookies de medição e deixa os outros', () => {
     assert.equal(p.document.cookie, 'outro=4');
     // Cookie que sobrou de uma visita antiga sai já na abertura de quem não aceitou.
     assert.equal(pagina({ escolha: 'recusado', cookies: '_ga=1; outro=4' }).document.cookie, 'outro=4');
+});
+
+test('quem aceitou o texto errado nos 21 idiomas é perguntado de novo, e só ele', () => {
+    for (const versao of [null, '2026-12-23']) {
+        const p = pagina({ escolha: 'aceito', versao, idioma: 'fr-FR', cookies: '_ga=1; outro=4' });
+        assert.deepEqual(p.baixados, []);
+        assert.equal(p.window.localStorage.getItem('obrafacil:cookies'), null);
+        assert.equal(p.document.cookie, 'outro=4');
+        // Aceitou de novo, agora no texto certo: a medição liga e não se pergunta outra vez.
+        p.window.obrafacilMedicao.ligar();
+        assert.equal(p.baixados.length, 1);
+    }
+    assert.equal(pagina({ escolha: 'aceito', versao: VERSAO_DO_AVISO, idioma: 'fr-FR' }).baixados.length, 1);
+    for (const idioma of ['pt-BR', 'pt-PT', 'en-US', 'es-MX']) assert.equal(pagina({ escolha: 'aceito', versao: '2026-12-23', idioma }).baixados.length, 1);
+    const recusou = pagina({ escolha: 'recusado', versao: '2026-12-23', idioma: 'fr-FR' });
+    assert.deepEqual(recusou.baixados, []);
+    assert.equal(recusou.window.localStorage.getItem('obrafacil:cookies'), 'recusado');
 });
 
 test('a entrada do site não chama endereço do Google', () => {
