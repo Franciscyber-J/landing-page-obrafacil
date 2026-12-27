@@ -35,13 +35,14 @@ export function iguais(linha, a, b) {
 }
 
 // ---------- O ajudante ----------
-// Três perguntas de duas respostas. A primeira resposta de cada uma vem marcada.
+// Três perguntas de duas respostas. Abre com "duas ou mais" e "usar no dia a dia": a primeira sugestão é o PRO (pedido de
+// 27/12/2026).
 export const PERGUNTAS_DO_AJUDANTE = [
     { id: 'obras', texto: 'p1', respostas: [['uma', 'p1a'], ['varias', 'p1b']] },
     { id: 'momento', texto: 'p2', respostas: [['conhecer', 'p2a'], ['usar', 'p2b']] },
     { id: 'logo', texto: 'p3', respostas: [['nao', 'p3a'], ['sim', 'p3b']] },
 ];
-export const RESPOSTAS_INICIAIS = Object.fromEntries(PERGUNTAS_DO_AJUDANTE.map((p) => [p.id, p.respostas[0][0]]));
+export const RESPOSTAS_INICIAIS = { obras: 'varias', momento: 'usar', logo: 'nao' };
 
 /** O menor plano que dá conta das respostas, com os motivos (chaves de pricing.comparar, na ordem de leitura). */
 export function planoIndicado({ obras, momento, logo }) {
