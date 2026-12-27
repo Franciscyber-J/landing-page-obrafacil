@@ -347,7 +347,12 @@
         "appTexto": "Otevřete si ObraFácil v jiné záložce a postupujte podle návodu během čtení.",
         "appBotao": "Otevřít ObraFácil",
         "tambemEm": "K dispozici také v jazyce:",
-        "avisoPrograma": "Tento program je otevřený jen v určitých obdobích. Pokud se vám v aplikaci ObraFácil nezobrazuje, přihlášky jsou momentálně uzavřené."
+        "avisoPrograma": "Tento program je otevřený jen v určitých obdobích. Pokud se vám v aplikaci ObraFácil nezobrazuje, přihlášky jsou momentálně uzavřené.",
+        "vejaTambem": "Viz také",
+        "passosComTela": "{{passos}}, každý s obrazovkou",
+        "abrirArtigo": "Otevřít",
+        "ampliarPrint": "Klepnutím zvětšíte",
+        "fecharPrint": "Zavřít"
     },
     "footer": {
         "ctaTitle": "Jste připraveni udělat si pořádek na své další stavbě?",

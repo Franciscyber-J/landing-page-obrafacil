@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { carregarArtigo, conferirIndice, indiceGuardado } from '../../ajuda/dados.js';
+import { arrumarAssunto } from '../../ajuda/assunto.js';
 import { prepararBusca } from '../../ajuda/busca.js';
 import { idiomaDoConteudo } from '../../ajuda/idiomas.js';
 import { acharModulo, criarRotas, slugDoModulo } from '../../ajuda/enderecos.js';
@@ -108,7 +109,13 @@ export default function AjudaPagina({ codigo, tipo, slug, modulo }) {
         () => (tipo === 'assunto' && indice ? acharModulo(indice.modulos, modulo, idioma) : null),
         [tipo, indice, modulo, idioma],
     );
-    const artigo = useArtigo(entrada, idioma);
+    const doAssunto = useMemo(
+        () => (moduloAtual ? indice.artigos.filter((a) => a.modulo === moduloAtual.id) : []),
+        [indice, moduloAtual],
+    );
+    const arrumacao = useMemo(() => arrumarAssunto(moduloAtual, doAssunto), [moduloAtual, doAssunto]);
+    // O artigo aberto ou, na página do assunto, o do "Comece por aqui" (a tela e o número de passos vêm dele).
+    const artigo = useArtigo(tipo === 'assunto' ? arrumacao.destaque : entrada, idioma);
     useEquivalente(tipo, idioma, moduloAtual, entrada, artigo.tipo === 'pronto' ? artigo.doc : null);
 
     const comum = { codigo, idioma, indice, preparado, rotas };
@@ -116,7 +123,7 @@ export default function AjudaPagina({ codigo, tipo, slug, modulo }) {
     if (estado.tipo === 'carregando') conteudo = <Carregando />;
     else if (estado.tipo === 'erro') conteudo = <ErroAoCarregar aoTentarDeNovo={estado.tentarDeNovo} />;
     else if (estado.tipo === 'vazio') conteudo = <NadaPublicado />;
-    else if (tipo === 'assunto') conteudo = <AjudaAssunto {...comum} atual={moduloAtual} pedido={modulo} />;
+    else if (tipo === 'assunto') conteudo = <AjudaAssunto {...comum} atual={moduloAtual} pedido={modulo} artigos={doAssunto} arrumacao={arrumacao} artigo={artigo} />;
     else if (tipo === 'artigo') conteudo = <AjudaArtigo {...comum} entrada={entrada} slug={slug} artigo={artigo} />;
     else conteudo = <AjudaInicio {...comum} />;
 

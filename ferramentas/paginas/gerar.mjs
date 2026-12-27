@@ -24,6 +24,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CAMPANHAS, COMPRAS, DOCUMENTOS_LEGAIS, IDIOMAS, caminhoIa, palavraDeEnderecoValida } from '../../src/i18n/idiomas.js';
 import { idiomaDoConteudo } from '../../src/ajuda/idiomas.js';
+import { arrumarAssunto } from '../../src/ajuda/assunto.js';
 import { slugDoModulo } from '../../src/ajuda/enderecos.js';
 import { conferirEnderecosAntigos } from '../../src/ajuda/antigos.js';
 import { enderecosDosArtigosDoSite } from '../../src/ajuda/artigosDoSite.js';
@@ -244,10 +245,13 @@ async function principal() {
         });
         for (const modulo of indice.modulos) {
             const doModulo = indice.artigos.filter((a) => a.modulo === modulo.id);
+            // O artigo do "Comece por aqui" vai junto: a tela e o número de passos já saem no HTML.
+            const docDoDestaque = ajuda.artigos[idiomaConteudo]?.get(arrumarAssunto(modulo, doModulo).destaque?.id);
+            const doDestaque = docDoDestaque ? { artigo: artigoResumido(docDoDestaque, idiomaConteudo) } : {};
             paginas.push({
                 pagina: { tipo: 'assunto', codigo, modulo },
                 dadosCabeca: { modulo },
-                dados: doIndice(), dadosRender: paraRender(),
+                dados: doIndice(doDestaque), dadosRender: paraRender(doDestaque),
                 lastmod: maisRecente(doModulo.map((a) => ajuda.atualizados[idiomaConteudo]?.get(a.id))),
             });
         }

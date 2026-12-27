@@ -72,6 +72,25 @@ lista, artigo retirado que voltou ao idioma, endereço antigo que virou página 
 tirar um artigo de um idioma já publicado: acrescente em `antigos.js`, rode `npm run htaccess` e envie o `.htaccess`
 junto com o site. O verificador (`hospedagem/verificar.mjs`) confere cada endereço da lista no ar.
 
+## O visual (2.1.0, opções 1B e 2B do Francis, 27/12/2026)
+
+As regras são as do app (gestao_obras, `docs/versao_2_1_0/CENTRAL_REVISAO.md`); mudou lá, muda aqui.
+
+| Parte | Onde | Conta |
+| --- | --- | --- |
+| Assunto: "Comece por aqui" (4 artigos ou mais) e grupos (6 ou mais fora o destaque, e 2 grupos ou mais) | `AjudaAssunto.jsx`, `ComecePorAqui.jsx` | `assunto.js` |
+| Ícone de cada artigo, em toda lista | `LinhaDoArtigo.jsx`, `IconeDaAjuda.jsx` | `assunto.js`, `icones.js` |
+| Passo com a parte da tela onde se toca | `PassoDoArtigo.jsx`, `RecorteDoPrint.jsx` | CSS (`.recorte`), `recorte.js` |
+| Tela inteira, com a marcação animada | `PrintAmpliado.jsx` | `marcacao.js` |
+| Cartão "Veja também" | `PassoDoArtigo.jsx` | `separarVejaTambem`, em `texto.js` |
+
+- O índice publicado antes da 2.1.0 não traz `destaques`, `grupos` nem `icones`: o assunto fica com a lista direta, sem ícone nas linhas.
+- `icones.js` é gerado: `python3 ferramentas/icones/icones_da_ajuda.py <pasta do gestao_obras>`. Rode quando o app ganhar um ícone na
+  lista (`ajuda/listas/icones.json`). Ícone que o site não tem aparece como o do assunto.
+- O recorte é a mesma imagem da tela inteira, cortada só pelo CSS com as medidas da caixa (`cqi`, `cqb`): sai certo já no HTML pronto.
+- Print que não chega: o passo fica só com o texto, sem o botão de ampliar.
+- Os textos novos (`vejaTambem`, `passosComTela`, `abrirArtigo`, `ampliarPrint`) são os do app nos 29 idiomas; em espanhol, no "tú" do site.
+
 ## Páginas prontas
 
 O build grava cada página da Central (início, assuntos e artigos) em cada idioma com o texto já no HTML

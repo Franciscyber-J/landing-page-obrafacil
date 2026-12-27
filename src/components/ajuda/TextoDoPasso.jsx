@@ -1,6 +1,5 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { lerTexto } from '../../ajuda/texto.js';
 
 // Mostra o texto de um passo como elementos React (nunca como HTML).
 // enderecoDoArtigo(id) devolve o endereço do artigo citado, ou null se ele não existe
@@ -16,8 +15,9 @@ function Pedacos({ pedacos, enderecoDoArtigo }) {
     });
 }
 
-export default function TextoDoPasso({ texto, enderecoDoArtigo, classeParagrafo, classeLista }) {
-    return lerTexto(texto).map((bloco, i) =>
+// blocos: o texto já lido (lerTexto) e sem os links que viraram "Veja também" (separarVejaTambem), em src/ajuda/texto.js.
+export default function TextoDoPasso({ blocos, enderecoDoArtigo, classeParagrafo, classeLista }) {
+    return blocos.map((bloco, i) =>
         bloco.tipo === 'lista' ? (
             <ul key={i} className={classeLista}>
                 {bloco.itens.map((item, j) => (

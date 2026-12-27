@@ -345,7 +345,12 @@
         "appTexto": "Apri ObraFácil in un'altra scheda e metti in pratica i passaggi mentre leggi.",
         "appBotao": "Apri ObraFácil",
         "tambemEm": "Disponibile anche in",
-        "avisoPrograma": "Questo programma è aperto a periodi. Se non lo vedi nella tua app ObraFácil, le iscrizioni sono chiuse in questo momento."
+        "avisoPrograma": "Questo programma è aperto a periodi. Se non lo vedi nella tua app ObraFácil, le iscrizioni sono chiuse in questo momento.",
+        "vejaTambem": "Vedi anche",
+        "passosComTela": "{{passos}}, con la schermata di ognuno",
+        "abrirArtigo": "Apri",
+        "ampliarPrint": "Tocca per ingrandire",
+        "fecharPrint": "Chiudi"
     },
     "footer": {
         "ctaTitle": "Pronto a organizzare il tuo prossimo cantiere?",

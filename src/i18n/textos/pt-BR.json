@@ -587,7 +587,12 @@
         "appTexto": "Abra o ObraFácil em outra aba e siga os passos enquanto lê.",
         "appBotao": "Abrir o ObraFácil",
         "tambemEm": "Também em",
-        "avisoPrograma": "Este programa é aberto em períodos. Se ele não aparecer no seu ObraFácil, as inscrições estão fechadas no momento."
+        "avisoPrograma": "Este programa é aberto em períodos. Se ele não aparecer no seu ObraFácil, as inscrições estão fechadas no momento.",
+        "vejaTambem": "Veja também",
+        "passosComTela": "{{passos}}, com a tela de cada um",
+        "abrirArtigo": "Abrir",
+        "ampliarPrint": "Toque para ampliar",
+        "fecharPrint": "Fechar"
     },
     "footer": {
         "ctaTitle": "Pronto para organizar a sua próxima obra?",

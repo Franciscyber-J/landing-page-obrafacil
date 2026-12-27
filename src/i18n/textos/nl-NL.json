@@ -343,7 +343,12 @@
         "appTexto": "Open ObraFácil in een ander tabblad en volg de stappen tijdens het lezen.",
         "appBotao": "ObraFácil openen",
         "tambemEm": "Ook beschikbaar in het",
-        "avisoPrograma": "Dit programma is alleen in bepaalde periodes open. Zie je het niet in je ObraFácil-app, dan is aanmelden op dit moment gesloten."
+        "avisoPrograma": "Dit programma is alleen in bepaalde periodes open. Zie je het niet in je ObraFácil-app, dan is aanmelden op dit moment gesloten.",
+        "vejaTambem": "Zie ook",
+        "passosComTela": "{{passos}}, elk met het scherm",
+        "abrirArtigo": "Openen",
+        "ampliarPrint": "Tik om te vergroten",
+        "fecharPrint": "Sluiten"
     },
     "footer": {
         "ctaTitle": "Klaar om je volgende project georganiseerd aan te pakken?",

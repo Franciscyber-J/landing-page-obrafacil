@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Search, X } from 'lucide-react';
 import { buscar } from '../../ajuda/busca.js';
-import IconeModulo from './IconeModulo.jsx';
+import { iconeDoArtigo } from '../../ajuda/assunto.js';
+import { IconeEmRelevo } from './IconeDaAjuda.jsx';
 import styles from './Ajuda.module.css';
 
 // Campo de busca com a lista de resultados embaixo. Setas sobem e descem, Enter abre,
@@ -99,7 +100,7 @@ export default function AjudaBusca({ rotas, indice, preparado, compacto = false,
                                             onMouseEnter={() => setAtivo(i)}
                                             tabIndex={-1}
                                         >
-                                            <span className={styles.iconeCaixaPequena}><IconeModulo nome={modulos.get(a.modulo)?.icone} size={18} /></span>
+                                            <IconeEmRelevo nome={iconeDoArtigo(modulos.get(a.modulo), a.id)} />
                                             <span className={styles.buscaItemTexto}>
                                                 <span className={styles.buscaItemTitulo}>{a.titulo}</span>
                                                 <span className={styles.buscaItemModulo}>{modulos.get(a.modulo)?.nome}</span>

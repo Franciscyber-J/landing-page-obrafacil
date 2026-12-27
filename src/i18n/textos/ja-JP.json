@@ -341,7 +341,12 @@
         "appTexto": "別タブでObraFácilを開き、手順に沿って操作をお試しいただけます。",
         "appBotao": "ObraFácilを開く",
         "tambemEm": "他の言語で表示：",
-        "avisoPrograma": "このプログラムは期間限定で開催されます。ObraFácilアプリに表示されていない場合は、現在受付を停止しています。"
+        "avisoPrograma": "このプログラムは期間限定で開催されます。ObraFácilアプリに表示されていない場合は、現在受付を停止しています。",
+        "vejaTambem": "あわせて読む",
+        "passosComTela": "{{passos}}・画面つき",
+        "abrirArtigo": "開く",
+        "ampliarPrint": "タップして拡大",
+        "fecharPrint": "閉じる"
     },
     "footer": {
         "ctaTitle": "現場管理をもっとスマートに始めませんか？",

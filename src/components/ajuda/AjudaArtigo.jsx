@@ -1,16 +1,17 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ExternalLink, Smartphone, Users, ListOrdered, CalendarClock } from 'lucide-react';
-import { printDoPasso } from '../../ajuda/dados.js';
 import { idiomaDoConteudo } from '../../ajuda/idiomas.js';
 import { artigoRetirado } from '../../ajuda/antigos.js';
 import { ehArtigoDePrograma } from '../../ajuda/programas.js';
 import { IDIOMAS, caminhoArtigo } from '../../i18n/idiomas.js';
 import AjudaBusca from './AjudaBusca.jsx';
-import IconeModulo from './IconeModulo.jsx';
-import TextoDoPasso from './TextoDoPasso.jsx';
-import MolduraDoCelular from './MolduraDoCelular.jsx';
+import IconeDaAjuda from './IconeDaAjuda.jsx';
+import LinhaDoArtigo from './LinhaDoArtigo.jsx';
+import PassoDoArtigo from './PassoDoArtigo.jsx';
+import PrintAmpliado from './PrintAmpliado.jsx';
+import { iconeDoAssunto } from '../../ajuda/assunto.js';
 import { BandaSuporte, Carregando, ErroAoCarregar, NaoEncontrado, Trilha } from './Estados.jsx';
 import useTituloDaPagina from './useTituloDaPagina.js';
 import { descricaoDaPagina, tituloDaPagina } from '../../seo/textos.js';
@@ -29,7 +30,16 @@ function listaDePublico(publico, t) {
 export default function AjudaArtigo({ codigo, idioma, indice, preparado, rotas, entrada, slug, artigo }) {
     const { t } = useTranslation();
     const porId = useMemo(() => new Map(indice.artigos.map((a) => [a.id, a])), [indice]);
-    const modulo = entrada ? indice.modulos.find((m) => m.id === entrada.modulo) : null;
+    const modulos = useMemo(() => new Map(indice.modulos.map((m) => [m.id, m])), [indice]);
+    const modulo = entrada ? modulos.get(entrada.modulo) ?? null : null;
+    // O artigo citado num passo ou numa lista, ou null se ele não existe neste idioma.
+    const artigoDe = useCallback((id) => {
+        const e = porId.get(id);
+        return e ? { entrada: e, modulo: modulos.get(e.modulo) ?? null, para: rotas.artigo(e.slug) } : null;
+    }, [porId, modulos, rotas]);
+    // A tela inteira aberta: { endereco, marcacao, alt } ou null.
+    const [ampliado, setAmpliado] = useState(null);
+    const fecharAmpliado = useCallback(() => setAmpliado(null), []);
     useTituloDaPagina(
         entrada ? tituloDaPagina(t, { tipo: 'artigo' }, { entrada }) : null,
         entrada ? descricaoDaPagina(t, { tipo: 'artigo' }, { entrada }) : null,
@@ -42,7 +52,6 @@ export default function AjudaArtigo({ codigo, idioma, indice, preparado, rotas, 
     // Endereço pelo id ou com o nome antigo: troca pelo endereço certo deste idioma.
     if (slug !== entrada.slug) return <Navigate to={rotas.artigo(entrada.slug)} replace />;
 
-    const enderecoDoArtigo = (id) => (porId.has(id) ? rotas.artigo(porId.get(id).slug) : null);
     const trilha = (
         <div className={styles.topoPagina}>
             <Trilha itens={[
@@ -79,7 +88,7 @@ export default function AjudaArtigo({ codigo, idioma, indice, preparado, rotas, 
             <header className={styles.cabecalhoArtigo}>
                 {modulo && (
                     <Link to={rotas.assunto(modulo)} className={styles.sobretituloLink}>
-                        <IconeModulo nome={modulo.icone} size={18} />{modulo.nome}
+                        <IconeDaAjuda nome={iconeDoAssunto(modulo)} size={18} />{modulo.nome}
                     </Link>
                 )}
                 <h1 className={styles.tituloArtigo}>{conteudo.titulo}</h1>
@@ -101,35 +110,9 @@ export default function AjudaArtigo({ codigo, idioma, indice, preparado, rotas, 
             <div className={styles.colunasArtigo}>
                 <article className={styles.corpoArtigo}>
                     <ol className={styles.passos}>
-                        {passos.map((p, i) => {
-                            const print = printDoPasso(p);
-                            return (
-                                <li key={i} id={`passo-${i + 1}`} className={`${styles.passo} ${i === passos.length - 1 ? styles.passoUltimo : ''}`}>
-                                    <span className={styles.numero} aria-hidden="true">{i + 1}</span>
-                                    <div className={styles.passoConteudo}>
-                                        <div className={styles.passoTexto}>
-                                            <h2 className={styles.passoTitulo}>
-                                                <span className={styles.somenteLeitor}>{t('ajuda.passoNumero', { n: i + 1 })}: </span>
-                                                {p.titulo}
-                                            </h2>
-                                            <TextoDoPasso
-                                                texto={p.texto}
-                                                enderecoDoArtigo={enderecoDoArtigo}
-                                                classeParagrafo={styles.passoParagrafo}
-                                                classeLista={styles.passoLista}
-                                            />
-                                        </div>
-                                        {print && (
-                                            <MolduraDoCelular
-                                                src={print.endereco}
-                                                alt={t('ajuda.printAlt', { n: i + 1, titulo: p.titulo })}
-                                                marcacao={print.marcacao}
-                                            />
-                                        )}
-                                    </div>
-                                </li>
-                            );
-                        })}
+                        {passos.map((p, i) => (
+                            <PassoDoArtigo key={`${entrada.id}-${i}`} passo={p} numero={i + 1} artigoDe={artigoDe} aoAmpliar={setAmpliado} />
+                        ))}
                     </ol>
 
                     {relacionados.length > 0 && (
@@ -137,10 +120,7 @@ export default function AjudaArtigo({ codigo, idioma, indice, preparado, rotas, 
                             <h2 id="ajuda-relacionados" className={styles.secaoTituloMenor}>{t('ajuda.relacionados')}</h2>
                             <div className={styles.gradeRelacionados}>
                                 {relacionados.map((a) => (
-                                    <Link key={a.id} to={rotas.artigo(a.slug)} className={styles.relacionado}>
-                                        <span className={styles.iconeCaixaPequena}><IconeModulo nome={indice.modulos.find((m) => m.id === a.modulo)?.icone} size={18} /></span>
-                                        {a.titulo}
-                                    </Link>
+                                    <LinhaDoArtigo key={a.id} para={rotas.artigo(a.slug)} titulo={a.titulo} modulo={modulos.get(a.modulo)} id={a.id} />
                                 ))}
                             </div>
                         </section>
@@ -179,9 +159,11 @@ export default function AjudaArtigo({ codigo, idioma, indice, preparado, rotas, 
                     {antes.length > 0 && (
                         <div className={styles.caixaLateral}>
                             <h2 className={styles.caixaLateralTitulo}>{t('ajuda.antesDeComecar')}</h2>
-                            <ul className={styles.listaSimples}>
-                                {antes.map((a) => <li key={a.id}><Link to={rotas.artigo(a.slug)}>{a.titulo}</Link></li>)}
-                            </ul>
+                            <div className={styles.listaAntes}>
+                                {antes.map((a) => (
+                                    <LinhaDoArtigo key={a.id} para={rotas.artigo(a.slug)} titulo={a.titulo} modulo={modulos.get(a.modulo)} id={a.id} />
+                                ))}
+                            </div>
                         </div>
                     )}
 
@@ -207,6 +189,8 @@ export default function AjudaArtigo({ codigo, idioma, indice, preparado, rotas, 
                     )}
                 </aside>
             </div>
+
+            {ampliado && <PrintAmpliado {...ampliado} aoFechar={fecharAmpliado} />}
 
             <BandaSuporte />
         </div>

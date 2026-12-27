@@ -22,7 +22,8 @@ function IconesDeStatus() {
     );
 }
 
-export default function MolduraDoCelular({ src, alt, marcacao }) {
+// aoFalhar: a imagem não chegou.
+export default function MolduraDoCelular({ src, alt, marcacao, aoFalhar }) {
     const estilo = useSyncExternalStore(semMudanca, () => estiloDaMoldura(), () => 'furo');
     const [pontas, setPontas] = useState({ topo: CLARA, base: CLARA });
     useEffect(() => {
@@ -41,7 +42,7 @@ export default function MolduraDoCelular({ src, alt, marcacao }) {
         <figure className={styles.celular} data-moldura={estilo}>
             <div className={styles.celularTela}>
                 <div className={styles.celularTopo} style={faixa(pontas.topo)} aria-hidden="true" />
-                <PrintComMarcacao key={src} src={src} alt={alt} marcacao={marcacao} moldura={estilo} />
+                <PrintComMarcacao key={src} src={src} alt={alt} marcacao={marcacao} moldura={estilo} aoFalhar={aoFalhar} />
                 <div className={styles.celularBase} style={faixa(pontas.base)} aria-hidden="true" />
                 <div className={styles.celularStatus} data-cor={cor(pontas.topo.claridade)} aria-hidden="true" dir="ltr">
                     <span className={styles.celularHora}>{HORA_DA_MOLDURA}</span>

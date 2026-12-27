@@ -343,7 +343,12 @@
         "appTexto": "Open ObraFácil in another tab and follow the steps as you read.",
         "appBotao": "Open ObraFácil",
         "tambemEm": "Also available in",
-        "avisoPrograma": "This program runs in set periods. If it doesn't show up in your ObraFácil app, sign-ups are closed right now."
+        "avisoPrograma": "This program runs in set periods. If it doesn't show up in your ObraFácil app, sign-ups are closed right now.",
+        "vejaTambem": "See also",
+        "passosComTela": "{{passos}}, each with its screen",
+        "abrirArtigo": "Open",
+        "ampliarPrint": "Tap to enlarge",
+        "fecharPrint": "Close"
     },
     "footer": {
         "ctaTitle": "Ready to organize your next project?",

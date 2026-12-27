@@ -343,7 +343,12 @@
         "appTexto": "Nyisd meg az ObraFácilt egy másik lapon, és kövesd az útmutatót olvasás közben.",
         "appBotao": "ObraFácil megnyitása",
         "tambemEm": "Elérhető még ezen a nyelven:",
-        "avisoPrograma": "Ez a program időszakosan indul. Ha nem látod az ObraFácil alkalmazásban, a jelentkezés most éppen szünetel."
+        "avisoPrograma": "Ez a program időszakosan indul. Ha nem látod az ObraFácil alkalmazásban, a jelentkezés most éppen szünetel.",
+        "vejaTambem": "Lásd még",
+        "passosComTela": "{{passos}}, mindegyik a saját képernyőjével",
+        "abrirArtigo": "Megnyitás",
+        "ampliarPrint": "Koppints a nagyításhoz",
+        "fecharPrint": "Bezárás"
     },
     "footer": {
         "ctaTitle": "Készen állsz rendet tenni a következő projekteden?",

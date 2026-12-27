@@ -341,7 +341,12 @@
         "appTexto": "Buka ObraFácil di tab lain dan ikuti langkah-langkahnya sambil membaca.",
         "appBotao": "Buka ObraFácil",
         "tambemEm": "Juga tersedia dalam",
-        "avisoPrograma": "Program ini dibuka pada periode tertentu. Jika tidak muncul di aplikasi ObraFácil Anda, pendaftaran sedang ditutup."
+        "avisoPrograma": "Program ini dibuka pada periode tertentu. Jika tidak muncul di aplikasi ObraFácil Anda, pendaftaran sedang ditutup.",
+        "vejaTambem": "Lihat juga",
+        "passosComTela": "{{passos}}, lengkap dengan layarnya",
+        "abrirArtigo": "Buka",
+        "ampliarPrint": "Ketuk untuk memperbesar",
+        "fecharPrint": "Tutup"
     },
     "footer": {
         "ctaTitle": "Siap merapikan manajemen proyek Anda berikutnya?",

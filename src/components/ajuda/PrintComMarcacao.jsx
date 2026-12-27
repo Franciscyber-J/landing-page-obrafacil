@@ -2,18 +2,18 @@
 // resto, contorno pulsando, o toque no alvo e zoom no alvo. As contas ficam em src/ajuda/marcacao.js.
 //
 // - A imagem não muda: a marcação é um SVG por cima, decorativo (aria-hidden); o texto alternativo é o da imagem.
-// - O espaço do print é reservado antes de a imagem chegar (todos os prints são 1080 × 2400), sem pulo na página.
+// - O espaço do print é reservado antes de a imagem chegar (src/ajuda/recorte.js), sem pulo na página.
 // - A animação só roda com o print na tela (um IntersectionObserver para todos os prints da página) e com a
 //   imagem carregada. Fora da tela não há nenhum quadro calculado.
 // - Com "reduzir movimento" no aparelho, a marcação aparece parada, já no estado final.
 // - Passo sem marcação (ou com marcação inválida): só o print, como antes.
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { DURACAO_ENTRADA, DURACAO_PULSO, VOLTAS_DO_PULSO, desenhoDaMarcacao, quadroNoTempo } from '../../ajuda/marcacao.js';
+import { PROPORCAO_ESPERADA } from '../../ajuda/recorte.js';
 import styles from './Ajuda.module.css';
 
-// Proporção dos prints da Central (tela fixa do roteiro dos prints, 1080 × 2400). Vale até a imagem chegar;
-// depois, a proporção real da imagem.
-const PROPORCAO_PADRAO = 1080 / 2400;
+// Vale até a imagem chegar; depois, a proporção real dela.
+const PROPORCAO_PADRAO = 1 / PROPORCAO_ESPERADA;
 // Parte do print que precisa estar na tela para a entrada começar (a pessoa vê a marcação chegar).
 const PARTE_VISIVEL = 0.35;
 
@@ -69,7 +69,7 @@ const INICIO = { entrada: 0, pulso: 0 };
 // duas. As mesmas medidas do CSS (.celularTopo e .celularBase).
 const FAIXAS = { furo: { topo: 0.1, base: 0.05 }, pilula: { topo: 0.125, base: 0.05 } };
 
-export default function PrintComMarcacao({ src, alt, marcacao, moldura = null }) {
+export default function PrintComMarcacao({ src, alt, marcacao, moldura = null, aoFalhar }) {
     const caixa = useRef(null);
     const parado = useSyncExternalStore(assinarMovimento, lerMenosMovimento, () => false);
     const [area, setArea] = useState(null);
@@ -89,8 +89,10 @@ export default function PrintComMarcacao({ src, alt, marcacao, moldura = null })
 
     // Imagem que já estava pronta (cache) antes de o React ligar o onLoad.
     const refDaImagem = useCallback((img) => {
-        if (img?.complete) aoCarregar(img);
-    }, [aoCarregar]);
+        if (!img?.complete) return;
+        if (img.naturalWidth) aoCarregar(img);
+        else if (img.currentSrc) aoFalhar?.();
+    }, [aoCarregar, aoFalhar]);
 
     // Tamanho do print na tela: a marcação acompanha qualquer largura.
     useEffect(() => {
@@ -154,6 +156,7 @@ export default function PrintComMarcacao({ src, alt, marcacao, moldura = null })
                     decoding="async"
                     style={zoom}
                     onLoad={(e) => aoCarregar(e.currentTarget)}
+                    onError={aoFalhar}
                 />
             </div>
             {desenho && (

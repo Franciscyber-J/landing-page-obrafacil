@@ -64,7 +64,8 @@
         "proximo": "Seguinte",
         "appTitulo": "Faça em simultâneo na aplicação",
         "appTexto": "Abra o ObraFácil noutro separador e siga os passos enquanto lê.",
-        "avisoPrograma": "Este programa abre por períodos. Se não aparecer na sua aplicação ObraFácil, as inscrições estão fechadas de momento."
+        "avisoPrograma": "Este programa abre por períodos. Se não aparecer na sua aplicação ObraFácil, as inscrições estão fechadas de momento.",
+        "passosComTela": "{{passos}}, com o ecrã de cada um"
     },
     "legal": {
         "novaVersao": "A versão {{versao}} entra em vigor a {{data}}. Já pode ler o que muda.",

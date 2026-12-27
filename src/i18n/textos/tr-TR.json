@@ -343,7 +343,12 @@
         "appTexto": "ObraFácil'i başka bir sekmede açın ve okurken adımları aynı anda uygulayın.",
         "appBotao": "ObraFácil'i aç",
         "tambemEm": "Ayrıca şu dilde mevcut:",
-        "avisoPrograma": "Bu program belirli dönemlerde açılır. ObraFácil uygulamanızda görünmüyorsa, başvurular şu anda kapalıdır."
+        "avisoPrograma": "Bu program belirli dönemlerde açılır. ObraFácil uygulamanızda görünmüyorsa, başvurular şu anda kapalıdır.",
+        "vejaTambem": "Ayrıca bakın",
+        "passosComTela": "{{passos}}, her birinin ekranıyla",
+        "abrirArtigo": "Aç",
+        "ampliarPrint": "Büyütmek için dokunun",
+        "fecharPrint": "Kapat"
     },
     "footer": {
         "ctaTitle": "Bir sonraki şantiyenizi organize etmeye hazır mısınız?",
