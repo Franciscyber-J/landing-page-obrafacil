@@ -318,7 +318,7 @@
     },
     "cookies": {
         "titulo": "Quản lý cookie",
-        "texto": "Trang web này sử dụng cookie thiết yếu để cho phép bạn đăng nhập và lưu các tùy chọn một cách an toàn.",
+        "texto": "Chúng tôi dùng Google Analytics và Google Ads để đo lượt truy cập trang web và hiệu quả quảng cáo của mình. Cookie chỉ được lưu khi bạn chấp nhận.",
         "saibaMais": "Tìm hiểu thêm trong Chính sách quyền riêng tư.",
         "aceitar": "Chấp nhận",
         "recusar": "Từ chối",

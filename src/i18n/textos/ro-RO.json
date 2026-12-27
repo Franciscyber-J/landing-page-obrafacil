@@ -322,7 +322,7 @@
     },
     "cookies": {
         "titulo": "Gestionarea modulelor cookie",
-        "texto": "Acest site utilizează module cookie esențiale pentru a vă permite conectarea și salvarea în siguranță a preferințelor.",
+        "texto": "Folosim Google Analytics și Google Ads pentru a măsura vizitele pe site și rezultatele reclamelor noastre. Acestea salvează module cookie numai dacă acceptați.",
         "saibaMais": "Aflați mai multe în Politica de confidențialitate.",
         "aceitar": "Acceptați",
         "recusar": "Refuzați",

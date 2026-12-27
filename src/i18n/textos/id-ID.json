@@ -318,7 +318,7 @@
     },
     "cookies": {
         "titulo": "Pengelolaan cookie",
-        "texto": "Situs ini menggunakan cookie esensial untuk memungkinkan Anda masuk dan menyimpan preferensi dengan aman.",
+        "texto": "Kami memakai Google Analytics dan Google Ads untuk mengukur kunjungan ke situs dan hasil iklan kami. Keduanya hanya menyimpan cookie jika Anda setuju.",
         "saibaMais": "Pelajari selengkapnya di Kebijakan Privasi.",
         "aceitar": "Setujui",
         "recusar": "Tolak",

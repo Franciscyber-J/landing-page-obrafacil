@@ -6,8 +6,8 @@
 // é preencher ENDERECO (e liberar o endereço no connect-src do .htaccess, se for outro domínio).
 
 // Muda quando o texto do aviso muda em qualquer idioma (src/legal/aceite.test.js confere a IMPRESSAO e manda trocar).
-export const VERSAO_DO_AVISO = '2026-10-27';
-export const IMPRESSAO_DO_AVISO = '1c567935caa386fe';
+export const VERSAO_DO_AVISO = '2026-12-27';
+export const IMPRESSAO_DO_AVISO = '3911de68cb72c1b4';
 export const ENDERECO = '';
 
 const CHAVE = 'obrafacil:aceite';

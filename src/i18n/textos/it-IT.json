@@ -322,7 +322,7 @@
     },
     "cookies": {
         "titulo": "Gestione dei cookie",
-        "texto": "Questo sito utilizza cookie essenziali per consentirti l'accesso e ricordare le tue preferenze in totale sicurezza.",
+        "texto": "Usiamo Google Analytics e Google Ads per misurare le visite al sito e i risultati dei nostri annunci. Salvano i cookie solo se accetti.",
         "saibaMais": "Scopri di più nell'Informativa sulla privacy.",
         "aceitar": "Accetta",
         "recusar": "Rifiuta",

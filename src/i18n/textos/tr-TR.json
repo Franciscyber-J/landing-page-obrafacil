@@ -320,7 +320,7 @@
     },
     "cookies": {
         "titulo": "Çerez Yönetimi",
-        "texto": "Bu web sitesi, güvenli oturum açmanızı ve tercihlerinizi hatırlamamızı sağlayan temel çerezleri kullanır.",
+        "texto": "Site ziyaretlerini ve reklamlarımızın sonuçlarını ölçmek için Google Analytics ve Google Ads kullanıyoruz. Çerezler yalnızca kabul ederseniz kaydedilir.",
         "saibaMais": "Gizlilik Politikası'nda daha fazla bilgi edinin.",
         "aceitar": "Kabul et",
         "recusar": "Reddet",

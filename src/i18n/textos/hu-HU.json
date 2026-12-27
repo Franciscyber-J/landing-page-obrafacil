@@ -320,7 +320,7 @@
     },
     "cookies": {
         "titulo": "Sütik kezelése",
-        "texto": "Ez a webhely elengedhetetlen sütiket használ a biztonságos bejelentkezéshez és a beállításaid megjegyzéséhez.",
+        "texto": "A Google Analytics és a Google Ads segítségével mérjük a webhely látogatottságát és a hirdetéseink eredményét. Csak akkor mentenek sütiket, ha elfogadod.",
         "saibaMais": "Tudj meg többet az Adatvédelmi tájékoztatóban.",
         "aceitar": "Elfogadás",
         "recusar": "Elutasítás",

@@ -324,7 +324,7 @@
     },
     "cookies": {
         "titulo": "Zarządzanie plikami cookie",
-        "texto": "Ta strona używa niezbędnych plików cookie, aby umożliwić bezpieczne logowanie i zapamiętanie Twoich ustawień.",
+        "texto": "Korzystamy z Google Analytics i Google Ads, aby mierzyć odwiedziny na stronie i wyniki naszych reklam. Pliki cookie są zapisywane tylko za Twoją zgodą.",
         "saibaMais": "Dowiedz się więcej w Polityce prywatności.",
         "aceitar": "Zaakceptuj",
         "recusar": "Odrzuć",

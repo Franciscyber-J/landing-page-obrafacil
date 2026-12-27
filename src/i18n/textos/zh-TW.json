@@ -318,7 +318,7 @@
     },
     "cookies": {
         "titulo": "Cookie 設定管理",
-        "texto": "本網站使用必要的 Cookie 以確保您能夠安全登入並儲存您的個人設定。",
+        "texto": "我們使用 Google Analytics 與 Google Ads 來衡量網站造訪情況與廣告成效。只有在您接受後，才會儲存 Cookie。",
         "saibaMais": "深入了解請參閱《隱私權政策》。",
         "aceitar": "接受",
         "recusar": "拒絕",
