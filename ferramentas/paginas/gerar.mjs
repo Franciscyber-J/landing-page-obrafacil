@@ -267,7 +267,7 @@ async function principal() {
     }
 
     // Páginas de campanha (/black): só no idioma delas, fora do sitemap (noindex). O arquivo é <nome>/index.html:
-    // o servidor entrega /black/ sem regra nenhuma (como /pt-br/) e /black pela regra do .htaccess.
+    // o servidor entrega /black/ sem regra nenhuma (como /pt-br/), e /black leva a ela (301 do servidor).
     for (const [campanha, codigo] of Object.entries(CAMPANHAS)) {
         paginas.push({ pagina: { tipo: 'campanha', codigo, campanha }, arquivo: arquivoDaCampanha(campanha) });
     }

@@ -10,6 +10,7 @@ import {
 } from '../src/i18n/idiomas.js';
 import { idiomaDoConteudo } from '../src/ajuda/idiomas.js';
 import { slugDoModulo } from '../src/ajuda/enderecos.js';
+import { grupoDaPagina } from '../src/atendimento/grupos.js';
 import {
   ARTIGOS_RETIRADOS, ASSUNTOS_RENOMEADOS, caminhoDoAssuntoAntigo, caminhoDoAssuntoNovo, caminhosDoArtigoRetirado,
 } from '../src/ajuda/antigos.js';
@@ -28,7 +29,13 @@ function linha(ok, texto) {
   console.log(`${ok ? 'OK   ' : 'FALHA'}  ${texto}`);
 }
 
-async function pedir(caminho, { idioma, metodo = 'GET' } = {}) {
+// Respostas de passagem da rede da Hostinger (307 do mesmo arquivo, excesso de pedidos, falha do servidor): em 27/12/2026 um
+// arquivo que está no ar respondeu 307 uma vez no meio da conferência e 200 em seguida. O pedido é refeito até 2 vezes; se
+// continuar, é falha.
+const DE_PASSAGEM = new Set([307, 429, 502, 503, 504]);
+
+async function pedir(caminho, opcoes = {}, tentativa = 0) {
+  const { idioma, metodo = 'GET' } = opcoes;
   const resposta = await fetch(BASE + caminho, {
     method: metodo,
     redirect: 'manual',
@@ -36,6 +43,10 @@ async function pedir(caminho, { idioma, metodo = 'GET' } = {}) {
     headers: { 'User-Agent': 'ObraFacil-verificacao/2.0', 'Accept-Language': idioma ?? '' },
   });
   const corpo = metodo === 'GET' ? await resposta.text() : '';
+  if (DE_PASSAGEM.has(resposta.status) && tentativa < 2) {
+    await new Promise((pronto) => { setTimeout(pronto, 3000 * (tentativa + 1)); });
+    return pedir(caminho, opcoes, tentativa + 1);
+  }
   const destino = resposta.headers.get('location');
   return { status: resposta.status, corpo, cabecalhos: resposta.headers, destino: destino ? new URL(destino, BASE) : null };
 }
@@ -448,12 +459,16 @@ for (const [pagina, caminho] of [['início', '/pt-br/'], ['artigo', '/pt-br/ajud
 console.log('\nPágina inicial: medição só depois do aceite, WhatsApp gravado na página e arquivos no lugar');
 {
   const pedidos = new Map(); // arquivo → página que pede
-  for (const { codigo } of IDIOMAS) {
+  for (const { codigo, pais } of IDIOMAS) {
     const caminho = caminhoInicio(codigo);
     const { corpo } = await pedir(caminho);
     linha(!/<script[^>]+src="https?:/.test(corpo), `nenhum script de fora na página pronta         ${caminho}`);
     linha(/<script src="\/assets\/tema-[0-9a-f]+\.js"/.test(corpo) && /<script src="\/assets\/tag-google-[0-9a-f]+\.js"/.test(corpo), `scripts da cabeça com o código no nome        ${caminho}`);
-    linha(/https:\/\/wa\.me\/\d{10,}/.test(corpo), `número do WhatsApp gravado na página           ${caminho}`);
+    // O número vai nos dados de toda página (o navegador não precisa ler o Firestore). O link aparece só onde o WhatsApp é
+    // canal do país: nos outros (Japão, Coreia, Taiwan, Tailândia, Vietnã...), o atendimento é a conversa com o Max.
+    linha(/"atendimento":\{"whatsapp":"\d{10,}"/.test(corpo), `número do WhatsApp gravado na página           ${caminho}`);
+    const comLink = /https:\/\/wa\.me\/\d{10,}/.test(corpo); const soConversa = grupoDaPagina(pais) === 'so_chat';
+    linha(comLink !== soConversa, `atendimento do país: ${(soConversa ? 'só a conversa com o Max' : 'com o WhatsApp').padEnd(25)} ${caminho}`);
     const doSite = [...corpo.matchAll(/(?:src|href|content)="(?:https:\/\/appobrafacil\.expertbr\.com)?(\/[^"?#]+\.(?:js|css|webp|png|jpg|svg|ico|woff2))"/g)].map((m) => m[1]);
     linha(doSite.some((a) => a === `/compartilhar/${codigo}.jpg`), `imagem do link no idioma                       ${caminho}`);
     for (const a of doSite) if (!pedidos.has(a)) pedidos.set(a, caminho);
@@ -470,8 +485,10 @@ console.log('\nPágina inicial: medição só depois do aceite, WhatsApp gravado
 
 console.log('\nOferta, modelos e contato');
 {
-  const black = await pedir('/black');
-  linha(black.status === 200 && black.corpo.includes(PRONTA) && /<meta name="robots" content="noindex/.test(black.corpo), `/black abre pronta e fora do Google            (HTTP ${black.status})`);
+  // A página da oferta é uma pasta (black/index.html): o servidor acrescenta a barra. O link divulgado já é /black/.
+  await redireciona('/black acrescenta a barra', '/black', 301, '/black/');
+  const black = await pedir('/black/');
+  linha(black.status === 200 && black.corpo.includes(PRONTA) && /<meta name="robots" content="noindex/.test(black.corpo), `/black/ abre pronta e fora do Google           (HTTP ${black.status})`);
   await paginaPronta('modelos grátis pt-BR', '/pt-br/modelos-gratis');
   const modelo = await pedir('/pt-br/modelos-gratis/contrapiso');
   const pdf = /href="(\/modelos-pdf\/[^"]+\.pdf)"/.exec(modelo.corpo)?.[1] ?? null;
