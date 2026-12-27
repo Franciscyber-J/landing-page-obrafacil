@@ -91,7 +91,7 @@
         "toggleMonthly": "Mensile",
         "toggleAnnual": "Annuale",
         "periodoRotulo": "Periodo di fatturazione",
-        "economia": "Risparmia {{simbolo}}{{valor}}",
+        "economia": "Risparmia {{preco}}",
         "perMonth": "/mese",
         "periodAnnual": "/anno",
         "gratis": {
@@ -123,8 +123,8 @@
                 "Tutto ciò che include PRO mensile",
                 "Prezzo bloccato per 12 mesi"
             ],
-            "comparacao": "Pagando mese per mese, 12 mesi costano {{simbolo}}{{valor}}",
-            "equivale": "Equivale a {{simbolo}}{{valor}} al mese",
+            "comparacao": "Pagando mese per mese, 12 mesi costano {{preco}}",
+            "equivale": "Equivale a {{preco}} al mese",
             "ctaMensal": "Abbonati a PRO mensile",
             "ctaAnual": "Abbonati a PRO annuale",
             "nome": "PRO"
@@ -380,7 +380,7 @@
     },
     "cookies": {
         "titulo": "Gestione dei cookie",
-        "texto": "Questo sito utilizza cookie essenziali per consentirti l'accesso e ricordare le tue preferenze in totale sicurezza.",
+        "texto": "Usiamo Google Analytics e Google Ads per misurare le visite al sito e i risultati dei nostri annunci. Salvano i cookie solo se accetti.",
         "saibaMais": "Scopri di più nell'Informativa sulla privacy.",
         "aceitar": "Accetta",
         "recusar": "Rifiuta",

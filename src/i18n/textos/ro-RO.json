@@ -91,7 +91,7 @@
         "toggleMonthly": "Lunar",
         "toggleAnnual": "Anual",
         "periodoRotulo": "Perioada de facturare",
-        "economia": "Economisiți {{simbolo}}{{valor}}",
+        "economia": "Economisiți {{preco}}",
         "perMonth": "/lună",
         "periodAnnual": "/an",
         "gratis": {
@@ -115,7 +115,7 @@
                 "Rapoarte PDF nelimitate fără filigran",
                 "10 GB pentru fotografii și fișiere",
                 "PDF cu sigla și subsolul firmei dvs.",
-                "Rapoarte zilnice în format ZIP și fișiere de proiect offline",
+                "Rapoarte zilnice în format ZIP și fișierele lucrării offline",
                 "Liste de verificare nelimitate, modele proprii și mai multe liste într-un singur PDF",
                 "Acces client disponibil pentru fiecare lucrare"
             ],
@@ -123,8 +123,8 @@
                 "Toate funcționalitățile din PRO lunar",
                 "Preț blocat timp de 12 luni"
             ],
-            "comparacao": "Dacă plătiți lunar, 12 luni costă {{simbolo}}{{valor}}",
-            "equivale": "Echivalentul a {{simbolo}}{{valor}} pe lună",
+            "comparacao": "Dacă plătiți lunar, 12 luni costă {{preco}}",
+            "equivale": "Echivalentul a {{preco}} pe lună",
             "ctaMensal": "Abonați-vă la PRO lunar",
             "ctaAnual": "Abonați-vă la PRO anual",
             "nome": "PRO"
@@ -132,7 +132,7 @@
         "renovacao": "Reînnoire automată. Puteți anula oricând din platforma unde v-ați abonat.",
         "lojas": "La abonarea de pe telefon, prețurile și facturarea urmează regulile Google Play sau App Store.",
         "addons": "În planurile plătite: +20 GB spațiu de stocare (abonament separat) și Acces client pentru deblocarea mai multor funcții pe portal (taxă unică per lucrare).",
-        "selo": "Cea mai bună alegere",
+        "selo": "Cel mai bun preț",
         "gratisPreco": "30 de zile ca să-l descoperiți",
         "obraUnica": {
             "nome": "Lucrare Unică",
@@ -380,7 +380,7 @@
     },
     "cookies": {
         "titulo": "Gestionarea modulelor cookie",
-        "texto": "Acest site utilizează module cookie esențiale pentru a vă permite conectarea și salvarea în siguranță a preferințelor.",
+        "texto": "Folosim Google Analytics și Google Ads pentru a măsura vizitele pe site și rezultatele reclamelor noastre. Acestea salvează module cookie numai dacă acceptați.",
         "saibaMais": "Aflați mai multe în Politica de confidențialitate.",
         "aceitar": "Acceptați",
         "recusar": "Refuzați",

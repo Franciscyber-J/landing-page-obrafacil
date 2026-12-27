@@ -91,7 +91,7 @@
         "toggleMonthly": "Aylık",
         "toggleAnnual": "Yıllık",
         "periodoRotulo": "Faturalandırma dönemi",
-        "economia": "{{simbolo}}{{valor}} tasarruf edin",
+        "economia": "{{preco}} tasarruf edin",
         "perMonth": "/ay",
         "periodAnnual": "/yıl",
         "gratis": {
@@ -123,8 +123,8 @@
                 "Aylık PRO kapsamındaki her şey",
                 "12 ay boyunca sabit fiyat garantisi"
             ],
-            "comparacao": "Aylık ödemede 12 ayın toplamı {{simbolo}}{{valor}}",
-            "equivale": "Aylık {{simbolo}}{{valor}} tutarına denk gelir",
+            "comparacao": "Aylık ödemede 12 ayın toplamı {{preco}}",
+            "equivale": "Aylık {{preco}} tutarına denk gelir",
             "ctaMensal": "Aylık PRO'ya abone ol",
             "ctaAnual": "Yıllık PRO'ya abone ol",
             "nome": "PRO"
@@ -378,7 +378,7 @@
     },
     "cookies": {
         "titulo": "Çerez Yönetimi",
-        "texto": "Bu web sitesi, güvenli oturum açmanızı ve tercihlerinizi hatırlamamızı sağlayan temel çerezleri kullanır.",
+        "texto": "Site ziyaretlerini ve reklamlarımızın sonuçlarını ölçmek için Google Analytics ve Google Ads kullanıyoruz. Çerezler yalnızca kabul ederseniz kaydedilir.",
         "saibaMais": "Gizlilik Politikası'nda daha fazla bilgi edinin.",
         "aceitar": "Kabul et",
         "recusar": "Reddet",
@@ -663,11 +663,11 @@
             "paraQue": "Şantiye günlüğü sahadaki günü kayda geçirir: hava durumu, kimin çalıştığı, neyin yapıldığı, ne olduğu ve fotoğraflar, teknik sorumlunun imzasıyla. Bu şablonda ObraFácil'deki şantiye günlüğünün alanlarının aynısı var.",
             "camposTitulo": "Şablonun alanları",
             "campos": {
-                "data": "Raporun tarihi ve projenin müşterisi.",
+                "data": "Raporun tarihi ve şantiyenin müşterisi.",
                 "clima": "Günün hava durumu, şu seçeneklerden biriyle:",
-                "avanco": "Projenin ne kadarının tamamlandığı, yüzde olarak.",
+                "avanco": "Şantiyenin ne kadarının tamamlandığı, yüzde olarak.",
                 "efetivo": "O gün kim çalıştı: ad, görev, saat ve devam durumu, şu seçeneklerden biriyle:",
-                "avulsa": "Proje ekibinde olmadan çalışanlar, görevi ve saatiyle.",
+                "avulsa": "Şantiye ekibinde olmadan çalışanlar, görevi ve saatiyle.",
                 "atividades": "O gün yapılan işler, iş kalemi iş kalemi.",
                 "observacoes": "Ziyaretler, teslimatlar, sorunlar ve dikkat gerektiren her şey.",
                 "fotos": "Günün fotoğrafları, numaralı ve her birinin neyi gösterdiğiyle.",
@@ -678,7 +678,7 @@
             "titulo": "Kâğıt üzerinde nasıl kullanılır",
             "checklist": [
                 "PDF'i indirin; her iş kalemi ve kontrol edilen her mahal için bir form yazdırın.",
-                "Projeyi, mahali, aşamayı, kontrol tarihini ve kontrolü yapanı doldurun.",
+                "Şantiyeyi, mahali, aşamayı, kontrol tarihini ve kontrolü yapanı doldurun.",
                 "Her maddede uygun, uygun değil ya da kapsam dışı seçeneğini işaretleyin ve gördüğünüzü not edin.",
                 "Uygun olmayanlarda sorunu, düzeltici faaliyeti, sorumluyu ve süreyi yazın. Ardından yeniden kontrolü kaydedin.",
                 "İş kontrol edildiğinde onayı işaretleyip imzalayın."
@@ -697,7 +697,7 @@
                 "Her maddede uygun, uygun değil ya da kapsam dışı; fotoğraf yerinde çekilir",
                 "Düzeltici faaliyet, sorumlu, süre ve yeniden kontrolle uygunsuzluk kaydı",
                 "İmzalı onay ve gönderilmeye hazır PDF form",
-                "Müşteri, onun için işaretlediğiniz onaylı listeleri proje portalında görür",
+                "Müşteri, onun için işaretlediğiniz onaylı listeleri şantiye portalında görür",
                 "Sahada internetsiz çalışır: girdiğiniz bilgiler bağlantı gelince gönderilir"
             ],
             "planosChecklist": "Ücretsiz planda 27 hazır şablonla toplam 3 kontrol listesi uygulayabilirsiniz. Tek Şantiye ve PRO planlarında kontrol listeleri sınırsızdır, firmanızın şablonlarını oluşturur ve birden fazla listeyi tek PDF'te toplarsınız.",
@@ -707,7 +707,7 @@
                 "Rapor başına 20'ye kadar fotoğraf, kameradan ya da galeriden",
                 "Sorumlunun imzası: yazılı ad, ekranda çizilmiş imza ya da görsel",
                 "Gönderilmeye hazır rapor PDF'i",
-                "Müşteri günlük raporları proje portalından takip eder",
+                "Müşteri günlük raporları şantiye portalından takip eder",
                 "İnternetsiz çalışır: rapor cihazda kalır ve sonra gönderilir"
             ],
             "planosDiario": "Ücretsiz planda ayda filigranlı 7 PDF rapor alırsınız. Tek Şantiye ve PRO planlarında raporlar sınırsızdır, filigransızdır ve firmanızın logosunu taşır; günlük raporlar ZIP olarak da indirilir.",

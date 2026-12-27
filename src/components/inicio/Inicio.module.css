@@ -477,7 +477,7 @@
   padding: 2px 13px;
   line-height: 1.5;
 }
-.selo.txto {
+.selo.seloSimples {
   border-color: transparent;
   padding-inline: 0;
   color: var(--laranja-texto);

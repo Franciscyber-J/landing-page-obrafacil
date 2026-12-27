@@ -91,7 +91,7 @@
         "toggleMonthly": "חודשי",
         "toggleAnnual": "שנתי",
         "periodoRotulo": "תקופת חיוב",
-        "economia": "חיסכון של {{simbolo}}{{valor}}",
+        "economia": "חיסכון של {{preco}}",
         "perMonth": "/חודש",
         "periodAnnual": "/שנה",
         "gratis": {
@@ -123,8 +123,8 @@
                 "כל התכונות של מסלול PRO החודשי",
                 "מחיר מובטח ל-12 חודשים מלאים"
             ],
-            "comparacao": "בתשלום חודשי, 12 חודשים עולים {{simbolo}}{{valor}}",
-            "equivale": "שווה ערך ל-{{simbolo}}{{valor}} לחודש",
+            "comparacao": "בתשלום חודשי, 12 חודשים עולים {{preco}}",
+            "equivale": "שווה ערך ל-{{preco}} לחודש",
             "ctaMensal": "הצטרפות ל-PRO חודשי",
             "ctaAnual": "הצטרפות ל-PRO שנתי",
             "nome": "PRO"
@@ -380,7 +380,7 @@
     },
     "cookies": {
         "titulo": "ניהול קובצי Cookie",
-        "texto": "אתר זה משתמש בקובצי Cookie חיוניים בלבד לצורך התחברות מאובטחת ושמירת ההעדפות שלכם.",
+        "texto": "אנחנו משתמשים ב-Google Analytics וב-Google Ads כדי למדוד את הביקורים באתר ואת תוצאות המודעות שלנו. הם שומרים קובצי Cookie רק אם תאשרו.",
         "saibaMais": "מידע נוסף במדיניות הפרטיות שלנו.",
         "aceitar": "אישור",
         "recusar": "דחייה",
