@@ -4,9 +4,9 @@
 // Conversa da abertura. tela: a do app em que o resultado aparece. alvo: onde ele está na tela, em % da largura e da
 // altura dela (o contorno laranja e o fio que sai da conversa); medido por ferramentas/telas/telas_da_ia.py.
 export const CENAS = [
-    { id: 'diario', tela: 'ia_diario', alvo: { x: 3.2, y: 18.5, l: 93.6, a: 29 } },
-    { id: 'contas', tela: 'ia_contas', alvo: { x: 4.6, y: 60.6, l: 90.8, a: 4.8 } },
-    { id: 'cronograma', tela: 'ia_cronograma', alvo: { x: 5, y: 70.6, l: 90, a: 5.6 } },
+    { id: 'diario', tela: 'ia_diario', alvo: { x: 4.1, y: 60.9, l: 91.9, a: 23.8 } },
+    { id: 'contas', tela: 'ia_contas', alvo: { x: 5.1, y: 71.5, l: 89.8, a: 4.7 } },
+    { id: 'cronograma', tela: 'ia_cronograma', alvo: { x: 5.1, y: 76.8, l: 89.8, a: 5.9 } },
 ];
 
 export const MOMENTOS = ['cedo', 'canteiro', 'loja', 'fim', 'noite'];

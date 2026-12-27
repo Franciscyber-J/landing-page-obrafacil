@@ -34,15 +34,14 @@ Vêm do código do app: branch `ia-telas-site-rapida` do gestao_obras (nunca jun
 em `D:\Downloads\000_claude\telas\ia-telas-site-rapida\site_ia`. Para pôr no site:
 
 ```
-python3 ferramentas/telas/telas_da_ia.py <pasta site_ia> --ligada q07
+python3 ferramentas/telas/telas_da_ia.py <pasta site_ia> --ligada q09
 ```
 
-Ele troca as dez telas, claras e escuras, e acerta o lugar do fio em `src/ia.js`; se faltar alguma, não grava nada. `q07` é o quadro em que o
+Ele troca as dez telas, claras e escuras, e acerta o lugar do fio em `src/ia.js`; se faltar alguma, não grava nada. `q09` é o quadro em que o
 app avisa "Claude conectado": escolha olhando `quadros/`. A `ia_permitir` é a página de permitir de verdade (`functions-ia/pagina`), com resposta
 e conta de exemplo: só muda se ela mudar.
 
-**Até a fila rodar (27/12/2026):** `ia_diario`, `ia_contas` e `ia_cronograma` são prints de hoje, só claros; `ia_ligar`, `ia_ligada`,
-`ia_conectada` e `ia_chat` são do visual antigo, e `ia_chaves`, `ia_registro` e `ia_convidados` repetem a `ia_conectada`. Não publicar assim.
+Em 27/12/2026 as dez entraram, claras e escuras, com o quadro `q09` (o visto da chegada do Claude).
 
 ## Para um idioma entrar
 

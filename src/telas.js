@@ -12,7 +12,7 @@ export const LARGURA_LARGA = 1920;
 export const ALTURA_LARGA = 1200;
 
 // Telas com foto escura atrás da barra de status: a hora e os ícones saem em branco.
-export const COM_CAPA = ['resumo', 'papel_engenheiro', 'papel_equipe', 'ia_cronograma'];
+export const COM_CAPA = ['resumo', 'papel_engenheiro', 'papel_equipe', 'ia_diario', 'ia_cronograma'];
 
 // Idiomas que já têm as telas em public/telas/<idioma>/ (todas as de TELAS). Idioma novo entra aqui quando os prints
 // dele forem copiados (docs/CHECKLIST_IDIOMAS_NOVOS.md do gestao_obras, B6); até lá, mostra as telas do primeiro
