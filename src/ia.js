@@ -2,11 +2,11 @@
 // perguntas. Os textos ficam em "ia.*"; cada afirmação e de onde ela vem: docs/PAGINA_DA_IA.md. Módulo puro, sem React.
 
 // Conversa da abertura. tela: a do app em que o resultado aparece. alvo: onde ele está na tela, em % da largura e da
-// altura dela (o contorno laranja e o fio que sai da conversa); redondo: contorno em círculo.
+// altura dela (o contorno laranja e o fio que sai da conversa); medido por ferramentas/telas/telas_da_ia.py.
 export const CENAS = [
-    { id: 'diario', tela: 'ia_diario', alvo: { x: 3.4, y: 59.4, l: 93.2, a: 17.9 } },
-    { id: 'contas', tela: 'financeiro', alvo: { x: 3.4, y: 44.8, l: 93.2, a: 12.2 } },
-    { id: 'cronograma', tela: 'etapas', alvo: { x: 6, y: 25.6, l: 18.6, a: 8.58, redondo: true } },
+    { id: 'diario', tela: 'ia_diario', alvo: { x: 3.2, y: 18.5, l: 93.6, a: 29 } },
+    { id: 'contas', tela: 'ia_contas', alvo: { x: 4.6, y: 60.6, l: 90.8, a: 4.8 } },
+    { id: 'cronograma', tela: 'ia_cronograma', alvo: { x: 5, y: 70.6, l: 90, a: 5.6 } },
 ];
 
 export const MOMENTOS = ['cedo', 'canteiro', 'loja', 'fim', 'noite'];
@@ -25,7 +25,19 @@ export const IAS = [
     { id: 'outra', artigo: 'ia-conectar-outras' },
 ];
 
-export const PONTOS_DO_CONTROLE = ['chaves', 'registro', 'desligar', 'dinheiro', 'equipe'];
+// As chaves como nascem no app (functions-ia/src/chavesDaIa.ts).
+export const CHAVES = {
+    ligadas: ['obras', 'financeiro', 'rdo', 'cronograma', 'ocorrencias', 'relatorios'],
+    desligadas: ['lancar', 'almoxarifado', 'equipe', 'fotos', 'convidar', 'apagar', 'conta'],
+};
+
+// O controle: cada afirmação com a tela do app que a prova.
+export const PROVAS = [
+    { id: 'chaves', tela: 'ia_chaves' },
+    { id: 'registro', tela: 'ia_registro' },
+    { id: 'desligar', tela: 'ia_conectada' },
+    { id: 'convidados', tela: 'ia_convidados' },
+];
 export const PONTOS_DA_VOZ = ['fotos', 'chave', 'internet'];
 export const PERGUNTAS_DA_IA = ['pagar', 'plano', 've', 'treino', 'erro', 'equipe', 'internet'];
 

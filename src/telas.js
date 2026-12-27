@@ -12,7 +12,7 @@ export const LARGURA_LARGA = 1920;
 export const ALTURA_LARGA = 1200;
 
 // Telas com foto escura atrás da barra de status: a hora e os ícones saem em branco.
-export const COM_CAPA = ['resumo', 'papel_engenheiro', 'papel_equipe', 'ia_diario'];
+export const COM_CAPA = ['resumo', 'papel_engenheiro', 'papel_equipe', 'ia_cronograma'];
 
 // Idiomas que já têm as telas em public/telas/<idioma>/ (todas as de TELAS). Idioma novo entra aqui quando os prints
 // dele forem copiados (docs/CHECKLIST_IDIOMAS_NOVOS.md do gestao_obras, B6); até lá, mostra as telas do primeiro
@@ -33,7 +33,10 @@ export const IDIOMAS_COM_TELAS = [
 // As ia_* são da página da IA, que só existe no idioma com rotas.ia: o print entra junto com a página do idioma.
 const SO_NA_PAGINA_DA_IA = { idiomas: ['pt-BR'], noLugar: { tela: 'rdo_dia', alt: 'hero.telas.diario' } };
 export const TELAS_NOVAS = Object.fromEntries(
-    ['ia_diario', 'ia_ligar', 'ia_permitir', 'ia_ligada', 'ia_chaves', 'ia_chat'].map((tela) => [tela, SO_NA_PAGINA_DA_IA]),
+    [
+        'ia_diario', 'ia_contas', 'ia_cronograma', 'ia_ligar', 'ia_permitir', 'ia_ligada', 'ia_conectada', 'ia_chaves',
+        'ia_registro', 'ia_convidados', 'ia_chat',
+    ].map((tela) => [tela, SO_NA_PAGINA_DA_IA]),
 );
 
 import { publico } from './publico.js';

@@ -60,6 +60,8 @@
   gap: 10px;
 }
 .abas {
+  width: fit-content;
+  max-width: 100%;
   display: flex;
   gap: 2px;
   padding: 4px;
@@ -175,9 +177,6 @@
   border: 2.5px solid var(--laranja);
   border-radius: 18px;
 }
-.alvoRedondo {
-  border-radius: 50%;
-}
 .fio {
   position: absolute;
   inset: 0;
@@ -259,25 +258,66 @@
 .frase q {
   quotes: '“' '”';
 }
-.grupos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px var(--vao);
-  padding-block: 28px 12px;
+.subtitulo {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 340;
+}
+.dia + .subtitulo {
+  padding-top: 40px;
   border-top: 2px solid var(--fio);
 }
-.grupos dt,
-.pontos dt,
-.ias dt {
-  font-size: 1.17rem;
-  font-weight: 500;
-  line-height: 1.35;
+/* As chaves desenhadas como no app: a bolinha de um lado ou do outro, só contorno. */
+.chaves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--vao);
+  margin-block: 24px 20px;
 }
-.grupos dd,
-.pontos dd,
-.ias dd {
+.chaves h4 {
+  margin-bottom: 10px;
   color: var(--tinta2);
-  max-width: 54ch;
+  font-size: 1.0625rem;
+  font-weight: 460;
+  letter-spacing: 0;
+}
+.chaves li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding-block: 6px;
+  padding-inline-start: 58px;
+  font-size: 1.12rem;
+  line-height: 1.3;
+}
+.chaves li::before,
+.chaves li::after {
+  content: '';
+  position: absolute;
+  border-radius: var(--pilula);
+}
+.chaves li::before {
+  inset-inline-start: 0;
+  width: 42px;
+  height: 24px;
+  border: 2px solid var(--contorno);
+}
+.chaves li::after {
+  inset-inline-start: 5px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--contorno);
+}
+.chaves [data-ligadas] li::before {
+  border-color: var(--tinta);
+}
+.chaves [data-ligadas] li::after {
+  inset-inline-start: 23px;
+  border-color: var(--tinta);
+  background: var(--tinta);
+}
+.chaves ul:not([data-ligadas]) {
+  color: var(--tinta2);
 }
 
 /* ---------- três passos ---------- */
@@ -306,44 +346,97 @@
   max-width: 300px;
   margin: 20px auto 0;
 }
-.subtitulo {
+.qual {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px var(--vao);
   margin-top: 64px;
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-  font-weight: 340;
 }
-.ias {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px var(--vao);
-  margin-block: 24px 28px;
-  padding-top: 24px;
-  border-top: 2px solid var(--fio);
+.qual > h3 {
+  grid-column: 1 / 7;
 }
-.ias dd :global(.elo) {
-  color: var(--tinta);
+.qual > div {
+  grid-column: 7 / -1;
+  justify-self: start;
 }
-.ias > div {
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 3;
-  row-gap: 6px;
+.daIa {
+  margin-top: 16px;
+  font-size: 1.12rem;
+  max-width: 54ch;
+}
+.qual + .legenda {
+  margin-top: 28px;
 }
 
 /* ---------- o controle ---------- */
-.controle {
+.provas {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 40px var(--vao);
+  gap: 36px var(--vao);
   align-items: center;
 }
+.afirmacoes {
+  grid-column: 1 / 7;
+}
+/* O que está aberto aparece grande e escuro; o resto espera em cinza. */
+.afirmacoes button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--tinta2);
+  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+  font-weight: 340;
+  line-height: 1.2;
+  text-align: start;
+  cursor: pointer;
+  transition: color 260ms var(--suave);
+}
+.afirmacoes [data-aberta] button {
+  color: var(--tinta);
+  font-weight: 440;
+}
+@media (hover: hover) {
+  .afirmacoes button:hover {
+    color: var(--tinta);
+  }
+}
+.afirmacoes p {
+  padding-bottom: 14px;
+}
+.afirmacoes svg {
+  flex: none;
+}
+.provas + a {
+  margin-top: 24px;
+}
+.telaAoLado {
+  grid-column: 7 / -1;
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+}
 .teste {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 28px var(--vao);
+  align-items: center;
+  margin-top: 72px;
+}
+.testeTexto {
   grid-column: 1 / 7;
   display: grid;
-  gap: 20px;
+  gap: 14px;
 }
-.teste h3 {
-  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-  font-weight: 340;
+.testeConversa {
+  grid-column: 7 / -1;
+  display: grid;
+  gap: 18px;
 }
 .decisao {
   display: flex;
@@ -363,29 +456,6 @@
 .resultado svg {
   flex: none;
 }
-.telaAoLado {
-  grid-column: 7 / -1;
-  width: 100%;
-  max-width: 320px;
-  margin-inline: auto;
-}
-.pontos {
-  display: grid;
-  gap: 0;
-}
-.pontos > div {
-  display: grid;
-  gap: 4px var(--vao);
-  padding-block: 18px;
-  border-top: 2px solid var(--fio);
-}
-.controle + .pontos {
-  margin-block: 64px 12px;
-  border-bottom: 2px solid var(--fio);
-}
-.controle + .pontos > div {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
 
 /* ---------- a voz ---------- */
 .voz {
@@ -403,9 +473,18 @@
   gap: 20px;
   justify-items: start;
 }
-.vozTexto .pontos {
-  width: 100%;
-  margin-top: 8px;
+.notas {
+  display: grid;
+  gap: 16px;
+}
+.notas li {
+  display: flex;
+  gap: 14px;
+  max-width: 58ch;
+}
+.notas svg {
+  flex: none;
+  margin-top: 2px;
 }
 
 /* ---------- planos ---------- */
@@ -540,18 +619,15 @@
 }
 
 /* ---------- larguras ---------- */
-@media (max-width: 1023px) {
-  .ias {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 899px) {
   .palco {
     grid-template-columns: minmax(0, 1fr) 232px;
     column-gap: 64px;
   }
-  .controle > .teste,
-  .controle > .telaAoLado,
+  .provas > *,
+  .teste > *,
+  .qual > h3,
+  .qual > div,
   .voz > .telaAoLado,
   .voz > .vozTexto,
   .faixa > *,
@@ -567,7 +643,7 @@
   }
   .palco {
     grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+    gap: 28px;
   }
   .aparelho {
     max-width: 256px;
@@ -575,6 +651,7 @@
   }
   .abas {
     flex: 1;
+    width: auto;
   }
   .abas button {
     flex: 1;
@@ -591,10 +668,60 @@
   .dia li {
     padding-block: 22px;
   }
-  .grupos,
-  .ias,
-  .controle + .pontos > div {
-    grid-template-columns: minmax(0, 1fr);
+  /* Uma coisa de cada vez: o título, a conversa, o app e só então o convite. */
+  .lado {
+    display: contents;
+  }
+  .aparelho {
+    order: 1;
+  }
+  .convite {
+    order: 2;
+  }
+  .comandos {
+    margin: -14px 0 -18px;
+  }
+  .conversa {
+    gap: 14px;
+  }
+  .aviso {
+    margin-top: 24px;
+  }
+  .chaves {
+    column-gap: 14px;
+  }
+  .chaves li {
+    min-height: 54px;
+    padding-inline-start: 46px;
+    font-size: .98rem;
+  }
+  .chaves li::before {
+    width: 36px;
+    height: 22px;
+  }
+  .chaves li::after {
+    width: 12px;
+    height: 12px;
+  }
+  .chaves [data-ligadas] li::after {
+    inset-inline-start: 19px;
+  }
+  .qual > div {
+    justify-self: stretch;
+  }
+  .afirmacoes button {
+    min-height: 48px;
+    font-size: 1.22rem;
+  }
+  .provas .telaAoLado,
+  .voz .telaAoLado {
+    max-width: 256px;
+  }
+  .voz .telaAoLado {
+    order: 1;
+  }
+  .teste {
+    margin-top: 56px;
   }
   /* Os passos passam de lado, com o próximo aparecendo na borda. */
   .passos {

@@ -1,4 +1,5 @@
-// A abertura da página da IA: o título (children) e a conversa de um lado e o app do outro. O pedido é escrito, a resposta chega, a tela do
+// A abertura da página da IA: o título (children), a conversa e o convite de um lado e o app do outro (no celular, o
+// convite vem depois do app). O pedido é escrito, a resposta chega, a tela do
 // celular troca e um fio laranja liga a resposta ao lugar do app em que o resultado aparece.
 // O primeiro desenho (o do build) já é a primeira cena inteira, sem depender do navegador. O movimento só começa com
 // COM_MOVIMENTO e com a conversa à vista, passa uma vez pelas cenas e para; o botão pausa e continua. Sem movimento,
@@ -46,7 +47,7 @@ function caminhoDoFio(palco, etiqueta, alvo) {
     };
 }
 
-function useFio(palco, estado) {
+function useFio(palco, estado, avistado) {
     const [fio, setFio] = useState(null);
     useLayoutEffect(() => {
         const raiz = palco.current;
@@ -58,7 +59,7 @@ function useFio(palco, estado) {
         medir();
         const olho = new ResizeObserver(medir);
         // Cada lado também: a fonte que chega depois muda a conversa sem mudar a altura do conjunto.
-        [raiz, ...raiz.children, ...raiz.querySelectorAll('[data-cena-ativa] p')].forEach((e) => olho.observe(e));
+        [raiz, ...raiz.children, ...raiz.querySelectorAll('h1, p')].forEach((e) => olho.observe(e));
         // A fonte e as imagens que chegam depois também podem só mudar as coisas de lugar.
         let vivo = true;
         document.fonts?.ready.then(() => { if (vivo) medir(); });
@@ -68,11 +69,11 @@ function useFio(palco, estado) {
             olho.disconnect();
             window.removeEventListener('load', medir);
         };
-    }, [palco, estado.cena, estado.fase]);
+    }, [palco, estado.cena, estado.fase, avistado]);
     return fio;
 }
 
-export default function ConversaViva({ codigo, children }) {
+export default function ConversaViva({ codigo, convite, children }) {
     const { t } = useTranslation();
     const palco = useRef(null);
     const [estado, setEstado] = useState(PRONTA);
@@ -80,7 +81,7 @@ export default function ConversaViva({ codigo, children }) {
     const [avistado, setAvistado] = useState(false);
     const texto = (cena, campo) => t(`ia.demo.cenas.${CENAS[cena].id}.${campo}`);
     const tamanho = texto(estado.cena, 'pedido').length;
-    const fio = useFio(palco, estado);
+    const fio = useFio(palco, estado, avistado);
 
     // Começa quando a conversa está à vista (uma vez só) e fica parada enquanto está fora da tela.
     const comecou = useRef(false);
@@ -145,6 +146,7 @@ export default function ConversaViva({ codigo, children }) {
         <div ref={palco} className={styles.palco}>
             <div className={styles.lado}>
                 {children}
+                {convite}
                 <div className={styles.comandos}>
                     <div className={styles.abas} role="group" aria-label={t('ia.demo.escolher')}>
                         {CENAS.map((c, n) => (
@@ -191,7 +193,7 @@ export default function ConversaViva({ codigo, children }) {
                         <span
                             key={cena}
                             data-alvo
-                            className={`${styles.alvo} ${alvo.redondo ? styles.alvoRedondo : ''}`}
+                            className={styles.alvo}
                             style={{ left: `${alvo.x}%`, top: `${alvo.y}%`, width: `${alvo.l}%`, height: `${alvo.a}%` }}
                         />
                     )}

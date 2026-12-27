@@ -309,17 +309,31 @@
   }
 }
 
-/* Celular: o botão ocupa o que sobra entre o logotipo e o menu; o texto comprido de alguns idiomas passa para duas linhas
-   dentro da pílula. */
+/* Celular: o botão fica numa linha só em qualquer idioma. Quem cede é o espaço em volta dele e, nos textos compridos
+   (ucraniano, francês, japonês), o logotipo, que encolhe só o que faltar. */
 @media (max-width: 560px) {
-  .barra :global(.acao) {
+  .barra {
+    padding-inline: 14px 4px;
+    gap: 2px;
+  }
+
+  .logo {
     flex: 0 1 auto;
     min-width: 0;
-    padding: 4px 14px;
+    padding-inline-end: 8px;
+  }
+
+  .logo img {
+    width: 100%;
+    max-width: 128px;
+    height: auto;
+  }
+
+  .barra :global(.acao) {
+    flex: none;
+    padding: 4px 11px;
     font-size: 0.94rem;
     line-height: 1.12;
-    white-space: normal;
-    text-wrap: balance;
   }
 }
 
@@ -327,12 +341,5 @@
   .barra :global(.acao) {
     padding-inline: 9px;
     font-size: 0.86rem;
-  }
-}
-
-@media (max-width: 359px) {
-  .logo img {
-    width: 108px;
-    height: auto;
   }
 }

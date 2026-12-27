@@ -25,21 +25,28 @@ textos em `ia.*`. Hoje só em pt-BR; os outros 28 idiomas entram depois do OK de
 | Gemini: o Google libera aos poucos | artigo `ia-conectar-gemini` |
 | Treino: a pessoa escolhe nas configurações, em conta pessoal | os dois endereços de `PRIVACIDADE_DAS_IAS` (`src/ia.js`) |
 
-As respostas da conversa de exemplo são os números das próprias telas: R$ 5.520,00 e os dois vencimentos (`financeiro`), Alvenaria em
-80% (`etapas`), 78% em 79% do prazo e 40 dias (`resumo`). Trocou a tela, confira o texto e o `alvo` da cena.
+As respostas da conversa de exemplo são os números das próprias telas: R$ 5.520,00 em duas contas, em 2 e em 9 dias (`ia_contas`), e
+Estrutura em 80% e atrasada (`ia_cronograma`). Trocou a tela, confira o texto.
 
-## Telas a refazer com a 2.1.0 pronta
+## As telas
 
-| Tela | Origem | O que falta |
-| --- | --- | --- |
-| `ia_diario`, `ia_chat` | `docs/previas/rascunho_ia/img` (390 px de largura, ampliadas) | refazer em 786 × 1704, com a barra de baixo nova; no chat, a faixa atrás da barra de status foi limpa |
-| `ia_ligar`, `ia_ligada` | `docs/previas/ia_conectada_ao_voltar/img` (780 px) | refazer com a versão final |
-| `ia_chaves` | `docs/previas/botoes_das_folhas/img` (780 px) | refazer com a versão final |
-| `ia_permitir` | a página de permitir de verdade (`functions-ia/pagina`), com resposta e conta de exemplo | só se a página mudar |
+Vêm do código do app: branch `ia-telas-site-rapida` do gestao_obras (nunca juntar), item `7211a_telas_iasite.txt` na fila. As imagens saem
+em `D:\Downloads\000_claude\telas\ia-telas-site-rapida\site_ia`. Para pôr no site:
+
+```
+python3 ferramentas/telas/telas_da_ia.py <pasta site_ia> --ligada q07
+```
+
+Ele troca as dez telas, claras e escuras, e acerta o lugar do fio em `src/ia.js`; se faltar alguma, não grava nada. `q07` é o quadro em que o
+app avisa "Claude conectado": escolha olhando `quadros/`. A `ia_permitir` é a página de permitir de verdade (`functions-ia/pagina`), com resposta
+e conta de exemplo: só muda se ela mudar.
+
+**Até a fila rodar (27/12/2026):** `ia_diario`, `ia_contas` e `ia_cronograma` são prints de hoje, só claros; `ia_ligar`, `ia_ligada`,
+`ia_conectada` e `ia_chat` são do visual antigo, e `ia_chaves`, `ia_registro` e `ia_convidados` repetem a `ia_conectada`. Não publicar assim.
 
 ## Para um idioma entrar
 
-1. Os seis prints em `public/telas/<idioma>` e o idioma em `TELAS_NOVAS` (`src/telas.js`).
+1. Os prints em `public/telas/<idioma>` e o idioma em `TELAS_NOVAS` (`src/telas.js`).
 2. `rotas.ia` no cadastro e os textos `ia.*`, `pricing.comparar.ia` e `iaNota`, nativos (as horas e a moeda também).
 3. Os números da conversa conferidos com as telas daquele idioma.
 

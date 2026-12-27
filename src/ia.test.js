@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { CENAS, IAS, MOMENTOS, PASSOS, PERGUNTAS_DA_IA, PONTOS_DA_VOZ, PONTOS_DO_CONTROLE } from './ia.js';
+import { CENAS, IAS, MOMENTOS, PASSOS, PERGUNTAS_DA_IA, PONTOS_DA_VOZ, PROVAS, CHAVES } from './ia.js';
 import { IDIOMAS, analisarCaminho, caminhoIa, caminhoInicio } from './i18n/idiomas.js';
 import { alternativosDaPagina, caminhoDaPagina } from './seo/paginas.js';
 import { TELAS, TELAS_NOVAS, idiomaDasTelas } from './telas.js';
@@ -40,12 +40,13 @@ test('cada idioma com a página tem todos os textos e as telas dela no próprio 
         iguais(ia.dia.momentos, MOMENTOS, 'momentos');
         iguais(ia.ligar.passos, PASSOS.map((p) => p.id), 'passos');
         iguais(ia.ligar.ias, IAS.map((i) => i.id), 'ias');
-        iguais(ia.controle.pontos, PONTOS_DO_CONTROLE, 'controle');
+        iguais(ia.controle.provas, PROVAS.map((p) => p.id), 'controle');
+        iguais(ia.dia.chaves.nomes, [...CHAVES.ligadas, ...CHAVES.desligadas], 'chaves');
         iguais(ia.voz.pontos, PONTOS_DA_VOZ, 'voz');
         iguais(ia.faq.itens, PERGUNTAS_DA_IA, 'perguntas');
     }
     for (const codigo of COM_IA) {
-        for (const tela of [...CENAS, ...PASSOS, { tela: 'ia_chaves' }, { tela: 'ia_chat' }].map((x) => x.tela)) {
+        for (const tela of [...CENAS, ...PASSOS, ...PROVAS, { tela: 'ia_chat' }].map((x) => x.tela)) {
             assert.ok(TELAS.includes(tela) || TELAS_NOVAS[tela]?.idiomas.includes(idiomaDasTelas(codigo)), `${codigo} ${tela}`);
         }
     }
