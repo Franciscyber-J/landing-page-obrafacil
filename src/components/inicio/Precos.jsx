@@ -1,6 +1,7 @@
 // Quadro de preços: o grátis (30 dias para conhecer), o Obra Única e o PRO. Abre no mensal (decisão do Francis,
 // 23/12/2026), com "Mais escolhido" no PRO mensal: 19 das 21 assinaturas PRO ativas eram mensais nessa data (RevenueCat).
 // No anual, a economia sai dos preços reais de src/i18n/pricing.js, sem preço "de" inventado, e "Melhor preço" é só texto.
+// Embaixo dos cartões, a comparação só com o que muda (Comparacao.jsx), com os mesmos preços e o mesmo mensal ou anual.
 // No celular os cartões passam de lado (rolagem do navegador, com encaixe), com setas e pontos, e o PRO já à vista.
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,21 +13,23 @@ import { useIdioma } from '../../i18n/RotaDoIdioma.jsx';
 import { assinarAnual, assinarMensal, assinarObraUnicaAnual, assinarObraUnicaMensal } from '../../links.js';
 import { MaqueteViva } from '../maquete/Maquete.jsx';
 import { COM_MOVIMENTO } from '../../movimento.js';
-import styles from './Inicio.module.css';
 import { useLinkComecar } from '../../useNavegador.js';
+import Comparacao from './Comparacao.jsx';
+import styles from './Inicio.module.css';
 
 // Lista de textos da tradução (returnObjects); qualquer outra coisa vira lista vazia.
 function lista(valor) {
     return Array.isArray(valor) ? valor : [];
 }
 
-// O símbolo vem antes ou depois do número conforme o idioma (R$ 99,90 / 17,99 €).
-function simboloDepois(codigo, moeda) {
+// O símbolo vem antes ou depois do número conforme o idioma (R$ 99,90 / 17,99 €), com ou sem espaço ($14.99).
+function lugarDoSimbolo(codigo, moeda) {
     try {
         const partes = partesDoNumero(codigo, 1, { style: 'currency', currency: moeda.toUpperCase() });
-        return partes.findIndex((p) => p.type === 'currency') > partes.findIndex((p) => p.type === 'integer');
+        const depois = partes.findIndex((p) => p.type === 'currency') > partes.findIndex((p) => p.type === 'integer');
+        return { depois, espaco: partes.some((p) => p.type === 'literal' && /\s/.test(p.value)) };
     } catch {
-        return false;
+        return { depois: false, espaco: true };
     }
 }
 
@@ -99,49 +102,45 @@ export default function Precos() {
     const atual = useCartaoDoMeio(faixa);
     const ir = (indice) => irPara(faixa.current, indice);
     const p = getPricing(codigo);
-    const depois = simboloDepois(codigo, p.currency);
+    const { depois, espaco } = lugarDoSimbolo(codigo, p.currency);
+    const emLinha = (valor) => (depois ? [valor, p.symbol] : [p.symbol, valor]).join(espaco ? '\u00a0' : '');
     const periodo = anual ? t('pricing.periodAnnual') : t('pricing.perMonth');
 
     const planos = [
         {
-            id: 'gratis', maquete: 'pequeno', nome: t('pricing.gratis.nome'), valor: '0', conta: <b>{t('pricing.gratisPreco')}</b>,
-            botao: <a {...comecar} className="acao-contorno">{t('pricing.gratis.cta')}</a>,
+            id: 'gratis', maquete: 'pequeno', nome: t('pricing.gratis.nome'), nomeCurto: t('pricing.gratis.nome'), valor: '0', conta: <b>{t('pricing.gratisPreco')}</b>,
+            chamada: t('pricing.gratis.cta'), link: comecar,
         },
         {
-            id: 'obraUnica', maquete: 'plano', precos: p.obraUnica,
-            botao: (
-                <a
-                    href={anual ? assinarObraUnicaAnual(codigo) : assinarObraUnicaMensal(codigo)}
-                    className="acao-contorno"
-                    data-conversao={anual ? 'assinar_obra_unica_anual' : 'assinar_obra_unica_mensal'}
-                >
-                    {anual ? t('pricing.obraUnica.ctaAnual') : t('pricing.obraUnica.ctaMensal')}
-                </a>
-            ),
+            id: 'obraUnica', maquete: 'plano', nomeCurto: t('pricing.obraUnica.nome'), precos: p.obraUnica,
+            chamada: anual ? t('pricing.obraUnica.ctaAnual') : t('pricing.obraUnica.ctaMensal'),
+            link: {
+                href: anual ? assinarObraUnicaAnual(codigo) : assinarObraUnicaMensal(codigo),
+                'data-conversao': anual ? 'assinar_obra_unica_anual' : 'assinar_obra_unica_mensal',
+            },
         },
         {
-            id: 'pro', maquete: 'varios', precos: p,
+            id: 'pro', maquete: 'varios', nomeCurto: t('pricing.pro.nome'), precos: p,
             selo: anual
                 ? <span className={`${styles.selo} ${styles.seloSimples}`}>{t('pricing.selo')}</span>
                 : <span className={styles.selo}>{t('pricing.maisEscolhido')}</span>,
-            botao: (
-                <a
-                    href={anual ? assinarAnual(codigo) : assinarMensal(codigo)}
-                    className="acao"
-                    data-conversao={anual ? 'assinar_anual' : 'assinar_mensal'}
-                >
-                    {anual ? t('pricing.pro.ctaAnual') : t('pricing.pro.ctaMensal')}
-                </a>
-            ),
+            chamada: anual ? t('pricing.pro.ctaAnual') : t('pricing.pro.ctaMensal'),
+            link: {
+                href: anual ? assinarAnual(codigo) : assinarMensal(codigo),
+                'data-conversao': anual ? 'assinar_anual' : 'assinar_mensal',
+            },
         },
     ].map((plano) => {
         const { id, precos } = plano;
         const itens = lista(t(`pricing.${id}.itens`, { returnObjects: true }));
         const doAnual = precos && anual ? lista(t(`pricing.${id}.itensAnual`, { returnObjects: true })) : [];
+        const valor = plano.valor ?? (anual ? precos.annual : precos.monthly);
         return {
             ...plano,
             nome: plano.nome ?? t(`pricing.${id}.${anual ? 'nomeAnual' : 'nomeMensal'}`),
-            valor: plano.valor ?? (anual ? precos.annual : precos.monthly),
+            valor,
+            precoCurto: emLinha(valor),
+            prazo: precos ? periodo : t('pricing.gratisPreco'),
             conta: plano.conta ?? (anual
                 ? <><b>{t('pricing.pro.equivale', { simbolo: p.symbol, valor: precos.monthlyEquiv })}</b>{t('pricing.pro.comparacao', { simbolo: p.symbol, valor: precos.fromAnnual })}</>
                 : t('pricing.renovacao')),
@@ -172,7 +171,9 @@ export default function Precos() {
                             <p className={styles.descricao}>{t(`pricing.${plano.id}.desc`)}</p>
                             <Preco p={p} valor={plano.valor} periodo={plano.precos && periodo} depois={depois} />
                             <div className={styles.conta}>{plano.conta}</div>
-                            <div className={styles.assinar}>{plano.botao}</div>
+                            <div className={styles.assinar}>
+                                <a {...plano.link} className={plano.id === 'pro' ? 'acao' : 'acao-contorno'}>{plano.chamada}</a>
+                            </div>
                             {plano.principais.map((item) => <p key={item} className={styles.ponto}>{item}</p>)}
                             <ul>{plano.resto.map((item) => <li key={item}>{item}</li>)}</ul>
                         </article>
@@ -191,6 +192,16 @@ export default function Precos() {
                         <ChevronRight size={22} strokeWidth={1.9} aria-hidden="true" />
                     </button>
                 </div>
+
+                <Comparacao
+                    planos={planos}
+                    seletor={(
+                        <div className={styles.seletor} role="group" aria-label={t('pricing.periodoRotulo')}>
+                            <button type="button" aria-pressed={!anual} onClick={() => setAnual(false)}>{t('pricing.toggleMonthly')}</button>
+                            <button type="button" aria-pressed={anual} onClick={() => setAnual(true)}>{t('pricing.toggleAnnual')}</button>
+                        </div>
+                    )}
+                />
 
                 <div className={styles.notas}>
                     <p>{t('pricing.renovacao')}</p>

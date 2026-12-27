@@ -1,0 +1,445 @@
+/* A comparação dos planos (Comparacao.jsx): o ajudante e o quadro só com o que muda. As mesmas doze colunas da página: o
+   título e a resposta até a coluna 6, as perguntas a partir da 7; no quadro, três colunas para o assunto e três para cada
+   plano. Contornos e fios do site, sem fundo cheio. */
+.comparacao {
+  margin-top: var(--secao);
+  --altura-topo: 92px;             /* a barra do topo (12 + 68) e um respiro: o alto do quadro para embaixo dela */
+}
+
+/* ---------- o ajudante ---------- */
+.ajudante {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  gap: 28px var(--vao);
+}
+.titulo {
+  grid-column: 1/7;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  font-weight: 320;
+  line-height: 1.1;
+}
+.perguntas {
+  grid-column: 7/-1;
+  grid-row: 1/span 2;
+  display: grid;
+  gap: 22px;
+}
+.perguntas fieldset {
+  border: 0;
+  min-width: 0;
+}
+.perguntas legend {
+  font-weight: 480;
+  font-size: 1.12rem;
+  line-height: 1.35;
+  padding-bottom: 10px;
+}
+/* a faixa em pílula com a lente na resposta marcada: o mesmo desenho do seletor de mensal e anual */
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  padding: 4px;
+  border: 2px solid var(--contorno);
+  border-radius: var(--raio-g);
+  background: var(--fundo-suave);
+}
+.opcoes label {
+  position: relative;
+  display: grid;
+}
+.opcoes input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.opcoes span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 5px 6px;
+  border-radius: 22px;
+  text-align: center;
+  line-height: 1.2;
+  font-weight: 520;
+  color: var(--tinta2);
+}
+.opcoes input:checked + span {
+  background: var(--lente);
+  box-shadow: 0 0 0 1px var(--fio), var(--sombra);
+  color: var(--tinta);
+  font-weight: 600;
+}
+.opcoes input:focus-visible + span {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+.resposta {
+  grid-column: 1/6;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+.indicado {
+  font-size: clamp(2.3rem, 4.2vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+.motivo {
+  padding-block: 12px 20px;
+  max-width: 46ch;
+  color: var(--tinta2);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.resposta .preco {
+  font-size: 1.35rem;
+}
+:root[data-escrita]:not([data-escrita='latina']) .indicado {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .indicado {
+    animation: assenta var(--tempo) var(--suave);
+  }
+  @keyframes assenta {
+    from {
+      transform: translateY(8px);
+      opacity: .4;
+    }
+  }
+}
+
+/* ---------- preço de uma linha ---------- */
+.preco {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 7px;
+  font-weight: 480;
+  line-height: 1.3;
+}
+.preco small {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--tinta2);
+}
+
+/* ---------- o quadro ---------- */
+.linha {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--vao);
+}
+.linha + .linha {
+  border-top: 1.5px solid var(--fio);
+}
+/* O alto do quadro acompanha a leitura. O espaço de cima dele é o da barra do topo e já é o respiro entre o ajudante e o
+   quadro: por isso nada aparece por trás da pílula. */
+.cabeca {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-top: var(--altura-topo);
+  background: var(--papel);
+  border-bottom: 1.5px solid var(--fio);
+}
+.cabeca .linha {
+  align-items: end;
+}
+.canto {
+  padding-bottom: 14px;
+}
+.canto .seletorDoCanto > * {
+  justify-self: start;
+}
+.plano {
+  position: relative;
+  padding-block: 12px 14px;
+}
+.nome {
+  font-size: 1.45rem;
+  font-weight: 420;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+.plano .preco {
+  font-size: 1.12rem;
+}
+/* o plano que o ajudante apontou: um traço laranja sobre o fio, embaixo do preço */
+.plano::before {
+  content: '';
+  position: absolute;
+  inset-block-end: -2px;
+  inset-inline: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--laranja);
+  transform: scaleX(0);
+  transform-origin: var(--inicio);
+  transition: transform 420ms var(--suave);
+}
+.plano[data-marcado]::before {
+  transform: none;
+}
+.trocar,
+.seletorSolto,
+.resto,
+.acoes {
+  display: none;
+}
+.rotulo,
+.celula {
+  padding-block: 15px;
+  line-height: 1.35;
+  hyphens: auto;
+  hyphenate-limit-chars: 14 6 5;   /* só parte palavra comprida (alemão, húngaro, holandês) */
+  overflow-wrap: break-word;
+}
+.rotulo {
+  font-weight: 480;
+}
+.rotulo small,
+.nota {
+  display: block;
+  padding-top: 3px;
+  font-size: .97rem;
+  font-weight: 360;
+  line-height: 1.4;
+  color: var(--tinta2);
+}
+.valor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.22rem;
+  font-weight: 480;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.valor span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.valor svg {
+  flex: none;
+  margin-inline-start: -3px;       /* o traço do sinal começa na mesma linha do texto */
+}
+.sem .valor,
+.repete .valor {
+  color: var(--tinta2);
+  font-weight: 400;
+}
+/* o espaço de cada plano em escala verdadeira: 250 MB perto de 10 GB */
+.regua {
+  display: block;
+  height: 3px;
+  margin-top: 9px;
+  border-radius: 3px;
+  background: var(--fio);
+}
+.regua i {
+  display: block;
+  height: 100%;
+  min-width: 3px;
+  border-radius: 3px;
+  background: var(--tinta);
+}
+
+/* coluna estreita: o seletor do canto ocupa a largura dela */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .canto .seletorDoCanto > * {
+    width: 100%;
+  }
+  .canto .seletorDoCanto button {
+    flex: 1 1 auto;
+    padding-inline: 4px;
+    font-size: .94rem;
+  }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .linha {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .canto,
+  .rotulo {
+    grid-column: 1/-1;
+  }
+  .rotulo {
+    padding-bottom: 0;
+  }
+  .celula {
+    padding-top: 6px;
+  }
+  .rotulo small {
+    display: inline;
+    margin-inline-start: .5em;
+  }
+}
+@media (max-width: 699px) {
+  .ajudante {
+    grid-template-rows: none;
+  }
+  .titulo,
+  .perguntas,
+  .resposta {
+    grid-column: 1/-1;
+    grid-row: auto;
+  }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  .resposta {
+    grid-column-end: 7;
+  }
+}
+@media (max-width: 1023px) {
+  .seletorSolto {
+    display: block;
+    position: relative;
+    z-index: 3;
+    margin-top: 48px;
+  }
+  .seletorSolto > * {
+    justify-self: start;
+  }
+  .seletorDoCanto {
+    display: none;
+  }
+  .canto {
+    padding-bottom: 0;
+  }
+  /* o alto do quadro já tem o espaço da barra do topo: o seletor sobe para dentro dele */
+  .cabeca {
+    margin-top: calc(24px - var(--altura-topo));
+    pointer-events: none;
+  }
+  .cabeca .linha {
+    pointer-events: auto;
+  }
+}
+
+/* ---------- celular: dois planos frente a frente ---------- */
+@media (max-width: 599px) {
+  .linha,
+  .acoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .canto,
+  .rotulo {
+    grid-column: 1/-1;
+  }
+  .rotulo {
+    padding-bottom: 0;
+  }
+  .celula {
+    padding-top: 8px;
+  }
+  .valor {
+    font-size: 1.12rem;
+  }
+  .trocar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--vao);
+  }
+  .trocar label {
+    position: relative;
+    display: block;
+  }
+  .trocar select {
+    appearance: none;
+    width: 100%;
+    min-height: 48px;
+    padding-inline: 18px 38px;
+    border: 2px solid var(--contorno);
+    border-radius: var(--pilula);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 560;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .trocar option {
+    background: var(--janela);
+    color: var(--tinta);
+  }
+  .trocar svg {
+    position: absolute;
+    inset-block-start: 15px;
+    inset-inline-end: 15px;
+    pointer-events: none;
+  }
+  .cabeca .linha {
+    align-items: start;
+  }
+  .plano .nome {
+    display: none;                 /* o nome está na troca, logo em cima */
+  }
+  .linha > :is(.plano, .celula):not([data-lado]),
+  .acoes > a:not([data-lado]) {
+    display: none;
+  }
+  [data-lado=a] {
+    order: 1;
+  }
+  [data-lado=b] {
+    order: 2;
+  }
+  .repete .valor {
+    color: inherit;
+    font-weight: 480;
+  }
+  /* Obra Única e PRO: o que é igual nos dois sai, e a frase diz isso */
+  .quadro[data-par='obraUnica-pro'] [data-igual-nos-pagos] {
+    display: none;
+  }
+  .quadro[data-par='obraUnica-pro'] + .resto {
+    display: block;
+    padding-block: 15px 0;
+    border-top: 1.5px solid var(--fio);
+    color: var(--tinta2);
+  }
+  .acoes {
+    display: grid;
+    column-gap: var(--vao);
+    margin-top: 18px;
+  }
+  .acoes a {
+    padding-inline: 12px;
+    border-radius: 27px;
+  }
+}
+
+/* Sem JavaScript: nada de controle que não responde; os três planos aparecem, com o nome de cada um. */
+@media (scripting: none) {
+  .ajudante,
+  .seletorSolto,
+  .seletorDoCanto,
+  .trocar {
+    display: none;
+  }
+}
+@media (scripting: none) and (max-width: 599px) {
+  .linha {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+  .linha > :is(.plano, .celula):not([data-lado]),
+  .plano .nome {
+    display: block;
+  }
+  .plano .nome {
+    font-size: 1.1rem;
+  }
+  .linha > [data-lado] {
+    order: 0;
+  }
+}
