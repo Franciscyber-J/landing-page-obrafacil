@@ -277,7 +277,7 @@ export function conferirLinks(paginas) {
 }
 
 // Arquivo da página de campanha (/black) dentro de dist/: uma pasta com index.html, que o servidor entrega em /black/
-// sem regra nenhuma e em /black pela regra do .htaccess.
+// sem regra nenhuma; /black leva a /black/ (301 do próprio servidor, conferido em hospedagem/verificar.mjs).
 export function arquivoDaCampanha(nome) {
     return `${nome}/index.html`;
 }
