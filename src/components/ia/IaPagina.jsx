@@ -1,7 +1,7 @@
 // Página da IA conectada (modo de convencer): a conversa com o app respondendo, o que pedir ao longo do dia, como ligar,
 // o controle, a voz, os planos e as perguntas. Só existe no idioma com rotas.ia. Tudo o que ela promete está conferido em
 // docs/PAGINA_DA_IA.md.
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Camera, Check, KeyRound, Minus, Plus, Wifi } from 'lucide-react';
@@ -11,10 +11,12 @@ import { formatarNumero } from '../../i18n/formatos.js';
 import { casasNaTela, precosDoIdioma } from '../../i18n/pricing.js';
 import { caminhoDoArtigoDoSite } from '../../ajuda/artigosDoSite.js';
 import { descricaoDaPagina, tituloDaPagina } from '../../seo/textos.js';
-import { CHAVES, IAS, MOMENTOS, PASSOS, PERGUNTAS_DA_IA, PONTOS_DA_VOZ, PRIVACIDADE_DAS_IAS, PROVAS } from '../../ia.js';
+import { CHAVES, IAS, PASSOS, PERGUNTAS_DA_IA, PONTOS_DA_VOZ, PRIVACIDADE_DAS_IAS, PROVAS } from '../../ia.js';
 import { Celular, CelularQueTroca } from '../aparelho/Aparelho.jsx';
+import useAVista from '../../useAVista.js';
 import useCabecaDaPagina from '../conta/useCabecaDaPagina.js';
 import ConversaViva from './ConversaViva.jsx';
+import DiaDeObra from './DiaDeObra.jsx';
 import styles from './Ia.module.css';
 
 function Artigo({ codigo, id, children }) {
@@ -46,9 +48,24 @@ function Abertura({ codigo }) {
     );
 }
 
+// As chaves que já vêm ligadas: ligam uma vez, na ordem, quando aparecem. O primeiro desenho já é com elas ligadas.
+function Ligadas() {
+    const { t } = useTranslation();
+    const lista = useRef(null);
+    const [fase, setFase] = useState(null);
+    useAVista(lista, useCallback((v, { abaixo }) => setFase((f) => {
+        if (v === 'bem' && f === 'espera') return 'liga';
+        return v === 'fora' && abaixo && f === null ? 'espera' : f;
+    }), []));
+    return (
+        <ul ref={lista} data-ligadas data-fase={fase ?? undefined}>
+            {CHAVES.ligadas.map((id, n) => <li key={id} style={{ '--n': n }}>{t(`ia.dia.chaves.nomes.${id}`)}</li>)}
+        </ul>
+    );
+}
+
 function Dia({ codigo }) {
     const { t } = useTranslation();
-    const m = (id, campo) => t(`ia.dia.momentos.${id}.${campo}`);
     return (
         <section className="secao" aria-labelledby="ia-dia">
             <div className="container">
@@ -56,25 +73,13 @@ function Dia({ codigo }) {
                     <h2 id="ia-dia" className="secao-titulo">{t('ia.dia.titulo')}</h2>
                     <p className="secao-texto">{t('ia.dia.texto')}</p>
                 </div>
-                <ol className={styles.dia}>
-                    {MOMENTOS.map((id) => (
-                        <li key={id}>
-                            <h3><span>{m(id, 'hora')}</span> {m(id, 'quando')}</h3>
-                            <div>
-                                <p className={styles.frase}><q>{m(id, 'pedido')}</q></p>
-                                <p className={styles.apoio}>{m(id, 'volta')}</p>
-                            </div>
-                        </li>
-                    ))}
-                </ol>
+                <DiaDeObra />
                 <h3 className={styles.subtitulo}>{t('ia.dia.chaves.titulo')}</h3>
                 <div className={styles.chaves}>
                     {['ligadas', 'desligadas'].map((g) => (
                         <div key={g}>
                             <h4>{t(`ia.dia.chaves.${g}`)}</h4>
-                            <ul data-ligadas={g === 'ligadas' || undefined}>
-                                {CHAVES[g].map((id) => <li key={id}>{t(`ia.dia.chaves.nomes.${id}`)}</li>)}
-                            </ul>
+                            {g === 'ligadas' ? <Ligadas /> : <ul>{CHAVES[g].map((id) => <li key={id}>{t(`ia.dia.chaves.nomes.${id}`)}</li>)}</ul>}
                         </div>
                     ))}
                 </div>

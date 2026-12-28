@@ -114,6 +114,9 @@ As medidas do app 2.0.6: botão em pílula, barra do topo em pílula de 60, cart
   devagar perto do meio, onde a maquete está no ângulo de leitura. Um amortecimento de 80 ms tira o tranco do dedo; descer e
   subir passam pelos mesmos ângulos. Só o que está à vista é desenhado. O quadro de cada cena (`EST`, em `cena.js`) cabe a maquete
   em qualquer ângulo: mudou a cena, medir de novo com `fotos.cjs limites` (prévia, branch `site-analise-estudio`).
+- **O movimento explica** (27/12/2026, 21h50): na página da IA, o pedido é escrito, a resposta chega, o fio vai até o celular e o
+  resultado pousa no lugar dele; as linhas do dia se enchem com a rolagem e as chaves ligam uma vez. Começa com a parte bem à vista
+  (`src/useAVista.js`), para fora da tela e usa só transform e opacity. Bloco surgindo de baixo ao rolar, não.
 - O 3D (three.js) é baixado só quando a maquete chega perto da tela, depois do texto.
 - Marcação nos prints da Central (`PrintComMarcacao.jsx`): a mesma do app, parada no estado final com "menos movimento".
 

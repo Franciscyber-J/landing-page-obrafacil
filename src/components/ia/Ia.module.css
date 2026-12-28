@@ -122,7 +122,14 @@
   text-wrap: pretty;
 }
 .porEscrever {
-  visibility: hidden;
+  opacity: 0;
+}
+/* O texto pronto do primeiro desenho sai devagar antes de a pessoa começar a escrever. */
+.porEscrever[data-some] {
+  animation: sair 260ms linear;
+}
+@keyframes sair {
+  from { opacity: 1; }
 }
 .resposta {
   position: relative;
@@ -138,8 +145,19 @@
 .dita p {
   text-wrap: pretty;
 }
-.dita[data-espera] {
-  visibility: hidden;
+.dita[data-fase='espera'],
+.dita[data-fase='pede'] {
+  opacity: 0;
+  transition: opacity 260ms linear;
+}
+.dita[data-fase='chega'] > * {
+  animation: responder 420ms var(--suave) both;
+}
+.dita[data-fase='chega'] > :last-child {
+  animation-delay: 170ms;
+}
+@keyframes responder {
+  from { opacity: 0; transform: translateY(8px); }
 }
 .quem {
   color: var(--tinta2);
@@ -189,41 +207,123 @@
   fill: none;
   stroke: var(--laranja);
   stroke-width: 2.5;
-  stroke-dasharray: 1;
 }
 .fio circle {
   fill: var(--laranja);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .fio path {
-    animation: puxar 700ms var(--suave);
-  }
-  .fio circle,
-  .alvo {
-    animation: chegar 700ms var(--suave);
-  }
+/* O fio sendo puxado (FioCorrendo): a janela de cada trecho corre no sentido dele e o desenho fica parado por dentro. */
+.fioCorrendo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.trecho {
+  position: absolute;
+  overflow: hidden;
+}
+.trecho > div,
+.trecho > div > div {
+  width: 100%;
+  height: 100%;
+}
+.trecho > div {
+  overflow: hidden;
+  animation: janela var(--dura) linear var(--comeco) both;
+}
+.trecho > div > div {
+  position: relative;
+  animation: desenho var(--dura) linear var(--comeco) both;
+}
+.trecho svg {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+}
+.trecho path {
+  fill: none;
+  stroke: var(--laranja);
+  stroke-width: 2.5;
+}
+/* lado físico: o caminho é medido na página, com a conversa de qualquer lado do aparelho */
+.trecho[data-sentido='direita'] { --dx: -100%; --volta-x: 100%; }
+.trecho[data-sentido='esquerda'] { --dx: 100%; --volta-x: -100%; }
+.trecho[data-sentido='baixo'] { --dy: -100%; --volta-y: 100%; }
+.trecho[data-sentido='cima'] { --dy: 100%; --volta-y: -100%; }
+@keyframes janela {
+  from { transform: translate(var(--dx, 0), var(--dy, 0)); }
+}
+@keyframes desenho {
+  from { transform: translate(var(--volta-x, 0), var(--volta-y, 0)); }
+}
+.ponta {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: surgir 200ms linear 960ms both;
+}
+.ponta circle {
+  fill: var(--laranja);
+}
+.alvo[data-chega] {
+  animation: contornar 420ms var(--suave) 1040ms both;
+}
+.lugar {
+  position: absolute;
+}
+/* O lugar do rascunho antes de ele chegar: o fundo da própria tela. */
+.lugarVago {
+  position: absolute;
+  inset-inline: 0;
+  background: #f1f3f7;
+}
+[data-theme='dark'] .lugarVago {
+  background: #1b1b1d;
+}
+.pousando {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 16px;
+  animation: pousar 620ms var(--suave) 1040ms both;
+}
+.pousando img {
+  position: absolute;
+  max-width: none;
+}
+@keyframes surgir {
+  from { opacity: 0; }
+}
+@keyframes contornar {
+  from { opacity: 0; transform: scale(1.05); }
+}
+@keyframes pousar {
+  from { opacity: 0; transform: translateY(-14px) scale(.96); }
 }
 @media (prefers-reduced-motion: reduce) {
   .tocar {
     display: none;
   }
 }
-@keyframes puxar {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-@keyframes chegar {
-  0%, 55% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
 /* ---------- um dia de obra ---------- */
 .dia li {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 10px var(--vao);
   padding-block: 28px;
   border-top: 2px solid var(--fio);
+}
+/* O dia andando: a linha de cada hora se enche conforme a página desce (DiaDeObra.jsx). */
+.dia i {
+  position: absolute;
+  inset-inline: 0;
+  top: -2px;
+  height: 2px;
+  background: var(--laranja);
+  transform: scaleX(0);
+  transform-origin: var(--inicio);
 }
 .dia h3 {
   grid-column: 1 / 7;
@@ -315,6 +415,26 @@
   inset-inline-start: 23px;
   border-color: var(--tinta);
   background: var(--tinta);
+}
+/* As chaves que já vêm ligadas ligam uma vez, uma depois da outra, quando aparecem. */
+.chaves [data-ligadas][data-fase='espera'] li::after {
+  transform: translateX(calc(-18px * var(--sentido)));
+  opacity: .3;
+}
+.chaves [data-ligadas][data-fase='espera'] li::before {
+  opacity: .5;
+}
+.chaves [data-ligadas][data-fase='liga'] li::after {
+  animation: ligar 380ms var(--suave) calc(200ms + 170ms * var(--n)) both;
+}
+.chaves [data-ligadas][data-fase='liga'] li::before {
+  animation: acender 380ms linear calc(200ms + 170ms * var(--n)) both;
+}
+@keyframes ligar {
+  from { transform: translateX(calc(-18px * var(--sentido))); opacity: .3; }
+}
+@keyframes acender {
+  from { opacity: .5; }
 }
 .chaves ul:not([data-ligadas]) {
   color: var(--tinta2);
