@@ -10,8 +10,7 @@ import { comDestaque } from '../../texto.jsx';
 import { DESTINOS, FORMATOS, PERGUNTAS_DE_TRAZER, PLANOS_DE_TRAZER, medirTrazer } from '../../trazer.js';
 import { useLinkComecar } from '../../useNavegador.js';
 import useCabecaDaPagina from '../conta/useCabecaDaPagina.js';
-import Passos from './Passos.jsx';
-import PlanilhaViraObra from './PlanilhaViraObra.jsx';
+import HistoriaDoArquivo from './HistoriaDoArquivo.jsx';
 import ia from '../ia/Ia.module.css';
 import styles from './Trazer.module.css';
 
@@ -35,8 +34,7 @@ export default function TrazerPagina({ codigo }) {
                             <p className={styles.legenda}>{t('trazer.noGratis')}</p>
                         </div>
                     </div>
-                    <PlanilhaViraObra codigo={codigo} />
-                    <Passos />
+                    <HistoriaDoArquivo codigo={codigo} ritmo={0.7} />
                 </div>
             </section>
 

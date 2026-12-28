@@ -49,9 +49,8 @@
   --topo: calc(var(--folga) + var(--beira));
   --lado: calc(var(--folga) + var(--beira));
   --canto: calc(var(--celular) * .093);
-  --colunas: 52px minmax(0, 2.1fr) repeat(3, minmax(0, 1.1fr)) minmax(0, 1.3fr) calc(var(--celular) + 2 * var(--folga));
-  --tempo-da-leitura: 2600ms;
-  --espera: 450ms;
+  --coluna-do-numero: 52px;
+  --colunas: var(--coluna-do-numero) minmax(0, 2.1fr) repeat(3, minmax(0, 1.1fr)) minmax(0, 1.3fr) calc(var(--celular) + 2 * var(--folga));
 
   border: 2px solid var(--contorno);
   border-radius: var(--raio-g);
@@ -65,14 +64,64 @@
 .arquivo {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
   min-height: 52px;
-  padding: 8px 20px;
+  padding-inline: 20px 6px;
   font-weight: 520;
   line-height: 1.3;
 }
+.arquivo p {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 .arquivo svg {
   flex: none;
+}
+/* O arquivo escolhido: o contorno laranja em volta do nome. */
+.escolhido {
+  position: absolute;
+  inset: -8px -13px;
+  border: 2.5px solid var(--laranja);
+  border-radius: var(--pilula);
+  opacity: 0;
+}
+[data-fase='escolhe'] .escolhido {
+  animation: escolher calc(1100ms * var(--ritmo)) var(--suave) both;
+}
+[data-fase='le'] .escolhido {
+  animation: apagar 420ms linear both;
+}
+@keyframes escolher {
+  0%, 12% { opacity: 0; transform: scale(1.08); }
+  45%, 100% { opacity: 1; transform: none; }
+}
+@keyframes apagar {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.deNovo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--tinta2);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .deNovo:hover {
+    color: var(--tinta);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deNovo {
+    display: none;
+  }
 }
 .letras,
 .linha {
@@ -90,6 +139,7 @@
 }
 .folha {
   position: relative;
+  container-type: inline-size;
   height: calc(var(--alto) + 2 * var(--topo));
   overflow: hidden;
 }
@@ -141,9 +191,12 @@
 .linha[data-tipo='cabeca'] > span:not(.numero) {
   background: var(--fundo-suave);
 }
+.numero b {
+  font-weight: inherit;
+}
 /* O visto toma o lugar do número da linha que entrou na obra. */
-.linha[data-tipo='entra'] .numero {
-  color: transparent;
+[data-linha] .numero b {
+  opacity: 0;
 }
 .visto {
   position: absolute;
@@ -156,67 +209,92 @@
   width: var(--celular);
 }
 
-/* A leitura: a mesma planilha, no mesmo lugar, à vista só dentro da tela do celular, do fio para baixo. */
-.leitura {
-  --de-cima: 0px;
-
+/* O vidro: a mesma planilha, no mesmo lugar, vista por dentro da tela do celular enquanto a leitura não passa. */
+.vidro {
+  position: absolute;
+  top: var(--topo);
+  inset-inline-end: var(--lado);
+  width: var(--tela);
+  height: var(--alto);
+  border-radius: var(--canto);
+  overflow: hidden;
+  animation: cobrir 240ms linear;
+}
+@keyframes cobrir {
+  from { opacity: 0; }
+}
+.vidro > div,
+.vidro > div > div {
   position: absolute;
   inset: 0;
+}
+.vidro > div {
+  overflow: hidden;
+}
+/* 100cqi: a largura da folha. O canto da planilha de baixo fica onde está o da de cima. */
+.porBaixo {
+  position: absolute;
+  top: calc(-1 * var(--topo));
+  inset-inline-end: calc(-1 * var(--lado));
+  width: 100cqi;
+  height: calc(var(--alto) + 2 * var(--topo));
   background: var(--janela);
-  clip-path: inset(calc(var(--topo) + var(--de-cima)) var(--corta-direita) var(--topo) var(--corta-esquerda) round var(--canto));
 }
-/* lado físico: o recorte acompanha o celular, que fica no fim da linha */
-.planilha {
-  --corta-direita: var(--lado);
-  --corta-esquerda: calc(100% - var(--lado) - var(--tela));
+[data-fase='espera'] .visto,
+[data-fase='escolhe'] .visto {
+  opacity: 0;
 }
-:root[dir='rtl'] .planilha {
-  --corta-direita: calc(100% - var(--lado) - var(--tela));
-  --corta-esquerda: var(--lado);
+[data-fase='espera'] [data-linha] .numero b,
+[data-fase='escolhe'] [data-linha] .numero b {
+  opacity: 1;
 }
 .fio {
   position: absolute;
   top: var(--topo);
   inset-inline-end: var(--lado);
   width: var(--tela);
+  height: var(--alto);
+  pointer-events: none;
+}
+.fio i {
+  position: absolute;
+  inset-inline: 0;
+  top: -1.5px;
   height: 3px;
-  margin-top: -1.5px;
   background: var(--laranja);
-}
-[data-fase='vira'] .leitura {
-  animation: ler var(--tempo-da-leitura) linear var(--espera) both;
-}
-[data-fase='vira'] .fio {
-  animation: descer var(--tempo-da-leitura) linear var(--espera) both;
-}
-[data-fase='espera'] .visto {
   opacity: 0;
 }
-[data-fase='vira'] .visto {
-  animation: marcar 260ms var(--suave) calc(var(--espera) + var(--tempo-da-leitura) * var(--meio)) both;
+/* O nome que vai da planilha para o app. */
+.viajante {
+  position: absolute;
+  top: calc(var(--topo) + var(--alto) * var(--meio));
+  inset-inline-start: calc(var(--coluna-do-numero) + 2px);
+  margin-top: -15px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding-inline: 10px;
+  border: 2px solid var(--laranja);
+  border-radius: var(--pilula);
+  background: var(--janela);
+  font-size: .97rem;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
 }
-[data-fase='espera'] .linha[data-tipo='entra'] .numero {
-  color: var(--tinta2);
+/* lado físico: medido na imagem da tela do app */
+.criada {
+  position: absolute;
+  border: 2.5px solid var(--laranja);
+  border-radius: 14px;
+  opacity: 0;
+  animation: criar calc(1500ms * var(--ritmo)) var(--suave) both;
 }
-[data-fase='vira'] .linha[data-tipo='entra'] .numero {
-  animation: some 160ms linear calc(var(--espera) + var(--tempo-da-leitura) * var(--meio)) both;
-}
-@keyframes ler {
-  from { clip-path: inset(var(--topo) var(--corta-direita) var(--topo) var(--corta-esquerda) round var(--canto)); }
-  to { clip-path: inset(calc(var(--topo) + var(--alto)) var(--corta-direita) var(--topo) var(--corta-esquerda) round 0px); }
-}
-@keyframes descer {
-  0% { transform: none; opacity: 0; }
-  4%, 96% { opacity: 1; }
-  100% { transform: translateY(var(--alto)); opacity: 0; }
-}
-@keyframes marcar {
-  from { opacity: 0; transform: scale(.4); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes some {
-  from { color: var(--tinta2); }
-  to { color: transparent; }
+@keyframes criar {
+  0% { opacity: 0; transform: scale(1.06); }
+  28%, 72% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
 }
 
 /* As abas da planilha, embaixo, como na planilha de verdade. */
@@ -252,7 +330,43 @@
   gap: 24px var(--vao);
   margin-top: 44px;
 }
+/* Com a história passando: a linha de cada passo se enche no tempo dele e o número acende. */
+.passos i {
+  position: absolute;
+  inset-inline: 0;
+  top: -16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--laranja);
+  transform: scaleX(0);
+  transform-origin: var(--inicio);
+}
+.passos [data-aceso] i {
+  transform: none;
+}
+.passos [data-aceso][style] i {
+  animation: encher var(--dura) linear both;
+}
+.passos h3 span::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2.5px solid var(--laranja);
+  border-radius: inherit;
+  opacity: 0;
+}
+.passos [data-aceso] h3 span::after {
+  opacity: 1;
+  animation: acender 420ms var(--suave);
+}
+@keyframes encher {
+  from { transform: scaleX(0); }
+}
+@keyframes acender {
+  from { opacity: 0; transform: scale(1.35); }
+}
 .passos li {
+  position: relative;
   display: grid;
   gap: 8px;
   align-content: start;
@@ -266,6 +380,7 @@
   line-height: 1.25;
 }
 .passos h3 span {
+  position: relative;
   display: grid;
   place-items: center;
   flex: none;
@@ -430,7 +545,8 @@
   .planilha {
     --celular: 268px;
     --folga: 22px;
-    --colunas: 38px minmax(0, 1.7fr) minmax(0, 1.12fr) 0 0 minmax(0, 1.12fr) calc(var(--celular) + 2 * var(--folga));
+    --coluna-do-numero: 38px;
+    --colunas: var(--coluna-do-numero) minmax(0, 1.7fr) minmax(0, 1.12fr) 0 0 minmax(0, 1.12fr) calc(var(--celular) + 2 * var(--folga));
   }
   /* Sem lugar para tudo: ficam o nome, o começo e o valor. */
   .linha > span:nth-child(4),
@@ -442,7 +558,8 @@
     border: 0;
     overflow: hidden;
   }
-  .linha {
+  .linha,
+  .viajante {
     font-size: .85rem;
   }
   .linha > span:not(:last-child, .numero) {
@@ -467,7 +584,8 @@
   .planilha {
     --celular: min(252px, 100vw - 2 * var(--margem) - 92px);
     --folga: 14px;
-    --colunas: 28px 170px 96px 96px 60px 100px 160px;
+    --coluna-do-numero: 28px;
+    --colunas: var(--coluna-do-numero) 170px 96px 96px 60px 100px 160px;
 
     border-radius: var(--raio);
   }
@@ -482,8 +600,14 @@
     padding-inline: 8px;
     border-inline-end: 1px solid color-mix(in srgb, var(--fio) 60%, transparent);
   }
-  .linha {
+  .linha,
+  .viajante {
     font-size: .8rem;
+  }
+  .viajante {
+    margin-top: -13px;
+    height: 26px;
+    padding-inline: 7px;
   }
   .abas button {
     flex: 1;

@@ -48,6 +48,18 @@ contas dela. Cada linha tem a altura da linha da tela que ela vira (`base` e `pa
 As telas de Equipe, Suprimentos e das etapas com o orçado vêm da branch `trazer-telas-site-rapida` do gestao_obras (nunca juntar), item
 `7300a_telas_trazersite.txt` da fila; as da própria função, do `7300`. Cada uma entra como cena nova.
 
+## O movimento
+
+Pedido do Francis em 27/12/2026, 21h50. `HistoriaDoArquivo.jsx` conta o tempo; `PlanilhaViraObra.jsx` e `Passos.jsx` desenham.
+
+1. A planilha chega bem à vista: o arquivo ganha o contorno e o passo 1 acende.
+2. O fio desce. Em cada etapa, o nome sai da planilha e pousa no app, e a linha ganha o visto. O passo 2 enche no tempo da leitura.
+3. O nome da obra ganha o contorno no app e o passo 3 acende.
+
+Recomeça na volta à seção e no botão "Ver de novo"; outra aba vai direto para a leitura. Na página própria é 30% mais curta. Fora da tela, nada
+anda. No celular, onde os passos ficam embaixo, eles contam quando a pessoa chega neles. Só transform e opacity. Sem JavaScript ou com
+"menos movimento", a página é a do fim da história.
+
 ## A medição
 
 O clique no "Começar grátis" leva o lugar na frente do destino de sempre, no evento `comecar_gratis` (`public/tag-google.js`):

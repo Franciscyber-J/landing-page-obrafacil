@@ -6,8 +6,7 @@ import { useIdioma } from '../../i18n/RotaDoIdioma.jsx';
 import { comDestaque } from '../../texto.jsx';
 import { medirTrazer } from '../../trazer.js';
 import { useLinkComecar } from '../../useNavegador.js';
-import Passos from './Passos.jsx';
-import PlanilhaViraObra from './PlanilhaViraObra.jsx';
+import HistoriaDoArquivo from './HistoriaDoArquivo.jsx';
 import styles from './Trazer.module.css';
 
 export default function SecaoTrazer() {
@@ -23,8 +22,7 @@ export default function SecaoTrazer() {
                     <h2 id="trazer-titulo" className={styles.titulo}>{comDestaque(t('trazer.titulo'))}</h2>
                     <p>{t('trazer.texto')}</p>
                 </div>
-                <PlanilhaViraObra codigo={codigo} />
-                <Passos />
+                <HistoriaDoArquivo codigo={codigo} />
                 <div className={styles.fecho}>
                     <p>{t('trazer.formatosLinha')} <Link to={pagina} className={styles.elo}>{t('trazer.verTudo')}</Link></p>
                     <div>

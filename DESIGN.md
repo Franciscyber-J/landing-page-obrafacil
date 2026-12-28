@@ -102,7 +102,8 @@ As medidas do app 2.0.6: botão em pílula, barra do topo em pílula de 60, cart
   app em que o resultado aparece. A conversa é desenho nosso (pedido em contorno, resposta em texto), sem imitar outro produto
   nem usar logotipo de terceiros. Passa uma vez pelas três cenas e para; tem botão de pausa.
 - Traga o arquivo da obra (`src/components/trazer`): o celular pousa em cima da planilha e, onde a leitura laranja passa, a planilha vira a
-  tela do app, com cada linha na mesma altura. Uma vez ao chegar à vista e de novo ao trocar a aba.
+  tela do app, com cada linha na mesma altura. Começa com a planilha bem à vista, e os três passos
+  acendem no tempo dela (`docs/TRAZER.md`).
 - Central de Ajuda, Modelos, Termos, Conta e `/black`: o mesmo papel, cartões de contorno, ícone em quadrado arredondado de contorno.
 
 ## Movimento

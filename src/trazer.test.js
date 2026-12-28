@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { CENAS_DA_PLANILHA, DESTINOS, FORMATOS, PASSOS_DE_TRAZER, PERGUNTAS_DE_TRAZER, PLANOS_DE_TRAZER, medirTrazer } from './trazer.js';
+import { CENAS_DA_PLANILHA, DESTINOS, FORMATOS, PASSOS_DE_TRAZER, PERGUNTAS_DE_TRAZER, PLANOS_DE_TRAZER, leituraDaCena, medirTrazer } from './trazer.js';
 import { linkComecar } from './comecar.js';
 import { IDIOMAS, analisarCaminho, caminhoInicio, caminhoTrazer } from './i18n/idiomas.js';
 import { TELAS, TELAS_NOVAS, idiomaDasTelas } from './telas.js';
@@ -59,6 +59,17 @@ test('a planilha: as contas fecham e as linhas cabem na altura da tela', () => {
     assert.equal(valor(financeiro, 'empreita') + valor(financeiro, 'andaime'), valor(financeiro, 'apagar'));
     assert.equal(valor(financeiro, 'recebido') - valor(financeiro, 'pago') - valor(financeiro, 'apagar') + valor(financeiro, 'areceber'), valor(financeiro, 'sobra'));
     for (const { base, passo, linhas } of CENAS_DA_PLANILHA) assert.ok(base + (linhas.length - 1) * passo < 1.02);
+});
+
+test('a leitura: uma linha de cada vez, sempre para baixo, e mais curta no mesmo desenho', () => {
+    for (const cena of CENAS_DA_PLANILHA) {
+        const { total, pontos, chegadas } = leituraDaCena(cena);
+        assert.ok(total > 3500 && total < 5500, `${cena.id}: ${total}`);
+        assert.ok(pontos.every((p, i) => !i || (p.em > pontos[i - 1].em && p.y > pontos[i - 1].y)));
+        assert.deepEqual([pontos[0].y, pontos.at(-1).y, pontos.at(-1).em], [0, 1, total]);
+        assert.ok(chegadas.every((c, i) => !i || c.em - chegadas[i - 1].em >= 500), 'dá tempo de ver cada uma');
+        assert.equal(Math.round(leituraDaCena(cena, 0.7).total), Math.round(total * 0.7));
+    }
 });
 
 test('o clique conta à parte, com o mesmo destino', () => {

@@ -6,6 +6,7 @@
 // demonstração, a mesma da tela: trocou a tela, confira os números. As linhas têm a altura das linhas da tela, para cada uma
 // ficar ao lado do que ela vira:
 //   passo: a altura de uma linha, em partes da altura da tela; base: o meio da primeira linha de `linhas` na tela;
+//   nome: onde o nome da obra está na tela, em % (o contorno do fim da história);
 //   linhas: as células de A a F, a F debaixo do celular (null = linha vazia). tipo 'titulo' (negrito), 'cabeca' (nome das colunas) ou 'entra' (a que tem
 //   par na tela: ganha o visto quando a leitura passa por ela).
 export const CENAS_DA_PLANILHA = [
@@ -14,6 +15,7 @@ export const CENAS_DA_PLANILHA = [
         tela: 'ia_cronograma',
         passo: 0.0564,
         base: 0.0576,
+        nome: { x: 3, y: 34.4, l: 82, a: 9.6 },
         linhas: [
             { tipo: 'titulo', celulas: ['controle'] },
             { celulas: ['obra'] },
@@ -39,6 +41,7 @@ export const CENAS_DA_PLANILHA = [
         tela: 'ia_contas',
         passo: 0.0557,
         base: 0.0125,
+        nome: { x: 4, y: 7.4, l: 92, a: 7.6 },
         linhas: [
             { tipo: 'titulo', celulas: ['dinheiro'] },
             { tipo: 'cabeca', celulas: ['gastos', 'dia', null, null, 'valor', 'onde'] },
@@ -60,6 +63,30 @@ export const CENAS_DA_PLANILHA = [
         ],
     },
 ];
+
+// A leitura de uma cena, em ms: o fio desce depressa até a primeira linha que entra na obra, passa devagar por elas, uma de cada
+// vez, e termina a tela. ritmo: 1 na página inicial; menor, mais curta.
+// Devolve { total, pontos: [{ em, y }] (y em partes da altura da tela), chegadas: [{ linha, em }] }.
+export function leituraDaCena({ base, passo, linhas }, ritmo = 1) {
+    const entram = linhas.flatMap((l, n) => (l?.tipo === 'entra' ? [{ linha: n, y: base + n * passo }] : []));
+    const pontos = [{ em: 0, y: 0 }];
+    const chegadas = [];
+    let em = 0;
+    let y = 0;
+    entram.forEach((e, n) => {
+        em += n === 0 ? 350 + 1700 * e.y : 540 + 1500 * Math.max(0, e.y - y - passo);
+        y = e.y;
+        pontos.push({ em, y });
+        chegadas.push({ linha: e.linha, em });
+    });
+    em += 450 + 900 * (1 - y);
+    pontos.push({ em, y: 1 });
+    return {
+        total: em * ritmo,
+        pontos: pontos.map((p) => ({ em: p.em * ritmo, y: p.y })),
+        chegadas: chegadas.map((c) => ({ ...c, em: c.em * ritmo })),
+    };
+}
 
 export const PASSOS_DE_TRAZER = ['escolha', 'olhada', 'criada'];
 
