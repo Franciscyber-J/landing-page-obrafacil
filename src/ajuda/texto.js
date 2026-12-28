@@ -94,30 +94,24 @@ function linkNoFim(pedacos) {
 
 // Tira do texto do passo os links que viram o cartão "Veja também": o que está sozinho na linha (ou no item da lista) e o que
 // fecha o texto depois dos dois-pontos, este só quando é o único assim no passo e a pessoa pode abrir. O link no meio da frase
-// continua nela. Devolve { texto: blocos, links: [{ id, texto }] }, na ordem em que aparecem.
+// continua nela. Devolve { texto: blocos, links: [{ id, texto }], continuaNoCartao }: com continuaNoCartao, a última frase termina
+// nos dois-pontos e o primeiro cartão é a continuação dela.
 export function separarVejaTambem(blocos, podeAbrir = () => true) {
     const texto = [];
     const links = [];
-    // Quantos links já tinham saído quando entrou a última linha do texto: o que fecha essa linha vem depois deles.
-    let antesDaUltimaLinha = 0;
+    let continuaNoCartao = false;
     for (const b of blocos) {
         if (b.tipo !== 'lista') {
             const link = linkSozinho(b.pedacos);
             if (link) links.push(link);
-            else {
-                texto.push(b);
-                antesDaUltimaLinha = links.length;
-            }
+            else texto.push(b);
             continue;
         }
         const itens = [];
         for (const item of b.itens) {
             const link = linkSozinho(item);
             if (link) links.push(link);
-            else {
-                itens.push(item);
-                antesDaUltimaLinha = links.length;
-            }
+            else itens.push(item);
         }
         if (itens.length) texto.push({ tipo: 'lista', itens });
     }
@@ -127,12 +121,13 @@ export function separarVejaTambem(blocos, podeAbrir = () => true) {
     if (comLinkNoFim.length === 1 && comLinkNoFim[0] === linhas.at(-1)) {
         const { frase, link } = linkNoFim(linhas.at(-1));
         if (podeAbrir(link.id)) {
-            links.splice(antesDaUltimaLinha, 0, link);
+            links.unshift(link);
+            continuaNoCartao = true;
             const ultimo = texto.pop();
             texto.push(ultimo.tipo === 'lista'
                 ? { tipo: 'lista', itens: [...ultimo.itens.slice(0, -1), frase] }
                 : { tipo: 'paragrafo', pedacos: frase });
         }
     }
-    return { texto, links: links.map(({ id, texto: t }) => ({ id, texto: t })) };
+    return { texto, links: links.map(({ id, texto: t }) => ({ id, texto: t })), continuaNoCartao };
 }

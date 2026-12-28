@@ -16,11 +16,21 @@ export default function PassoDoArtigo({ passo, numero, artigoDe, aoAmpliar }) {
     const [falhou, setFalhou] = useState(false);
     const aoFalhar = useCallback(() => setFalhou(true), []);
     const print = falhou ? null : printDoPasso(passo);
-    const { texto, links } = useMemo(
+    const { texto, links, continuaNoCartao } = useMemo(
         () => separarVejaTambem(lerTexto(passo.texto), (id) => Boolean(artigoDe(id))),
         [passo.texto, artigoDe],
     );
     const cartoes = links.map((l) => ({ ...l, destino: artigoDe(l.id) })).filter((l) => l.destino);
+    // O que continua a frase fica logo embaixo dela; na tela larga, os outros descem para o pé do cartão.
+    const doTexto = continuaNoCartao ? cartoes.slice(0, 1) : [];
+    const doPe = cartoes.slice(doTexto.length);
+    const vejaTambem = (lista, noPe) => lista.length > 0 && (
+        <div className={styles.vejaTambem} data-pe={noPe ? 'sim' : 'nao'}>
+            {lista.map((c, i) => (
+                <LinhaDoArtigo key={i} para={c.destino.para} titulo={c.texto} modulo={c.destino.modulo} id={c.id} rotulo={t('ajuda.vejaTambem')} />
+            ))}
+        </div>
+    );
     const alt = t('ajuda.printAlt', { n: numero, titulo: passo.titulo });
     const ampliar = () => aoAmpliar({ ...print, alt });
 
@@ -45,13 +55,8 @@ export default function PassoDoArtigo({ passo, numero, artigoDe, aoAmpliar }) {
                     classeParagrafo={styles.passoParagrafo}
                     classeLista={styles.passoLista}
                 />
-                {cartoes.length > 0 && (
-                    <div className={styles.vejaTambem}>
-                        {cartoes.map((c, i) => (
-                            <LinhaDoArtigo key={i} para={c.destino.para} titulo={c.texto} modulo={c.destino.modulo} id={c.id} rotulo={t('ajuda.vejaTambem')} />
-                        ))}
-                    </div>
-                )}
+                {vejaTambem(doTexto, false)}
+                {vejaTambem(doPe, true)}
             </div>
             {print && <RecorteDoPrint src={print.endereco} alt={alt} marcacao={print.marcacao} aoAmpliar={ampliar} aoFalhar={aoFalhar} />}
         </li>

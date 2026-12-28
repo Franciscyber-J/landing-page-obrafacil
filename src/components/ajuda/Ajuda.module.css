@@ -777,6 +777,13 @@
     overflow-wrap: break-word;
 }
 
+.comeceResumo {
+    max-width: 560px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
 .comecePassos {
     font-size: 14px;
     line-height: 1.4;
@@ -1143,7 +1150,7 @@
         padding: 24px;
     }
 
-    .vejaTambem {
+    .vejaTambem[data-pe='sim'] {
         margin-top: auto;
         padding-top: 18px;
     }
@@ -1823,6 +1830,11 @@
 
     .suporte {
         padding-block: 26px;
+    }
+
+    /* No celular, o espaço é do título e da tela; o resumo está no alto do artigo. */
+    .comeceResumo {
+        display: none;
     }
 
     .topoPagina {

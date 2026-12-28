@@ -68,7 +68,9 @@ test('"Veja também": o que fecha o texto depois dos dois-pontos, só se for o �
     assert.deepEqual(separar('名簿：[Um](artigo:um)。'), { linhas: ['名簿：'], links: ['um'] });
     assert.deepEqual(separar('Vem do cadastro: [Um](artigo:um)', () => false), { linhas: ['Vem do cadastro: Um'], links: [] });
     assert.deepEqual(separar('- A: [Um](artigo:um)\n- B: [Dois](artigo:dois)').links, []);
-    assert.deepEqual(separar('- [Z](artigo:z)\n- A: [Um](artigo:um)').links, ['z', 'um']);
+    assert.deepEqual(separar('- [Z](artigo:z)\n- A: [Um](artigo:um)').links, ['um', 'z']);
+    assert.equal(separarVejaTambem(lerTexto('A: [Um](artigo:um)')).continuaNoCartao, true);
+    assert.equal(separarVejaTambem(lerTexto('A.\n[Um](artigo:um)')).continuaNoCartao, false);
 });
 
 test('recorte: círculo só no alvo pequeno e quase quadrado, com o centro no mesmo lugar; sem marcação, só a proporção', () => {

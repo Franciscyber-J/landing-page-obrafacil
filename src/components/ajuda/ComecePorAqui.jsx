@@ -29,6 +29,7 @@ export default function ComecePorAqui({ entrada, modulo, passos, falhou, passo, 
             <div className={styles.comeceTexto}>
                 <span className={styles.comeceRotulo}>{t('ajuda.comeceTitulo')}</span>
                 <span className={styles.comeceTitulo}>{entrada.titulo}</span>
+                {entrada.resumo && <span className={styles.comeceResumo}>{entrada.resumo}</span>}
                 {/* O espaço da contagem fica guardado enquanto o artigo carrega. */}
                 {!falhou && (
                     <span className={styles.comecePassos}>
