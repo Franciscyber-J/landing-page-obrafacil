@@ -86,7 +86,8 @@ export default function ConversaViva({ codigo, convite, children }) {
     // Começa quando a conversa está à vista (uma vez só) e fica parada enquanto está fora da tela.
     const comecou = useRef(false);
     useEffect(() => {
-        const olho = new IntersectionObserver(([e]) => {
+        const olho = new IntersectionObserver((avisos) => {
+            const e = avisos.at(-1); // numa rolagem rápida chegam vários de uma vez
             setAvistado(e.isIntersecting);
             if (e.isIntersecting && !comecou.current && comMovimento()) {
                 comecou.current = true;
