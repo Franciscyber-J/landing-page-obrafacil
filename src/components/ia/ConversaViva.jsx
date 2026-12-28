@@ -1,38 +1,75 @@
 // A abertura da página da IA: o título (children), a conversa e o convite de um lado e o app do outro (no celular, o
-// convite vem depois do app). O pedido é escrito, a resposta chega, a tela do
-// celular troca e um fio laranja liga a resposta ao lugar do app em que o resultado aparece.
+// convite vem depois do app). A pessoa escreve o pedido, a resposta chega, um fio laranja vai da resposta até o celular e o
+// resultado aparece no lugar dele no app.
 // O primeiro desenho (o do build) já é a primeira cena inteira, sem depender do navegador. O movimento só começa com
-// COM_MOVIMENTO e com a conversa à vista, passa uma vez pelas cenas e para; o botão pausa e continua. Sem movimento,
-// as abas trocam as cenas prontas.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+// COM_MOVIMENTO e com a conversa bem à vista, passa uma vez pelas cenas e para; o fio espera o celular estar à vista. Fora da
+// tela tudo para, e a volta recomeça do pedido. O botão pausa e continua. Sem movimento, as abas trocam as cenas prontas.
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, Pause, Play } from 'lucide-react';
 import { CENAS } from '../../ia.js';
-import { COM_MOVIMENTO } from '../../movimento.js';
+import { enderecoDaTela } from '../../telas.js';
+import useAVista, { comMovimento } from '../../useAVista.js';
 import { CelularQueTroca } from '../aparelho/Aparelho.jsx';
 import styles from './Ia.module.css';
 
 const LETRAS_POR_PASSO = 2;
-const TEMPO = { letra: 34, pensa: 1100, espera: 6500, primeira: 4200 };
+// Em ms. respiro: antes da primeira letra. chega: a resposta aparecendo. fio: do começo do fio até o resultado pousar.
+const TEMPO = { respiro: 650, letra: 40, pensa: 900, chega: 700, fio: 1750, espera: 5200 };
+// As fases de uma cena: 'espera' (nada escrito) → 'pede' (letra por letra) → 'chega' (a resposta) → 'fio' (o fio e o resultado) →
+// 'pronta' (a cena inteira, parada: é também o primeiro desenho).
 const PRONTA = { cena: 0, fase: 'pronta', letras: 0 };
+const COMECO = { cena: 0, fase: 'espera', letras: 0 };
+const ESCREVENDO = ['espera', 'pede'];
 
-const comMovimento = () => window.matchMedia?.(COM_MOVIMENTO).matches ?? false;
+// Quanto do fio cada trecho leva, em ms, dentro do tempo dele.
+const DO_FIO = 1000;
 
-// O fio: da etiqueta do resultado (na conversa) até o alvo (na tela do app). Ao lado, sai pela ponta da etiqueta, desce
+// O caminho do fio: da etiqueta do resultado (na conversa) até o alvo (na tela do app). Ao lado, sai pela ponta da etiqueta, desce
 // ou sobe no vão e entra no alvo; embaixo (celular), desce pela margem. Medido na página: muda com a largura e a cena.
+// O tempo de cada trecho é o do comprimento dele.
+function noTempo(trechos) {
+    const tamanho = (t) => Math.max(t.l, t.a);
+    const total = trechos.reduce((s, t) => s + tamanho(t), 0) || 1;
+    return trechos.map((t, n) => ({
+        ...t,
+        dura: (tamanho(t) / total) * DO_FIO,
+        comeco: (trechos.slice(0, n).reduce((s, x) => s + tamanho(x), 0) / total) * DO_FIO,
+    }));
+}
+
+// trechos: as caixas que descobrem o fio uma depois da outra, só com transform.
+const BEIRA = 5;
 function caminhoDoFio(palco, etiqueta, alvo) {
     const p = palco.getBoundingClientRect();
     const e = etiqueta.getBoundingClientRect();
     const a = alvo.getBoundingClientRect();
     const y = a.top + a.height / 2 - p.top;
+    const caixa = (xa, xb, ya, yb, sentido) => ({
+        x: Math.min(xa, xb) - (sentido === 'baixo' || sentido === 'cima' ? BEIRA : 0),
+        y: Math.min(ya, yb) - (sentido === 'direita' || sentido === 'esquerda' ? BEIRA : 0),
+        l: Math.abs(xb - xa) + (sentido === 'baixo' || sentido === 'cima' ? 2 * BEIRA : 0),
+        a: Math.abs(yb - ya) + (sentido === 'direita' || sentido === 'esquerda' ? 2 * BEIRA : 0),
+        sentido,
+    });
     if (a.top > e.bottom) {
         const x = e.left + 26 - p.left;
+        const y0 = e.bottom - p.top;
         const fim = a.left - p.left;
         const raio = Math.min(16, Math.abs(fim - x));
-        return { d: `M${x} ${e.bottom - p.top}V${y - raio}Q${x} ${y} ${x + raio} ${y}H${fim}`, x: fim, y };
+        return {
+            d: `M${x} ${y0}V${y - raio}Q${x} ${y} ${x + raio} ${y}H${fim}`,
+            x: fim,
+            y,
+            trechos: noTempo([
+                caixa(x, x + raio - BEIRA, y0, y + BEIRA, 'baixo'),
+                caixa(x + raio, fim, y, y, fim >= x + raio ? 'direita' : 'esquerda'),
+            ]),
+        };
     }
     const direita = a.left > e.right;
     const sinal = direita ? 1 : -1;
+    const lado = direita ? 'direita' : 'esquerda';
     const x0 = (direita ? e.right : e.left) - p.left;
     const x1 = (direita ? a.left : a.right) - p.left;
     const y0 = e.top + e.height / 2 - p.top;
@@ -40,20 +77,63 @@ function caminhoDoFio(palco, etiqueta, alvo) {
     const meio = x1 - sinal * Math.min(58, Math.abs(x1 - x0) / 2);
     const desce = Math.sign(y - y0) || 1;
     const raio = Math.min(16, Math.abs(y - y0) / 2, Math.abs(meio - x0));
+    const vao = Math.max(0, raio - BEIRA);
     return {
         d: `M${x0} ${y0}H${meio - sinal * raio}Q${meio} ${y0} ${meio} ${y0 + desce * raio}V${y - desce * raio}Q${meio} ${y} ${meio + sinal * raio} ${y}H${x1}`,
         x: x1,
         y,
+        trechos: noTempo([
+            caixa(x0, meio - sinal * raio, y0, y0, lado),
+            caixa(meio - vao, meio + vao, y0 - desce * BEIRA, y + desce * BEIRA, desce > 0 ? 'baixo' : 'cima'),
+            caixa(meio + sinal * raio, x1, y, y, lado),
+        ]),
     };
 }
 
-function useFio(palco, estado, avistado) {
+// O fio sendo puxado: cada trecho é uma janela que corre no sentido dele, com o desenho parado por dentro (a janela vai para um lado
+// e o desenho para o outro, na mesma conta).
+function FioCorrendo({ fio }) {
+    return (
+        <div className={styles.fioCorrendo} aria-hidden="true">
+            {fio.trechos.map((t, n) => (
+                <div
+                    key={n}
+                    className={styles.trecho}
+                    data-sentido={t.sentido}
+                    style={{ left: t.x, top: t.y, width: t.l, height: t.a, '--comeco': `${t.comeco}ms`, '--dura': `${t.dura}ms` }}
+                >
+                    <div><div><svg style={{ left: -t.x, top: -t.y }}><path d={fio.d} /></svg></div></div>
+                </div>
+            ))}
+            <svg className={styles.ponta}><circle cx={fio.x} cy={fio.y} r="5" /></svg>
+        </div>
+    );
+}
+
+// O resultado que aparece: um pedaço da própria tela do app, que pousa no lugar dele. Até lá, o fundo do app fica no lugar.
+function Pousa({ codigo, tela, alvo, pousando }) {
+    const imagem = { left: `${(-100 * alvo.x) / alvo.l}%`, top: `${(-100 * alvo.y) / alvo.a}%`, width: `${10000 / alvo.l}%`, height: `${10000 / alvo.a}%` };
+    return (
+        <>
+            <span className={styles.lugarVago} style={{ top: `${alvo.y - 0.6}%`, height: `${alvo.a + 1.8}%` }} />
+            {pousando && (
+                <span className={styles.pousando} style={{ left: `${alvo.x}%`, top: `${alvo.y}%`, width: `${alvo.l}%`, height: `${alvo.a}%` }}>
+                    {[['claro', 'no-claro'], ['escuro', 'no-escuro']].map(([tema, classe]) => (
+                        <img key={tema} className={classe} src={enderecoDaTela(codigo, tela, tema)} alt="" style={imagem} />
+                    ))}
+                </span>
+            )}
+        </>
+    );
+}
+
+function useFio(palco, estado) {
     const [fio, setFio] = useState(null);
     useLayoutEffect(() => {
         const raiz = palco.current;
         const medir = () => {
             const etiqueta = raiz.querySelector('[data-cena-ativa] [data-etiqueta]');
-            const alvo = raiz.querySelector('[data-alvo]');
+            const alvo = raiz.querySelector('[data-lugar]');
             setFio(etiqueta && alvo ? caminhoDoFio(raiz, etiqueta, alvo) : null);
         };
         medir();
@@ -69,79 +149,94 @@ function useFio(palco, estado, avistado) {
             olho.disconnect();
             window.removeEventListener('load', medir);
         };
-    }, [palco, estado.cena, estado.fase, avistado]);
+    }, [palco, estado.cena, estado.fase]);
     return fio;
 }
 
 export default function ConversaViva({ codigo, convite, children }) {
     const { t } = useTranslation();
     const palco = useRef(null);
+    const conversas = useRef(null);
+    const lugar = useRef(null);
     const [estado, setEstado] = useState(PRONTA);
     const [tocando, setTocando] = useState(false);
-    const [avistado, setAvistado] = useState(false);
-    const texto = (cena, campo) => t(`ia.demo.cenas.${CENAS[cena].id}.${campo}`);
-    const tamanho = texto(estado.cena, 'pedido').length;
-    const fio = useFio(palco, estado, avistado);
-
-    // Começa quando a conversa está à vista (uma vez só) e fica parada enquanto está fora da tela.
+    // Onde a pessoa está olhando: a conversa e, no celular, o aparelho mais embaixo.
+    const [vista, setVista] = useState('fora');
+    const [celularAVista, setCelularAVista] = useState(false);
+    const escolheu = useRef(false);
     const comecou = useRef(false);
-    useEffect(() => {
-        const olho = new IntersectionObserver((avisos) => {
-            const e = avisos.at(-1); // numa rolagem rápida chegam vários de uma vez
-            setAvistado(e.isIntersecting);
-            if (e.isIntersecting && !comecou.current && comMovimento()) {
-                comecou.current = true;
-                setTocando(true);
-            }
-        }, { threshold: 0.35 });
-        olho.observe(palco.current);
-        return () => olho.disconnect();
-    }, []);
-
+    const texto = (cena, campo) => t(`ia.demo.cenas.${CENAS[cena].id}.${campo}`);
     const { cena, fase, letras } = estado;
-    const primeira = useRef(true);
+    const tamanho = texto(cena, 'pedido').length;
+    const fio = useFio(palco, estado);
+
+    // Fora da tela, volta para antes do pedido (a menos que a pessoa tenha escolhido uma cena); ao chegar, começa.
+    useAVista(palco, useCallback((v) => {
+        if (v !== 'fora' || escolheu.current) return;
+        comecou.current = false;
+        setTocando(false);
+        setEstado(COMECO);
+    }, []));
+    useAVista(conversas, useCallback((v) => {
+        setVista(v);
+        if (v !== 'bem' || escolheu.current || comecou.current) return;
+        comecou.current = true;
+        setTocando(true);
+        setEstado(COMECO);
+    }, []), 0.7);
+    useAVista(lugar, useCallback((v) => setCelularAVista(v === 'bem'), []), 0.4);
+
+    // Cada fase chama a seguinte. Fora da vista, nenhuma anda.
     useEffect(() => {
-        if (!avistado) return undefined;
+        if (vista === 'fora' && !celularAVista) return undefined;
+        const ir = (novo) => setEstado((s) => ({ ...s, ...novo }));
         let depois = null;
-        if (fase === 'pede') {
+        // Quem desceu depressa e já olha o celular não fica diante do Diário vazio: vai direto para o fio.
+        if (celularAVista && vista !== 'bem' && ESCREVENDO.includes(fase)) depois = [400, () => ir({ fase: 'fio' })];
+        else if (fase === 'espera') depois = tocando && [TEMPO.respiro, () => ir({ fase: 'pede' })];
+        else if (fase === 'pede') {
             depois = letras < tamanho
                 ? [TEMPO.letra, () => setEstado((s) => ({ ...s, letras: s.letras + LETRAS_POR_PASSO }))]
-                : [TEMPO.pensa, () => setEstado((s) => ({ ...s, fase: 'pronta' }))];
-        } else if (tocando) {
-            depois = [primeira.current ? TEMPO.primeira : TEMPO.espera, () => {
-                primeira.current = false;
+                : [TEMPO.pensa, () => ir({ fase: 'chega' })];
+        } else if (fase === 'chega') depois = celularAVista && [TEMPO.chega, () => ir({ fase: 'fio' })];
+        else if (fase === 'fio') depois = [TEMPO.fio, () => ir({ fase: 'pronta' })];
+        else if (tocando) {
+            depois = [TEMPO.espera, () => {
                 const proxima = (cena + 1) % CENAS.length;
                 // Uma volta e para, na primeira cena.
                 if (proxima === 0) setTocando(false);
-                setEstado({ cena: proxima, fase: proxima === 0 ? 'pronta' : 'pede', letras: 0 });
+                setEstado(proxima === 0 ? PRONTA : { cena: proxima, fase: 'pede', letras: 0 });
             }];
         }
         if (!depois) return undefined;
         const id = window.setTimeout(depois[1], depois[0]);
         return () => window.clearTimeout(id);
-    }, [avistado, tocando, cena, fase, letras, tamanho]);
+    }, [vista, celularAVista, tocando, cena, fase, letras, tamanho]);
 
     const escolher = (n) => {
-        primeira.current = false;
+        escolheu.current = true;
         setTocando(false);
         setEstado({ cena: n, fase: comMovimento() && n !== cena ? 'pede' : 'pronta', letras: 0 });
     };
     // Continuar da última cena recomeça a volta; pausar no meio de um pedido o termina na hora.
     const tocar = () => {
-        primeira.current = false;
         if (tocando) {
+            escolheu.current = true;
             setTocando(false);
             setEstado({ cena, fase: 'pronta', letras: 0 });
             return;
         }
+        escolheu.current = false;
         setTocando(true);
         setEstado({ cena: (cena + 1) % CENAS.length, fase: 'pede', letras: 0 });
     };
 
-    // Enquanto o pedido é escrito, o celular ainda mostra a tela em que estava.
+    // Enquanto o pedido é escrito e respondido, o celular ainda mostra a tela em que estava. Na primeira cena, o Diário ainda sem o
+    // rascunho.
     const [telaAtiva, setTelaAtiva] = useState(0);
-    if (fase === 'pronta' && telaAtiva !== cena) setTelaAtiva(cena);
-    const { alvo } = CENAS[cena];
+    if ((!ESCREVENDO.includes(fase) || cena === 0) && telaAtiva !== cena) setTelaAtiva(cena);
+    const { alvo, tela } = CENAS[cena];
+    const noAlvo = { left: `${alvo.x}%`, top: `${alvo.y}%`, width: `${alvo.l}%`, height: `${alvo.a}%` };
 
     return (
         <div ref={palco} className={styles.palco}>
@@ -159,22 +254,22 @@ export default function ConversaViva({ codigo, convite, children }) {
                     </button>
                 </div>
                 {/* As três conversas ocupam o mesmo lugar: a altura é a da maior e nada pula na troca. */}
-                <div className={styles.conversas}>
+                <div ref={conversas} className={styles.conversas}>
                     {CENAS.map((c, n) => {
                         const ativa = n === cena;
                         const pedido = texto(n, 'pedido');
-                        const escrito = ativa && fase === 'pede' ? letras : pedido.length;
+                        const escrito = ativa && ESCREVENDO.includes(fase) ? letras : pedido.length;
                         const pensando = ativa && fase === 'pede' && letras >= pedido.length;
                         return (
                             <div key={c.id} className={styles.conversa} data-cena-ativa={ativa || undefined}>
                                 <p className={styles.pedido}>
                                     <span className="somente-leitor">{t('ia.demo.voce')}: </span>
                                     {pedido.slice(0, escrito)}
-                                    {escrito < pedido.length && <span className={styles.porEscrever}>{pedido.slice(escrito)}</span>}
+                                    {escrito < pedido.length && <span className={styles.porEscrever} data-some={fase === 'espera' || undefined}>{pedido.slice(escrito)}</span>}
                                 </p>
                                 <div className={styles.resposta}>
                                     {pensando && <p className={styles.pensando}>{t('ia.demo.pensando')}</p>}
-                                    <div className={styles.dita} data-espera={(ativa && fase === 'pede') || undefined}>
+                                    <div className={styles.dita} data-fase={ativa && fase !== 'pronta' ? fase : undefined}>
                                         <p className={styles.quem}>{t('ia.demo.ia')}</p>
                                         <p>{texto(n, 'resposta')}</p>
                                         <p className={styles.etiqueta} data-etiqueta>
@@ -190,19 +285,15 @@ export default function ConversaViva({ codigo, convite, children }) {
             </div>
             <div className={styles.aparelho}>
                 <CelularQueTroca codigo={codigo} telas={CENAS.map((c, n) => ({ tela: c.tela, alt: texto(n, 'tela') }))} ativa={telaAtiva}>
-                    {fase === 'pronta' && (
-                        <span
-                            key={cena}
-                            data-alvo
-                            className={styles.alvo}
-                            style={{ left: `${alvo.x}%`, top: `${alvo.y}%`, width: `${alvo.l}%`, height: `${alvo.a}%` }}
-                        />
-                    )}
+                    {tela === 'ia_diario' && fase !== 'pronta' && <Pousa codigo={codigo} tela={tela} alvo={alvo} pousando={fase === 'fio'} />}
+                    <span ref={lugar} data-lugar className={styles.lugar} style={noAlvo} />
+                    {(fase === 'fio' || fase === 'pronta') && <span key={cena} className={styles.alvo} data-chega={fase === 'fio' || undefined} style={noAlvo} />}
                 </CelularQueTroca>
             </div>
-            {fio && (
+            {fio && fase === 'fio' && <FioCorrendo key={cena} fio={fio} />}
+            {fio && fase === 'pronta' && (
                 <svg className={styles.fio} aria-hidden="true">
-                    <path key={cena} d={fio.d} pathLength="1" />
+                    <path d={fio.d} />
                     <circle cx={fio.x} cy={fio.y} r="5" />
                 </svg>
             )}
