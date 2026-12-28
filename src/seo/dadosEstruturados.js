@@ -3,8 +3,9 @@
 // fica no site. Tudo sai dos mesmos textos e preços que a página mostra (nada inventado: sem nota de avaliação).
 
 import { idiomaDasTelas } from '../telas.js';
-import { PERGUNTAS, RECURSOS } from '../inicio.js';
+import { RECURSOS, perguntasDaInicial } from '../inicio.js';
 import { PERGUNTAS_DA_IA } from '../ia.js';
+import { PERGUNTAS_DE_TRAZER } from '../trazer.js';
 import { IDIOMAS, caminhoAjuda, caminhoInicio, caminhoSuporte } from '../i18n/idiomas.js';
 import { precosDoIdioma } from '../i18n/pricing.js';
 import { EMAIL_SUPORTE, WINDOWS, appStore, googlePlay } from '../links.js';
@@ -182,7 +183,7 @@ export function dadosEstruturados({ t, pagina: p, url, titulo, descricao, dados 
     const grafo = [organizacao(codigo), site()];
     const base = pagina('WebPage', { url, titulo, descricao, codigo });
     if (p.tipo === 'inicio') {
-        grafo.push(aplicativo(t, codigo), { ...perguntas(base, PERGUNTAS.map((n) => [t(`faq.q${n}`), t(`faq.a${n}`)])), about: { '@id': `${url}#app` } });
+        grafo.push(aplicativo(t, codigo), { ...perguntas(base, perguntasDaInicial(t, codigo).map(({ p: pergunta, r }) => [pergunta, r])), about: { '@id': `${url}#app` } });
     } else if (p.tipo === 'assunto' || p.tipo === 'artigo') {
         const itens = [{ nome: t('ajuda.titulo'), url: absoluto(caminhoAjuda(codigo)) }];
         if (p.tipo === 'artigo' && dados.modulo) {
@@ -190,12 +191,15 @@ export function dadosEstruturados({ t, pagina: p, url, titulo, descricao, dados 
         }
         itens.push({ nome: p.tipo === 'artigo' ? dados.entrada.titulo : dados.modulo.nome, url });
         grafo.push({ ...base, breadcrumb: { '@id': `${url}#trilha` } }, trilha(url, itens));
-    } else if (p.tipo === 'ia') {
+    } else if (p.tipo === 'ia' || p.tipo === 'trazer') {
+        const daPagina = p.tipo === 'ia'
+            ? PERGUNTAS_DA_IA.map((id) => `ia.faq.itens.${id}`)
+            : PERGUNTAS_DE_TRAZER.map((id) => `trazer.pagina.faq.itens.${id}`);
         const inicio = { nome: NOME, url: absoluto(caminhoInicio(codigo)) };
         grafo.push(
             aplicativo(t, codigo),
             {
-                ...perguntas(base, PERGUNTAS_DA_IA.map((id) => [t(`ia.faq.itens.${id}.p`), t(`ia.faq.itens.${id}.r`)])),
+                ...perguntas(base, daPagina.map((chave) => [t(`${chave}.p`), t(`${chave}.r`)])),
                 about: { '@id': `${inicio.url}#app` },
                 breadcrumb: { '@id': `${url}#trilha` },
             },

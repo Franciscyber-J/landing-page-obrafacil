@@ -11,7 +11,7 @@ import { cabecaDaPagina, etiquetasDaCabeca, jsonNoHtml, montarPagina, separarPre
 import { SITEMAP_DE_IDIOMA, arquivoDoSitemap, gerarIndiceDeSitemaps, gerarRobots, gerarSitemap, ROBOS } from './sitemap.js';
 import { gerarLlms } from './llms.js';
 import { imagemDoLink } from './imagemDoLink.js';
-import { PERGUNTAS } from '../inicio.js';
+import { perguntasDaInicial } from '../inicio.js';
 
 const resources = {};
 for (const { codigo } of IDIOMAS) {
@@ -111,7 +111,7 @@ test('dados estruturados: aplicativo com os preços reais do país, perguntas fr
         ]);
         assert.ok(app.offers.slice(1).every((o) => /^\d+(\.\d{2})?$/.test(o.price)));
         const faq = grafo.find((n) => n['@type'] === 'FAQPage');
-        assert.equal(faq.mainEntity.length, PERGUNTAS.length);
+        assert.equal(faq.mainEntity.length, perguntasDaInicial(t, codigo).length);
         assert.ok(faq.mainEntity.every((q) => q.name && q.acceptedAnswer.text));
         assert.ok(grafo.some((n) => n['@type'] === 'Organization'));
         assert.ok(grafo.some((n) => n['@type'] === 'WebSite'));

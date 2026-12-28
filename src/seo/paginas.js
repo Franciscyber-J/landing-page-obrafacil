@@ -10,12 +10,13 @@
 //   modelos    (a página com todos os modelos grátis)
 //   modelo     + modelo ({ id, slugs: { <idioma do site>: slug } }: um checklist ou o diário de obra, src/modelos)
 //   ia         (a IA conectada, só nos idiomas com rotas.ia)
+//   trazer     (a obra que vem de um arquivo, só nos idiomas com rotas.trazer)
 //   campanha   + campanha (nome em CAMPANHAS, src/i18n/idiomas.js: /black), só no idioma da campanha
 //   nao-encontrado (a página "não encontrada" do idioma: o servidor a entrega com o status 404 em qualquer endereço
 //               que não existe; não tem endereço próprio, canonical nem hreflang)
 
 import {
-    CAMPANHAS, IDIOMAS, INTERNACIONAL, idioma, caminhoAjuda, caminhoArtigo, caminhoAssunto, caminhoCampanha, caminhoIa, caminhoInicio,
+    CAMPANHAS, IDIOMAS, INTERNACIONAL, idioma, caminhoAjuda, caminhoArtigo, caminhoAssunto, caminhoCampanha, caminhoIa, caminhoInicio, caminhoTrazer,
     caminhoLegal, caminhoModelo, caminhoModelos, caminhoPagamento, caminhoPerfil, caminhoSuporte,
 } from '../i18n/idiomas.js';
 import { idiomaDoConteudo } from '../ajuda/idiomas.js';
@@ -52,6 +53,7 @@ export function caminhoDaPagina(pagina, codigo = pagina.codigo) {
             return slug ? caminhoArtigo(codigo, slug) : null;
         }
         case 'ia': return caminhoIa(codigo);
+        case 'trazer': return caminhoTrazer(codigo);
         case 'modelos': return caminhoModelos(codigo);
         case 'modelo': {
             const slug = pagina.modelo.slugs?.[codigo];

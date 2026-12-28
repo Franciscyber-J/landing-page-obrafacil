@@ -3,7 +3,7 @@
 // mesmos textos, preços e endereços do site: muda sozinho quando eles mudam.
 // Inglês primeiro (o idioma internacional do site) e depois português (o idioma de referência).
 
-import { IDIOMAS, INTERNACIONAL, REFERENCIA, caminhoAjuda, caminhoIa, caminhoInicio, caminhoLegal, caminhoModelos, caminhoSuporte, idioma } from '../i18n/idiomas.js';
+import { IDIOMAS, INTERNACIONAL, REFERENCIA, caminhoAjuda, caminhoIa, caminhoInicio, caminhoLegal, caminhoModelos, caminhoSuporte, caminhoTrazer, idioma } from '../i18n/idiomas.js';
 import { caminhoDoModelo, gruposComModelos, modeloPeloId, DIARIO } from '../modelos/modelos.js';
 import { casasNaTela, precosDoIdioma } from '../i18n/pricing.js';
 import { formatarNumero } from '../i18n/formatos.js';
@@ -11,7 +11,8 @@ import { EMAIL_SUPORTE, WINDOWS, appStore, googlePlay, linkWhatsApp } from '../l
 import { idiomaDoConteudo } from '../ajuda/idiomas.js';
 import { criarRotas } from '../ajuda/enderecos.js';
 import { NOME, absoluto } from './paginas.js';
-import { PERGUNTAS, RECURSOS } from '../inicio.js';
+import { RECURSOS, perguntasDaInicial } from '../inicio.js';
+import { FORMATOS, PERGUNTAS_DE_TRAZER } from '../trazer.js';
 import { PERGUNTAS_DA_IA } from '../ia.js';
 
 const PAPEIS = ['gestor', 'engenheiro', 'equipe', 'cliente'];
@@ -71,6 +72,15 @@ function secaoDoIdioma(t, codigo, indice, modelos) {
         for (const id of PERGUNTAS_DA_IA) s.push(`- **${limpo(t(`ia.faq.itens.${id}.p`))}** ${limpo(t(`ia.faq.itens.${id}.r`))}`);
     }
 
+    // Só no idioma que tem a página de trazer a obra de um arquivo (rotas.trazer).
+    if (caminhoTrazer(codigo)) {
+        titulo(t('trazer.nome'));
+        s.push(limpo(t('trazer.texto')), '');
+        s.push(`- [${limpo(t('trazer.metaTitulo'))}](${absoluto(caminhoTrazer(codigo))})`);
+        for (const { id, arquivo } of FORMATOS) s.push(`- **${limpo(t(`trazer.pagina.formatos.itens.${id}.nome`))}** (${arquivo}): ${limpo(t(`trazer.pagina.formatos.itens.${id}.texto`))}`);
+        for (const id of PERGUNTAS_DE_TRAZER) s.push(`- **${limpo(t(`trazer.pagina.faq.itens.${id}.p`))}** ${limpo(t(`trazer.pagina.faq.itens.${id}.r`))}`);
+    }
+
     titulo(t('seo.llms.planos'));
     s.push(`- **${limpo(t('pricing.gratis.nome'))}** (${limpo(t('pricing.gratisPreco'))}): ${limpo(t('pricing.gratis.desc'))} ${lista(t('pricing.gratis.itens', { returnObjects: true })).map(limpo).join('; ')}.`);
     s.push(`- **${limpo(t('pricing.obraUnica.nome'))}**: ${limpo(t('pricing.obraUnica.desc'))} ${lista(t('pricing.obraUnica.itens', { returnObjects: true })).map(limpo).join('; ')}.`);
@@ -89,7 +99,7 @@ function secaoDoIdioma(t, codigo, indice, modelos) {
     }
 
     titulo(t('faq.title'));
-    for (const n of PERGUNTAS) s.push(`- **${limpo(t(`faq.q${n}`))}** ${limpo(t(`faq.a${n}`))}`);
+    for (const { p, r } of perguntasDaInicial(t, codigo)) s.push(`- **${limpo(p)}** ${limpo(r)}`);
 
     titulo(t('seo.llms.paginas'));
     s.push(`- [${limpo(t('seo.inicio.titulo'))}](${absoluto(caminhoInicio(codigo))}): ${limpo(t('seo.inicio.descricao'))}`);

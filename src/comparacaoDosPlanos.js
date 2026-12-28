@@ -25,6 +25,8 @@ export const LINHAS = [
     { id: 'contas', celulas: nosPagos(NAO, { valor: 'contasPago', nota: 'contasPagoNota' }) },
     // Só no idioma que tem a página da IA (Comparacao.jsx).
     { id: 'ia', nota: 'iaNota', celulas: nosPagos(NAO, SIM) },
+    // Só no idioma que tem a página de trazer a obra de um arquivo. Os números ficam no painel do administrador do app.
+    { id: 'trazer', nota: 'trazerNota', celulas: { gratis: { valor: 'trazerGratis' }, obraUnica: { valor: 'trazerUnica' }, pro: { valor: 'trazerPro', nota: 'trazerProNota' } } },
     { id: 'dossie', nota: 'dossieNota', celulas: nosPagos(NAO, SIM) },
     { id: 'zip', celulas: nosPagos(NAO, SIM) },
     { id: 'acesso', nota: 'acessoNota', celulas: nosPagos(NAO, { valor: 'acessoPago', nota: 'acessoPagoNota' }) },

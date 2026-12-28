@@ -13,9 +13,9 @@ const PASTA = fileURLToPath(new URL('./i18n/textos/', import.meta.url));
 const ler = (codigo) => JSON.parse(fs.readFileSync(`${PASTA}${codigo}.json`, 'utf8')).pricing?.comparar ?? {};
 const textos = (codigo) => Object.assign({}, ...cadeia(codigo).slice().reverse().map(ler));
 
-test('só entram linhas em que algum plano difere, e o Obra Única só difere do PRO nas obras ativas', () => {
+test('só entram linhas em que algum plano difere, e o Obra Única só difere do PRO nas obras ativas e nas obras trazidas de arquivo', () => {
     for (const linha of LINHAS) assert.ok(!iguais(linha, 'gratis', 'pro'), linha.id);
-    assert.deepEqual(LINHAS.filter((l) => !iguais(l, 'obraUnica', 'pro')).map((l) => l.id), ['obras']);
+    assert.deepEqual(LINHAS.filter((l) => !iguais(l, 'obraUnica', 'pro')).map((l) => l.id), ['obras', 'trazer']);
 });
 
 test('os números do app aparecem no texto de cada idioma', () => {

@@ -8,9 +8,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
+import { caminhoTrazer } from '../i18n/idiomas.js';
 import { useIdioma } from '../i18n/RotaDoIdioma.jsx';
 import { WINDOWS, appStore, googlePlay } from '../links.js';
 import { aparelho } from '../comecar.js';
+import { medirTrazer } from '../trazer.js';
 import { useLinkComecar } from '../useNavegador.js';
 import styles from './ExitIntentPopup.module.css';
 
@@ -35,7 +37,10 @@ function marcarVista() {
 export default function ExitIntentPopup() {
     const { t } = useTranslation();
     const codigo = useIdioma();
-    const comecar = useLinkComecar(codigo);
+    // No idioma que tem a página de trazer a obra de um arquivo, o convite é esse, e o clique conta à parte.
+    const trazer = Boolean(caminhoTrazer(codigo));
+    const link = useLinkComecar(codigo);
+    const comecar = trazer ? medirTrazer(link, 'trazer_saida') : link;
     const [aberta, setAberta] = useState(false);
     const fechar = useRef(null);
     const janela = useRef(null);
@@ -134,8 +139,8 @@ export default function ExitIntentPopup() {
                     </button>
                 </div>
                 <div className={styles.corpo}>
-                    <h2 id="convite-titulo" className={styles.titulo}>{t('popup.title')}</h2>
-                    <p id="convite-texto" className={styles.texto}>{t('popup.texto')}</p>
+                    <h2 id="convite-titulo" className={styles.titulo}>{t(trazer ? 'trazer.saida.titulo' : 'popup.title')}</h2>
+                    <p id="convite-texto" className={styles.texto}>{t(trazer ? 'trazer.saida.texto' : 'popup.texto')}</p>
                     <a {...comecar} className={`acao ${styles.botao}`} onClick={() => setAberta(false)}>
                         {t('popup.cta')}
                     </a>

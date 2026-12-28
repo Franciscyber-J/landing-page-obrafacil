@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { caminhoAjuda, idDaSecao } from '../../i18n/idiomas.js';
 import { useIdioma } from '../../i18n/RotaDoIdioma.jsx';
 import { useContato } from '../atendimento/useContato.js';
-import { PERGUNTAS } from '../../inicio.js';
+import { perguntasDaInicial } from '../../inicio.js';
 import styles from './Inicio.module.css';
 
 export default function Perguntas() {
@@ -32,16 +32,16 @@ export default function Perguntas() {
                 </div>
 
                 <div className={styles.lista}>
-                    {PERGUNTAS.map((n) => (
-                        <details key={n}>
+                    {perguntasDaInicial(t, codigo).map(({ id, p, r }) => (
+                        <details key={id}>
                             <summary>
-                                <span>{t(`faq.q${n}`)}</span>
+                                <span>{p}</span>
                                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                                     <path d="M3 10h14" />
                                     <path className={styles.maisDoSinal} d="M10 3v14" />
                                 </svg>
                             </summary>
-                            <p>{t(`faq.a${n}`)}</p>
+                            <p>{r}</p>
                         </details>
                     ))}
                 </div>

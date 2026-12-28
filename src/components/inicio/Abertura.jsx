@@ -2,7 +2,7 @@
 // página. A maquete é enfeite; sem ela (sem script ou com "menos movimento") fica a imagem do prédio pronto.
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { caminhoInicio, idDaSecao } from '../../i18n/idiomas.js';
+import { caminhoInicio, caminhoTrazer, idDaSecao } from '../../i18n/idiomas.js';
 import { useIdioma } from '../../i18n/RotaDoIdioma.jsx';
 import { WINDOWS, appStore, googlePlay } from '../../links.js';
 import { comDestaque } from '../../texto.jsx';
@@ -28,6 +28,7 @@ export default function Abertura() {
                         <Link to={caminhoInicio(codigo, 'precos')} className="acao-contorno">{t('hero.verPlanos')}</Link>
                     </div>
                     <p className={styles.legenda}>{t('hero.semCartao')}</p>
+                    {caminhoTrazer(codigo) && <a href="#trazer" className="elo">{t('trazer.abertura')}</a>}
                     <div className={styles.baixar}>
                         <span className={styles.legenda}>{t('footer.baixar')}</span>
                         <a href={googlePlay(codigo)} className="elo" data-conversao="loja_android" target="_blank" rel="noopener noreferrer">Google Play</a>

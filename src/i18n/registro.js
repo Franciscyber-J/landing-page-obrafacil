@@ -59,7 +59,7 @@ export const IDIOMAS = [
     {
         codigo: 'pt-BR', nome: 'Português (Brasil)', curto: 'PT-BR', pais: 'BR', moeda: 'brl',
         rotas: {
-            modelos: 'modelos-gratis', diario: 'diario-de-obra-rdo', ia: 'ia-para-obra',
+            modelos: 'modelos-gratis', diario: 'diario-de-obra-rdo', ia: 'ia-para-obra', trazer: 'importar-planilha-de-obra',
             ajuda: 'ajuda', assunto: 'assunto', termos: 'termos-de-uso', privacidade: 'politica-de-privacidade',
             pagamento: 'pagamento-confirmado',
             compras: { pro: 'pro', acesso: 'acesso-cliente', downloads: 'downloads-extras', armazenamento: 'mais-20-gb' },

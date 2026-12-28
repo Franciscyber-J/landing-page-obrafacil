@@ -35,6 +35,8 @@ function completar(entrada, porCodigo) {
             diario: rotas.diario ?? rotasBase.diario,
             // Sem herdar da base: a página da IA só existe no idioma que já tem os textos dela.
             ia: rotas.ia ?? null,
+            // A página de trazer a obra de um arquivo: a mesma regra.
+            trazer: rotas.trazer ?? null,
             secoes: { ...(rotasBase.secoes ?? {}), ...(rotas.secoes ?? {}) },
         },
     };
@@ -165,6 +167,13 @@ export function caminhoIa(codigo) {
     return i.rotas.ia ? `/${i.prefixo}/${i.rotas.ia}` : null;
 }
 
+// Página de trazer a obra de um arquivo (src/components/trazer). null no idioma que ainda não tem os textos: a seção da
+// inicial, a linha da abertura, a pergunta, a da comparação dos planos e os links somem juntos.
+export function caminhoTrazer(codigo) {
+    const i = idioma(codigo) ?? idioma(REFERENCIA);
+    return i.rotas.trazer ? `/${i.prefixo}/${i.rotas.trazer}` : null;
+}
+
 // Endereços que o WordPress usava (e que estão nas lojas de aplicativos): continuam valendo.
 const LEGAIS_ANTIGOS = { 'termos-de-uso': 'termos', 'politicas-de-privacidade': 'privacidade' };
 
@@ -244,6 +253,7 @@ const PALAVRAS_CONTA = new Map(IDIOMAS.flatMap((i) => ['pagamento', 'perfil', 's
 const PALAVRAS_MODELOS = new Set(IDIOMAS.map((i) => i.rotas.modelos.toLowerCase()));
 const PALAVRAS_DIARIO = new Set(IDIOMAS.map((i) => i.rotas.diario.toLowerCase()));
 const PALAVRAS_IA = new Set(IDIOMAS.map((i) => i.rotas.ia?.toLowerCase()).filter(Boolean));
+const PALAVRAS_TRAZER = new Set(IDIOMAS.map((i) => i.rotas.trazer?.toLowerCase()).filter(Boolean));
 const PALAVRAS_COMPRA = new Map(IDIOMAS.flatMap((i) => COMPRAS.map((c) => [i.rotas.compras[c].toLowerCase(), c])));
 
 // Lê um endereço do site. Resultado:
@@ -255,6 +265,7 @@ const PALAVRAS_COMPRA = new Map(IDIOMAS.flatMap((i) => COMPRAS.map((c) => [i.rot
 //       pagina: inicio | ajuda | assunto | artigo | legal (com documento) | pagamento (com compra, ou null)
 //               | perfil | suporte | modelos | modelo (com slug: o nome do modelo, ou rotas.diario no diário de obra)
 //               | ia (a IA conectada, só no idioma com rotas.ia)
+//               | trazer (a obra que vem de um arquivo, só no idioma com rotas.trazer)
 //               | nao-encontrado
 //       canonico: endereço certo quando o pedido veio com outra grafia (/PT-BR/help → /pt-br/ajuda)
 //   { tipo: 'desconhecido' }
@@ -334,12 +345,13 @@ export function analisarCaminho(pathname) {
         }
         return pagina({ pagina: 'modelo', slug: resto[1] }, modelosErrado ? caminhoModelo(i.codigo, resto[1]) : null);
     }
-    if (PALAVRAS_IA.has(palavra)) {
+    const soDeAlguns = PALAVRAS_IA.has(palavra) ? 'ia' : PALAVRAS_TRAZER.has(palavra) ? 'trazer' : null;
+    if (soDeAlguns) {
         // No idioma que ainda não tem a página, a palavra de outro idioma leva à página inicial dele.
-        const certo = caminhoIa(i.codigo);
+        const certo = soDeAlguns === 'ia' ? caminhoIa(i.codigo) : caminhoTrazer(i.codigo);
         if (resto.length !== 1) return pagina({ pagina: 'nao-encontrado' }, null);
         if (!certo) return pagina({ pagina: 'inicio' }, caminhoInicio(i.codigo));
-        return pagina({ pagina: 'ia' }, prefixoErrado || resto[0] !== r.ia ? certo : null);
+        return pagina({ pagina: soDeAlguns }, prefixoErrado || resto[0] !== r[soDeAlguns] ? certo : null);
     }
     if (!PALAVRAS_AJUDA.has(palavra)) return pagina({ pagina: 'nao-encontrado' }, null);
     const ajudaErrada = prefixoErrado || resto[0] !== r.ajuda;

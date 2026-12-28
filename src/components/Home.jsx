@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Abertura from './inicio/Abertura';
+import SecaoTrazer from './trazer/SecaoTrazer.jsx';
 import Cliente from './inicio/Cliente';
 import Recursos from './inicio/Recursos';
 import FaixaDaIa from './ia/FaixaDaIa.jsx';
@@ -46,10 +47,11 @@ export default function Home() {
 
     return (
         <>
-            {/* Ordem pensada para a venda: o que é e a tela real; o diferencial (o cliente acompanha);
+            {/* Ordem pensada para a venda: o que é e a tela real; quanto custa começar (nada do zero: a obra vem do arquivo); o diferencial (o cliente acompanha);
                 o que faz (e a IA que faz junto); quem usa; a prova (depoimentos) logo antes do preço; as dúvidas; a chamada. */}
             <main ref={principal}>
                 <Abertura />
+                <SecaoTrazer />
                 <Cliente />
                 <Recursos />
                 <FaixaDaIa />

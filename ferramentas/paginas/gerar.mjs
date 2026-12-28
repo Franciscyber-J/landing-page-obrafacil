@@ -22,7 +22,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { CAMPANHAS, COMPRAS, DOCUMENTOS_LEGAIS, IDIOMAS, caminhoIa, palavraDeEnderecoValida } from '../../src/i18n/idiomas.js';
+import { CAMPANHAS, COMPRAS, DOCUMENTOS_LEGAIS, IDIOMAS, caminhoIa, caminhoTrazer, palavraDeEnderecoValida } from '../../src/i18n/idiomas.js';
 import { idiomaDoConteudo } from '../../src/ajuda/idiomas.js';
 import { arrumarAssunto } from '../../src/ajuda/assunto.js';
 import { slugDoModulo } from '../../src/ajuda/enderecos.js';
@@ -194,6 +194,8 @@ async function principal() {
         paginas.push({ pagina: { tipo: 'perfil', codigo }, dados: daConta });
         // IA conectada: só nos idiomas que têm a palavra do endereço (rotas.ia), com os artigos dela na Central.
         if (caminhoIa(codigo)) paginas.push({ pagina: { tipo: 'ia', codigo }, dados: daConta, lastmod: dataCodigo });
+        // Trazer a obra de um arquivo: só nos idiomas com rotas.trazer.
+        if (caminhoTrazer(codigo)) paginas.push({ pagina: { tipo: 'trazer', codigo }, dados: daConta, lastmod: dataCodigo });
         for (const compra of [null, ...COMPRAS]) paginas.push({ pagina: { tipo: 'pagamento', codigo, compra }, dados: daConta });
 
         // Modelos grátis: a lista e cada modelo. A página pronta leva só o idioma (o site baixa os dados dele antes de

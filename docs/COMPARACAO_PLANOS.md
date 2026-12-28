@@ -40,6 +40,11 @@ Fora do quadro, de propósito:
 **IA conectada**: o Grátis não tem; o Obra Única e o PRO têm (`iaVendaPlanos` no app). Entrou em 27/12/2026 para subir com a
 2.1.0. Só aparece no idioma que tem a página da IA (`rotas.ia`), junto com os textos dela: `docs/PAGINA_DA_IA.md`.
 
+## A linha de trazer a obra de um arquivo
+
+Grátis 1 obra; Obra Única 1 por mês; PRO 10 no primeiro mês e 3 por mês depois. Só aparece no idioma com `rotas.trazer`: `docs/TRAZER.md`.
+É a segunda linha, com a das obras ativas, em que o Obra Única difere do PRO.
+
 ## O ajudante
 
 Três perguntas de duas respostas. Abre com "Duas ou mais" e "Usar no dia a dia", para a primeira sugestão ser o PRO; a resposta é o menor plano que dá conta (`planoIndicado`).

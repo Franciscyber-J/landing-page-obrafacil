@@ -8,7 +8,7 @@ import { Check, ChevronDown, Minus } from 'lucide-react';
 import {
     ESPACO_MB, LINHAS, PERGUNTAS_DO_AJUDANTE, PLANOS, RESPOSTAS_INICIAIS, iguais, parDoPlano, planoIndicado, trocarLado,
 } from '../../comparacaoDosPlanos.js';
-import { caminhoIa } from '../../i18n/idiomas.js';
+import { caminhoIa, caminhoTrazer } from '../../i18n/idiomas.js';
 import { useIdioma } from '../../i18n/RotaDoIdioma.jsx';
 import styles from './Comparacao.module.css';
 
@@ -91,9 +91,10 @@ function Escolha({ planos, valor, rotulo, aoTrocar }) {
 
 export default function Comparacao({ planos, seletor }) {
     const { t } = useTranslation();
-    // A linha da IA entra no idioma junto com a página dela (rotas.ia, com os textos).
-    const paginaDaIa = caminhoIa(useIdioma());
-    const linhas = LINHAS.filter((l) => l.id !== 'ia' || paginaDaIa);
+    // A linha da IA e a de trazer a obra de um arquivo entram no idioma junto com a página de cada uma, com os textos.
+    const codigo = useIdioma();
+    const paginas = { ia: caminhoIa(codigo), trazer: caminhoTrazer(codigo) };
+    const linhas = LINHAS.filter((l) => !(l.id in paginas) || paginas[l.id]);
     const [respostas, setRespostas] = useState(RESPOSTAS_INICIAIS);
     const [par, setPar] = useState({ a: 'gratis', b: 'pro' });
     const marcado = planoIndicado(respostas).plano;

@@ -192,6 +192,12 @@
             "contasPagoNota": "parcelas e o fluxo de caixa dos próximos 30 dias",
             "ia": "IA conectada",
             "iaNota": "O Claude ou o ChatGPT consulta e registra nas suas obras",
+            "trazer": "Trazer obra de um arquivo",
+            "trazerNota": "Excel, Google Planilhas, MS Project em XML e outros",
+            "trazerGratis": "1 obra",
+            "trazerUnica": "1 por mês",
+            "trazerPro": "10 no primeiro mês",
+            "trazerProNota": "e 3 por mês depois",
             "dossie": "Dossiê da obra",
             "dossieNota": "O PDF de fechamento, com o diário fotográfico",
             "zip": "RDOs em ZIP e arquivos sem internet",
@@ -453,6 +459,231 @@
             "texto": "Ligue o Claude ou o ChatGPT ao ObraFácil e peça o diário, as contas e o cronograma numa conversa. No Obra Única e no PRO.",
             "acao": "Ver a IA na obra",
             "legenda": "Conversa de exemplo, com dados de exemplo"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Importar planilha de obra: Excel, MS Project e ProjectLibre",
+        "metaDescricao": "Traga o orçamento e o cronograma da obra do Excel, Google Planilhas, MS Project (XML) ou ProjectLibre. Comece grátis no ObraFácil.",
+        "nome": "Trazer a obra de um arquivo",
+        "titulo": "Não comece do zero.\n**Traga o arquivo da obra.**",
+        "texto": "Etapas, valores, equipe e compras já entram na obra. Você dá uma olhada, ajusta o que quiser e pronto.",
+        "formatosLinha": "Serve Excel, Google Planilhas, CSV, MS Project salvo em XML, ProjectLibre e GanttProject.",
+        "noGratis": "No plano grátis, você traz 1 obra.",
+        "verTudo": "Ver o que dá para trazer",
+        "abertura": "Já tem a obra numa planilha? Traga.",
+        "passos": {
+            "escolha": {
+                "titulo": "Escolha o arquivo",
+                "texto": "A planilha ou o cronograma que você já usa. Não precisa arrumar antes."
+            },
+            "olhada": {
+                "titulo": "Dê uma olhada",
+                "texto": "Você vê tudo o que vai entrar na obra. Quer mudar? Muda ali mesmo."
+            },
+            "criada": {
+                "titulo": "Obra criada",
+                "texto": "Cronograma, financeiro, equipe e compras no lugar. Agora é tocar a obra."
+            }
+        },
+        "planilha": {
+            "arquivo": "obra jardim das acácias.xlsx",
+            "rotulo": "Planilha de exemplo",
+            "abas": "Abas da planilha",
+            "aviso": "Planilha de exemplo e tela do app com dados de exemplo.",
+            "entrou": "Entrou na obra",
+            "cenas": {
+                "cronograma": {
+                    "aba": "Cronograma",
+                    "tela": "Cronograma da obra no app, com as cinco primeiras etapas e o avanço de cada uma"
+                },
+                "financeiro": {
+                    "aba": "Dinheiro",
+                    "tela": "Financeiro da obra no app, com saldo, entradas, saídas e o que vence nos próximos 30 dias"
+                }
+            },
+            "celulas": {
+                "controle": "CONTROLE DA OBRA",
+                "obra": "Residencial Jardim das Acácias",
+                "cliente": "Mariana e Paulo Souza",
+                "rua": "Rua das Acácias, 120",
+                "total": "Total do contrato",
+                "etapa": "Etapa",
+                "inicio": "Início",
+                "fim": "Fim",
+                "pronto": "Pronto",
+                "valor": "Valor (R$)",
+                "preliminares": "Serviços preliminares",
+                "fundacoes": "Fundações",
+                "estrutura": "Estrutura",
+                "alvenaria": "Alvenaria",
+                "instalacoes": "Elétrica e hidráulica",
+                "acabamentos": "Acabamentos",
+                "dinheiro": "DINHEIRO DA OBRA",
+                "oque": "Até hoje",
+                "recebido": "Recebi do cliente",
+                "pago": "Já paguei",
+                "aVencer": "Vai vencer",
+                "empreita": "Empreita da alvenaria",
+                "andaime": "Aluguel do andaime",
+                "apagar": "Falta pagar",
+                "areceber": "Falta receber",
+                "sobra": "Vai sobrar",
+                "comecou": "Começou em",
+                "entrega": "Entrega",
+                "mestre": "Mestre de obras",
+                "joao": "João Batista",
+                "anotado": "Anotado",
+                "feito": "feito",
+                "laje": "falta a laje de cima",
+                "terreo": "térreo fechado",
+                "tubos": "passando os tubos",
+                "piso": "cliente escolhe o piso",
+                "gastos": "O que comprei",
+                "dia": "Dia",
+                "onde": "Onde",
+                "bloco": "Bloco cerâmico, 6.000",
+                "aco": "Aço CA-50, 2,4 t",
+                "concreto": "Concreto, 18 m³",
+                "ceramica": "Cerâmica Exemplo",
+                "ferragens": "Ferragens Exemplo",
+                "concreteira": "Concreteira Exemplo"
+            }
+        },
+        "saida": {
+            "titulo": "Antes de sair: traga a planilha que você já usa",
+            "texto": "Crie a conta grátis, sem cartão, e escolha o arquivo da obra. Etapas, valores, equipe e compras já entram. Você dá uma olhada e pronto."
+        },
+        "inicial": {
+            "p": "Já tenho a obra numa planilha. Preciso digitar tudo de novo?",
+            "r": "Não. Escolha o arquivo e as etapas, os valores, a equipe e as compras já entram na obra. Você vê tudo antes e muda o que quiser. Serve Excel, Google Planilhas, CSV, MS Project salvo em XML, ProjectLibre e GanttProject."
+        },
+        "pagina": {
+            "texto": "Tem o orçamento no Excel? O cronograma no MS Project? Escolha o arquivo e a obra já começa com etapas, valores, equipe e compras.",
+            "formatos": {
+                "titulo": "Qual arquivo serve?",
+                "texto": "Pode ser um só, com tudo em abas, ou vários da mesma obra. Até 20 MB cada.",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "Orçamento, cronograma, gastos, equipe e compras. Traga com as abas que tiver."
+                    },
+                    "google": {
+                        "nome": "Google Planilhas",
+                        "texto": "Na planilha, vá em Arquivo > Fazer download > Microsoft Excel (.xlsx)."
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "Uma tabela por arquivo. Tem mais de uma? Escolha todas juntas."
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "No Project, vá em Arquivo > Salvar como e escolha Formato XML. É esse arquivo que você traz: etapas, datas, avanço, custos e pessoas."
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "O arquivo do programa, do jeito que ele salva, a partir da versão 1.5.5."
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "O arquivo do programa, do jeito que ele salva."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Cada coisa no seu lugar",
+                "texto": "O que está na planilha já aparece na parte certa do app.",
+                "de": "Na planilha",
+                "para": "No app",
+                "itens": {
+                    "etapas": {
+                        "de": "Etapas, datas e quanto já andou",
+                        "para": "Cronograma"
+                    },
+                    "valores": {
+                        "de": "Quanto custa cada etapa",
+                        "para": "Orçado da etapa"
+                    },
+                    "dinheiro": {
+                        "de": "O que você já pagou e recebeu",
+                        "para": "Financeiro"
+                    },
+                    "contas": {
+                        "de": "O que ainda vai vencer",
+                        "para": "Contas do Financeiro"
+                    },
+                    "equipe": {
+                        "de": "Pedreiro, diária, empreitada",
+                        "para": "Equipe"
+                    },
+                    "compras": {
+                        "de": "Cimento, bloco, telha",
+                        "para": "Suprimentos"
+                    },
+                    "ferramentas": {
+                        "de": "Betoneira, andaime, furadeira",
+                        "para": "Almoxarifado"
+                    },
+                    "recados": {
+                        "de": "Os recados soltos",
+                        "para": "Lembretes"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "Quantas obras você traz",
+                "texto": "Só conta quando a obra é criada. Vários arquivos da mesma obra contam como uma.",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 obra"
+                    },
+                    "obraUnica": {
+                        "valor": "1 por mês"
+                    },
+                    "pro": {
+                        "valor": "10 no primeiro mês",
+                        "nota": "e 3 por mês depois"
+                    }
+                },
+                "leitura": "No grátis, contas a vencer, detalhes das compras e ferramentas a partir da segunda entram para você ver. Assinou, libera na hora."
+            },
+            "faq": {
+                "titulo": "Perguntas de quem vai trazer a obra",
+                "itens": {
+                    "mudar": {
+                        "p": "Dá para mudar alguma coisa antes de criar?",
+                        "r": "Dá. Você vê tudo antes e muda o que quiser. A obra só é criada quando você mandar."
+                    },
+                    "arrumar": {
+                        "p": "Preciso arrumar a planilha antes?",
+                        "r": "Não. Traga do jeito que você usa no dia a dia."
+                    },
+                    "project": {
+                        "p": "Meu cronograma está no MS Project. Como eu trago?",
+                        "r": "Abra o cronograma no Project, vá em Arquivo > Salvar como e escolha Formato XML. Depois é só escolher esse arquivo no ObraFácil."
+                    },
+                    "varios": {
+                        "p": "O orçamento está num arquivo e o cronograma em outro. E aí?",
+                        "r": "Escolha os dois juntos. Eles viram uma obra só, e contam como uma."
+                    },
+                    "quantas": {
+                        "p": "Quantas obras dá para trazer em cada plano?",
+                        "r": "No grátis, 1 obra. No Obra Única, 1 por mês. No PRO, 10 no primeiro mês e 3 por mês depois."
+                    },
+                    "convite": {
+                        "p": "A minha equipe recebe convite?",
+                        "r": "Não. As pessoas entram no seu cadastro. Quem convida para o app é você, quando quiser."
+                    },
+                    "aparelho": {
+                        "p": "Funciona no celular e no computador?",
+                        "r": "Funciona no Android, no iPhone, no Windows e no navegador. A planilha está no computador? Traga por lá e a obra aparece no celular."
+                    },
+                    "privacidade": {
+                        "p": "O meu arquivo vai para a internet?",
+                        "r": "O arquivo é lido no seu aparelho e não é enviado inteiro a ninguém. Para separar o que é cada coluna, um resumo de partes da planilha pode ir para a inteligência artificial da Anthropic: os nomes do arquivo e das abas, os títulos e algumas linhas de exemplo. Antes, o app tira documentos, telefones, e-mails, chaves PIX e contas de banco que reconhece e troca por números os nomes das colunas de pessoas. Um nome escrito no meio de outro texto pode ir junto. Quem copia os valores é o app, e o ObraFácil não guarda o arquivo. A obra que você cria fica na sua conta, como as outras."
+                    }
+                }
+            },
+            "marcas": "Excel e MS Project são marcas da Microsoft; Google Planilhas, do Google. Elas, o ProjectLibre e o GanttProject aparecem aqui só para dizer quais arquivos o app abre. O ObraFácil não tem vínculo com nenhum deles."
         }
     },
     "popup": {
