@@ -37,9 +37,11 @@
 //            assunto     → /pt-br/ajuda/assunto/<assunto>
 //            termos      → /pt-br/termos-de-uso       (Termos de Uso)
 //            privacidade → /pt-br/politica-de-privacidade (Política de Privacidade)
-//            ia          → /pt-br/ia-para-obra (página da IA conectada). Opcional e sem herança da base: a página, a faixa
-//                          da inicial, o item do menu e a linha da comparação só aparecem no idioma que tem a palavra
-//                          (ela entra junto com os textos "ia.*" do idioma)
+//            ia          → /pt-br/ia-para-obra (página da IA conectada). Sem herança da base: a variante também escreve a dela.
+//                          A página, a faixa da inicial, o item do menu e a linha da comparação só aparecem no idioma que
+//                          tem a palavra (ela entra junto com os textos "ia.*"; docs/PAGINA_DA_IA.md)
+//            trazer      → /pt-br/importar-planilha-de-obra (trazer a obra de um arquivo). A mesma regra, com os textos
+//                          "trazer.*" (docs/TRAZER.md)
 //            pagamento   → /pt-br/pagamento-confirmado/<compra> (volta do pagamento pelo navegador)
 //            compras     → a palavra de cada compra nesse endereço: pro (assinatura PRO), acesso (Acesso
 //                          Cliente da obra), downloads (pacote de downloads extras), armazenamento (+20 GB)
