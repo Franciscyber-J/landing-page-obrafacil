@@ -1089,7 +1089,7 @@
             "marcas": "Excel și MS Project sunt mărci Microsoft; Foi de calcul Google aparține Google. Ele, ProjectLibre și GanttProject apar aici doar ca să arătăm ce fișiere deschide aplicația. ObraFácil nu are legătură cu niciunul dintre ele.",
             "formatos": {
                 "titulo": "Ce fișier este bun?",
-                "texto": "Poate fi unul singur, cu totul pe file, sau mai multe de la aceeași lucrare. Până la 20 MB fiecare.",
+                "texto": "Poate fi unul singur, cu totul pe file, sau mai multe de la aceeași lucrare. Până la 20 MB fiecare.",
                 "itens": {
                     "excel": {
                         "nome": "Excel",

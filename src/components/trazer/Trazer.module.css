@@ -20,6 +20,10 @@
   line-height: 1.08;
   letter-spacing: -.038em;
 }
+/* A segunda frase equilibra as próprias linhas: num idioma comprido, no celular, nenhuma palavra fica sozinha. */
+.titulo :global(.destaque) {
+  display: inline-block;
+}
 .legenda {
   color: var(--tinta2);
   font-size: .94rem;
@@ -90,6 +94,9 @@
 }
 [data-fase='escolhe'] .escolhido {
   animation: escolher calc(1100ms * var(--ritmo)) var(--suave) both;
+}
+[data-fase='cobre'] .escolhido {
+  animation: escolher 340ms var(--suave) both;
 }
 [data-fase='le'] .escolhido {
   animation: apagar 420ms linear both;
@@ -217,14 +224,11 @@
   height: var(--alto);
   border-radius: var(--canto);
   overflow: hidden;
-  animation: cobrir 360ms ease-in-out;
 }
-/* Outra aba: a tela já troca debaixo da planilha, sem aparecer pronta antes. */
-[data-fase='le'] .vidro {
-  animation: none;
-}
-@keyframes cobrir {
-  from { opacity: 0; }
+/* Outra aba: a tela nova só entra quando a planilha já cobriu a de antes, sem aparecer pronta. */
+[data-fase='cobre'] .aparelho [data-ativa],
+[data-fase='le'] .aparelho [data-ativa] {
+  transition: opacity 0s 340ms, visibility 0s 340ms;
 }
 .vidro > div,
 .vidro > div > div {
@@ -244,12 +248,14 @@
   background: var(--janela);
 }
 [data-fase='espera'] .visto,
-[data-fase='escolhe'] .visto {
+[data-fase='escolhe'] .visto,
+[data-fase='cobre'] .visto {
   opacity: 0;
   transition: opacity 360ms ease-in-out;
 }
 [data-fase='espera'] [data-linha] .numero b,
-[data-fase='escolhe'] [data-linha] .numero b {
+[data-fase='escolhe'] [data-linha] .numero b,
+[data-fase='cobre'] [data-linha] .numero b {
   opacity: 1;
   transition: opacity 360ms ease-in-out;
 }

@@ -1079,7 +1079,7 @@
             "marcas": "Excel dan MS Project adalah merek dagang Microsoft; Google Spreadsheet milik Google. Nama-nama itu, serta ProjectLibre dan GanttProject, disebut di sini hanya untuk menjelaskan file apa yang bisa dibuka aplikasi. ObraFácil tidak terkait dengan satu pun di antaranya.",
             "formatos": {
                 "titulo": "File apa yang bisa dipakai?",
-                "texto": "Boleh satu file dengan semuanya dalam beberapa sheet, atau beberapa file dari proyek yang sama. Maksimal 20 MB per file.",
+                "texto": "Boleh satu file dengan semuanya dalam beberapa sheet, atau beberapa file dari proyek yang sama. Maksimal 20 MB per file.",
                 "itens": {
                     "excel": {
                         "nome": "Excel",

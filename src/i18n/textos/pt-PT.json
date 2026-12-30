@@ -709,7 +709,7 @@
             "marcas": "Excel e MS Project são marcas da Microsoft; Google Sheets, da Google. Estas, o ProjectLibre e o GanttProject aparecem aqui só para dizer que ficheiros a aplicação abre. O ObraFácil não tem ligação a nenhum deles.",
             "formatos": {
                 "titulo": "Que ficheiro serve?",
-                "texto": "Pode ser um só, com tudo em separadores, ou vários da mesma obra. Até 20 MB cada.",
+                "texto": "Pode ser um só, com tudo em separadores, ou vários da mesma obra. Até 20 MB cada.",
                 "itens": {
                     "excel": {
                         "texto": "Orçamento, cronograma, despesas, equipa e compras. Traga com os separadores que tiver."

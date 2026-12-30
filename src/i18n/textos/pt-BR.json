@@ -550,7 +550,7 @@
             "texto": "Tem o orçamento no Excel? O cronograma no MS Project? Escolha o arquivo e a obra já começa com etapas, valores, equipe e compras.",
             "formatos": {
                 "titulo": "Qual arquivo serve?",
-                "texto": "Pode ser um só, com tudo em abas, ou vários da mesma obra. Até 20 MB cada.",
+                "texto": "Pode ser um só, com tudo em abas, ou vários da mesma obra. Até 20 MB cada.",
                 "itens": {
                     "excel": {
                         "nome": "Excel",

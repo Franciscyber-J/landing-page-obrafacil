@@ -1084,7 +1084,7 @@
             "marcas": "Excel and MS Project are trademarks of Microsoft; Google Sheets is a trademark of Google. They, ProjectLibre and GanttProject are named here only to say which files the app opens. ObraFácil is not affiliated with any of them.",
             "formatos": {
                 "titulo": "Which files work?",
-                "texto": "It can be a single file with everything in tabs, or several files for the same project. Up to 20 MB each.",
+                "texto": "It can be a single file with everything in tabs, or several files for the same project. Up to 20 MB each.",
                 "itens": {
                     "excel": {
                         "nome": "Excel",

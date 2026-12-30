@@ -890,7 +890,7 @@
                     "artigo": "Gemini’yi bağlayın"
                 },
                 "outra": {
-                    "nome": "Başka bir yapay zekâ",
+                    "nome": "Diğer",
                     "texto": "Oturum açmalı MCP bağlayıcılarını kabul ediyorsa çalışır. ObraFácil onu tanımıyorsa izin sayfası bunu söyler.",
                     "artigo": "Başka bir yapay zekâ bağlayın"
                 }
@@ -1084,7 +1084,7 @@
             "marcas": "Excel ve MS Project, Microsoft’un; Google E-Tablolar, Google’ın markasıdır. ProjectLibre ve GanttProject ile birlikte burada yalnızca uygulamanın hangi dosyaları açtığını göstermek için yer alırlar. ObraFácil’in hiçbiriyle bağlantısı yoktur.",
             "formatos": {
                 "titulo": "Hangi dosya olur?",
-                "texto": "Her şeyin sayfalarda olduğu tek dosya da olur, aynı şantiyeye ait birkaç dosya da. Her biri en fazla 20 MB.",
+                "texto": "Her şeyin sayfalarda olduğu tek dosya da olur, aynı şantiyeye ait birkaç dosya da. Her biri en fazla 20 MB.",
                 "itens": {
                     "excel": {
                         "nome": "Excel",

@@ -754,7 +754,7 @@
         "menu": "AI",
         "metaTitulo": "營造工程 AI：在 ObraFácil 使用 Claude 與 ChatGPT",
         "metaDescricao": "跟 Claude 或 ChatGPT 聊天，就能要施工日誌、待付款和進度表。AI 依照您的權限，在 ObraFácil 查看並記錄。",
-        "titulo": "說說今天工地的狀況，\n施工日誌交給 AI 寫。",
+        "titulo": "說說今天的工地，\n施工日誌交給 AI 寫。",
         "texto": "把 Claude 或 ChatGPT 連到 ObraFácil，像交代工班一樣開口就行。結果會直接出現在 App 裡。",
         "verComo": "看看怎麼連結",
         "soPagos": "單一工程與 PRO 方案提供，免費方案沒有。",
@@ -791,7 +791,7 @@
             }
         },
         "dia": {
-            "titulo": "工地的一天，一次交代一件事",
+            "titulo": "工地的一天，一⁠次交代一件事",
             "texto": "打字或用說的都行，照您平常的講法。如果少了什麼資訊，AI 可能會問您。",
             "artigo": "AI 能做的所有事情",
             "momentos": {
@@ -993,7 +993,7 @@
         "metaTitulo": "從 Excel、MS Project 匯入工程進度表與估價單",
         "metaDescricao": "把 Excel、Google 試算表、MS Project（XML）或 ProjectLibre 的估價單和進度表帶進 ObraFácil。免費開始使用。",
         "nome": "從檔案匯入工程",
-        "titulo": "不必從頭輸入，\n**把現有的工程檔案帶進來。**",
+        "titulo": "不必從頭輸入，\n**現有的檔案直接匯入。**",
         "texto": "工項、金額、團隊和採購直接進到工程裡。您看一眼，想改就改，這樣就好了。",
         "formatosLinha": "支援 Excel、Google 試算表、CSV、另存為 XML 的 MS Project、ProjectLibre 和 GanttProject。",
         "noGratis": "免費方案可以匯入 1 個工程。",
@@ -1079,7 +1079,7 @@
             "marcas": "Excel 和 MS Project 是 Microsoft 的商標，Google 試算表是 Google 的商標。這裡提到它們以及 ProjectLibre 和 GanttProject，只是為了說明 App 能開啟哪些檔案。ObraFácil 與它們都沒有關聯。",
             "formatos": {
                 "titulo": "哪些檔案可以用？",
-                "texto": "可以是把所有內容分成工作表的一個檔案，也可以是同一個工程的多個檔案。每個最多 20 MB。",
+                "texto": "可以是把所有內容分成工作表的一個檔案，也可以是同一個工程的多個檔案。每個最多 20 MB。",
                 "itens": {
                     "excel": {
                         "nome": "Excel",
@@ -1165,7 +1165,7 @@
                 "leitura": "在免費方案中，即將到期的款項、採購明細和第二件起的工具僅供查看。訂閱後立即開放。"
             },
             "faq": {
-                "titulo": "匯入工程前的常見問題",
+                "titulo": "匯入前的常見問題",
                 "itens": {
                     "mudar": {
                         "p": "建立之前可以修改嗎？",

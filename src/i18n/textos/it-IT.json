@@ -1089,7 +1089,7 @@
             "marcas": "Excel e MS Project sono marchi di Microsoft; Fogli Google, di Google. Qui sono citati, insieme a ProjectLibre e GanttProject, solo per dire quali file apre l'app. ObraFácil non ha legami con nessuno di loro.",
             "formatos": {
                 "titulo": "Quale file va bene?",
-                "texto": "Può essere uno solo, con tutto nelle schede, oppure più file dello stesso cantiere. Fino a 20 MB ciascuno.",
+                "texto": "Può essere uno solo, con tutto nelle schede, oppure più file dello stesso cantiere. Fino a 20 MB ciascuno.",
                 "itens": {
                     "excel": {
                         "nome": "Excel",

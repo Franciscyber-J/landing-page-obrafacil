@@ -5,6 +5,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, FileSpreadsheet, RotateCcw } from 'lucide-react';
 import { curvaPelosPontos } from '../../movimento.js';
+import { comMovimento } from '../../useAVista.js';
 import { CENAS_DA_PLANILHA, cenaDoIdioma, leituraDaCena, textoDaCelula } from '../../trazer.js';
 import { CelularQueTroca } from '../aparelho/Aparelho.jsx';
 import styles from './Trazer.module.css';
@@ -13,6 +14,9 @@ const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
 // Linhas vazias antes e depois: a planilha continua para fora da tela.
 const ANTES = 2;
 const DEPOIS = 3;
+
+// Quanto a planilha leva para cobrir a tela do celular (a fase 'cobre' de HistoriaDoArquivo.jsx).
+export const COBRIR = 340;
 
 const meioDaLinha = (cena, n) => cena.base + n * cena.passo;
 
@@ -29,7 +33,7 @@ function Linhas({ cena, comVisto = true }) {
                 </span>
                 {LETRAS.map((letra, c) => {
                     const v = linha?.celulas[c];
-                    return <span key={letra} data-cheia={v ? 'sim' : undefined}>{v && textoDaCelula(t, v)}</span>;
+                    return <span key={letra} data-cheia={v ? 'sim' : undefined}>{v && <span data-texto>{textoDaCelula(t, v)}</span>}</span>;
                 })}
             </div>
         );
@@ -90,7 +94,19 @@ export default function PlanilhaViraObra({ ref, codigo, qual, fase, volta, ritmo
     const folha = useRef(null);
     const cena = useMemo(() => cenaDoIdioma(codigo, qual), [codigo, qual]);
     const c = (campo) => t(`trazer.planilha.${campo}`);
-    const coberta = fase === 'espera' || fase === 'escolhe' || fase === 'le';
+    const coberta = fase === 'espera' || fase === 'escolhe' || fase === 'cobre' || fase === 'le';
+
+    // A planilha cobre a tela aos poucos, e outra aba surge no lugar da de antes: nada troca de uma vez.
+    const antes = useRef({ cena, coberta });
+    useLayoutEffect(() => {
+        const de = antes.current;
+        antes.current = { cena, coberta };
+        if (!comMovimento()) return;
+        const surgir = (quem) => folha.current.querySelectorAll(quem).forEach((e) => e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: COBRIR, easing: 'ease-in-out' }));
+        if (coberta && !de.coberta) surgir('[data-parte="vidro"]');
+        // Só o que está escrito: as linhas da folha não piscam.
+        if (cena !== de.cena) surgir('[data-parte="celulas"] [data-texto]');
+    }, [cena, coberta]);
 
     useLayoutEffect(() => {
         if (fase !== 'le') return undefined;
@@ -112,8 +128,8 @@ export default function PlanilhaViraObra({ ref, codigo, qual, fase, volta, ritmo
                     </button>
                 </div>
                 <div className={styles.letras} aria-hidden="true"><span />{LETRAS.map((l) => <span key={l}>{l}</span>)}</div>
-                <div ref={folha} key={cena.id} className={styles.folha}>
-                    <div aria-hidden="true"><Linhas cena={cena} /></div>
+                <div ref={folha} className={styles.folha}>
+                    <div data-parte="celulas" aria-hidden="true"><Linhas cena={cena} /></div>
                     <div className={styles.aparelho}>
                         <CelularQueTroca codigo={codigo} telas={CENAS_DA_PLANILHA.map(({ id, tela }) => ({ tela, alt: c(`cenas.${id}.tela`) }))} ativa={qual}>
                             {fase === 'criada' && <span className={styles.criada} style={{ left: `${nome.x}%`, top: `${nome.y}%`, width: `${nome.l}%`, height: `${nome.a}%` }} />}

@@ -1094,7 +1094,7 @@
             "marcas": "Excel i MS Project to znaki towarowe Microsoft, a Arkusze Google należą do Google. Wymieniamy je tu, razem z ProjectLibre i GanttProject, tylko po to, żeby pokazać, jakie pliki otwiera aplikacja. ObraFácil nie jest z nimi powiązany.",
             "formatos": {
                 "titulo": "Jaki plik się nada?",
-                "texto": "Może być jeden, ze wszystkim w zakładkach, albo kilka z tej samej budowy. Do 20 MB każdy.",
+                "texto": "Może być jeden, ze wszystkim w zakładkach, albo kilka z tej samej budowy. Do 20 MB każdy.",
                 "itens": {
                     "excel": {
                         "nome": "Excel",

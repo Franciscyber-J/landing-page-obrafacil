@@ -6,14 +6,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { cenaDoIdioma, leituraDaCena } from '../../trazer.js';
 import useAVista, { comMovimento } from '../../useAVista.js';
 import Passos from './Passos.jsx';
-import PlanilhaViraObra from './PlanilhaViraObra.jsx';
+import PlanilhaViraObra, { COBRIR } from './PlanilhaViraObra.jsx';
 
 // Em ms, antes do ritmo. escolhe: o arquivo escolhido. criada: o nome da obra no app.
 const TEMPO = { escolhe: 1100, criada: 1500 };
 // Com a planilha à vista, quanto espera para começar: um respiro; se a página abriu já com ela na tela, tempo de ler o título.
 const RESPIRO = { chegou: 250, abriu: 1600 };
 
-// fase: null (o fim, tudo parado) → 'espera' (a planilha cobre a tela, ainda longe da vista) → 'escolhe' → 'le' → 'criada' → null.
+// fase: null (o fim, tudo parado) → 'espera' (a planilha cobre a tela, ainda longe da vista) → 'escolhe' (ou 'cobre', ao trocar de aba) → 'le' → 'criada' → null.
 export default function HistoriaDoArquivo({ codigo, ritmo = 1 }) {
     const conjunto = useRef(null);
     const planilha = useRef(null);
@@ -69,6 +69,7 @@ export default function HistoriaDoArquivo({ codigo, ritmo = 1 }) {
         const { total } = leituraDaCena(cenaDoIdioma(codigo, qual), ritmo);
         const [dura, depois] = {
             escolhe: [TEMPO.escolhe * ritmo, () => { setFase('le'); setPasso(2); }],
+            cobre: [COBRIR, () => setFase('le')],
             le: [total, () => { setFase('criada'); setPasso(3); }],
             criada: [TEMPO.criada * ritmo, () => setFase(null)],
         }[fase];
@@ -76,8 +77,8 @@ export default function HistoriaDoArquivo({ codigo, ritmo = 1 }) {
         return () => window.clearTimeout(id);
     }, [codigo, fase, qual, volta, ritmo]);
 
-    // Outra aba: o arquivo é o mesmo, então a história vai direto para a leitura dela.
-    const trocar = (n) => comecar(n, comMovimento() ? 'le' : null);
+    // Outra aba: o arquivo é o mesmo, então a planilha cobre a tela e a história vai direto para a leitura dela.
+    const trocar = (n) => comecar(n, comMovimento() ? 'cobre' : null);
     const deNovo = () => {
         comecar(qual, 'escolhe');
         setPasso(1);

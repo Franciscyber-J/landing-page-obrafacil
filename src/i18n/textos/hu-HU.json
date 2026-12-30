@@ -760,7 +760,7 @@
         "metaTitulo": "MI az építkezésen: Claude és ChatGPT az ObraFácilban",
         "metaDescricao": "Napi jelentés, esedékes tételek, ütemterv egy beszélgetésben a Claude-dal vagy a ChatGPT-vel. Az MI a te jogosultságaiddal keres és rögzít.",
         "titulo": "Meséld el, milyen napotok volt.\nAz MI kitölti az építési naplót.",
-        "texto": "Csatlakoztasd a Claude-ot vagy a ChatGPT-t az ObraFácilhoz, és kérj tőle úgy, ahogy a csapatodtól kérnél. Az eredmény az alkalmazásban jelenik meg.",
+        "texto": "Csatlakoztasd a Claude-⁠ot vagy a ChatGPT-⁠t az ObraFácilhoz, és kérj tőle úgy, ahogy a csapatodtól kérnél. Az eredmény az alkalmazásban jelenik meg.",
         "verComo": "Így csatlakoztathatod",
         "soPagos": "Az Egy projekt és a PRO csomagban. Az Ingyenes csomagban nincs benne.",
         "demo": {
@@ -768,7 +768,7 @@
             "pausar": "Példa megállítása",
             "continuar": "Példa folytatása",
             "voce": "Te",
-            "ia": "A te MI-d",
+            "ia": "A te MI-⁠d",
             "pensando": "Átnézi a projekt adatait…",
             "aviso": "Példabeszélgetés. A képernyők az alkalmazásból vannak, példaadatokkal.",
             "cenas": {
@@ -858,12 +858,12 @@
             "passos": {
                 "copiar": {
                     "titulo": "Másold ki a címet",
-                    "texto": "Az alkalmazásban nyisd meg: Profil, Fiók, Csatlakoztatott MI. A címet illeszd be az MI-dbe egyéni összekötőként.",
+                    "texto": "Az alkalmazásban nyisd meg: Profil, Fiók, Csatlakoztatott MI. A címet illeszd be az MI-⁠dbe egyéni összekötőként.",
                     "tela": "A Csatlakoztatott MI képernyő az alkalmazásban, a kimásolható címmel és a Claude lépéseivel"
                 },
                 "permitir": {
                     "titulo": "Jelentkezz be, és koppints az Engedélyezés gombra",
-                    "texto": "Az oldal az ObraFácilé, és megmutatja, mit tehet majd az MI. A jelszavad soha nem jut el az MI-hez.",
+                    "texto": "Az oldal az ObraFácilé, és megmutatja, mit tehet majd az MI. A jelszavad soha nem jut el az MI-⁠hez.",
                     "tela": "Az ObraFácil oldala, ahol engedélyezed az MI hozzáférését"
                 },
                 "pronto": {
@@ -872,7 +872,7 @@
                     "tela": "A Csatlakoztatott MI képernyő az alkalmazásban, a Claude csatlakoztatásáról szóló üzenettel"
                 }
             },
-            "qualTitulo": "Melyik MI-t használod?",
+            "qualTitulo": "Melyik MI-⁠t használod?",
             "ias": {
                 "claude": {
                     "nome": "Claude",
@@ -881,7 +881,7 @@
                 },
                 "chatgpt": {
                     "nome": "ChatGPT",
-                    "texto": "A weboldalon, számítógépen csatlakoztatható. Hogy elérhető-e, az a ChatGPT-csomagodtól és a fiókodtól függ.",
+                    "texto": "A weboldalon, számítógépen csatlakoztatható. Hogy elérhető-e, az a ChatGPT-⁠csomagodtól és a fiókodtól függ.",
                     "artigo": "A ChatGPT csatlakoztatása"
                 },
                 "gemini": {
@@ -915,7 +915,7 @@
                 "chaves": {
                     "titulo": "A kapcsolókat csak te állítod",
                     "texto": "Bármelyik csoportot bármikor be- vagy kikapcsolhatod. Az MI egyet sem tud bekapcsolni, és fizetni sem fizet.",
-                    "tela": "Az MI-kapcsolók képernyő az alkalmazásban"
+                    "tela": "Az MI-⁠kapcsolók képernyő az alkalmazásban"
                 },
                 "registro": {
                     "titulo": "Amit tett, annak nyoma marad",
@@ -928,27 +928,27 @@
                     "tela": "A Csatlakoztatott MI képernyő az alkalmazásban, a Kapcsolat bontása gombbal"
                 },
                 "convidados": {
-                    "titulo": "A meghívottak MI-jéről te döntesz",
-                    "texto": "A mérnök, a csapat és az ügyfél csak akkor használhatja a saját MI-jét a projektedben, ha megengeded.",
-                    "tela": "A Meghívottak MI-je képernyő az alkalmazásban, projektenként és szerepenként"
+                    "titulo": "A meghívottak MI-⁠jéről te döntesz",
+                    "texto": "A mérnök, a csapat és az ügyfél csak akkor használhatja a saját MI-⁠jét a projektedben, ha megengeded.",
+                    "tela": "A Meghívottak MI-⁠je képernyő az alkalmazásban, projektenként és szerepenként"
                 }
             },
             "artigo": "Az MI biztonsága és kapcsolói"
         },
         "voz": {
             "titulo": "Csupa malter a kezed? Mondd el szóban.",
-            "texto": "Az ObraFácilban saját MI-csevegés is van. Tartsd nyomva a mikrofont, és mondd el, mi történt az építkezésen, vagy majd leparkolva, a kisbuszban. A szöveg megjelenik, hogy küldés előtt átnézhesd.",
-            "tela": "Az MI-csevegés az alkalmazásban, a jelentés kérésével, három fotóval és az elkészült piszkozattal",
+            "texto": "Az ObraFácilban saját MI-⁠csevegés is van. Tartsd nyomva a mikrofont, és mondd el, mi történt az építkezésen, vagy majd leparkolva, a kisbuszban. A szöveg megjelenik, hogy küldés előtt átnézhesd.",
+            "tela": "Az MI-⁠csevegés az alkalmazásban, a jelentés kérésével, három fotóval és az elkészült piszkozattal",
             "pontos": {
-                "fotos": "Küldj vele legfeljebb 20 fotót. A jelentésbe kerülnek, nem az MI-hez.",
-                "chave": "A saját Anthropic- (Claude) vagy OpenAI-fiókod (ChatGPT) API-kulcsával működik. A használatot ők számlázzák, a havi keretet te állítod be.",
+                "fotos": "Küldj vele legfeljebb 20 fotót. A jelentésbe kerülnek, nem az MI-⁠hez.",
+                "chave": "A saját Anthropic- (Claude) vagy OpenAI-⁠fiókod (ChatGPT) API-kulcsával működik. A használatot ők számlázzák, a havi keretet te állítod be.",
                 "internet": "Internet kell hozzá. Windowson nincs mikrofon, ott írni kell."
             },
-            "artigo": "Így használd az MI-csevegést az alkalmazásban"
+            "artigo": "Így használd az MI-⁠csevegést az alkalmazásban"
         },
         "planos": {
             "titulo": "Az Egy projekt és a PRO csomagban benne van",
-            "texto": "Az ObraFácil nem kér külön pénzt az MI-ért. Az Ingyenes csomagban nincs benne.",
+            "texto": "Az ObraFácil nem kér külön pénzt az MI-⁠ért. Az Ingyenes csomagban nincs benne.",
             "unica": "Egyszerre egy projekt",
             "pro": "Korlátlan számú projekt"
         },
@@ -956,8 +956,8 @@
             "titulo": "Mielőtt csatlakoztatod",
             "itens": {
                 "pagar": {
-                    "p": "Fizetnem kell az MI-ért?",
-                    "r": "Attól függ, melyikért. A Claude-nál az összekötő az ingyenes csomagban is megy, a saját használati korlátaival. A ChatGPT-nél a csomagtól és a fióktól függ. Az alkalmazáson belüli csevegésnél az Anthropic vagy az OpenAI számlázza, amit használsz, az általad választott keretig. Az ObraFácil nem kér többet."
+                    "p": "Fizetnem kell az MI-⁠ért?",
+                    "r": "Attól függ, melyikért. A Claude-⁠nál az összekötő az ingyenes csomagban is megy, a saját használati korlátaival. A ChatGPT-⁠nél a csomagtól és a fióktól függ. Az alkalmazáson belüli csevegésnél az Anthropic vagy az OpenAI számlázza, amit használsz, az általad választott keretig. Az ObraFácil nem kér többet."
                 },
                 "plano": {
                     "p": "Melyik ObraFácil-csomag kell hozzá?",
@@ -968,8 +968,8 @@
                     "r": "Nem. Csak azt látja, amit te is láthatsz az adott projektben, és csak a bekapcsolt csoportokban. A fotókat nem látja. Amit megnéz, az eljut az általad választott MI cégéhez, hogy válaszolni tudjon."
                 },
                 "treino": {
-                    "p": "Az én adataimmal tanítják az MI-t?",
-                    "r": "Ez az MI cégén múlik. A Claude-nál és a ChatGPT-nél személyes fiókban te döntöd el a beállításokban, hogy a beszélgetéseid felhasználhatók-e a modell fejlesztésére. A szabály változhat: nézd meg a cég oldalán."
+                    "p": "Az én adataimmal tanítják az MI-⁠t?",
+                    "r": "Ez az MI cégén múlik. A Claude-⁠nál és a ChatGPT-⁠nél személyes fiókban te döntöd el a beállításokban, hogy a beszélgetéseid felhasználhatók-e a modell fejlesztésére. A szabály változhat: nézd meg a cég oldalán."
                 },
                 "erro": {
                     "p": "És ha az MI valamit félreért?",
@@ -977,19 +977,19 @@
                 },
                 "equipe": {
                     "p": "A csapatom is használhatja?",
-                    "r": "Igen, ha megengeded. Projektenként és szerepenként döntesz. Minden meghívott a saját MI-jét használja, azzal, amit abban a projektben amúgy is láthat és megtehet."
+                    "r": "Igen, ha megengeded. Projektenként és szerepenként döntesz. Minden meghívott a saját MI-⁠jét használja, azzal, amit abban a projektben amúgy is láthat és megtehet."
                 },
                 "internet": {
                     "p": "Internet nélkül is működik?",
-                    "r": "Az MI-hez internet kell. Az alkalmazás többi része nélküle is működik, és kézzel rögzítesz, mint mindig."
+                    "r": "Az MI-⁠hez internet kell. Az alkalmazás többi része nélküle is működik, és kézzel rögzítesz, mint mindig."
                 }
             },
-            "claude": "Adatvédelem a Claude-nál",
-            "chatgpt": "Adatvédelem a ChatGPT-nél"
+            "claude": "Adatvédelem a Claude-⁠nál",
+            "chatgpt": "Adatvédelem a ChatGPT-⁠nél"
         },
         "faixa": {
             "titulo": "Te mondod, az MI beírja",
-            "texto": "Csatlakoztasd a Claude-ot vagy a ChatGPT-t az ObraFácilhoz, és kérd el egy beszélgetésben a jelentést, az esedékes tételeket és az ütemtervet. Az Egy projekt és a PRO csomagban.",
+            "texto": "Csatlakoztasd a Claude-⁠ot vagy a ChatGPT-⁠t az ObraFácilhoz, és kérd el egy beszélgetésben a jelentést, az esedékes tételeket és az ütemtervet. Az Egy projekt és a PRO csomagban.",
             "acao": "Az MI az építkezésen",
             "legenda": "Példabeszélgetés példaadatokkal"
         }
@@ -1084,7 +1084,7 @@
             "marcas": "Az Excel és az MS Project a Microsoft, a Google Táblázatok a Google védjegye. Ezeket, valamint a ProjectLibre-t és a GanttProjectet csak azért említjük, hogy lásd, milyen fájlokat nyit meg az alkalmazás. Az ObraFácil egyikükkel sem áll kapcsolatban.",
             "formatos": {
                 "titulo": "Melyik fájl jó?",
-                "texto": "Lehet egyetlen fájl, mindennel külön munkalapon, vagy több fájl ugyanabból a projektből. Fájlonként legfeljebb 20 MB.",
+                "texto": "Lehet egyetlen fájl, mindennel külön munkalapon, vagy több fájl ugyanabból a projektből. Fájlonként legfeljebb 20 MB.",
                 "itens": {
                     "excel": {
                         "nome": "Excel",
@@ -1198,7 +1198,7 @@
                     },
                     "aparelho": {
                         "p": "Telefonon és számítógépen is működik?",
-                        "r": "Működik Androidon, iPhone-on, Windowson és böngészőben. A számítógépen van a táblázat? Olvasd be ott, és a projekt megjelenik a telefonodon."
+                        "r": "Működik Androidon, iPhone-⁠on, Windowson és böngészőben. A számítógépen van a táblázat? Olvasd be ott, és a projekt megjelenik a telefonodon."
                     },
                     "privacidade": {
                         "p": "Felkerül a fájlom az internetre?",

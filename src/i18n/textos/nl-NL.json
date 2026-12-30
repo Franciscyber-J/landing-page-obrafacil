@@ -1084,7 +1084,7 @@
             "marcas": "Excel en MS Project zijn merken van Microsoft; Google Spreadsheets is van Google. Ze staan hier, net als ProjectLibre en GanttProject, alleen om te laten zien welke bestanden de app opent. ObraFácil heeft met geen van hen een band.",
             "formatos": {
                 "titulo": "Welk bestand werkt?",
-                "texto": "Eén bestand met alles in tabbladen, of meerdere van hetzelfde project. Tot 20 MB per stuk.",
+                "texto": "Eén bestand met alles in tabbladen, of meerdere van hetzelfde project. Tot 20 MB per stuk.",
                 "itens": {
                     "excel": {
                         "nome": "Excel",

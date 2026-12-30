@@ -793,10 +793,10 @@
                 },
                 "cronograma": {
                     "aba": "Cronograma",
-                    "pedido": "La estructura va al 80 %. Apúntalo y dime si va en plazo.",
-                    "resposta": "Estructura queda al 80 %. Va con retraso: ya tendría que estar terminada.",
-                    "registro": "Estructura al 80 %",
-                    "tela": "Línea de tiempo de la obra en la app, con la etapa Estructura al 80 % y el aviso de retraso"
+                    "pedido": "La estructura va al 80 %. Apúntalo y dime si va en plazo.",
+                    "resposta": "Estructura queda al 80 %. Va con retraso: ya tendría que estar terminada.",
+                    "registro": "Estructura al 80 %",
+                    "tela": "Línea de tiempo de la obra en la app, con la etapa Estructura al 80 % y el aviso de retraso"
                 }
             }
         },
@@ -1089,7 +1089,7 @@
             "marcas": "Excel y MS Project son marcas de Microsoft; Hojas de cálculo de Google, de Google. Estas, ProjectLibre y GanttProject aparecen aquí solo para decir qué archivos abre la app. ObraFácil no tiene relación con ninguna de ellas.",
             "formatos": {
                 "titulo": "¿Qué archivo vale?",
-                "texto": "Puede ser uno solo, con todo en pestañas, o varios de la misma obra. Hasta 20 MB cada uno.",
+                "texto": "Puede ser uno solo, con todo en pestañas, o varios de la misma obra. Hasta 20 MB cada uno.",
                 "itens": {
                     "excel": {
                         "nome": "Excel",

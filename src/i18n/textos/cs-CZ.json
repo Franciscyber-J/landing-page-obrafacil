@@ -798,10 +798,10 @@
                 },
                 "cronograma": {
                     "aba": "Harmonogram",
-                    "pedido": "Konstrukce je na 80 %. Zapiš to a řekni mi, jestli stíháme.",
-                    "resposta": "Železobetonová konstrukce je teď na 80 %. Etapa má zpoždění: už měla být hotová.",
-                    "registro": "Konstrukce na 80 %",
-                    "tela": "Časová osa stavby v aplikaci, s etapou Železobetonová konstrukce na 80 % a upozorněním na zpoždění"
+                    "pedido": "Konstrukce je na 80 %. Zapiš to a řekni mi, jestli stíháme.",
+                    "resposta": "Železobetonová konstrukce je teď na 80 %. Etapa má zpoždění: už měla být hotová.",
+                    "registro": "Konstrukce na 80 %",
+                    "tela": "Časová osa stavby v aplikaci, s etapou Železobetonová konstrukce na 80 % a upozorněním na zpoždění"
                 }
             }
         },
@@ -1094,7 +1094,7 @@
             "marcas": "Excel a MS Project jsou ochranné známky společnosti Microsoft, Tabulky Google patří společnosti Google. Uvádíme je zde, stejně jako ProjectLibre a GanttProject, jen proto, aby bylo jasné, které soubory aplikace otevře. ObraFácil s nimi není nijak spojen.",
             "formatos": {
                 "titulo": "Jaký soubor se hodí?",
-                "texto": "Stačí jeden se vším v listech, nebo víc souborů z jedné stavby. Každý do 20 MB.",
+                "texto": "Stačí jeden se vším v listech, nebo víc souborů z jedné stavby. Každý do 20 MB.",
                 "itens": {
                     "excel": {
                         "nome": "Excel",

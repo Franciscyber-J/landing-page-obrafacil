@@ -1079,7 +1079,7 @@
             "marcas": "Excel và MS Project là nhãn hiệu của Microsoft; Google Trang tính là của Google. Các tên này cùng ProjectLibre và GanttProject chỉ được nêu ở đây để cho biết ứng dụng mở được tệp nào. ObraFácil không liên kết với bên nào trong số đó.",
             "formatos": {
                 "titulo": "Tệp nào dùng được?",
-                "texto": "Có thể là một tệp chia thành nhiều trang tính, hoặc nhiều tệp của cùng một công trình. Mỗi tệp tối đa 20 MB.",
+                "texto": "Có thể là một tệp chia thành nhiều trang tính, hoặc nhiều tệp của cùng một công trình. Mỗi tệp tối đa 20 MB.",
                 "itens": {
                     "excel": {
                         "nome": "Excel",

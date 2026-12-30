@@ -788,10 +788,10 @@
                 },
                 "cronograma": {
                     "aba": "Zeitplan",
-                    "pedido": "Der Rohbau ist bei 80 %. Trag das ein und sag mir, ob wir im Plan liegen.",
-                    "resposta": "Rohbau und Tragwerk steht jetzt bei 80 %. Die Phase ist in Verzug: Sie müsste schon fertig sein.",
-                    "registro": "Rohbau bei 80 %",
-                    "tela": "Die Zeitachse des Projekts in der App, mit Rohbau und Tragwerk bei 80 % und dem Hinweis auf den Verzug"
+                    "pedido": "Der Rohbau ist bei 80 %. Trag das ein und sag mir, ob wir im Plan liegen.",
+                    "resposta": "Rohbau und Tragwerk steht jetzt bei 80 %. Die Phase ist in Verzug: Sie müsste schon fertig sein.",
+                    "registro": "Rohbau bei 80 %",
+                    "tela": "Die Zeitachse des Projekts in der App, mit Rohbau und Tragwerk bei 80 % und dem Hinweis auf den Verzug"
                 }
             }
         },
@@ -1084,7 +1084,7 @@
             "marcas": "Excel und MS Project sind Marken von Microsoft, Google Tabellen ist eine Marke von Google. Sie werden hier, wie ProjectLibre und GanttProject, nur genannt, um zu zeigen, welche Dateien die App öffnet. ObraFácil ist mit keinem davon verbunden.",
             "formatos": {
                 "titulo": "Welche Datei passt?",
-                "texto": "Eine einzige mit allem in Blättern oder mehrere vom selben Projekt. Bis 20 MB pro Datei.",
+                "texto": "Eine einzige mit allem in Blättern oder mehrere vom selben Projekt. Bis 20 MB pro Datei.",
                 "itens": {
                     "excel": {
                         "nome": "Excel",
