@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Casa Teilor",
+  "cliente": "Elena și Radu Constantin",
+  "rua": "Str. Teilor nr. 12, 400394 Cluj-Napoca",
+  "contrato": "1.650.000,00",
+  "comecou": "27.07.2026",
+  "entrega": "27.05.2027",
+  "mestre": "Ion Munteanu",
+  "funcao": "Șef de șantier",
+  "etapas": [
+   {
+    "nome": "Organizare de șantier",
+    "inicio": "27.07.2026",
+    "fim": "27.09.2026",
+    "pronto": "100 %",
+    "valor": "82.500,00"
+   },
+   {
+    "nome": "Fundații",
+    "inicio": "27.08.2026",
+    "fim": "27.10.2026",
+    "pronto": "100 %",
+    "valor": "247.500,00"
+   },
+   {
+    "nome": "Structură din beton armat",
+    "inicio": "27.09.2026",
+    "fim": "27.11.2026",
+    "pronto": "80 %",
+    "valor": "412.500,00"
+   },
+   {
+    "nome": "Zidărie",
+    "inicio": "27.10.2026",
+    "fim": "27.12.2026",
+    "pronto": "45 %",
+    "valor": "330.000,00"
+   },
+   {
+    "nome": "Instalații electrice și sanitare",
+    "inicio": "27.11.2026",
+    "fim": "27.01.2027",
+    "pronto": "10 %",
+    "valor": "247.500,00"
+   },
+   {
+    "nome": "Finisaje",
+    "inicio": "27.12.2026",
+    "fim": "27.02.2027",
+    "pronto": "0 %",
+    "valor": "330.000,00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "15.12.2026",
+    "valor": "28.875,00"
+   },
+   {
+    "dia": "24.11.2026",
+    "valor": "54.450,00"
+   },
+   {
+    "dia": "17.11.2026",
+    "valor": "42.900,00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "29.12.2026",
+    "valor": "13.200,00"
+   },
+   {
+    "dia": "05.01.2027",
+    "valor": "5.775,00"
+   },
+   {
+    "dia": "12.01.2027",
+    "valor": "247.500,00"
+   }
+  ],
+  "recebido": "907.500,00",
+  "pago": "456.225,00",
+  "aPagar": "18.975,00",
+  "sobra": "679.800,00"
+ },
+ "contas": {
+  "total": "18.975,00 lei",
+  "mao": "13.200,00 lei",
+  "andaime": "5.775,00 lei"
+ }
+}

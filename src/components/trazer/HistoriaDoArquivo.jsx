@@ -3,7 +3,7 @@
 // O primeiro desenho (o do build) já é o fim: a planilha com os vistos, a tela inteira do app e os três passos. O movimento só
 // acontece com COM_MOVIMENTO, quando a planilha está bem à vista; para fora da tela e recomeça na volta. O botão mostra de novo.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CENAS_DA_PLANILHA, leituraDaCena } from '../../trazer.js';
+import { cenaDoIdioma, leituraDaCena } from '../../trazer.js';
 import useAVista, { comMovimento } from '../../useAVista.js';
 import Passos from './Passos.jsx';
 import PlanilhaViraObra from './PlanilhaViraObra.jsx';
@@ -66,7 +66,7 @@ export default function HistoriaDoArquivo({ codigo, ritmo = 1 }) {
 
     useEffect(() => {
         if (!fase || fase === 'espera') return undefined;
-        const { total } = leituraDaCena(CENAS_DA_PLANILHA[qual], ritmo);
+        const { total } = leituraDaCena(cenaDoIdioma(codigo, qual), ritmo);
         const [dura, depois] = {
             escolhe: [TEMPO.escolhe * ritmo, () => { setFase('le'); setPasso(2); }],
             le: [total, () => { setFase('criada'); setPasso(3); }],
@@ -74,7 +74,7 @@ export default function HistoriaDoArquivo({ codigo, ritmo = 1 }) {
         }[fase];
         const id = window.setTimeout(depois, dura);
         return () => window.clearTimeout(id);
-    }, [fase, qual, volta, ritmo]);
+    }, [codigo, fase, qual, volta, ritmo]);
 
     // Outra aba: o arquivo é o mesmo, então a história vai direto para a leitura dela.
     const trocar = (n) => comecar(n, comMovimento() ? 'le' : null);
@@ -86,7 +86,7 @@ export default function HistoriaDoArquivo({ codigo, ritmo = 1 }) {
     return (
         <div ref={conjunto}>
             <PlanilhaViraObra ref={planilha} codigo={codigo} qual={qual} fase={fase} volta={volta} ritmo={ritmo} aoTrocar={trocar} aoVerDeNovo={deNovo} />
-            <Passos passo={passo} leitura={leituraDaCena(CENAS_DA_PLANILHA[qual], ritmo).total} escolhe={TEMPO.escolhe * ritmo} />
+            <Passos passo={passo} leitura={leituraDaCena(cenaDoIdioma(codigo, qual), ritmo).total} escolhe={TEMPO.escolhe * ritmo} />
         </div>
     );
 }

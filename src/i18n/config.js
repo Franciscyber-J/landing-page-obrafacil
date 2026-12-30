@@ -1,12 +1,14 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { CODIGOS, cadeia, idioma } from './idiomas.js';
+import { comDemonstracao } from './demonstracao.js';
 import { comPluraisDaBase } from './plurais.js';
 import { idiomaInicial } from './preferencia.js';
 
 // Cada idioma vira um arquivo separado no build e só é baixado quando usado
 // (o idioma da página e os da cadeia dele: variante → base → inglês → português).
 const ARQUIVOS = import.meta.glob('./textos/*.json', { import: 'default' });
+const DEMONSTRACAO = import.meta.glob('../demonstracao/*.json', { import: 'default' });
 
 const textosSobDemanda = {
     type: 'backend',
@@ -18,8 +20,8 @@ const textosSobDemanda = {
         // baixada de qualquer jeito (vem logo depois na cadeia).
         const base = idioma(codigo)?.base;
         const carregarBase = base ? ARQUIVOS[`./textos/${base}.json`] : null;
-        Promise.all([carregar(), carregarBase ? carregarBase() : null])
-            .then(([textos, daBase]) => pronto(null, daBase ? comPluraisDaBase(textos, daBase) : textos), (erro) => pronto(erro, null));
+        Promise.all([carregar(), carregarBase ? carregarBase() : null, DEMONSTRACAO[`../demonstracao/${codigo}.json`]?.()])
+            .then(([textos, daBase, dados]) => pronto(null, comDemonstracao(daBase ? comPluraisDaBase(textos, daBase) : textos, dados)), (erro) => pronto(erro, null));
     },
 };
 

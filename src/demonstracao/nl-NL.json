@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Woonhuis Lindehof",
+  "cliente": "Lotte en Joris Visser",
+  "rua": "Lindelaan 12, 3571 AB Utrecht",
+  "contrato": "560.000,00",
+  "comecou": "27-7-2026",
+  "entrega": "27-5-2027",
+  "mestre": "Henk Peters",
+  "funcao": "Uitvoerder",
+  "etapas": [
+   {
+    "nome": "Bouwplaatsinrichting",
+    "inicio": "27-7-2026",
+    "fim": "27-9-2026",
+    "pronto": "100%",
+    "valor": "28.000,00"
+   },
+   {
+    "nome": "Fundering",
+    "inicio": "27-8-2026",
+    "fim": "27-10-2026",
+    "pronto": "100%",
+    "valor": "84.000,00"
+   },
+   {
+    "nome": "Ruwbouw en draagconstructie",
+    "inicio": "27-9-2026",
+    "fim": "27-11-2026",
+    "pronto": "80%",
+    "valor": "140.000,00"
+   },
+   {
+    "nome": "Metselwerk",
+    "inicio": "27-10-2026",
+    "fim": "27-12-2026",
+    "pronto": "45%",
+    "valor": "112.000,00"
+   },
+   {
+    "nome": "Elektra en loodgieterswerk",
+    "inicio": "27-11-2026",
+    "fim": "27-1-2027",
+    "pronto": "10%",
+    "valor": "84.000,00"
+   },
+   {
+    "nome": "Afbouw",
+    "inicio": "27-12-2026",
+    "fim": "27-2-2027",
+    "pronto": "0%",
+    "valor": "112.000,00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "15-12-2026",
+    "valor": "9.800,00"
+   },
+   {
+    "dia": "24-11-2026",
+    "valor": "18.480,00"
+   },
+   {
+    "dia": "17-11-2026",
+    "valor": "14.560,00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "29-12-2026",
+    "valor": "4.480,00"
+   },
+   {
+    "dia": "5-1-2027",
+    "valor": "1.960,00"
+   },
+   {
+    "dia": "12-1-2027",
+    "valor": "84.000,00"
+   }
+  ],
+  "recebido": "308.000,00",
+  "pago": "154.840,00",
+  "aPagar": "6.440,00",
+  "sobra": "230.720,00"
+ },
+ "contas": {
+  "total": "€ 6.440,00",
+  "mao": "€ 4.480,00",
+  "andaime": "€ 1.960,00"
+ }
+}

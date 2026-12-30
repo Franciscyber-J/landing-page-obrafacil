@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Wohnhaus Am Lindenpark",
+  "cliente": "Anna und Tobias Schulz",
+  "rua": "Lindenstraße 14, 81545 München",
+  "contrato": "640.000,00",
+  "comecou": "27.07.2026",
+  "entrega": "27.05.2027",
+  "mestre": "Werner Schmitt",
+  "funcao": "Polier",
+  "etapas": [
+   {
+    "nome": "Baustelleneinrichtung",
+    "inicio": "27.07.2026",
+    "fim": "27.09.2026",
+    "pronto": "100 %",
+    "valor": "32.000,00"
+   },
+   {
+    "nome": "Gründung",
+    "inicio": "27.08.2026",
+    "fim": "27.10.2026",
+    "pronto": "100 %",
+    "valor": "96.000,00"
+   },
+   {
+    "nome": "Rohbau und Tragwerk",
+    "inicio": "27.09.2026",
+    "fim": "27.11.2026",
+    "pronto": "80 %",
+    "valor": "160.000,00"
+   },
+   {
+    "nome": "Mauerwerk",
+    "inicio": "27.10.2026",
+    "fim": "27.12.2026",
+    "pronto": "45 %",
+    "valor": "128.000,00"
+   },
+   {
+    "nome": "Elektro- und Sanitärinstallation",
+    "inicio": "27.11.2026",
+    "fim": "27.01.2027",
+    "pronto": "10 %",
+    "valor": "96.000,00"
+   },
+   {
+    "nome": "Ausbau",
+    "inicio": "27.12.2026",
+    "fim": "27.02.2027",
+    "pronto": "0 %",
+    "valor": "128.000,00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "15.12.2026",
+    "valor": "11.200,00"
+   },
+   {
+    "dia": "24.11.2026",
+    "valor": "21.120,00"
+   },
+   {
+    "dia": "17.11.2026",
+    "valor": "16.640,00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "29.12.2026",
+    "valor": "5.120,00"
+   },
+   {
+    "dia": "05.01.2027",
+    "valor": "2.240,00"
+   },
+   {
+    "dia": "12.01.2027",
+    "valor": "96.000,00"
+   }
+  ],
+  "recebido": "352.000,00",
+  "pago": "176.960,00",
+  "aPagar": "7.360,00",
+  "sobra": "263.680,00"
+ },
+ "contas": {
+  "total": "7.360,00 €",
+  "mao": "5.120,00 €",
+  "andaime": "2.240,00 €"
+ }
+}

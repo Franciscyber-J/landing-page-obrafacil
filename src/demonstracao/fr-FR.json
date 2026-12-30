@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Résidence Les Tilleuls",
+  "cliente": "Claire et Thomas Dubois",
+  "rua": "18 rue des Tilleuls, 69003 Lyon",
+  "contrato": "420 000,00",
+  "comecou": "27/07/2026",
+  "entrega": "27/05/2027",
+  "mestre": "Bernard Petit",
+  "funcao": "Chef de chantier",
+  "etapas": [
+   {
+    "nome": "Installation de chantier",
+    "inicio": "27/07/2026",
+    "fim": "27/09/2026",
+    "pronto": "100 %",
+    "valor": "21 000,00"
+   },
+   {
+    "nome": "Fondations",
+    "inicio": "27/08/2026",
+    "fim": "27/10/2026",
+    "pronto": "100 %",
+    "valor": "63 000,00"
+   },
+   {
+    "nome": "Gros œuvre et structure",
+    "inicio": "27/09/2026",
+    "fim": "27/11/2026",
+    "pronto": "80 %",
+    "valor": "105 000,00"
+   },
+   {
+    "nome": "Maçonnerie",
+    "inicio": "27/10/2026",
+    "fim": "27/12/2026",
+    "pronto": "45 %",
+    "valor": "84 000,00"
+   },
+   {
+    "nome": "Électricité et plomberie",
+    "inicio": "27/11/2026",
+    "fim": "27/01/2027",
+    "pronto": "10 %",
+    "valor": "63 000,00"
+   },
+   {
+    "nome": "Finitions",
+    "inicio": "27/12/2026",
+    "fim": "27/02/2027",
+    "pronto": "0 %",
+    "valor": "84 000,00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "15/12/2026",
+    "valor": "7 350,00"
+   },
+   {
+    "dia": "24/11/2026",
+    "valor": "13 860,00"
+   },
+   {
+    "dia": "17/11/2026",
+    "valor": "10 920,00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "29/12/2026",
+    "valor": "3 360,00"
+   },
+   {
+    "dia": "05/01/2027",
+    "valor": "1 470,00"
+   },
+   {
+    "dia": "12/01/2027",
+    "valor": "63 000,00"
+   }
+  ],
+  "recebido": "231 000,00",
+  "pago": "116 130,00",
+  "aPagar": "4 830,00",
+  "sobra": "173 040,00"
+ },
+ "contas": {
+  "total": "4 830,00 €",
+  "mao": "3 360,00 €",
+  "andaime": "1 470,00 €"
+ }
+}

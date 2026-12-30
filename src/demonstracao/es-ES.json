@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Chalet Los Olivos",
+  "cliente": "Elena y David Romero",
+  "rua": "Calle de los Olivos, 24, 46183 L’Eliana (Valencia)",
+  "contrato": "290.000,00",
+  "comecou": "27/07/2026",
+  "entrega": "27/05/2027",
+  "mestre": "Francisco López",
+  "funcao": "Encargado de obra",
+  "etapas": [
+   {
+    "nome": "Trabajos previos",
+    "inicio": "27/07/2026",
+    "fim": "27/09/2026",
+    "pronto": "100 %",
+    "valor": "14.500,00"
+   },
+   {
+    "nome": "Cimentación",
+    "inicio": "27/08/2026",
+    "fim": "27/10/2026",
+    "pronto": "100 %",
+    "valor": "43.500,00"
+   },
+   {
+    "nome": "Estructura",
+    "inicio": "27/09/2026",
+    "fim": "27/11/2026",
+    "pronto": "80 %",
+    "valor": "72.500,00"
+   },
+   {
+    "nome": "Albañilería",
+    "inicio": "27/10/2026",
+    "fim": "27/12/2026",
+    "pronto": "45 %",
+    "valor": "58.000,00"
+   },
+   {
+    "nome": "Instalaciones de electricidad y fontanería",
+    "inicio": "27/11/2026",
+    "fim": "27/01/2027",
+    "pronto": "10 %",
+    "valor": "43.500,00"
+   },
+   {
+    "nome": "Acabados",
+    "inicio": "27/12/2026",
+    "fim": "27/02/2027",
+    "pronto": "0 %",
+    "valor": "58.000,00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "15/12/2026",
+    "valor": "5.075,00"
+   },
+   {
+    "dia": "24/11/2026",
+    "valor": "9.570,00"
+   },
+   {
+    "dia": "17/11/2026",
+    "valor": "7.540,00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "29/12/2026",
+    "valor": "2.320,00"
+   },
+   {
+    "dia": "05/01/2027",
+    "valor": "1.015,00"
+   },
+   {
+    "dia": "12/01/2027",
+    "valor": "43.500,00"
+   }
+  ],
+  "recebido": "159.500,00",
+  "pago": "80.185,00",
+  "aPagar": "3.335,00",
+  "sobra": "119.480,00"
+ },
+ "contas": {
+  "total": "3.335,00 €",
+  "mao": "2.320,00 €",
+  "andaime": "1.015,00 €"
+ }
+}

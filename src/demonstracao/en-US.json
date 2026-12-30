@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Maple Grove Residence",
+  "cliente": "Sarah & James Collins",
+  "rua": "1847 Maple Grove Dr, Austin, TX 78704",
+  "contrato": "520,000.00",
+  "comecou": "7/27/2026",
+  "entrega": "5/27/2027",
+  "mestre": "Robert Hughes",
+  "funcao": "Site superintendent",
+  "etapas": [
+   {
+    "nome": "Site preparation",
+    "inicio": "7/27/2026",
+    "fim": "9/27/2026",
+    "pronto": "100%",
+    "valor": "26,000.00"
+   },
+   {
+    "nome": "Foundation",
+    "inicio": "8/27/2026",
+    "fim": "10/27/2026",
+    "pronto": "100%",
+    "valor": "78,000.00"
+   },
+   {
+    "nome": "Framing and structure",
+    "inicio": "9/27/2026",
+    "fim": "11/27/2026",
+    "pronto": "80%",
+    "valor": "130,000.00"
+   },
+   {
+    "nome": "Masonry walls",
+    "inicio": "10/27/2026",
+    "fim": "12/27/2026",
+    "pronto": "45%",
+    "valor": "104,000.00"
+   },
+   {
+    "nome": "Electrical and plumbing rough-in",
+    "inicio": "11/27/2026",
+    "fim": "1/27/2027",
+    "pronto": "10%",
+    "valor": "78,000.00"
+   },
+   {
+    "nome": "Finishes",
+    "inicio": "12/27/2026",
+    "fim": "2/27/2027",
+    "pronto": "0%",
+    "valor": "104,000.00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "12/15/2026",
+    "valor": "9,100.00"
+   },
+   {
+    "dia": "11/24/2026",
+    "valor": "17,160.00"
+   },
+   {
+    "dia": "11/17/2026",
+    "valor": "13,520.00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "12/29/2026",
+    "valor": "4,160.00"
+   },
+   {
+    "dia": "1/5/2027",
+    "valor": "1,820.00"
+   },
+   {
+    "dia": "1/12/2027",
+    "valor": "78,000.00"
+   }
+  ],
+  "recebido": "286,000.00",
+  "pago": "143,780.00",
+  "aPagar": "5,980.00",
+  "sobra": "214,240.00"
+ },
+ "contas": {
+  "total": "$5,980.00",
+  "mao": "$4,160.00",
+  "andaime": "$1,820.00"
+ }
+}

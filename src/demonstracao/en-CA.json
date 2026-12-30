@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Lakeview Residence",
+  "cliente": "Chloe & Ryan Stewart",
+  "rua": "238 Lakeshore Rd E, Oakville, ON L6J 1H8",
+  "contrato": "610,000.00",
+  "comecou": "2026-07-27",
+  "entrega": "2027-05-27",
+  "mestre": "Mark Wilson",
+  "funcao": "Site superintendent",
+  "etapas": [
+   {
+    "nome": "Site preparation",
+    "inicio": "2026-07-27",
+    "fim": "2026-09-27",
+    "pronto": "100%",
+    "valor": "30,500.00"
+   },
+   {
+    "nome": "Footings and foundation",
+    "inicio": "2026-08-27",
+    "fim": "2026-10-27",
+    "pronto": "100%",
+    "valor": "91,500.00"
+   },
+   {
+    "nome": "Framing",
+    "inicio": "2026-09-27",
+    "fim": "2026-11-27",
+    "pronto": "80%",
+    "valor": "152,500.00"
+   },
+   {
+    "nome": "Masonry",
+    "inicio": "2026-10-27",
+    "fim": "2026-12-27",
+    "pronto": "45%",
+    "valor": "122,000.00"
+   },
+   {
+    "nome": "Electrical and plumbing rough-in",
+    "inicio": "2026-11-27",
+    "fim": "2027-01-27",
+    "pronto": "10%",
+    "valor": "91,500.00"
+   },
+   {
+    "nome": "Interior finishes",
+    "inicio": "2026-12-27",
+    "fim": "2027-02-27",
+    "pronto": "0%",
+    "valor": "122,000.00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "2026-12-15",
+    "valor": "10,675.00"
+   },
+   {
+    "dia": "2026-11-24",
+    "valor": "20,130.00"
+   },
+   {
+    "dia": "2026-11-17",
+    "valor": "15,860.00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "2026-12-29",
+    "valor": "4,880.00"
+   },
+   {
+    "dia": "2027-01-05",
+    "valor": "2,135.00"
+   },
+   {
+    "dia": "2027-01-12",
+    "valor": "91,500.00"
+   }
+  ],
+  "recebido": "335,500.00",
+  "pago": "168,665.00",
+  "aPagar": "7,015.00",
+  "sobra": "251,320.00"
+ },
+ "contas": {
+  "total": "$7,015.00",
+  "mao": "$4,880.00",
+  "andaime": "$2,135.00"
+ }
+}

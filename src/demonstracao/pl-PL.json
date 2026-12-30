@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Osiedle Pod Lipami",
+  "cliente": "Katarzyna i Piotr Lewandowscy",
+  "rua": "ul. Lipowa 12, 30-702 Kraków",
+  "contrato": "1 450 000,00",
+  "comecou": "27.07.2026",
+  "entrega": "27.05.2027",
+  "mestre": "Krzysztof Wróbel",
+  "funcao": "Kierownik robót",
+  "etapas": [
+   {
+    "nome": "Zagospodarowanie placu budowy",
+    "inicio": "27.07.2026",
+    "fim": "27.09.2026",
+    "pronto": "100%",
+    "valor": "72 500,00"
+   },
+   {
+    "nome": "Fundamenty",
+    "inicio": "27.08.2026",
+    "fim": "27.10.2026",
+    "pronto": "100%",
+    "valor": "217 500,00"
+   },
+   {
+    "nome": "Konstrukcja żelbetowa",
+    "inicio": "27.09.2026",
+    "fim": "27.11.2026",
+    "pronto": "80%",
+    "valor": "362 500,00"
+   },
+   {
+    "nome": "Ściany murowane",
+    "inicio": "27.10.2026",
+    "fim": "27.12.2026",
+    "pronto": "45%",
+    "valor": "290 000,00"
+   },
+   {
+    "nome": "Instalacje elektryczne i wod.-kan.",
+    "inicio": "27.11.2026",
+    "fim": "27.01.2027",
+    "pronto": "10%",
+    "valor": "217 500,00"
+   },
+   {
+    "nome": "Wykończenie",
+    "inicio": "27.12.2026",
+    "fim": "27.02.2027",
+    "pronto": "0%",
+    "valor": "290 000,00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "15.12.2026",
+    "valor": "25 375,00"
+   },
+   {
+    "dia": "24.11.2026",
+    "valor": "47 850,00"
+   },
+   {
+    "dia": "17.11.2026",
+    "valor": "37 700,00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "29.12.2026",
+    "valor": "11 600,00"
+   },
+   {
+    "dia": "5.01.2027",
+    "valor": "5 075,00"
+   },
+   {
+    "dia": "12.01.2027",
+    "valor": "217 500,00"
+   }
+  ],
+  "recebido": "797 500,00",
+  "pago": "400 925,00",
+  "aPagar": "16 675,00",
+  "sobra": "597 400,00"
+ },
+ "contas": {
+  "total": "16 675,00 zł",
+  "mao": "11 600,00 zł",
+  "andaime": "5 075,00 zł"
+ }
+}

@@ -1,13 +1,16 @@
 // O conteúdo da página da IA (src/components/ia): as cenas da conversa, os momentos do dia, os passos, as IAs e as
 // perguntas. Os textos ficam em "ia.*"; cada afirmação e de onde ela vem: docs/PAGINA_DA_IA.md. Módulo puro, sem React.
 
+import { medidasDasTelas } from './telas.js';
+
 // Conversa da abertura. tela: a do app em que o resultado aparece. alvo: onde ele está na tela, em % da largura e da
-// altura dela (o contorno laranja e o fio que sai da conversa); medido por ferramentas/telas/telas_da_ia.py.
+// altura dela (o contorno laranja e o fio que sai da conversa); medido em cada idioma por ferramentas/telas/telas_da_ia.py.
 export const CENAS = [
-    { id: 'diario', tela: 'ia_diario', alvo: { x: 4.1, y: 60.9, l: 91.9, a: 23.8 } },
-    { id: 'contas', tela: 'ia_contas', alvo: { x: 5.1, y: 66.1, l: 89.8, a: 4.7 } },
-    { id: 'cronograma', tela: 'ia_cronograma', alvo: { x: 5.1, y: 76.8, l: 89.8, a: 5.9 } },
+    { id: 'diario', tela: 'ia_diario' },
+    { id: 'contas', tela: 'ia_contas' },
+    { id: 'cronograma', tela: 'ia_cronograma' },
 ];
+export const alvoDaCena = (codigo, cena) => medidasDasTelas(codigo)[cena.tela];
 
 export const MOMENTOS = ['cedo', 'canteiro', 'loja', 'fim', 'noite'];
 

@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Moradia T4 Quinta da Fonte",
+  "cliente": "Ana e Pedro Lopes",
+  "rua": "Rua da Fonte, 18, 4710-123 Braga",
+  "contrato": "265 000,00",
+  "comecou": "27/07/2026",
+  "entrega": "27/05/2027",
+  "mestre": "Manuel Pereira",
+  "funcao": "Encarregado de obra",
+  "etapas": [
+   {
+    "nome": "Trabalhos preparatórios",
+    "inicio": "27/07/2026",
+    "fim": "27/09/2026",
+    "pronto": "100%",
+    "valor": "13 250,00"
+   },
+   {
+    "nome": "Fundações",
+    "inicio": "27/08/2026",
+    "fim": "27/10/2026",
+    "pronto": "100%",
+    "valor": "39 750,00"
+   },
+   {
+    "nome": "Estrutura",
+    "inicio": "27/09/2026",
+    "fim": "27/11/2026",
+    "pronto": "80%",
+    "valor": "66 250,00"
+   },
+   {
+    "nome": "Alvenarias",
+    "inicio": "27/10/2026",
+    "fim": "27/12/2026",
+    "pronto": "45%",
+    "valor": "53 000,00"
+   },
+   {
+    "nome": "Instalações elétricas e de águas",
+    "inicio": "27/11/2026",
+    "fim": "27/01/2027",
+    "pronto": "10%",
+    "valor": "39 750,00"
+   },
+   {
+    "nome": "Acabamentos",
+    "inicio": "27/12/2026",
+    "fim": "27/02/2027",
+    "pronto": "0%",
+    "valor": "53 000,00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "15/12/2026",
+    "valor": "4 637,50"
+   },
+   {
+    "dia": "24/11/2026",
+    "valor": "8 745,00"
+   },
+   {
+    "dia": "17/11/2026",
+    "valor": "6 890,00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "29/12/2026",
+    "valor": "2 120,00"
+   },
+   {
+    "dia": "05/01/2027",
+    "valor": "927,50"
+   },
+   {
+    "dia": "12/01/2027",
+    "valor": "39 750,00"
+   }
+  ],
+  "recebido": "145 750,00",
+  "pago": "73 272,50",
+  "aPagar": "3 047,50",
+  "sobra": "109 180,00"
+ },
+ "contas": {
+  "total": "3 047,50 €",
+  "mao": "2 120,00 €",
+  "andaime": "927,50 €"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Rodinný dům Pod Lipami",
+  "cliente": "Lucie a Pavel Černí",
+  "rua": "Lipová 12, 602 00 Brno",
+  "contrato": "9 800 000,00",
+  "comecou": "27. 7. 2026",
+  "entrega": "27. 5. 2027",
+  "mestre": "Josef Krejčí",
+  "funcao": "Stavbyvedoucí",
+  "etapas": [
+   {
+    "nome": "Zařízení staveniště",
+    "inicio": "27. 7. 2026",
+    "fim": "27. 9. 2026",
+    "pronto": "100 %",
+    "valor": "490 000,00"
+   },
+   {
+    "nome": "Základy",
+    "inicio": "27. 8. 2026",
+    "fim": "27. 10. 2026",
+    "pronto": "100 %",
+    "valor": "1 470 000,00"
+   },
+   {
+    "nome": "Železobetonová konstrukce",
+    "inicio": "27. 9. 2026",
+    "fim": "27. 11. 2026",
+    "pronto": "80 %",
+    "valor": "2 450 000,00"
+   },
+   {
+    "nome": "Zdivo",
+    "inicio": "27. 10. 2026",
+    "fim": "27. 12. 2026",
+    "pronto": "45 %",
+    "valor": "1 960 000,00"
+   },
+   {
+    "nome": "Elektroinstalace a ZTI",
+    "inicio": "27. 11. 2026",
+    "fim": "27. 1. 2027",
+    "pronto": "10 %",
+    "valor": "1 470 000,00"
+   },
+   {
+    "nome": "Dokončovací práce",
+    "inicio": "27. 12. 2026",
+    "fim": "27. 2. 2027",
+    "pronto": "0 %",
+    "valor": "1 960 000,00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "15. 12. 2026",
+    "valor": "171 500,00"
+   },
+   {
+    "dia": "24. 11. 2026",
+    "valor": "323 400,00"
+   },
+   {
+    "dia": "17. 11. 2026",
+    "valor": "254 800,00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "29. 12. 2026",
+    "valor": "78 400,00"
+   },
+   {
+    "dia": "5. 1. 2027",
+    "valor": "34 300,00"
+   },
+   {
+    "dia": "12. 1. 2027",
+    "valor": "1 470 000,00"
+   }
+  ],
+  "recebido": "5 390 000,00",
+  "pago": "2 709 700,00",
+  "aPagar": "112 700,00",
+  "sobra": "4 037 600,00"
+ },
+ "contas": {
+  "total": "112 700,00 Kč",
+  "mao": "78 400,00 Kč",
+  "andaime": "34 300,00 Kč"
+ }
+}

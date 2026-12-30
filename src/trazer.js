@@ -2,67 +2,73 @@
 // formatos, para onde vai cada coisa e as perguntas. Só no idioma com rotas.trazer. De onde vem cada afirmação: docs/TRAZER.md.
 // Módulo puro: a página, os dados estruturados, o llms.txt e os testes leem daqui.
 
-// Uma cena: a aba da planilha e a tela do app em que ela aparece. A planilha é nossa e inventada, com os números da obra de
-// demonstração, a mesma da tela: trocou a tela, confira os números. As linhas têm a altura das linhas da tela, para cada uma
-// ficar ao lado do que ela vira:
-//   passo: a altura de uma linha, em partes da altura da tela; base: o meio da primeira linha de `linhas` na tela;
-//   nome: onde o nome da obra está na tela, em % (o contorno do fim da história);
+import { medidasDasTelas } from './telas.js';
+
+// Uma cena: a aba da planilha e a tela do app em que ela aparece. A planilha é nossa e inventada, com os dados da obra de
+// demonstração do idioma, os mesmos da tela.
 //   linhas: as células de A a F, a F debaixo do celular (null = linha vazia). tipo 'titulo' (negrito), 'cabeca' (nome das colunas) ou 'entra' (a que tem
 //   par na tela: ganha o visto quando a leitura passa por ela).
+//   Célula com "=": dado da obra de demonstração (nome, data, valor), de src/demonstracao/<idioma>.json. As outras são palavras de
+//   trazer.planilha.celulas.
+const etapa = (n, anotado, tipo = 'entra') => ({
+    tipo, celulas: [...['nome', 'inicio', 'fim', 'pronto', 'valor'].map((campo) => `=etapas.${n}.${campo}`), anotado],
+});
 export const CENAS_DA_PLANILHA = [
     {
         id: 'cronograma',
         tela: 'ia_cronograma',
-        passo: 0.0564,
-        base: 0.0576,
-        nome: { x: 3, y: 34.4, l: 82, a: 9.6 },
         linhas: [
             { tipo: 'titulo', celulas: ['controle'] },
-            { celulas: ['obra'] },
-            { celulas: ['cliente'] },
-            { celulas: ['rua'] },
+            { celulas: ['=obra'] },
+            { celulas: ['=cliente'] },
+            { celulas: ['=rua'] },
             null,
-            { celulas: ['total', '480.000,00'] },
-            { celulas: ['comecou', '27/07/2026'] },
-            { celulas: ['entrega', '27/05/2027'] },
-            { celulas: ['mestre', 'joao'] },
+            { celulas: ['total', '=contrato'] },
+            { celulas: ['comecou', '=comecou'] },
+            { celulas: ['entrega', '=entrega'] },
+            { celulas: ['=funcao', '=mestre'] },
             null,
             { tipo: 'cabeca', celulas: ['etapa', 'inicio', 'fim', 'pronto', 'valor', 'anotado'] },
-            { tipo: 'entra', celulas: ['preliminares', '27/07/2026', '27/09/2026', '100%', '24.000,00', 'feito'] },
-            { tipo: 'entra', celulas: ['fundacoes', '27/08/2026', '27/10/2026', '100%', '72.000,00', 'feito'] },
-            { tipo: 'entra', celulas: ['estrutura', '27/09/2026', '27/11/2026', '80%', '120.000,00', 'laje'] },
-            { tipo: 'entra', celulas: ['alvenaria', '27/10/2026', '27/12/2026', '45%', '96.000,00', 'terreo'] },
-            { tipo: 'entra', celulas: ['instalacoes', '27/11/2026', '27/01/2027', '10%', '72.000,00', 'tubos'] },
-            { celulas: ['acabamentos', '27/12/2026', '27/02/2027', '0%', '96.000,00', 'piso'] },
+            etapa(0, 'feito'),
+            etapa(1, 'feito'),
+            etapa(2, 'laje'),
+            etapa(3, 'terreo'),
+            etapa(4, 'tubos'),
+            etapa(5, 'piso', undefined),
         ],
     },
     {
         id: 'financeiro',
         tela: 'ia_contas',
-        passo: 0.0557,
-        base: 0.0125,
-        nome: { x: 4, y: 7.4, l: 92, a: 7.6 },
         linhas: [
             { tipo: 'titulo', celulas: ['dinheiro'] },
             { tipo: 'cabeca', celulas: ['gastos', 'dia', null, null, 'valor', 'onde'] },
-            { celulas: ['bloco', '15/12/2026', null, null, '8.400,00', 'ceramica'] },
-            { celulas: ['aco', '24/11/2026', null, null, '15.840,00', 'ferragens'] },
-            { celulas: ['concreto', '17/11/2026', null, null, '12.480,00', 'concreteira'] },
+            { celulas: ['bloco', '=gastos.0.dia', null, null, '=gastos.0.valor', 'ceramica'] },
+            { celulas: ['aco', '=gastos.1.dia', null, null, '=gastos.1.valor', 'ferragens'] },
+            { celulas: ['concreto', '=gastos.2.dia', null, null, '=gastos.2.valor', 'concreteira'] },
             null,
             { tipo: 'cabeca', celulas: ['oque', null, null, null, 'valor'] },
-            { tipo: 'entra', celulas: ['recebido', null, null, null, '264.000,00'] },
-            { tipo: 'entra', celulas: ['pago', null, null, null, '132.720,00'] },
+            { tipo: 'entra', celulas: ['recebido', null, null, null, '=recebido'] },
+            { tipo: 'entra', celulas: ['pago', null, null, null, '=pago'] },
             { tipo: 'cabeca', celulas: ['aVencer', 'dia', null, null, 'valor'] },
-            { celulas: ['empreita', '29/12/2026', null, null, '3.840,00'] },
-            { celulas: ['andaime', '05/01/2027', null, null, '1.680,00'] },
-            { tipo: 'entra', celulas: ['apagar', null, null, null, '5.520,00'] },
-            { tipo: 'entra', celulas: ['areceber', '12/01/2027', null, null, '72.000,00'] },
-            { tipo: 'entra', celulas: ['sobra', null, null, null, '197.760,00'] },
+            { celulas: ['empreita', '=contas.0.dia', null, null, '=contas.0.valor'] },
+            { celulas: ['andaime', '=contas.1.dia', null, null, '=contas.1.valor'] },
+            { tipo: 'entra', celulas: ['apagar', null, null, null, '=aPagar'] },
+            { tipo: 'entra', celulas: ['areceber', '=contas.2.dia', null, null, '=contas.2.valor'] },
+            { tipo: 'entra', celulas: ['sobra', null, null, null, '=sobra'] },
             null,
             null,
         ],
     },
 ];
+
+// O texto de uma célula, pelo tradutor do idioma.
+export const textoDaCelula = (t, celula) => t(celula.startsWith('=') ? `demonstracao.planilha.${celula.slice(1)}` : `trazer.planilha.celulas.${celula}`);
+
+// A cena com as medidas da tela do idioma. As linhas têm a altura das linhas da tela, para cada uma ficar ao lado do que ela vira:
+//   passo: a altura de uma linha, em partes da altura da tela; base: o meio da primeira linha de `linhas` na tela;
+//   nome: onde o nome da obra está na tela, em % (o contorno do fim da história).
+export const cenaDoIdioma = (codigo, n) => ({ ...CENAS_DA_PLANILHA[n], ...medidasDasTelas(codigo).planilha[CENAS_DA_PLANILHA[n].tela] });
 
 // A leitura de uma cena, em ms: o fio desce depressa até a primeira linha que entra na obra, passa devagar por elas, uma de cada
 // vez, e termina a tela. ritmo: 1 na página inicial; menor, mais curta.

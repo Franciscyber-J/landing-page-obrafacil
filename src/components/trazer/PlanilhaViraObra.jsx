@@ -1,10 +1,10 @@
 // A planilha que vira obra: o celular pousa em cima da planilha e, onde a leitura passa, a planilha vira a tela do app. Cada
-// linha tem a altura da linha da tela que ela vira (CENAS_DA_PLANILHA, src/trazer.js); na passagem do fio, o nome sai da
+// linha tem a altura da linha da tela que ela vira (cenaDoIdioma, src/trazer.js); na passagem do fio, o nome sai da
 // planilha e pousa no lugar dele no app. Quem conta o tempo é HistoriaDoArquivo.jsx; aqui, só transform e opacity.
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, FileSpreadsheet, RotateCcw } from 'lucide-react';
-import { CENAS_DA_PLANILHA, leituraDaCena } from '../../trazer.js';
+import { CENAS_DA_PLANILHA, cenaDoIdioma, leituraDaCena, textoDaCelula } from '../../trazer.js';
 import { CelularQueTroca } from '../aparelho/Aparelho.jsx';
 import styles from './Trazer.module.css';
 
@@ -28,8 +28,7 @@ function Linhas({ cena, comVisto = true }) {
                 </span>
                 {LETRAS.map((letra, c) => {
                     const v = linha?.celulas[c];
-                    // Palavra é chave de tradução; número e data são iguais na planilha de qualquer idioma que use este exemplo.
-                    return <span key={letra}>{v && (/^[a-z]/i.test(v) ? t(`trazer.planilha.celulas.${v}`) : v)}</span>;
+                    return <span key={letra} data-cheia={v ? 'sim' : undefined}>{v && textoDaCelula(t, v)}</span>;
                 })}
             </div>
         );
@@ -40,7 +39,7 @@ function Linhas({ cena, comVisto = true }) {
 function Viajantes({ cena }) {
     const { t } = useTranslation();
     return cena.linhas.map((l, n) => l?.tipo === 'entra' && (
-        <span key={n} className={styles.viajante} data-viaja={n} style={{ '--meio': meioDaLinha(cena, n) }}>{t(`trazer.planilha.celulas.${l.celulas[0]}`)}</span>
+        <span key={n} className={styles.viajante} data-viaja={n} style={{ '--meio': meioDaLinha(cena, n) }}>{textoDaCelula(t, l.celulas[0])}</span>
     ));
 }
 
@@ -86,7 +85,7 @@ function ler(folha, cena, ritmo) {
 export default function PlanilhaViraObra({ ref, codigo, qual, fase, volta, ritmo, aoTrocar, aoVerDeNovo }) {
     const { t } = useTranslation();
     const folha = useRef(null);
-    const cena = CENAS_DA_PLANILHA[qual];
+    const cena = useMemo(() => cenaDoIdioma(codigo, qual), [codigo, qual]);
     const c = (campo) => t(`trazer.planilha.${campo}`);
     const coberta = fase === 'espera' || fase === 'escolhe' || fase === 'le';
 

@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Ihlamur Konutları",
+  "cliente": "Elif ve Can Şahin",
+  "rua": "Ihlamur Sokak No: 12, Çankaya, 06690 Ankara",
+  "contrato": "14.500.000,00",
+  "comecou": "27.07.2026",
+  "entrega": "27.05.2027",
+  "mestre": "Hasan Koç",
+  "funcao": "Ustabaşı",
+  "etapas": [
+   {
+    "nome": "Şantiye kurulumu",
+    "inicio": "27.07.2026",
+    "fim": "27.09.2026",
+    "pronto": "%100",
+    "valor": "725.000,00"
+   },
+   {
+    "nome": "Temeller",
+    "inicio": "27.08.2026",
+    "fim": "27.10.2026",
+    "pronto": "%100",
+    "valor": "2.175.000,00"
+   },
+   {
+    "nome": "Betonarme taşıyıcı sistem",
+    "inicio": "27.09.2026",
+    "fim": "27.11.2026",
+    "pronto": "%80",
+    "valor": "3.625.000,00"
+   },
+   {
+    "nome": "Duvarlar",
+    "inicio": "27.10.2026",
+    "fim": "27.12.2026",
+    "pronto": "%45",
+    "valor": "2.900.000,00"
+   },
+   {
+    "nome": "Elektrik ve sıhhi tesisat",
+    "inicio": "27.11.2026",
+    "fim": "27.01.2027",
+    "pronto": "%10",
+    "valor": "2.175.000,00"
+   },
+   {
+    "nome": "İnce işler",
+    "inicio": "27.12.2026",
+    "fim": "27.02.2027",
+    "pronto": "%0",
+    "valor": "2.900.000,00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "15.12.2026",
+    "valor": "253.750,00"
+   },
+   {
+    "dia": "24.11.2026",
+    "valor": "478.500,00"
+   },
+   {
+    "dia": "17.11.2026",
+    "valor": "377.000,00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "29.12.2026",
+    "valor": "116.000,00"
+   },
+   {
+    "dia": "05.01.2027",
+    "valor": "50.750,00"
+   },
+   {
+    "dia": "12.01.2027",
+    "valor": "2.175.000,00"
+   }
+  ],
+  "recebido": "7.975.000,00",
+  "pago": "4.009.250,00",
+  "aPagar": "166.750,00",
+  "sobra": "5.974.000,00"
+ },
+ "contas": {
+  "total": "₺166.750,00",
+  "mao": "₺116.000,00",
+  "andaime": "₺50.750,00"
+ }
+}

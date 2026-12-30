@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, Pause, Play } from 'lucide-react';
-import { CENAS } from '../../ia.js';
+import { CENAS, alvoDaCena } from '../../ia.js';
 import { enderecoDaTela } from '../../telas.js';
 import useAVista, { comMovimento } from '../../useAVista.js';
 import { CelularQueTroca } from '../aparelho/Aparelho.jsx';
@@ -165,7 +165,9 @@ export default function ConversaViva({ codigo, convite, children }) {
     const [celularAVista, setCelularAVista] = useState(false);
     const escolheu = useRef(false);
     const comecou = useRef(false);
-    const texto = (cena, campo) => t(`ia.demo.cenas.${CENAS[cena].id}.${campo}`);
+    // Os valores que a resposta das contas cita são os da tela do idioma.
+    const valores = t('demonstracao.contas', { returnObjects: true });
+    const texto = (cena, campo) => t(`ia.demo.cenas.${CENAS[cena].id}.${campo}`, valores);
     const { cena, fase, letras } = estado;
     const tamanho = texto(cena, 'pedido').length;
     const fio = useFio(palco, estado);
@@ -235,7 +237,8 @@ export default function ConversaViva({ codigo, convite, children }) {
     // rascunho.
     const [telaAtiva, setTelaAtiva] = useState(0);
     if ((!ESCREVENDO.includes(fase) || cena === 0) && telaAtiva !== cena) setTelaAtiva(cena);
-    const { alvo, tela } = CENAS[cena];
+    const { tela } = CENAS[cena];
+    const alvo = alvoDaCena(codigo, CENAS[cena]);
     const noAlvo = { left: `${alvo.x}%`, top: `${alvo.y}%`, width: `${alvo.l}%`, height: `${alvo.a}%` };
 
     return (

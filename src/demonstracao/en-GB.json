@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Willow Bank House",
+  "cliente": "Hannah & Tom Richardson",
+  "rua": "14 Willow Bank, Harrogate HG1 2AB",
+  "contrato": "340,000.00",
+  "comecou": "27/07/2026",
+  "entrega": "27/05/2027",
+  "mestre": "Paul Bennett",
+  "funcao": "Site manager",
+  "etapas": [
+   {
+    "nome": "Site set-up",
+    "inicio": "27/07/2026",
+    "fim": "27/09/2026",
+    "pronto": "100%",
+    "valor": "17,000.00"
+   },
+   {
+    "nome": "Foundations",
+    "inicio": "27/08/2026",
+    "fim": "27/10/2026",
+    "pronto": "100%",
+    "valor": "51,000.00"
+   },
+   {
+    "nome": "Frame and structure",
+    "inicio": "27/09/2026",
+    "fim": "27/11/2026",
+    "pronto": "80%",
+    "valor": "85,000.00"
+   },
+   {
+    "nome": "Blockwork and brickwork",
+    "inicio": "27/10/2026",
+    "fim": "27/12/2026",
+    "pronto": "45%",
+    "valor": "68,000.00"
+   },
+   {
+    "nome": "First-fix electrics and plumbing",
+    "inicio": "27/11/2026",
+    "fim": "27/01/2027",
+    "pronto": "10%",
+    "valor": "51,000.00"
+   },
+   {
+    "nome": "Finishes",
+    "inicio": "27/12/2026",
+    "fim": "27/02/2027",
+    "pronto": "0%",
+    "valor": "68,000.00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "15/12/2026",
+    "valor": "5,950.00"
+   },
+   {
+    "dia": "24/11/2026",
+    "valor": "11,220.00"
+   },
+   {
+    "dia": "17/11/2026",
+    "valor": "8,840.00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "29/12/2026",
+    "valor": "2,720.00"
+   },
+   {
+    "dia": "05/01/2027",
+    "valor": "1,190.00"
+   },
+   {
+    "dia": "12/01/2027",
+    "valor": "51,000.00"
+   }
+  ],
+  "recebido": "187,000.00",
+  "pago": "94,010.00",
+  "aPagar": "3,910.00",
+  "sobra": "140,080.00"
+ },
+ "contas": {
+  "total": "£3,910.00",
+  "mao": "£2,720.00",
+  "andaime": "£1,190.00"
+ }
+}

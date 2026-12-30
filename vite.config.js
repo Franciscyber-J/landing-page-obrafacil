@@ -207,4 +207,6 @@ function scriptsDaCabeca() {
 export default defineConfig({
   base: process.env.VITE_PREVIA === 'sim' ? './' : '/',
   plugins: [react(), ajudaLocal(), legalLocal(), bandeiras(), fontesDasEscritas(), scriptsDaCabeca()],
+  // Os textos do idioma e os dados da obra de demonstração dele (src/demonstracao) num arquivo só: um pedido, não dois.
+  build: { rollupOptions: { output: { manualChunks: (id) => /src\/(?:i18n\/textos|demonstracao)\/([a-z]{2}-[A-Z]{2})\.json$/.exec(id.replaceAll('\\', '/'))?.[1] } } },
 })

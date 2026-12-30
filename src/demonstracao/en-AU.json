@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Banksia Street Residence",
+  "cliente": "Sophie & Matt Harris",
+  "rua": "27 Banksia St, Ashgrove QLD 4060",
+  "contrato": "690,000.00",
+  "comecou": "27/07/2026",
+  "entrega": "27/05/2027",
+  "mestre": "Craig Mitchell",
+  "funcao": "Site supervisor",
+  "etapas": [
+   {
+    "nome": "Site works",
+    "inicio": "27/07/2026",
+    "fim": "27/09/2026",
+    "pronto": "100%",
+    "valor": "34,500.00"
+   },
+   {
+    "nome": "Slab and footings",
+    "inicio": "27/08/2026",
+    "fim": "27/10/2026",
+    "pronto": "100%",
+    "valor": "103,500.00"
+   },
+   {
+    "nome": "Frame",
+    "inicio": "27/09/2026",
+    "fim": "27/11/2026",
+    "pronto": "80%",
+    "valor": "172,500.00"
+   },
+   {
+    "nome": "Brickwork",
+    "inicio": "27/10/2026",
+    "fim": "27/12/2026",
+    "pronto": "45%",
+    "valor": "138,000.00"
+   },
+   {
+    "nome": "Rough-in (electrical and plumbing)",
+    "inicio": "27/11/2026",
+    "fim": "27/01/2027",
+    "pronto": "10%",
+    "valor": "103,500.00"
+   },
+   {
+    "nome": "Fit-out and finishes",
+    "inicio": "27/12/2026",
+    "fim": "27/02/2027",
+    "pronto": "0%",
+    "valor": "138,000.00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "15/12/2026",
+    "valor": "12,075.00"
+   },
+   {
+    "dia": "24/11/2026",
+    "valor": "22,770.00"
+   },
+   {
+    "dia": "17/11/2026",
+    "valor": "17,940.00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "29/12/2026",
+    "valor": "5,520.00"
+   },
+   {
+    "dia": "05/01/2027",
+    "valor": "2,415.00"
+   },
+   {
+    "dia": "12/01/2027",
+    "valor": "103,500.00"
+   }
+  ],
+  "recebido": "379,500.00",
+  "pago": "190,785.00",
+  "aPagar": "7,935.00",
+  "sobra": "284,280.00"
+ },
+ "contas": {
+  "total": "$7,935.00",
+  "mao": "$5,520.00",
+  "andaime": "$2,415.00"
+ }
+}

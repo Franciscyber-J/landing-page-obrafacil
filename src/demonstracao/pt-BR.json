@@ -1,0 +1,94 @@
+{
+ "dia": "2026-12-27",
+ "planilha": {
+  "obra": "Residencial Jardim das Acácias",
+  "cliente": "Mariana e Paulo Souza",
+  "rua": "Rua das Acácias, 120 – Setor Bueno, Goiânia – GO",
+  "contrato": "480.000,00",
+  "comecou": "27/07/2026",
+  "entrega": "27/05/2027",
+  "mestre": "João Batista",
+  "funcao": "Mestre de obras",
+  "etapas": [
+   {
+    "nome": "Serviços preliminares",
+    "inicio": "27/07/2026",
+    "fim": "27/09/2026",
+    "pronto": "100%",
+    "valor": "24.000,00"
+   },
+   {
+    "nome": "Fundações",
+    "inicio": "27/08/2026",
+    "fim": "27/10/2026",
+    "pronto": "100%",
+    "valor": "72.000,00"
+   },
+   {
+    "nome": "Estrutura",
+    "inicio": "27/09/2026",
+    "fim": "27/11/2026",
+    "pronto": "80%",
+    "valor": "120.000,00"
+   },
+   {
+    "nome": "Alvenaria",
+    "inicio": "27/10/2026",
+    "fim": "27/12/2026",
+    "pronto": "45%",
+    "valor": "96.000,00"
+   },
+   {
+    "nome": "Instalações elétricas e hidráulicas",
+    "inicio": "27/11/2026",
+    "fim": "27/01/2027",
+    "pronto": "10%",
+    "valor": "72.000,00"
+   },
+   {
+    "nome": "Acabamentos",
+    "inicio": "27/12/2026",
+    "fim": "27/02/2027",
+    "pronto": "0%",
+    "valor": "96.000,00"
+   }
+  ],
+  "gastos": [
+   {
+    "dia": "15/12/2026",
+    "valor": "8.400,00"
+   },
+   {
+    "dia": "24/11/2026",
+    "valor": "15.840,00"
+   },
+   {
+    "dia": "17/11/2026",
+    "valor": "12.480,00"
+   }
+  ],
+  "contas": [
+   {
+    "dia": "29/12/2026",
+    "valor": "3.840,00"
+   },
+   {
+    "dia": "05/01/2027",
+    "valor": "1.680,00"
+   },
+   {
+    "dia": "12/01/2027",
+    "valor": "72.000,00"
+   }
+  ],
+  "recebido": "264.000,00",
+  "pago": "132.720,00",
+  "aPagar": "5.520,00",
+  "sobra": "197.760,00"
+ },
+ "contas": {
+  "total": "R$ 5.520,00",
+  "mao": "R$ 3.840,00",
+  "andaime": "R$ 1.680,00"
+ }
+}

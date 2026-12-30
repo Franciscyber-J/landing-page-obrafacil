@@ -1,3 +1,7 @@
+import { publico } from './publico.js';
+import { cadeia } from './i18n/idiomas.js';
+import { MEDIDAS } from './demonstracao/medidas.js';
+
 // Telas reais do app (2.0.6), em public/telas/<idioma>/<nome>_<claro|escuro>.webp: claras no tema claro da página e
 // escuras no escuro. São as telas inteiras do próprio app, desenhadas por ele com a obra de demonstração do idioma
 // (gestao_obras, test_visual/site_206, branch das telas do site; LEIAME de lá): nada de print de aparelho.
@@ -24,23 +28,23 @@ export const IDIOMAS_COM_TELAS = [
     'ar-SA', 'he-IL', 'hi-IN', 'th-TH', 'id-ID', 'vi-VN', 'ja-JP', 'ko-KR', 'zh-TW',
 ];
 
+// As telas da página da IA e da planilha que vira obra (mesmo tamanho e mesmos nomes de arquivo das outras). Entram por
+// ferramentas/telas/telas_da_ia.py, que grava também o lugar de cada coisa nelas (src/demonstracao/medidas.js): o idioma com medidas é o
+// que tem as próprias telas. Enquanto as de um idioma não chegam, aparecem as do pt-BR, só para a prévia: o teste "todo idioma tem as
+// próprias telas da IA" fica vermelho e a página não pode ser publicada assim.
+export const TELAS_DA_IA = [
+    'ia_diario', 'ia_contas', 'ia_cronograma', 'ia_ligar', 'ia_permitir', 'ia_ligada', 'ia_conectada', 'ia_chaves', 'ia_registro',
+    'ia_convidados', 'ia_chat',
+];
+export const IDIOMAS_COM_TELAS_DA_IA = Object.keys(MEDIDAS);
+
 // Telas que ainda não chegaram a todos os idiomas. Para cada uma: os idiomas que já têm o print em
 // public/telas/<idioma>/<nome>_<claro|escuro>.webp (mesmo tamanho das outras) e a tela de TELAS que aparece no lugar, com o texto
 // alternativo dela, nos idiomas que ainda não têm. Nunca o print de outro idioma: a tela é sempre a do idioma da
 // página. Quando o print de um idioma for copiado, basta pôr o idioma na lista (o teste confere o arquivo); quando
 // todos os de IDIOMAS_COM_TELAS tiverem, a tela passa para TELAS e sai daqui.
 // Exemplo: novaTela: { idiomas: ['pt-BR'], noLugar: { tela: 'etapas', alt: 'hero.telas.cronograma' } }
-// As ia_* são da página da IA, que só existe no idioma com rotas.ia: o print entra junto com a página do idioma.
-const SO_NA_PAGINA_DA_IA = { idiomas: ['pt-BR'], noLugar: { tela: 'rdo_dia', alt: 'hero.telas.diario' } };
-export const TELAS_NOVAS = Object.fromEntries(
-    [
-        'ia_diario', 'ia_contas', 'ia_cronograma', 'ia_ligar', 'ia_permitir', 'ia_ligada', 'ia_conectada', 'ia_chaves',
-        'ia_registro', 'ia_convidados', 'ia_chat',
-    ].map((tela) => [tela, SO_NA_PAGINA_DA_IA]),
-);
-
-import { publico } from './publico.js';
-import { cadeia } from './i18n/idiomas.js';
+export const TELAS_NOVAS = {};
 
 export function idiomaDasTelas(codigo) {
     return cadeia(codigo).find((c) => IDIOMAS_COM_TELAS.includes(c)) ?? 'pt-BR';
@@ -54,6 +58,17 @@ export function telaDoIdioma(codigo, tela, alt) {
     return { ...nova.noLugar };
 }
 
+// O idioma de que sai uma tela: o da página; nas da IA, o pt-BR enquanto as do idioma não chegam.
+function idiomaDaTela(codigo, nome) {
+    const dele = idiomaDasTelas(codigo);
+    return TELAS_DA_IA.includes(nome) && !IDIOMAS_COM_TELAS_DA_IA.includes(dele) ? 'pt-BR' : dele;
+}
+
 export function enderecoDaTela(codigo, nome, tema = 'claro') {
-    return publico(`telas/${idiomaDasTelas(codigo)}/${nome}_${tema}.webp`);
+    return publico(`telas/${idiomaDaTela(codigo, nome)}/${nome}_${tema}.webp`);
+}
+
+// Onde cada coisa está nas telas da IA que o idioma mostra.
+export function medidasDasTelas(codigo) {
+    return MEDIDAS[idiomaDasTelas(codigo)] ?? MEDIDAS['pt-BR'];
 }
