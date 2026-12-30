@@ -64,18 +64,23 @@
   height: 100%;
   object-fit: cover;
 }
-/* celular que troca de tela: todas no mesmo lugar, a ativa à vista */
+/* celular que troca de tela: todas no mesmo lugar. A nova surge por cima e a de antes só sai quando já está coberta: o fundo não
+   aparece no meio da troca. */
 .folha {
   position: absolute;
   inset: 0;
   visibility: hidden;
   opacity: 0;
-  transition: opacity 420ms var(--suave), visibility 0s 420ms;
+  transition: opacity 0s 420ms, visibility 0s 420ms;
 }
 .folha[data-ativa] {
+  z-index: 1;
   visibility: visible;
   opacity: 1;
-  transition: opacity 420ms var(--suave);
+  transition: opacity 420ms ease-in-out;
+}
+.folha ~ :not(.folha) {
+  z-index: 2;
 }
 .status {
   position: absolute;

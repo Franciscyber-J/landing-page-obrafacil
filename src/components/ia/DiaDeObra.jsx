@@ -1,8 +1,9 @@
 // "Um dia de obra": as horas e o que pedir em cada uma. A linha em cima de cada hora se enche conforme a página desce, uma depois
-// da outra, como o dia passando. Só função da rolagem: parou de rolar, parou. Sem movimento, ficam as linhas de sempre.
+// da outra, como o dia passando. Só função da rolagem, com o amortecimento da maquete: parou de rolar, parou. Sem movimento, ficam as linhas de sempre.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MOMENTOS } from '../../ia.js';
+import { amortecer } from '../../movimento.js';
 import useAVista from '../../useAVista.js';
 import styles from './Ia.module.css';
 
@@ -21,18 +22,23 @@ export default function DiaDeObra() {
         const itens = [...lista.current.children];
         const linhas = itens.map((li) => li.querySelector('i'));
         let pedido = 0;
-        const desenhar = () => {
+        let antes = 0;
+        // Quantas horas do dia já passaram (2,4: duas inteiras e o começo da terceira). Um número só: a linha seguinte começa quando a
+        // anterior termina, também com o amortecimento.
+        let dia = null;
+        const desenhar = (agora) => {
             pedido = 0;
             const olho = window.innerHeight * OLHO;
             // Primeiro lê tudo, depois escreve: a página não é medida duas vezes no mesmo quadro.
-            const caixas = itens.map((li) => li.getBoundingClientRect());
-            caixas.forEach((c, n) => {
-                const andou = Math.min(1, Math.max(0, (olho - c.top) / c.height));
-                linhas[n].style.transform = `scaleX(${andou.toFixed(4)})`;
-            });
+            const alvo = itens.map((li) => li.getBoundingClientRect())
+                .reduce((soma, c) => soma + Math.min(1, Math.max(0, (olho - c.top) / c.height)), 0);
+            dia = dia === null ? alvo : amortecer(dia, alvo, Math.min(64, Math.max(8, agora - antes)));
+            antes = agora;
+            linhas.forEach((linha, n) => { linha.style.transform = `scaleX(${Math.min(1, Math.max(0, dia - n)).toFixed(4)})`; });
+            if (dia !== alvo) pedir();
         };
         const pedir = () => { pedido ||= requestAnimationFrame(desenhar); };
-        desenhar();
+        desenhar(performance.now());
         window.addEventListener('scroll', pedir, { passive: true });
         window.addEventListener('resize', pedir);
         return () => {

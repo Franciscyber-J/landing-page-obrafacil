@@ -110,6 +110,17 @@
 .conversa[data-cena-ativa] {
   visibility: visible;
 }
+/* A cena que vai embora sai inteira antes de a próxima entrar: nunca duas no mesmo lugar. */
+.conversa[data-fase='sai'] {
+  opacity: 0;
+  transition: opacity 240ms ease-in;
+}
+.conversa[data-fase='pede'] .pedido,
+.conversa[data-fase='volta'],
+.alvo[data-fase='volta'],
+.fio[data-fase='volta'] {
+  animation: surgir 280ms ease-out;
+}
 .pedido {
   justify-self: end;
   max-width: min(34ch, 90%);
@@ -145,15 +156,18 @@
 .dita p {
   text-wrap: pretty;
 }
-.dita[data-fase='espera'],
-.dita[data-fase='pede'] {
+/* A resposta de quem ainda vai perguntar não aparece: nem na conversa que espera a vez, para não piscar quando ela entra. */
+.conversa:not([data-cena-ativa]) .dita,
+.conversa:is([data-fase='espera'], [data-fase='pede'], [data-fase='pensa']) .dita {
   opacity: 0;
+}
+.conversa[data-fase='espera'] .dita {
   transition: opacity 260ms linear;
 }
-.dita[data-fase='chega'] > * {
-  animation: responder 420ms var(--suave) both;
+.conversa[data-fase='chega'] .dita > * {
+  animation: responder 480ms var(--suave) both;
 }
-.dita[data-fase='chega'] > :last-child {
+.conversa[data-fase='chega'] .dita > :last-child {
   animation-delay: 170ms;
 }
 @keyframes responder {
@@ -169,6 +183,7 @@
   inset-block-start: 0;
   inset-inline-start: 0;
   color: var(--tinta2);
+  animation: surgir 260ms ease-out;
 }
 .etiqueta {
   display: inline-flex;
@@ -228,11 +243,9 @@
 }
 .trecho > div {
   overflow: hidden;
-  animation: janela var(--dura) linear var(--comeco) both;
 }
 .trecho > div > div {
   position: relative;
-  animation: desenho var(--dura) linear var(--comeco) both;
 }
 .trecho svg {
   position: absolute;
@@ -245,30 +258,23 @@
   stroke: var(--laranja);
   stroke-width: 2.5;
 }
-/* lado físico: o caminho é medido na página, com a conversa de qualquer lado do aparelho */
-.trecho[data-sentido='direita'] { --dx: -100%; --volta-x: 100%; }
-.trecho[data-sentido='esquerda'] { --dx: 100%; --volta-x: -100%; }
-.trecho[data-sentido='baixo'] { --dy: -100%; --volta-y: 100%; }
-.trecho[data-sentido='cima'] { --dy: 100%; --volta-y: -100%; }
-@keyframes janela {
-  from { transform: translate(var(--dx, 0), var(--dy, 0)); }
-}
-@keyframes desenho {
-  from { transform: translate(var(--volta-x, 0), var(--volta-y, 0)); }
-}
 .ponta {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
-  animation: surgir 200ms linear 960ms both;
+  animation: surgir 200ms linear 940ms both;
 }
 .ponta circle {
   fill: var(--laranja);
 }
-.alvo[data-chega] {
+.alvo[data-fase='fio'] {
   animation: contornar 420ms var(--suave) 1040ms both;
+}
+.alvo:is([data-fase='sai'], [data-fase='espera']),
+.fio:is([data-fase='sai'], [data-fase='espera']) {
+  animation: sumir 240ms ease-in both;
 }
 .lugar {
   position: absolute;
@@ -278,6 +284,7 @@
   position: absolute;
   inset-inline: 0;
   background: #f1f3f7;
+  animation: surgir 260ms linear;
 }
 [data-theme='dark'] .lugarVago {
   background: #1b1b1d;
@@ -294,6 +301,9 @@
 }
 @keyframes surgir {
   from { opacity: 0; }
+}
+@keyframes sumir {
+  to { opacity: 0; }
 }
 @keyframes contornar {
   from { opacity: 0; transform: scale(1.05); }
@@ -565,10 +575,11 @@
   gap: 12px 16px;
   min-height: 54px;
 }
-.resultado {
+.resultado > span {
   display: flex;
   align-items: center;
   gap: 8px;
+  animation: surgir 260ms ease-out;
 }
 .resultado:empty {
   display: none;

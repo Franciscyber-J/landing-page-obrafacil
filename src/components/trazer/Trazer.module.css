@@ -179,10 +179,9 @@
   color: var(--tinta2);
   font-size: .82rem;
 }
-/* Texto sem vizinho escrito passa por cima das células vazias, como em toda planilha. */
-.linha:not([data-tipo]) > span,
-.linha[data-tipo='titulo'] > span {
-  overflow: visible;
+/* Texto sem vizinho escrito passa por cima das células vazias; com vizinho, para na borda da célula, como em toda planilha. */
+.linha > span:has(+ [data-cheia]) {
+  overflow: clip;
 }
 .linha[data-tipo='titulo'],
 .linha[data-tipo='cabeca'] {
@@ -218,7 +217,11 @@
   height: var(--alto);
   border-radius: var(--canto);
   overflow: hidden;
-  animation: cobrir 240ms linear;
+  animation: cobrir 360ms ease-in-out;
+}
+/* Outra aba: a tela já troca debaixo da planilha, sem aparecer pronta antes. */
+[data-fase='le'] .vidro {
+  animation: none;
 }
 @keyframes cobrir {
   from { opacity: 0; }
@@ -243,10 +246,12 @@
 [data-fase='espera'] .visto,
 [data-fase='escolhe'] .visto {
   opacity: 0;
+  transition: opacity 360ms ease-in-out;
 }
 [data-fase='espera'] [data-linha] .numero b,
 [data-fase='escolhe'] [data-linha] .numero b {
   opacity: 1;
+  transition: opacity 360ms ease-in-out;
 }
 .fio {
   position: absolute;

@@ -165,7 +165,7 @@ function EsperaOSim() {
                         </>
                     )}
                     <p role="status" className={styles.resultado}>
-                        {escolha && <><Check size={18} strokeWidth={2.4} aria-hidden="true" />{c(escolha)}</>}
+                        {escolha && <span><Check size={18} strokeWidth={2.4} aria-hidden="true" />{c(escolha)}</span>}
                     </p>
                 </div>
             </div>

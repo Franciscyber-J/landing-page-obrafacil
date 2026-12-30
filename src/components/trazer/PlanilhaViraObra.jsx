@@ -4,6 +4,7 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, FileSpreadsheet, RotateCcw } from 'lucide-react';
+import { curvaPelosPontos } from '../../movimento.js';
 import { CENAS_DA_PLANILHA, cenaDoIdioma, leituraDaCena, textoDaCelula } from '../../trazer.js';
 import { CelularQueTroca } from '../aparelho/Aparelho.jsx';
 import styles from './Trazer.module.css';
@@ -48,7 +49,9 @@ function Viajantes({ cena }) {
 function ler(folha, cena, ritmo) {
     const { total, pontos, chegadas } = leituraDaCena(cena, ritmo);
     const achar = (nome) => folha.querySelector(`[data-parte='${nome}']`);
-    const passos = (de) => pontos.map((p) => ({ offset: p.em / total, transform: `translateY(${de(p.y)})` }));
+    // Uma curva só pelas linhas: devagar em cada uma, sem parar nem dar tranco.
+    const curva = curvaPelosPontos(pontos);
+    const passos = (de) => curva.map((p) => ({ offset: p.em / total, transform: `translateY(${de(p.y)})` }));
     const tudo = { duration: total, fill: 'both' };
     const lista = [
         achar('desce').animate(passos((y) => `${y * 100}%`), tudo),
