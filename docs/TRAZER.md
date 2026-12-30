@@ -31,7 +31,7 @@ No gestao_obras, branch `trazer-de-outras-ferramentas`, `docs/estudos/TRAZER_DE_
 | Para onde vai cada coisa | E, "O mapa do dinheiro e do controle" |
 | Ninguém da equipe recebe convite | E, item a |
 | No grátis, contas a vencer, detalhes das compras e ferramentas a partir da segunda só para ver | E, item c2 |
-| Lido no aparelho; resumo de partes para a Anthropic, com o que é tirado antes | P, "O que sai do aparelho" e o texto do item 13 da Política |
+| Com o aceite do Termo da IA, a planilha inteira vai para a Anthropic, com o que o app reconhece escondido antes; sem o aceite, é lida só no aparelho | Política 2.3 e o artigo `trazer-arquivo-da-obra` |
 
 ## Conferir antes de publicar
 
