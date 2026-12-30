@@ -115,7 +115,7 @@ export const IDIOMAS = [
     },
     {
         codigo: 'ar-SA', nome: 'العربية (السعودية)', curto: 'AR-SA', pais: 'SA', moeda: 'sar', direcao: 'rtl', escrita: 'arabe',
-        rotas: { modelos: 'نماذج-مجانية', diario: 'التقرير-اليومي-للموقع', ajuda: 'مساعدة', assunto: 'موضوع', termos: 'شروط-الاستخدام', privacidade: 'سياسة-الخصوصية', pagamento: 'تأكيد-الدفع', compras: { pro: 'pro', acesso: 'وصول-العميل', downloads: 'تنزيلات-إضافية', armazenamento: 'مساحة-إضافية' }, perfil: 'الملف-الشخصي', suporte: 'الدعم', secoes: { sobre: 'من-نحن', recursos: 'الميزات', equipe: 'فريق-العمل', precos: 'الأسعار', faq: 'الأسئلة-الشائعة' } },
+        rotas: { ia: 'الذكاء-الاصطناعي-للمقاولات', trazer: 'استيراد-جدول-المشروع-من-excel', modelos: 'نماذج-مجانية', diario: 'التقرير-اليومي-للموقع', ajuda: 'مساعدة', assunto: 'موضوع', termos: 'شروط-الاستخدام', privacidade: 'سياسة-الخصوصية', pagamento: 'تأكيد-الدفع', compras: { pro: 'pro', acesso: 'وصول-العميل', downloads: 'تنزيلات-إضافية', armazenamento: 'مساحة-إضافية' }, perfil: 'الملف-الشخصي', suporte: 'الدعم', secoes: { sobre: 'من-نحن', recursos: 'الميزات', equipe: 'فريق-العمل', precos: 'الأسعار', faq: 'الأسئلة-الشائعة' } },
     },
     {
         codigo: 'it-IT', nome: 'Italiano (Italia)', curto: 'IT-IT', pais: 'IT', moeda: 'eur',
@@ -139,7 +139,7 @@ export const IDIOMAS = [
     },
     {
         codigo: 'hi-IN', nome: 'हिन्दी (भारत)', curto: 'HI-IN', pais: 'IN', moeda: 'inr', escrita: 'devanagari',
-        rotas: { modelos: 'मुफ़्त-टेम्पलेट', diario: 'दैनिक-रिपोर्ट', ajuda: 'सहायता', assunto: 'विषय', termos: 'नियम', privacidade: 'गोपनीयता', pagamento: 'भुगतान', compras: { pro: 'pro', acesso: 'क्लाइंट-एक्सेस', downloads: 'डाउनलोड', armazenamento: 'स्टोरेज' }, perfil: 'प्रोफ़ाइल', suporte: 'सपोर्ट', secoes: { sobre: 'हमारे-बारे-में', recursos: 'सुविधाएं', equipe: 'टीम', precos: 'कीमतें', faq: 'सामान्य-सवाल' } },
+        rotas: { ia: 'निर्माण-के-लिए-ai', trazer: 'एक्सेल-से-कंस्ट्रक्शन-शेड्यूल', modelos: 'मुफ़्त-टेम्पलेट', diario: 'दैनिक-रिपोर्ट', ajuda: 'सहायता', assunto: 'विषय', termos: 'नियम', privacidade: 'गोपनीयता', pagamento: 'भुगतान', compras: { pro: 'pro', acesso: 'क्लाइंट-एक्सेस', downloads: 'डाउनलोड', armazenamento: 'स्टोरेज' }, perfil: 'प्रोफ़ाइल', suporte: 'सपोर्ट', secoes: { sobre: 'हमारे-बारे-में', recursos: 'सुविधाएं', equipe: 'टीम', precos: 'कीमतें', faq: 'सामान्य-सवाल' } },
     },
     {
         codigo: 'vi-VN', nome: 'Tiếng Việt (Việt Nam)', curto: 'VI-VN', pais: 'VN', moeda: 'vnd',
@@ -163,7 +163,7 @@ export const IDIOMAS = [
     },
     {
         codigo: 'th-TH', nome: 'ไทย (ประเทศไทย)', curto: 'TH-TH', pais: 'TH', moeda: 'thb', escrita: 'tailandesa',
-        rotas: { modelos: 'แบบฟอร์มฟรี', diario: 'รายงานประจำวัน', ajuda: 'ช่วยเหลือ', assunto: 'หัวข้อ', termos: 'ข้อกำหนด', privacidade: 'ความเป็นส่วนตัว', pagamento: 'การชำระเงิน', compras: { pro: 'pro', acesso: 'สิทธิ์ลูกค้า', downloads: 'ดาวน์โหลด', armazenamento: 'พื้นที่จัดเก็บ' }, perfil: 'โปรไฟล์', suporte: 'ฝ่ายสนับสนุน', secoes: { sobre: 'เกี่ยวกับเรา', recursos: 'ฟีเจอร์', equipe: 'ทีมงาน', precos: 'ราคา', faq: 'คำถามที่พบบ่อย' } },
+        rotas: { ia: 'ai-สำหรับงานก่อสร้าง', trazer: 'นำเข้าแผนงานก่อสร้างจาก-excel', modelos: 'แบบฟอร์มฟรี', diario: 'รายงานประจำวัน', ajuda: 'ช่วยเหลือ', assunto: 'หัวข้อ', termos: 'ข้อกำหนด', privacidade: 'ความเป็นส่วนตัว', pagamento: 'การชำระเงิน', compras: { pro: 'pro', acesso: 'สิทธิ์ลูกค้า', downloads: 'ดาวน์โหลด', armazenamento: 'พื้นที่จัดเก็บ' }, perfil: 'โปรไฟล์', suporte: 'ฝ่ายสนับสนุน', secoes: { sobre: 'เกี่ยวกับเรา', recursos: 'ฟีเจอร์', equipe: 'ทีมงาน', precos: 'ราคา', faq: 'คำถามที่พบบ่อย' } },
     },
     {
         // A App Store vende na Ucrânia em dólar (sem preço em hryvnia): o site mostra o mesmo preço da loja.
@@ -188,6 +188,6 @@ export const IDIOMAS = [
     },
     {
         codigo: 'he-IL', nome: 'עברית (ישראל)', curto: 'HE-IL', pais: 'IL', moeda: 'ils', direcao: 'rtl', escrita: 'hebraica',
-        rotas: { modelos: 'תבניות-חינם', diario: 'יומן-עבודה', ajuda: 'עזרה', assunto: 'נושא', termos: 'תנאי-שימוש', privacidade: 'מדיניות-פרטיות', pagamento: 'אישור-תשלום', compras: { pro: 'pro', acesso: 'גישת-לקוח', downloads: 'הורדות-נוספות', armazenamento: 'תוספת-20-gb' }, perfil: 'פרופיל', suporte: 'תמיכה', secoes: { sobre: 'אודות', recursos: 'תכונות', equipe: 'צוות', precos: 'מחירים', faq: 'שאלות-נפוצות' } },
+        rotas: { ia: 'בינה-מלאכותית-לבנייה', trazer: 'ייבוא-לוח-זמנים-לפרויקט-מאקסל', modelos: 'תבניות-חינם', diario: 'יומן-עבודה', ajuda: 'עזרה', assunto: 'נושא', termos: 'תנאי-שימוש', privacidade: 'מדיניות-פרטיות', pagamento: 'אישור-תשלום', compras: { pro: 'pro', acesso: 'גישת-לקוח', downloads: 'הורדות-נוספות', armazenamento: 'תוספת-20-gb' }, perfil: 'פרופיל', suporte: 'תמיכה', secoes: { sobre: 'אודות', recursos: 'תכונות', equipe: 'צוות', precos: 'מחירים', faq: 'שאלות-נפוצות' } },
     },
 ];
