@@ -225,7 +225,7 @@
         "nome": "IA conectada",
         "menu": "IA",
         "metaTitulo": "IA para obra: Claude e ChatGPT no ObraFácil",
-        "metaDescricao": "Peça o diário de obra, as contas a pagar e o cronograma numa conversa com o Claude ou o ChatGPT. A IA consulta e registra no ObraFácil, com as suas permissões.",
+        "metaDescricao": "Peça o diário de obra, as contas a pagar e o cronograma conversando com o Claude ou o ChatGPT. A IA consulta e registra, com as suas permissões.",
         "titulo": "Conte como foi o dia.\nA IA preenche o diário da obra.",
         "texto": "Ligue o Claude ou o ChatGPT ao ObraFácil e peça como pediria a alguém da equipe. O resultado aparece no app.",
         "verComo": "Ver como ligar",

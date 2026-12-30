@@ -102,7 +102,7 @@ export const IDIOMAS = [
         },
     },
     {
-        codigo: 'es-MX', papel: 'carta', base: 'es-ES', nome: 'Español (México/LATAM)', curto: 'ES-MX', pais: 'MX', moeda: 'mxn', rotas: { ia: 'ia-para-construccion', trazer: 'importar-presupuesto-de-obra-excel', trazer: 'importar-presupuesto-de-obra-excel' },
+        codigo: 'es-MX', papel: 'carta', base: 'es-ES', nome: 'Español (México/LATAM)', curto: 'ES-MX', pais: 'MX', moeda: 'mxn', rotas: { ia: 'ia-para-construccion', trazer: 'importar-presupuesto-de-obra-excel' },
         regioes: ['419', 'AR', 'BO', 'CL', 'CO', 'CR', 'CU', 'DO', 'EC', 'GT', 'HN', 'NI', 'PA', 'PE', 'PR', 'PY', 'SV', 'US', 'UY', 'VE'],
     },
     {

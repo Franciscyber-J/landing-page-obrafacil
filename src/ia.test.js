@@ -1,39 +1,44 @@
-// A página da IA: só no idioma com rotas.ia, com o endereço, os textos, as telas e os artigos no lugar.
+// A página da IA: nos 29 idiomas, com o endereço, os textos, as telas, os alvos e os artigos no lugar.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { CENAS, IAS, MOMENTOS, PASSOS, PERGUNTAS_DA_IA, PONTOS_DA_VOZ, PROVAS, CHAVES } from './ia.js';
-import { IDIOMAS, analisarCaminho, caminhoIa, caminhoInicio } from './i18n/idiomas.js';
+import { CENAS, IAS, MOMENTOS, PASSOS, PERGUNTAS_DA_IA, PONTOS_DA_VOZ, PROVAS, CHAVES, alvoDaCena } from './ia.js';
+import { CODIGOS, IDIOMAS, analisarCaminho, cadeia, caminhoIa } from './i18n/idiomas.js';
 import { alternativosDaPagina, caminhoDaPagina } from './seo/paginas.js';
-import { TELAS, TELAS_NOVAS, idiomaDasTelas } from './telas.js';
+import { IDIOMAS_COM_TELAS_DA_IA, TELAS_DA_IA } from './telas.js';
 
-const COM_IA = IDIOMAS.filter((i) => i.rotas.ia).map((i) => i.codigo);
-const textos = (codigo) => JSON.parse(fs.readFileSync(new URL(`./i18n/textos/${codigo}.json`, import.meta.url), 'utf8'));
+const ler = (caminho) => JSON.parse(fs.readFileSync(new URL(caminho, import.meta.url), 'utf8'));
+const textos = (codigo) => ler(`./i18n/textos/${codigo}.json`);
+const demonstracao = (codigo) => ler(`./demonstracao/${codigo}.json`);
+// O texto que a página mostra: o do idioma ou, na variante, o da base.
+const texto = (codigo, chave) => cadeia(codigo).map((c) => chave.split('.').reduce((o, k) => o?.[k], textos(c))).find((v) => v !== undefined);
+// O maior pedaço que os dois textos têm em comum.
+function emComum(a, b) {
+    let maior = '';
+    for (let i = 0; i < a.length; i++) while (b.includes(a.slice(i, i + maior.length + 1)) && i + maior.length < a.length) maior = a.slice(i, i + maior.length + 1);
+    return maior.trim();
+}
 
-test('endereço: abre no idioma que tem a página; nos outros, a palavra leva à página inicial deles', () => {
-    assert.ok(COM_IA.includes('pt-BR'));
+test('endereço: a página existe em todos os idiomas, e a palavra de outro idioma leva à do idioma', () => {
     for (const { codigo, prefixo } of IDIOMAS) {
+        assert.ok(caminhoIa(codigo), codigo);
+        assert.deepEqual(analisarCaminho(caminhoIa(codigo)), { tipo: 'pagina', codigo, pagina: 'ia', canonico: null });
         const lido = analisarCaminho(`/${prefixo}/ia-para-obra`);
-        if (COM_IA.includes(codigo)) {
-            assert.equal(lido.pagina, 'ia', codigo);
-            assert.deepEqual(analisarCaminho(caminhoIa(codigo)), { tipo: 'pagina', codigo, pagina: 'ia', canonico: null });
-        } else {
-            assert.equal(caminhoIa(codigo), null);
-            assert.equal(lido.canonico, caminhoInicio(codigo), codigo);
-        }
+        assert.equal(lido.pagina, 'ia', codigo);
+        assert.equal(lido.canonico, codigo === 'pt-BR' ? null : caminhoIa(codigo));
     }
     assert.equal(analisarCaminho('/PT-BR/ia-para-obra').canonico, '/pt-br/ia-para-obra');
     assert.equal(analisarCaminho('/pt-br/ia-para-obra/x').pagina, 'nao-encontrado');
 });
 
-test('hreflang: só os idiomas que têm a página', () => {
-    const lista = alternativosDaPagina({ tipo: 'ia', codigo: 'pt-BR' }).filter((a) => a.hreflang !== 'x-default');
-    assert.deepEqual(lista.map((a) => a.hreflang), COM_IA);
+test('hreflang: os 29 idiomas e o internacional', () => {
+    const lista = alternativosDaPagina({ tipo: 'ia', codigo: 'pt-BR' });
+    assert.deepEqual(lista.map((a) => a.hreflang), [...CODIGOS, 'x-default']);
     assert.equal(caminhoDaPagina({ tipo: 'ia', codigo: 'pt-BR' }), '/pt-br/ia-para-obra');
 });
 
-test('cada idioma com a página tem todos os textos e as telas dela no próprio idioma', () => {
-    for (const codigo of COM_IA.filter((c) => !IDIOMAS.find((i) => i.codigo === c).base)) {
+test('cada idioma-base tem todos os textos da página', () => {
+    for (const { codigo } of IDIOMAS.filter((i) => !i.base)) {
         const { ia } = textos(codigo);
         const iguais = (objeto, ids, nome) => assert.deepEqual(Object.keys(objeto).sort(), [...ids].sort(), `${codigo} ${nome}`);
         iguais(ia.demo.cenas, CENAS.map((c) => c.id), 'cenas');
@@ -45,13 +50,42 @@ test('cada idioma com a página tem todos os textos e as telas dela no próprio 
         iguais(ia.voz.pontos, PONTOS_DA_VOZ, 'voz');
         iguais(ia.faq.itens, PERGUNTAS_DA_IA, 'perguntas');
     }
-    for (const codigo of COM_IA) {
-        for (const tela of [...CENAS, ...PASSOS, ...PROVAS, { tela: 'ia_chat' }].map((x) => x.tela)) {
-            assert.ok(TELAS.includes(tela) || TELAS_NOVAS[tela]?.idiomas.includes(idiomaDasTelas(codigo)), `${codigo} ${tela}`);
+});
+
+test('a conversa fala da obra e da etapa que a tela do idioma mostra, com os valores dela', () => {
+    for (const codigo of CODIGOS) {
+        const { planilha, contas } = demonstracao(codigo);
+        const letras = /[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(planilha.obra) ? 2 : 5;
+        const fala = (chave) => texto(codigo, `ia.demo.cenas.${chave}`);
+        assert.ok(emComum(planilha.obra, fala('contas.pedido')).length >= letras, `${codigo}: a obra no pedido das contas`);
+        assert.ok(emComum(planilha.obra, texto(codigo, 'ia.controle.teste.previa')).length >= letras, `${codigo}: a obra no pedido de apagar`);
+        assert.ok(emComum(planilha.etapas[2].nome, fala('cronograma.resposta')).length >= letras, `${codigo}: a etapa na resposta do cronograma`);
+        for (const valor of ['total', 'mao', 'andaime']) {
+            assert.ok(fala('contas.resposta').includes(`{{${valor}}}`), `${codigo}: ${valor}`);
+            assert.ok(contas[valor], `${codigo}: ${valor} na demonstração`);
         }
     }
 });
 
+test('título e descrição cabem no Google', () => {
+    for (const codigo of CODIGOS) {
+        assert.ok(texto(codigo, 'ia.metaTitulo').length <= 60, `${codigo}: título`);
+        assert.ok(texto(codigo, 'ia.metaDescricao').length <= 155, `${codigo}: descrição`);
+    }
+});
+
 test('o alvo de cada cena cabe na tela do app', () => {
-    for (const { id, alvo } of CENAS) assert.ok(alvo.x >= 0 && alvo.y >= 0 && alvo.x + alvo.l <= 100 && alvo.y + alvo.a <= 100, id);
+    for (const { tela } of [...CENAS, ...PASSOS, ...PROVAS, { tela: 'ia_chat' }]) assert.ok(TELAS_DA_IA.includes(tela), tela);
+    for (const codigo of CODIGOS) {
+        for (const cena of CENAS) {
+            const a = alvoDaCena(codigo, cena);
+            assert.ok(a.x >= 0 && a.y >= 0 && a.x + a.l <= 100 && a.y + a.a <= 100, `${codigo} ${cena.id}`);
+        }
+    }
+});
+
+// Vermelho enquanto as telas de algum idioma não chegam (ferramentas/telas/telas_da_ia.py): a página não vai ao ar com a tela de outro
+// idioma.
+test('todo idioma tem as próprias telas da IA', () => {
+    assert.deepEqual(CODIGOS.filter((c) => !IDIOMAS_COM_TELAS_DA_IA.includes(c)), []);
 });

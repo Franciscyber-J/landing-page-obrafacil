@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
     ALTURA_DA_TELA, ALTURA_LARGA, COM_CAPA, IDIOMAS_COM_TELAS, LARGURA_DA_TELA, LARGURA_LARGA, TELAS, TELAS_LARGAS,
-    TELAS_NOVAS, TEMAS_DA_TELA, idiomaDasTelas, telaDoIdioma,
+    IDIOMAS_COM_TELAS_DA_IA, TELAS_DA_IA, TELAS_NOVAS, TEMAS_DA_TELA, idiomaDaTela, idiomaDasTelas, medidasDasTelas, telaDoIdioma,
 } from './telas.js';
 import { CODIGOS } from './i18n/idiomas.js';
 
@@ -30,13 +30,14 @@ test('IDIOMAS_COM_TELAS = as pastas de public/telas, cada uma só com as telas d
     const pastas = fs.readdirSync(PASTA).filter((n) => fs.statSync(new URL(n, PASTA)).isDirectory()).sort();
     assert.deepEqual([...IDIOMAS_COM_TELAS].sort(), pastas);
     const grupos = [
-        [[...TELAS, ...Object.keys(TELAS_NOVAS)], { largura: LARGURA_DA_TELA, altura: ALTURA_DA_TELA }],
+        [[...TELAS, ...TELAS_DA_IA, ...Object.keys(TELAS_NOVAS)], { largura: LARGURA_DA_TELA, altura: ALTURA_DA_TELA }],
         [TELAS_LARGAS, { largura: LARGURA_LARGA, altura: ALTURA_LARGA }],
     ];
     for (const codigo of IDIOMAS_COM_TELAS) {
         const esperados = new Set();
         for (const [telas, tamanho] of grupos) {
             for (const tela of telas) {
+                if (TELAS_DA_IA.includes(tela) && !IDIOMAS_COM_TELAS_DA_IA.includes(codigo)) continue;
                 if (TELAS_NOVAS[tela] && !TELAS_NOVAS[tela].idiomas.includes(codigo)) continue;
                 for (const tema of TEMAS_DA_TELA) {
                     const nome = `${tela}_${tema}.webp`;
@@ -53,7 +54,7 @@ test('IDIOMAS_COM_TELAS = as pastas de public/telas, cada uma só com as telas d
 });
 
 test('COM_CAPA: só telas de celular que existem', () => {
-    for (const tela of COM_CAPA) assert.ok(TELAS.includes(tela) || Object.hasOwn(TELAS_NOVAS, tela), tela);
+    for (const tela of COM_CAPA) assert.ok(TELAS.includes(tela) || TELAS_DA_IA.includes(tela), tela);
 });
 
 test('todo idioma do cadastro tem as telas no próprio idioma', () => {
@@ -79,6 +80,15 @@ test('idioma sem telas usa as do primeiro idioma da cadeia que tiver', () => {
     assert.equal(idiomaDasTelas('ar-SA'), 'ar-SA');
     // Código fora do cadastro: a cadeia termina no inglês internacional.
     assert.equal(idiomaDasTelas('xx-XX'), 'en-US');
+});
+
+test('telas da IA: as do idioma, com as medidas delas; até elas chegarem, as do pt-BR com as medidas do pt-BR', () => {
+    for (const codigo of CODIGOS) {
+        const de = IDIOMAS_COM_TELAS_DA_IA.includes(codigo) ? codigo : 'pt-BR';
+        assert.equal(idiomaDaTela(codigo, 'ia_contas'), de);
+        assert.equal(idiomaDaTela(codigo, 'etapas'), codigo);
+        assert.equal(medidasDasTelas(codigo), medidasDasTelas(de));
+    }
 });
 
 test('TELAS_NOVAS: cada idioma da lista tem o print, e no lugar fica uma tela que todos têm', () => {

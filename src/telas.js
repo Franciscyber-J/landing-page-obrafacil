@@ -59,7 +59,7 @@ export function telaDoIdioma(codigo, tela, alt) {
 }
 
 // O idioma de que sai uma tela: o da página; nas da IA, o pt-BR enquanto as do idioma não chegam.
-function idiomaDaTela(codigo, nome) {
+export function idiomaDaTela(codigo, nome) {
     const dele = idiomaDasTelas(codigo);
     return TELAS_DA_IA.includes(nome) && !IDIOMAS_COM_TELAS_DA_IA.includes(dele) ? 'pt-BR' : dele;
 }
