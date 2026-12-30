@@ -210,7 +210,15 @@
             "rGratisVarias": "Provala per 30 giorni con uno dei tuoi cantieri, senza pagare. Per seguirli tutti insieme, il piano è PRO.",
             "rUnica": "Hai tutto il PRO per un cantiere attivo alla volta. Finito? Archivialo e apri il prossimo.",
             "rPro": "Solo con PRO i cantieri attivi non hanno limiti.",
-            "rMarca": "Con il piano gratuito, i PDF escono con la filigrana."
+            "rMarca": "Con il piano gratuito, i PDF escono con la filigrana.",
+            "ia": "IA collegata",
+            "iaNota": "Claude o ChatGPT consulta e registra nei tuoi cantieri",
+            "trazer": "Importare un cantiere da un file",
+            "trazerNota": "Excel, Fogli Google, MS Project in XML e altri",
+            "trazerGratis": "1 cantiere",
+            "trazerUnica": "1 al mese",
+            "trazerPro": "10 il primo mese",
+            "trazerProNota": "e poi 3 al mese"
         }
     },
     "popup": {
@@ -750,5 +758,459 @@
         "titulo": "Pagina **non trovata**",
         "texto": "L'indirizzo che hai aperto non esiste o è stato spostato. Riparti dalla home page o cerca ciò che ti serve nel Centro assistenza.",
         "inicio": "Vai alla home page"
+    },
+    "ia": {
+        "nome": "IA collegata",
+        "menu": "IA",
+        "metaTitulo": "IA per l'edilizia: Claude e ChatGPT in ObraFácil",
+        "metaDescricao": "Chiedi a Claude o ChatGPT il rapportino, le scadenze e il cronoprogramma. L'IA consulta e registra in ObraFácil, con i tuoi stessi permessi.",
+        "titulo": "Racconta com'è andata la giornata.\nL'IA compila il giornale di cantiere.",
+        "texto": "Collega Claude o ChatGPT a ObraFácil e chiedi come chiederesti a uno della squadra. Il risultato compare nell'app.",
+        "verComo": "Guarda come si collega",
+        "soPagos": "Nei piani Cantiere Unico e PRO. Il Gratuito non ce l'ha.",
+        "demo": {
+            "escolher": "Esempi di richieste",
+            "pausar": "Metti in pausa l'esempio",
+            "continuar": "Riprendi l'esempio",
+            "voce": "Tu",
+            "ia": "La tua IA",
+            "pensando": "Sta consultando i dati del cantiere…",
+            "aviso": "Conversazione di esempio. Le schermate sono dell'app, con dati di esempio.",
+            "cenas": {
+                "diario": {
+                    "aba": "Giornale",
+                    "pedido": "Fai il rapportino di oggi: getto del solaio del primo piano, disarmo delle travi del piano terra, 5 persone, sole.",
+                    "resposta": "Fatto. Il rapportino di oggi è in bozza, con le due lavorazioni e le 5 persone. Controllalo e pubblicalo nell'app.",
+                    "registro": "Bozza nel Giornale",
+                    "tela": "Il giornale dei lavori nell'app, con quello che ha compilato l'IA"
+                },
+                "contas": {
+                    "aba": "Scadenze",
+                    "pedido": "Quanto devo pagare nei prossimi 30 giorni ai Glicini?",
+                    "resposta": "{{total}}, in due scadenze: {{mao}} per il subappalto delle murature, tra 2 giorni, e {{andaime}} per il noleggio del ponteggio, tra 9.",
+                    "registro": "Il numero delle Finanze",
+                    "tela": "Le finanze del cantiere nell'app, con quanto c'è da pagare nei prossimi 30 giorni"
+                },
+                "cronograma": {
+                    "aba": "Programma",
+                    "pedido": "La struttura è all'80%. Segnala e dimmi se siamo nei tempi.",
+                    "resposta": "Struttura in c.a. ora è all'80%. È in ritardo: doveva essere già finita.",
+                    "registro": "Struttura all'80%",
+                    "tela": "La timeline del cantiere nell'app, con la fase Struttura in c.a. all'80% e l'avviso di ritardo"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "Una giornata di cantiere, una richiesta alla volta",
+            "texto": "Scrivi o parla come ti viene. Se manca un'informazione, può chiedertela.",
+            "artigo": "Tutto quello che l'IA può fare",
+            "momentos": {
+                "cedo": {
+                    "hora": "6:40",
+                    "quando": "prima di uscire",
+                    "pedido": "Cosa è in ritardo e cosa scade questa settimana?",
+                    "volta": "Guarda il cronoprogramma e le scadenze e risponde con un elenco, cantiere per cantiere."
+                },
+                "canteiro": {
+                    "hora": "10:15",
+                    "quando": "in cantiere",
+                    "pedido": "Apri una segnalazione: infiltrazione nella parete della camera matrimoniale, priorità alta.",
+                    "volta": "La segnalazione entra nel cantiere, con la priorità che hai detto tu."
+                },
+                "loja": {
+                    "hora": "13:30",
+                    "quando": "al magazzino edile",
+                    "pedido": "Quanto ho già speso per le murature?",
+                    "volta": "Somma quello che è registrato su quella fase e ti dà la cifra."
+                },
+                "fim": {
+                    "hora": "17:10",
+                    "quando": "a fine giornata",
+                    "pedido": "Fai il rapportino: intonaco della facciata, 4 muratori, pioggia dopo le tre.",
+                    "volta": "Il rapportino resta in bozza nel Giornale. Tu lo controlli, metti le foto e lo pubblichi."
+                },
+                "noite": {
+                    "hora": "20:00",
+                    "quando": "a casa",
+                    "pedido": "Scrivi un riassunto della settimana da mandare al cliente.",
+                    "volta": "Il testo arriva pronto nella conversazione. A mandarlo sei tu."
+                }
+            },
+            "chaves": {
+                "titulo": "Cosa può fare",
+                "ligadas": "Già attivo",
+                "desligadas": "Lo attivi se vuoi",
+                "nomes": {
+                    "obras": "Vedere i cantieri",
+                    "financeiro": "Vedere le Finanze",
+                    "rdo": "Giornale dei lavori",
+                    "cronograma": "Cronoprogramma",
+                    "ocorrencias": "Segnalazioni, promemoria e checklist",
+                    "relatorios": "Report e PDF",
+                    "lancar": "Registrare nelle Finanze",
+                    "almoxarifado": "Magazzino e forniture",
+                    "equipe": "Squadra e paghe",
+                    "fotos": "Foto e file",
+                    "convidar": "Invitare persone",
+                    "apagar": "Eliminare",
+                    "conta": "Account e dati personali"
+                }
+            }
+        },
+        "ligar": {
+            "titulo": "Tre passi per collegarla",
+            "texto": "Il collegamento dura fino a 180 giorni. Dopo 30 giorni senza usarlo, va rifatto.",
+            "passos": {
+                "copiar": {
+                    "titulo": "Copia l'indirizzo",
+                    "texto": "Nell'app apri Profilo, Account, IA collegata. Incolla l'indirizzo nella tua IA, come connettore personalizzato.",
+                    "tela": "La schermata IA collegata dell'app, con l'indirizzo da copiare e i passi per Claude"
+                },
+                "permitir": {
+                    "titulo": "Accedi e tocca Consenti",
+                    "texto": "La pagina è di ObraFácil e mostra cosa potrà fare l'IA. La tua password non arriva mai all'IA.",
+                    "tela": "La pagina di ObraFácil in cui si consente l'accesso all'IA"
+                },
+                "pronto": {
+                    "titulo": "Collegata",
+                    "texto": "L'app ti avvisa che è fatta. Torna alla conversazione e fai la prima richiesta.",
+                    "tela": "La schermata IA collegata dell'app, con l'avviso che Claude è collegato"
+                }
+            },
+            "qualTitulo": "Quale IA usi?",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "Accetta un connettore personalizzato anche con il piano gratuito. Lo colleghi dal sito e poi lo usi anche nell'app di Claude, sul telefono.",
+                    "artigo": "Collegare Claude"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "Si collega dal sito, al computer. L'opzione dipende dal tuo piano e dal tuo account ChatGPT.",
+                    "artigo": "Collegare ChatGPT"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "Google lo sta aprendo un po' alla volta, per paese e per piano. Se sul tuo account l'opzione non c'è ancora, bisogna aspettare.",
+                    "artigo": "Collegare Gemini"
+                },
+                "outra": {
+                    "nome": "Un'altra IA",
+                    "texto": "Funziona se accetta connettori MCP con accesso. Se ObraFácil non la conosce, la pagina del consenso te lo dice.",
+                    "artigo": "Collegare un'altra IA"
+                }
+            },
+            "marcas": "Claude, ChatGPT e Gemini sono marchi delle rispettive aziende. ObraFácil non è loro partner e non è sostenuta da loro."
+        },
+        "controle": {
+            "titulo": "L'IA entra con il tuo tesserino",
+            "texto": "In ogni cantiere vede e fa solo quello che puoi vedere e fare tu. Dove sei il tecnico, si ferma dove si ferma il tecnico.",
+            "teste": {
+                "titulo": "Quello che non si può annullare aspetta il tuo sì",
+                "pedido": "Elimina il rapportino doppio del 12.",
+                "previa": "Sto per eliminare il rapportino del 12 dicembre di Residenza I Glicini, con 4 foto. Non si può annullare.",
+                "nao": "Non procedere",
+                "sim": "Sì, procedi",
+                "ficou": "Non è stato eliminato niente. Il rapportino è ancora nel Giornale.",
+                "apagou": "Rapportino eliminato. È segnato in Cosa ha fatto l'IA.",
+                "deNovo": "Rivedi",
+                "aviso": "Esempio con l'interruttore Eliminare acceso. All'inizio è spento. Per eliminare un cantiere, un movimento, un acquisto o l'account serve anche il tuo sì dentro l'app."
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "Gli interruttori li tocchi solo tu",
+                    "texto": "Accendi e spegni ogni gruppo quando vuoi. L'IA non può accenderne nessuno, e non fa pagamenti.",
+                    "tela": "La schermata Interruttori dell'IA nell'app"
+                },
+                "registro": {
+                    "titulo": "Quello che ha fatto resta scritto",
+                    "texto": "L'app conserva per 180 giorni quello che l'IA ha creato, cambiato o eliminato, con il cantiere e l'ora.",
+                    "tela": "La schermata Cosa ha fatto l'IA nell'app, con ogni registrazione del giorno"
+                },
+                "desligar": {
+                    "titulo": "Per scollegarla basta un tocco",
+                    "texto": "L'IA perde l'accesso all'istante. Quello che ha già registrato resta nel cantiere.",
+                    "tela": "La schermata IA collegata dell'app, con il pulsante Scollega"
+                },
+                "convidados": {
+                    "titulo": "L'IA degli invitati la decidi tu",
+                    "texto": "Tecnico, squadra e cliente usano la loro IA nel tuo cantiere solo se tu lo consenti.",
+                    "tela": "La schermata IA degli invitati nell'app, per cantiere e per ruolo"
+                }
+            },
+            "artigo": "Sicurezza e interruttori dell'IA"
+        },
+        "voz": {
+            "titulo": "Mani sporche di malta? Parla.",
+            "texto": "ObraFácil ha anche una chat con l'IA dentro l'app. Tieni premuto il microfono e racconta cos'è successo in cantiere o, già parcheggiato, nel furgone. Il testo compare, così lo controlli prima di inviarlo.",
+            "tela": "La chat con l'IA dentro l'app, con la richiesta del rapportino, tre foto e la bozza creata",
+            "pontos": {
+                "fotos": "Manda insieme fino a 20 foto. Vanno nel rapportino, non all'IA.",
+                "chave": "Usa la chiave API del tuo account Anthropic (Claude) o OpenAI (ChatGPT). Sono loro a far pagare l'uso, e tu metti un tetto al mese.",
+                "internet": "Serve internet. Su Windows il microfono non c'è: si scrive."
+            },
+            "artigo": "Come usare la chat con l'IA nell'app"
+        },
+        "planos": {
+            "titulo": "È già in Cantiere Unico e in PRO",
+            "texto": "ObraFácil non fa pagare niente in più per l'IA. Il piano Gratuito non ce l'ha.",
+            "unica": "Un cantiere alla volta",
+            "pro": "Cantieri senza limite"
+        },
+        "faq": {
+            "titulo": "Prima di collegarla",
+            "itens": {
+                "pagar": {
+                    "p": "Devo pagare l'IA?",
+                    "r": "Dipende da quale. Claude accetta il connettore anche con il piano gratuito, nei suoi limiti d'uso. Con ChatGPT dipende dal piano e dall'account. Nella chat dentro l'app, Anthropic o OpenAI fa pagare quello che usi, fino al tetto che scegli. ObraFácil non fa pagare niente in più."
+                },
+                "plano": {
+                    "p": "Che piano di ObraFácil mi serve?",
+                    "r": "Cantiere Unico o PRO. Il Gratuito non ha l'IA collegata."
+                },
+                "ve": {
+                    "p": "L'IA vede tutto il mio account?",
+                    "r": "No. Vede solo quello che puoi vedere tu in ogni cantiere, e solo nei gruppi con l'interruttore acceso. Le foto non le vede. Quello che consulta arriva all'azienda dell'IA che hai scelto, per poterti rispondere."
+                },
+                "treino": {
+                    "p": "I miei dati servono ad addestrare l'IA?",
+                    "r": "Dipende dall'azienda dell'IA. Con Claude e ChatGPT, su un account personale, scegli tu nelle impostazioni se le tue conversazioni possono servire a migliorare il modello. Le regole possono cambiare: controlla sulla pagina di ciascuna."
+                },
+                "erro": {
+                    "p": "E se l'IA capisce male?",
+                    "r": "Il rapportino nasce come bozza e lo vedi solo tu finché non lo pubblichi. Il resto lo cambi nell'app, come ogni altra registrazione. Controlla sempre i numeri prima di decidere: l'IA può sbagliare."
+                },
+                "equipe": {
+                    "p": "La mia squadra può usarla?",
+                    "r": "Sì, se lo consenti. Scegli per cantiere e per ruolo. Ogni invitato usa la sua IA, con quello che può già vedere e fare in quel cantiere."
+                },
+                "internet": {
+                    "p": "Funziona senza internet?",
+                    "r": "L'IA ha bisogno di internet. Il resto dell'app continua a funzionare anche senza, e registri a mano come sempre."
+                }
+            },
+            "claude": "Privacy di Claude",
+            "chatgpt": "Privacy di ChatGPT"
+        },
+        "faixa": {
+            "titulo": "Tu parli, l'IA segna tutto in cantiere",
+            "texto": "Collega Claude o ChatGPT a ObraFácil e chiedi il rapportino, le scadenze e il cronoprogramma in una conversazione. In Cantiere Unico e PRO.",
+            "acao": "Guarda l'IA in cantiere",
+            "legenda": "Conversazione di esempio, con dati di esempio"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Importare computo e cronoprogramma da Excel o MS Project",
+        "metaDescricao": "Porta il preventivo e il cronoprogramma da Excel, Fogli Google, MS Project (XML) o ProjectLibre. Inizia gratis con ObraFácil.",
+        "nome": "Importare il cantiere da un file",
+        "titulo": "Non partire da zero.\n**Importa il file del cantiere.**",
+        "texto": "Fasi, importi, squadra e acquisti entrano subito nel cantiere. Dai un'occhiata, cambi quello che vuoi e sei a posto.",
+        "formatosLinha": "Vanno bene Excel, Fogli Google, CSV, MS Project salvato in XML, ProjectLibre e GanttProject.",
+        "noGratis": "Con il piano Gratuito importi 1 cantiere.",
+        "verTudo": "Guarda cosa puoi importare",
+        "abertura": "Hai già il cantiere su un foglio Excel? Importalo.",
+        "passos": {
+            "escolha": {
+                "titulo": "Scegli il file",
+                "texto": "Il foglio o il cronoprogramma che usi già. Non serve sistemarlo prima."
+            },
+            "olhada": {
+                "titulo": "Dai un'occhiata",
+                "texto": "Vedi tutto quello che entrerà nel cantiere. Vuoi cambiare qualcosa? Lo cambi lì."
+            },
+            "criada": {
+                "titulo": "Cantiere creato",
+                "texto": "Cronoprogramma, finanze, squadra e acquisti al loro posto. Adesso si lavora."
+            }
+        },
+        "planilha": {
+            "arquivo": "cantiere i glicini.xlsx",
+            "rotulo": "Foglio di esempio",
+            "abas": "Schede del foglio",
+            "aviso": "Foglio di esempio e schermata dell'app con dati di esempio.",
+            "deNovo": "Rivedi",
+            "cenas": {
+                "cronograma": {
+                    "aba": "Programma",
+                    "tela": "Il cronoprogramma del cantiere nell'app, con le prime fasi e l'avanzamento di ciascuna"
+                },
+                "financeiro": {
+                    "aba": "Soldi",
+                    "tela": "Le finanze del cantiere nell'app, con saldo, entrate, uscite e quello che scade nei prossimi 30 giorni"
+                }
+            },
+            "celulas": {
+                "controle": "CONTROLLO CANTIERE",
+                "total": "Totale contratto",
+                "etapa": "Fase",
+                "inicio": "Inizio",
+                "fim": "Fine",
+                "pronto": "Fatto",
+                "valor": "Importo (€)",
+                "dinheiro": "SOLDI DEL CANTIERE",
+                "oque": "Fino a oggi",
+                "recebido": "Incassato dal cliente",
+                "pago": "Già pagato",
+                "aVencer": "In scadenza",
+                "empreita": "Subappalto murature",
+                "andaime": "Noleggio ponteggio",
+                "apagar": "Resta da pagare",
+                "areceber": "Resta da incassare",
+                "sobra": "Avanzeranno",
+                "comecou": "Iniziato il",
+                "entrega": "Consegna",
+                "anotado": "Note",
+                "feito": "fatto",
+                "laje": "manca il solaio di sopra",
+                "terreo": "piano terra chiuso",
+                "tubos": "si passano i tubi",
+                "piso": "il cliente sceglie il pavimento",
+                "gastos": "Cosa ho comprato",
+                "dia": "Data",
+                "onde": "Dove",
+                "bloco": "Blocchi laterizio, 2.000",
+                "aco": "Acciaio B450C, 2,4 t",
+                "concreto": "Calcestruzzo, 18 m³",
+                "ceramica": "Laterizi Esempio",
+                "ferragens": "Ferro Esempio",
+                "concreteira": "Calcestruzzi Esempio"
+            }
+        },
+        "saida": {
+            "titulo": "Prima di andare: porta il foglio Excel che usi già",
+            "texto": "Crea l'account gratis, senza carta, e scegli il file del cantiere. Fasi, importi, squadra e acquisti entrano subito. Dai un'occhiata e sei a posto."
+        },
+        "inicial": {
+            "p": "Ho già il cantiere su un foglio Excel. Devo riscrivere tutto?",
+            "r": "No. Scegli il file: fasi, importi, squadra e acquisti entrano subito nel cantiere. Vedi tutto prima e cambi quello che vuoi. Vanno bene Excel, Fogli Google, CSV, MS Project salvato in XML, ProjectLibre e GanttProject."
+        },
+        "pagina": {
+            "texto": "Il preventivo è in Excel? Il cronoprogramma in MS Project? Scegli il file e il cantiere parte già con fasi, importi, squadra e acquisti.",
+            "marcas": "Excel e MS Project sono marchi di Microsoft; Fogli Google, di Google. Qui sono citati, insieme a ProjectLibre e GanttProject, solo per dire quali file apre l'app. ObraFácil non ha legami con nessuno di loro.",
+            "formatos": {
+                "titulo": "Quale file va bene?",
+                "texto": "Può essere uno solo, con tutto nelle schede, oppure più file dello stesso cantiere. Fino a 20 MB ciascuno.",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "Preventivo, cronoprogramma, spese, squadra e acquisti. Portalo con le schede che ha."
+                    },
+                    "google": {
+                        "nome": "Fogli Google",
+                        "texto": "Nel foglio, vai su File > Scarica > Microsoft Excel (.xlsx)."
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "Una tabella per file. Ne hai più di una? Sceglile tutte insieme."
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "In Project, vai su File > Salva con nome e scegli Formato XML. È quello il file da importare: fasi, date, avanzamento, costi e persone."
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "Il file del programma, così come lo salva, dalla versione 1.5.5 in poi."
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "Il file del programma, così come lo salva."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Ogni cosa al suo posto",
+                "texto": "Quello che c'è nel foglio compare già nella parte giusta dell'app.",
+                "de": "Nel foglio",
+                "para": "Nell'app",
+                "itens": {
+                    "etapas": {
+                        "de": "Fasi, date e avanzamento",
+                        "para": "Cronoprogramma"
+                    },
+                    "valores": {
+                        "de": "Quanto costa ogni fase",
+                        "para": "Preventivato della fase"
+                    },
+                    "dinheiro": {
+                        "de": "Quello che hai pagato e incassato",
+                        "para": "Finanze"
+                    },
+                    "contas": {
+                        "de": "Quello che deve ancora scadere",
+                        "para": "Scadenze delle Finanze"
+                    },
+                    "equipe": {
+                        "de": "Muratore, giornata, subappalto",
+                        "para": "Squadra"
+                    },
+                    "compras": {
+                        "de": "Cemento, mattoni, tegole",
+                        "para": "Forniture"
+                    },
+                    "ferramentas": {
+                        "de": "Betoniera, ponteggio, trapano",
+                        "para": "Magazzino"
+                    },
+                    "recados": {
+                        "de": "Le note sparse",
+                        "para": "Promemoria"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "Quanti cantieri puoi importare",
+                "texto": "Conta solo quando il cantiere viene creato. Più file dello stesso cantiere contano come uno.",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 cantiere"
+                    },
+                    "obraUnica": {
+                        "valor": "1 al mese"
+                    },
+                    "pro": {
+                        "valor": "10 il primo mese",
+                        "nota": "e poi 3 al mese"
+                    }
+                },
+                "leitura": "Con il Gratuito, le scadenze future, i dettagli degli acquisti e le attrezzature dalla seconda in poi entrano in sola lettura. Ti abboni e si sbloccano subito."
+            },
+            "faq": {
+                "titulo": "Le domande di chi importa un cantiere",
+                "itens": {
+                    "mudar": {
+                        "p": "Posso cambiare qualcosa prima di creare il cantiere?",
+                        "r": "Sì. Vedi tutto prima e cambi quello che vuoi. Il cantiere si crea solo quando lo dici tu."
+                    },
+                    "arrumar": {
+                        "p": "Devo sistemare il foglio prima?",
+                        "r": "No. Portalo così come lo usi tutti i giorni."
+                    },
+                    "project": {
+                        "p": "Il mio cronoprogramma è in MS Project. Come lo importo?",
+                        "r": "Apri il cronoprogramma in Project, vai su File > Salva con nome e scegli Formato XML. Poi basta scegliere quel file in ObraFácil."
+                    },
+                    "varios": {
+                        "p": "Il preventivo è in un file e il cronoprogramma in un altro. Come faccio?",
+                        "r": "Sceglili tutti e due insieme. Diventano un cantiere solo, e contano come uno."
+                    },
+                    "quantas": {
+                        "p": "Quanti cantieri posso importare con ogni piano?",
+                        "r": "Con il Gratuito, 1 cantiere. Con Cantiere Unico, 1 al mese. Con PRO, 10 il primo mese e poi 3 al mese."
+                    },
+                    "convite": {
+                        "p": "La mia squadra riceve un invito?",
+                        "r": "No. Le persone entrano nel tuo elenco. A invitarle nell'app sei tu, quando vuoi."
+                    },
+                    "aparelho": {
+                        "p": "Funziona sul telefono e al computer?",
+                        "r": "Funziona su Android, iPhone, Windows e nel browser. Il foglio è sul computer? Importalo da lì e il cantiere compare sul telefono."
+                    },
+                    "privacidade": {
+                        "p": "Il mio file finisce su internet?",
+                        "r": "Solo se accetti che l'intelligenza artificiale aiuti nella lettura. In quel caso il contenuto del foglio, con tutte le schede, va all'intelligenza artificiale di Anthropic, che dice cos'è ogni parte. Prima, l'app nasconde i documenti, i telefoni, le e-mail e i conti bancari che riconosce. Nomi, indirizzi e importi scritti nel foglio possono essere inclusi. A copiare gli importi è l'app, e ObraFácil non conserva il file. Se non accetti, il file viene letto solo sul tuo dispositivo. I cronoprogrammi di MS Project, ProjectLibre e GanttProject li legge l'app da sola. Il cantiere che crei resta nel tuo account, come gli altri."
+                    }
+                }
+            }
+        }
     }
 }

@@ -210,7 +210,15 @@
             "rGratisVarias": "Testen Sie 30 Tage lang mit einem Ihrer Projekte, ohne zu zahlen. Für alle gleichzeitig ist PRO der richtige Plan.",
             "rUnica": "Alles aus PRO für ein aktives Projekt nach dem anderen. Fertig? Archivieren und das nächste starten.",
             "rPro": "Nur PRO hat keine Grenze für aktive Projekte.",
-            "rMarca": "Im Gratis-Plan tragen die PDFs ein Wasserzeichen."
+            "rMarca": "Im Gratis-Plan tragen die PDFs ein Wasserzeichen.",
+            "ia": "Verbundene KI",
+            "iaNota": "Claude oder ChatGPT schaut in Ihren Projekten nach und trägt ein",
+            "trazer": "Projekt aus einer Datei übernehmen",
+            "trazerNota": "Excel, Google Tabellen, MS Project als XML und andere",
+            "trazerGratis": "1 Projekt",
+            "trazerUnica": "1 im Monat",
+            "trazerPro": "10 im ersten Monat",
+            "trazerProNota": "danach 3 im Monat"
         }
     },
     "popup": {
@@ -745,5 +753,459 @@
         "titulo": "Seite **nicht gefunden**",
         "texto": "Die aufgerufene Adresse existiert nicht oder wurde verschoben. Beginnen Sie auf der Startseite oder suchen Sie im Hilfe-Center nach dem, was Sie brauchen.",
         "inicio": "Zur Startseite"
+    },
+    "ia": {
+        "nome": "Verbundene KI",
+        "menu": "KI",
+        "metaTitulo": "KI für die Baustelle: Claude und ChatGPT in ObraFácil",
+        "metaDescricao": "Bautagesbericht, Fälligkeiten und Zeitplan einfach im Chat mit Claude oder ChatGPT. Die KI schaut nach und trägt in ObraFácil ein, mit Ihren Rechten.",
+        "titulo": "Erzählen Sie, wie der Tag war.\nDie KI füllt das Bautagebuch aus.",
+        "texto": "Verbinden Sie Claude oder ChatGPT mit ObraFácil und fragen Sie so, wie Sie jemanden aus dem Team fragen würden. Das Ergebnis steht dann in der App.",
+        "verComo": "So wird sie verbunden",
+        "soPagos": "In den Plänen Einzelprojekt und PRO. Nicht im Gratis-Plan.",
+        "demo": {
+            "escolher": "Beispiele zum Fragen",
+            "pausar": "Beispiel anhalten",
+            "continuar": "Beispiel fortsetzen",
+            "voce": "Sie",
+            "ia": "Ihre KI",
+            "pensando": "Prüft die Projektdaten …",
+            "aviso": "Beispielgespräch. Die Bildschirme stammen aus der App, mit Beispieldaten.",
+            "cenas": {
+                "diario": {
+                    "aba": "Tagebuch",
+                    "pedido": "Schreib den Bautagesbericht für heute: Decke über Erdgeschoss betoniert, Unterzüge im Erdgeschoss ausgeschalt, 5 Leute, sonnig.",
+                    "resposta": "Erledigt. Der heutige Bautagesbericht liegt als Entwurf bereit, mit beiden Arbeiten und den 5 Leuten. Bitte prüfen und in der App veröffentlichen.",
+                    "registro": "Entwurf im Tagebuch",
+                    "tela": "Das Bautagebuch in der App, von der KI ausgefüllt"
+                },
+                "contas": {
+                    "aba": "Fälligkeiten",
+                    "pedido": "Was muss ich in den nächsten 30 Tagen beim Haus Am Lindenpark zahlen?",
+                    "resposta": "{{total}}, zwei Rechnungen: {{mao}} für den Nachunternehmer Mauerarbeiten, fällig in 2 Tagen, und {{andaime}} Gerüstmiete, fällig in 9 Tagen.",
+                    "registro": "Der Betrag in Finanzen",
+                    "tela": "Die Finanzen des Projekts in der App, mit dem, was in den nächsten 30 Tagen zu zahlen ist"
+                },
+                "cronograma": {
+                    "aba": "Zeitplan",
+                    "pedido": "Der Rohbau ist bei 80 %. Trag das ein und sag mir, ob wir im Plan liegen.",
+                    "resposta": "Rohbau und Tragwerk steht jetzt bei 80 %. Die Phase ist in Verzug: Sie müsste schon fertig sein.",
+                    "registro": "Rohbau bei 80 %",
+                    "tela": "Die Zeitachse des Projekts in der App, mit Rohbau und Tragwerk bei 80 % und dem Hinweis auf den Verzug"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "Ein Tag auf dem Bau, eine Frage nach der anderen",
+            "texto": "Schreiben oder sprechen Sie, wie Ihnen der Schnabel gewachsen ist. Fehlt eine Angabe, fragt die KI vielleicht nach.",
+            "artigo": "Alles, was die KI kann",
+            "momentos": {
+                "cedo": {
+                    "hora": "6:40",
+                    "quando": "vor der Abfahrt",
+                    "pedido": "Was ist in Verzug und was wird diese Woche fällig?",
+                    "volta": "Sie sieht Zeitplan und Fälligkeiten durch und antwortet mit einer Liste, Projekt für Projekt."
+                },
+                "canteiro": {
+                    "hora": "10:15",
+                    "quando": "auf der Baustelle",
+                    "pedido": "Leg ein Vorkommnis an: feuchte Wand im Schlafzimmer, Priorität hoch.",
+                    "volta": "Das Vorkommnis steht im Projekt, mit der Priorität, die Sie genannt haben."
+                },
+                "loja": {
+                    "hora": "13:30",
+                    "quando": "im Baustoffhandel",
+                    "pedido": "Was habe ich bisher fürs Mauerwerk ausgegeben?",
+                    "volta": "Sie zählt zusammen, was bei der Phase gebucht ist, und nennt den Betrag."
+                },
+                "fim": {
+                    "hora": "17:10",
+                    "quando": "Feierabend",
+                    "pedido": "Schreib den Tagesbericht: Fassade verputzt, 4 Maurer, ab drei Uhr Regen.",
+                    "volta": "Der Bericht bleibt als Entwurf im Tagebuch. Sie prüfen ihn, fügen die Fotos hinzu und veröffentlichen."
+                },
+                "noite": {
+                    "hora": "20:00",
+                    "quando": "zu Hause",
+                    "pedido": "Schreib mir eine Zusammenfassung der Woche für den Bauherrn.",
+                    "volta": "Der Text kommt fertig in den Chat. Abgeschickt wird er von Ihnen."
+                }
+            },
+            "chaves": {
+                "titulo": "Was sie darf",
+                "ligadas": "Von Anfang an erlaubt",
+                "desligadas": "Erlauben Sie bei Bedarf",
+                "nomes": {
+                    "obras": "Projekte ansehen",
+                    "financeiro": "Finanzen ansehen",
+                    "rdo": "Bautagebuch",
+                    "cronograma": "Zeitplan",
+                    "ocorrencias": "Vorkommnisse, Erinnerungen und Checklisten",
+                    "relatorios": "Berichte und PDF",
+                    "lancar": "Buchungen erfassen",
+                    "almoxarifado": "Lager und Beschaffung",
+                    "equipe": "Team und Löhne",
+                    "fotos": "Fotos und Dateien",
+                    "convidar": "Personen einladen",
+                    "apagar": "Löschen",
+                    "conta": "Konto und persönliche Daten"
+                }
+            }
+        },
+        "ligar": {
+            "titulo": "In drei Schritten verbunden",
+            "texto": "Die Verbindung gilt bis zu 180 Tage. Nach 30 Tagen ohne Nutzung müssen Sie neu verbinden.",
+            "passos": {
+                "copiar": {
+                    "titulo": "Adresse kopieren",
+                    "texto": "Öffnen Sie in der App Profil, Konto, Verbundene KI. Fügen Sie die Adresse in Ihrer KI als benutzerdefinierten Konnektor ein.",
+                    "tela": "Der Bildschirm Verbundene KI in der App, mit der Adresse zum Kopieren und den Schritten für Claude"
+                },
+                "permitir": {
+                    "titulo": "Anmelden und auf Erlauben tippen",
+                    "texto": "Die Seite ist von ObraFácil und zeigt, was die KI tun darf. Ihr Passwort bekommt die KI nie.",
+                    "tela": "Die ObraFácil-Seite, auf der Sie der KI den Zugriff erlauben"
+                },
+                "pronto": {
+                    "titulo": "Verbunden",
+                    "texto": "Die App meldet, dass es geklappt hat. Zurück in den Chat, und los geht's.",
+                    "tela": "Der Bildschirm Verbundene KI in der App mit dem Hinweis, dass Claude verbunden ist"
+                }
+            },
+            "qualTitulo": "Welche KI nutzen Sie?",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "Ein benutzerdefinierter Konnektor geht auch im kostenlosen Tarif. Sie verbinden ihn auf der Website und nutzen ihn danach auch in der Claude-App auf dem Handy.",
+                    "artigo": "Claude verbinden"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "Verbunden wird auf der Website am Computer. Ob die Option da ist, hängt von Ihrem ChatGPT-Tarif und Konto ab.",
+                    "artigo": "ChatGPT verbinden"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "Google schaltet es nach und nach frei, je nach Land und Tarif. Fehlt die Option in Ihrem Konto noch, heißt es abwarten.",
+                    "artigo": "Gemini verbinden"
+                },
+                "outra": {
+                    "nome": "Andere KI",
+                    "texto": "Klappt, wenn sie MCP-Konnektoren mit Anmeldung annimmt. Kennt ObraFácil die KI nicht, steht das auf der Erlauben-Seite.",
+                    "artigo": "Andere KI verbinden"
+                }
+            },
+            "marcas": "Claude, ChatGPT und Gemini sind Marken der jeweiligen Inhaber. ObraFácil ist kein Partner dieser Firmen und wird von ihnen nicht empfohlen."
+        },
+        "controle": {
+            "titulo": "Die KI kommt mit Ihrem Baustellenausweis",
+            "texto": "In jedem Projekt sieht und tut sie nur, was Sie sehen und tun dürfen. Wo Sie als Ingenieur eingetragen sind, ist für sie da Schluss, wo für den Ingenieur Schluss ist.",
+            "teste": {
+                "titulo": "Was endgültig ist, wartet auf Ihr Ja",
+                "pedido": "Lösch den doppelten Bericht vom 12.",
+                "previa": "Ich lösche den Bautagesbericht vom 12. Dezember von Wohnhaus Am Lindenpark, mit 4 Fotos. Das lässt sich nicht rückgängig machen.",
+                "nao": "Ablehnen",
+                "sim": "Ja, ausführen",
+                "ficou": "Nichts wurde gelöscht. Der Bericht steht weiter im Tagebuch.",
+                "apagou": "Bericht gelöscht. Nachzulesen in Was die KI getan hat.",
+                "deNovo": "Noch einmal ansehen",
+                "aviso": "Beispiel mit eingeschalteter Berechtigung Löschen. Anfangs ist sie aus. Um ein Projekt, eine Buchung, einen Einkauf oder das Konto zu löschen, braucht es außerdem Ihr Ja in der App."
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "Die Berechtigungen ändern nur Sie",
+                    "texto": "Schalten Sie jede Gruppe jederzeit ein oder aus. Die KI kann keine selbst einschalten, und Zahlungen macht sie nicht.",
+                    "tela": "Der Bildschirm KI-Berechtigungen in der App"
+                },
+                "registro": {
+                    "titulo": "Was sie getan hat, steht schwarz auf weiß da",
+                    "texto": "Die App bewahrt 180 Tage auf, was die KI angelegt, geändert oder gelöscht hat, mit Projekt und Uhrzeit.",
+                    "tela": "Der Bildschirm Was die KI getan hat in der App, mit jedem Eintrag des Tages"
+                },
+                "desligar": {
+                    "titulo": "Trennen geht mit einem Tipp",
+                    "texto": "Die KI verliert sofort den Zugriff. Was sie schon eingetragen hat, bleibt im Projekt.",
+                    "tela": "Der Bildschirm Verbundene KI in der App, mit der Schaltfläche Trennen"
+                },
+                "convidados": {
+                    "titulo": "Die KI der Gäste ist Ihre Sache",
+                    "texto": "Ingenieur, Team und Bauherr nutzen ihre eigene KI in Ihrem Projekt nur, wenn Sie es erlauben.",
+                    "tela": "Der Bildschirm KI der Gäste in der App, nach Projekt und Rolle"
+                }
+            },
+            "artigo": "Sicherheit und Berechtigungen der KI"
+        },
+        "voz": {
+            "titulo": "Mörtel an den Händen? Einfach sprechen.",
+            "texto": "ObraFácil hat auch einen KI-Chat direkt in der App. Halten Sie das Mikrofon gedrückt und erzählen Sie, was auf der Baustelle los war, oder danach im geparkten Transporter. Der Text erscheint, damit Sie ihn vor dem Senden prüfen können.",
+            "tela": "Der KI-Chat in der App, mit der Bitte um den Bericht, drei Fotos und dem fertigen Entwurf",
+            "pontos": {
+                "fotos": "Schicken Sie bis zu 20 Fotos mit. Sie gehen in den Bautagesbericht, nicht an die KI.",
+                "chave": "Er läuft über den API-Schlüssel Ihres Kontos bei Anthropic (Claude) oder OpenAI (ChatGPT). Die rechnen nach Verbrauch ab, und Sie setzen eine Obergrenze pro Monat.",
+                "internet": "Internet ist nötig. Unter Windows gibt es kein Mikrofon, da tippen Sie."
+            },
+            "artigo": "So nutzen Sie den KI-Chat in der App"
+        },
+        "planos": {
+            "titulo": "In Einzelprojekt und PRO schon dabei",
+            "texto": "ObraFácil berechnet für die KI nichts extra. Im Gratis-Plan ist sie nicht dabei.",
+            "unica": "Ein Projekt nach dem anderen",
+            "pro": "Projekte ohne Limit"
+        },
+        "faq": {
+            "titulo": "Bevor Sie verbinden",
+            "itens": {
+                "pagar": {
+                    "p": "Muss ich für die KI bezahlen?",
+                    "r": "Kommt auf die KI an. Bei Claude geht der Konnektor auch im kostenlosen Tarif, mit den dortigen Nutzungsgrenzen. Bei ChatGPT hängt es von Tarif und Konto ab. Im Chat in der App berechnet Anthropic oder OpenAI den Verbrauch, bis zu Ihrer Obergrenze. ObraFácil berechnet nichts extra."
+                },
+                "plano": {
+                    "p": "Welchen ObraFácil-Plan brauche ich?",
+                    "r": "Einzelprojekt oder PRO. Im Gratis-Plan gibt es die verbundene KI nicht."
+                },
+                "ve": {
+                    "p": "Sieht die KI mein ganzes Konto?",
+                    "r": "Nein. Sie sieht nur, was Sie im jeweiligen Projekt sehen dürfen, und nur die Gruppen, die Sie erlaubt haben. Fotos sieht sie nicht. Was sie nachschlägt, geht an den Anbieter der KI, die Sie gewählt haben, damit sie antworten kann."
+                },
+                "treino": {
+                    "p": "Wird die KI mit meinen Daten trainiert?",
+                    "r": "Das entscheidet der KI-Anbieter. Bei Claude und ChatGPT legen Sie im privaten Konto in den Einstellungen selbst fest, ob Ihre Chats zur Verbesserung des Modells dienen dürfen. Die Regeln können sich ändern: Schauen Sie auf der Seite des Anbieters nach."
+                },
+                "erro": {
+                    "p": "Und wenn die KI etwas falsch versteht?",
+                    "r": "Der Bericht ist erst einmal ein Entwurf, den bis zur Veröffentlichung nur Sie sehen. Alles andere ändern Sie in der App wie jeden Eintrag. Prüfen Sie Zahlen immer, bevor Sie entscheiden: KI kann sich irren."
+                },
+                "equipe": {
+                    "p": "Darf mein Team sie nutzen?",
+                    "r": "Ja, wenn Sie es erlauben. Sie entscheiden je Projekt und Rolle. Jeder Gast nutzt seine eigene KI, mit dem, was er in diesem Projekt ohnehin sehen und tun darf."
+                },
+                "internet": {
+                    "p": "Geht das ohne Internet?",
+                    "r": "Die KI braucht Internet. Der Rest der App läuft auch ohne, und Sie tragen wie gewohnt von Hand ein."
+                }
+            },
+            "claude": "Datenschutz bei Claude",
+            "chatgpt": "Datenschutz bei ChatGPT"
+        },
+        "faixa": {
+            "titulo": "Sie reden, die KI trägt ein",
+            "texto": "Verbinden Sie Claude oder ChatGPT mit ObraFácil und holen Sie sich Bericht, Fälligkeiten und Zeitplan im Chat. In Einzelprojekt und PRO.",
+            "acao": "KI auf der Baustelle ansehen",
+            "legenda": "Beispielgespräch mit Beispieldaten"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Bauzeitenplan aus Excel oder MS Project importieren",
+        "metaDescricao": "Kalkulation und Bauzeitenplan aus Excel, Google Tabellen, MS Project (XML) oder ProjectLibre übernehmen. Kostenlos starten mit ObraFácil.",
+        "nome": "Projekt aus einer Datei übernehmen",
+        "titulo": "Fangen Sie nicht bei null an.\n**Übernehmen Sie Ihre Projektdatei.**",
+        "texto": "Phasen, Beträge, Team und Einkäufe stehen gleich im Projekt. Sie schauen drüber, ändern, was Sie wollen, und fertig.",
+        "formatosLinha": "Geht mit Excel, Google Tabellen, CSV, MS Project als XML, ProjectLibre und GanttProject.",
+        "noGratis": "Im Gratis-Plan übernehmen Sie 1 Projekt.",
+        "verTudo": "Ansehen, was alles geht",
+        "abertura": "Ihr Projekt steht schon in Excel? Übernehmen Sie es.",
+        "passos": {
+            "escolha": {
+                "titulo": "Datei auswählen",
+                "texto": "Die Tabelle oder der Zeitplan, mit dem Sie schon arbeiten. Aufräumen ist nicht nötig."
+            },
+            "olhada": {
+                "titulo": "Einmal drüberschauen",
+                "texto": "Sie sehen alles, was ins Projekt kommt. Etwas ändern? Geht gleich dort."
+            },
+            "criada": {
+                "titulo": "Projekt angelegt",
+                "texto": "Zeitplan, Finanzen, Team und Einkäufe sind an ihrem Platz. Jetzt wird gebaut."
+            }
+        },
+        "planilha": {
+            "arquivo": "haus am lindenpark.xlsx",
+            "rotulo": "Beispieltabelle",
+            "abas": "Tabellenblätter",
+            "aviso": "Beispieltabelle und App-Bildschirm mit Beispieldaten.",
+            "deNovo": "Noch einmal ansehen",
+            "cenas": {
+                "cronograma": {
+                    "aba": "Zeitplan",
+                    "tela": "Der Zeitplan des Projekts in der App, mit den ersten Phasen und ihrem Fortschritt"
+                },
+                "financeiro": {
+                    "aba": "Geld",
+                    "tela": "Die Finanzen des Projekts in der App, mit Saldo, Einnahmen, Ausgaben und dem, was in den nächsten 30 Tagen fällig wird"
+                }
+            },
+            "celulas": {
+                "controle": "BAUÜBERSICHT",
+                "total": "Auftragssumme",
+                "etapa": "Phase",
+                "inicio": "Beginn",
+                "fim": "Ende",
+                "pronto": "Fertig",
+                "valor": "Betrag (€)",
+                "dinheiro": "GELD AUF DEM BAU",
+                "oque": "Bis heute",
+                "recebido": "Vom Bauherrn bekommen",
+                "pago": "Schon bezahlt",
+                "aVencer": "Wird fällig",
+                "empreita": "Maurer, Nachunternehmer",
+                "andaime": "Gerüstmiete",
+                "apagar": "Noch zu zahlen",
+                "areceber": "Noch zu bekommen",
+                "sobra": "Bleibt übrig",
+                "comecou": "Baubeginn",
+                "entrega": "Übergabe",
+                "anotado": "Notizen",
+                "feito": "fertig",
+                "laje": "obere Decke fehlt noch",
+                "terreo": "Erdgeschoss ist zu",
+                "tubos": "Rohre werden verlegt",
+                "piso": "Bauherr sucht Boden aus",
+                "gastos": "Was ich gekauft habe",
+                "dia": "Datum",
+                "onde": "Wo",
+                "bloco": "Kalksandsteine, 1.800",
+                "aco": "Betonstahl B500B, 2,4 t",
+                "concreto": "Beton C25/30, 18 m³",
+                "ceramica": "Baustoffe Muster",
+                "ferragens": "Stahlhandel Muster",
+                "concreteira": "Betonwerk Muster"
+            }
+        },
+        "saida": {
+            "titulo": "Bevor Sie gehen: Übernehmen Sie die Tabelle, die Sie schon haben",
+            "texto": "Konto kostenlos anlegen, ohne Kreditkarte, und die Projektdatei auswählen. Phasen, Beträge, Team und Einkäufe sind gleich drin. Kurz drüberschauen, fertig."
+        },
+        "inicial": {
+            "p": "Mein Projekt steht schon in einer Tabelle. Muss ich alles neu eintippen?",
+            "r": "Nein. Datei auswählen, und Phasen, Beträge, Team und Einkäufe stehen gleich im Projekt. Sie sehen vorher alles und ändern, was Sie wollen. Geht mit Excel, Google Tabellen, CSV, MS Project als XML, ProjectLibre und GanttProject."
+        },
+        "pagina": {
+            "texto": "Die Kalkulation in Excel? Der Bauzeitenplan in MS Project? Datei auswählen, und das Projekt startet gleich mit Phasen, Beträgen, Team und Einkäufen.",
+            "marcas": "Excel und MS Project sind Marken von Microsoft, Google Tabellen ist eine Marke von Google. Sie werden hier, wie ProjectLibre und GanttProject, nur genannt, um zu zeigen, welche Dateien die App öffnet. ObraFácil ist mit keinem davon verbunden.",
+            "formatos": {
+                "titulo": "Welche Datei passt?",
+                "texto": "Eine einzige mit allem in Blättern oder mehrere vom selben Projekt. Bis 20 MB pro Datei.",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "Kalkulation, Zeitplan, Ausgaben, Team und Einkäufe. Mit so vielen Blättern, wie die Datei eben hat."
+                    },
+                    "google": {
+                        "nome": "Google Tabellen",
+                        "texto": "Öffnen Sie in der Tabelle Datei > Herunterladen > Microsoft Excel (.xlsx)."
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "Eine Tabelle pro Datei. Sie haben mehrere? Wählen Sie alle zusammen aus."
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "Gehen Sie in Project auf Datei > Speichern unter und wählen Sie XML-Format. Diese Datei übernehmen Sie: Phasen, Termine, Fortschritt, Kosten und Personen."
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "Die Datei des Programms, so wie es sie speichert, ab Version 1.5.5."
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "Die Datei des Programms, so wie es sie speichert."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Alles an seinem Platz",
+                "texto": "Was in der Tabelle steht, erscheint gleich an der richtigen Stelle in der App.",
+                "de": "In der Tabelle",
+                "para": "In der App",
+                "itens": {
+                    "etapas": {
+                        "de": "Phasen, Termine und Fortschritt",
+                        "para": "Zeitplan"
+                    },
+                    "valores": {
+                        "de": "Was jede Phase kostet",
+                        "para": "Budget der Phase"
+                    },
+                    "dinheiro": {
+                        "de": "Was Sie bezahlt und bekommen haben",
+                        "para": "Finanzen"
+                    },
+                    "contas": {
+                        "de": "Was noch fällig wird",
+                        "para": "Fälligkeiten in den Finanzen"
+                    },
+                    "equipe": {
+                        "de": "Maurer, Tagessatz, Nachunternehmer",
+                        "para": "Team"
+                    },
+                    "compras": {
+                        "de": "Zement, Steine, Dachziegel",
+                        "para": "Beschaffung"
+                    },
+                    "ferramentas": {
+                        "de": "Mischer, Gerüst, Bohrmaschine",
+                        "para": "Lager"
+                    },
+                    "recados": {
+                        "de": "Lose Notizen",
+                        "para": "Erinnerungen"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "Wie viele Projekte Sie übernehmen",
+                "texto": "Gezählt wird erst, wenn das Projekt angelegt ist. Mehrere Dateien vom selben Projekt zählen als eins.",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 Projekt"
+                    },
+                    "obraUnica": {
+                        "valor": "1 im Monat"
+                    },
+                    "pro": {
+                        "valor": "10 im ersten Monat",
+                        "nota": "danach 3 im Monat"
+                    }
+                },
+                "leitura": "Im Gratis-Plan kommen anstehende Rechnungen, Einkaufsdetails und Werkzeuge ab dem zweiten nur zum Ansehen mit. Mit einem Abo sind sie sofort frei."
+            },
+            "faq": {
+                "titulo": "Fragen vor dem Übernehmen",
+                "itens": {
+                    "mudar": {
+                        "p": "Kann ich vor dem Anlegen noch etwas ändern?",
+                        "r": "Ja. Sie sehen vorher alles und ändern, was Sie wollen. Angelegt wird das Projekt erst, wenn Sie es sagen."
+                    },
+                    "arrumar": {
+                        "p": "Muss ich die Tabelle vorher aufräumen?",
+                        "r": "Nein. Nehmen Sie sie so, wie Sie jeden Tag damit arbeiten."
+                    },
+                    "project": {
+                        "p": "Mein Bauzeitenplan ist in MS Project. Wie bekomme ich ihn rüber?",
+                        "r": "Öffnen Sie den Plan in Project, gehen Sie auf Datei > Speichern unter und wählen Sie XML-Format. Danach wählen Sie einfach diese Datei in ObraFácil aus."
+                    },
+                    "varios": {
+                        "p": "Die Kalkulation ist in einer Datei, der Zeitplan in einer anderen. Was nun?",
+                        "r": "Wählen Sie beide zusammen aus. Daraus wird ein einziges Projekt, und es zählt als eins."
+                    },
+                    "quantas": {
+                        "p": "Wie viele Projekte kann ich in jedem Plan übernehmen?",
+                        "r": "Im Gratis-Plan 1 Projekt. Mit Einzelprojekt 1 im Monat. Mit PRO 10 im ersten Monat und danach 3 im Monat."
+                    },
+                    "convite": {
+                        "p": "Bekommt mein Team eine Einladung?",
+                        "r": "Nein. Die Personen stehen in Ihrer Liste. In die App laden nur Sie sie ein, wann Sie wollen."
+                    },
+                    "aparelho": {
+                        "p": "Geht das am Handy und am Computer?",
+                        "r": "Ja, auf Android, iPhone, Windows und im Browser. Die Tabelle liegt auf dem Computer? Übernehmen Sie sie dort, und das Projekt erscheint auf dem Handy."
+                    },
+                    "privacidade": {
+                        "p": "Geht meine Datei ins Internet?",
+                        "r": "Nur, wenn Sie zustimmen, dass künstliche Intelligenz beim Lesen hilft. Dann geht der Inhalt der Tabelle mit allen Blättern an die KI von Anthropic, die sagt, was welcher Teil ist. Vorher verdeckt die App Ausweis- und Steuernummern, Telefonnummern, E-Mails und Bankkonten, die sie erkennt. Namen, Adressen und Beträge aus der Tabelle können mitgehen. Die Beträge übernimmt die App selbst, und ObraFácil bewahrt die Datei nicht auf. Stimmen Sie nicht zu, wird die Datei nur auf Ihrem Gerät gelesen. Zeitpläne aus MS Project, ProjectLibre und GanttProject liest die App allein. Das Projekt, das Sie anlegen, bleibt in Ihrem Konto wie alle anderen."
+                    }
+                }
+            }
+        }
     }
 }

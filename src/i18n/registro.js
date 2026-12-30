@@ -107,11 +107,11 @@ export const IDIOMAS = [
     },
     {
         codigo: 'fr-FR', nome: 'Français (France)', curto: 'FR-FR', pais: 'FR', moeda: 'eur',
-        rotas: { modelos: 'modeles-gratuits', diario: 'journal-de-chantier', ajuda: 'aide', assunto: 'sujet', termos: 'conditions-utilisation', privacidade: 'politique-confidentialite', pagamento: 'paiement-confirme', compras: { pro: 'pro', acesso: 'acces-client', downloads: 'telechargements-supplementaires', armazenamento: 'plus-20-go' }, perfil: 'profil', suporte: 'assistance', secoes: { sobre: 'a-propos', recursos: 'fonctionnalites', equipe: 'equipe', precos: 'tarifs', faq: 'questions-frequentes' } },
+        rotas: { ia: 'ia-pour-le-btp', trazer: 'importer-devis-planning-chantier-excel', modelos: 'modeles-gratuits', diario: 'journal-de-chantier', ajuda: 'aide', assunto: 'sujet', termos: 'conditions-utilisation', privacidade: 'politique-confidentialite', pagamento: 'paiement-confirme', compras: { pro: 'pro', acesso: 'acces-client', downloads: 'telechargements-supplementaires', armazenamento: 'plus-20-go' }, perfil: 'profil', suporte: 'assistance', secoes: { sobre: 'a-propos', recursos: 'fonctionnalites', equipe: 'equipe', precos: 'tarifs', faq: 'questions-frequentes' } },
     },
     {
         codigo: 'de-DE', nome: 'Deutsch (Deutschland)', curto: 'DE-DE', pais: 'DE', moeda: 'eur',
-        rotas: { modelos: 'kostenlose-vorlagen', diario: 'bautagebuch', ajuda: 'hilfe', assunto: 'thema', termos: 'nutzungsbedingungen', privacidade: 'datenschutz', pagamento: 'zahlung-bestaetigt', compras: { pro: 'pro', acesso: 'bauherrenzugang', downloads: 'zusatz-downloads', armazenamento: 'plus-20-gb' }, perfil: 'profil', suporte: 'support', secoes: { sobre: 'ueber-uns', recursos: 'funktionen', equipe: 'team', precos: 'preise', faq: 'haeufige-fragen' } },
+        rotas: { ia: 'ki-auf-der-baustelle', trazer: 'bauzeitenplan-aus-excel-importieren', modelos: 'kostenlose-vorlagen', diario: 'bautagebuch', ajuda: 'hilfe', assunto: 'thema', termos: 'nutzungsbedingungen', privacidade: 'datenschutz', pagamento: 'zahlung-bestaetigt', compras: { pro: 'pro', acesso: 'bauherrenzugang', downloads: 'zusatz-downloads', armazenamento: 'plus-20-gb' }, perfil: 'profil', suporte: 'support', secoes: { sobre: 'ueber-uns', recursos: 'funktionen', equipe: 'team', precos: 'preise', faq: 'haeufige-fragen' } },
     },
     {
         codigo: 'ar-SA', nome: 'العربية (السعودية)', curto: 'AR-SA', pais: 'SA', moeda: 'sar', direcao: 'rtl', escrita: 'arabe',
@@ -119,7 +119,7 @@ export const IDIOMAS = [
     },
     {
         codigo: 'it-IT', nome: 'Italiano (Italia)', curto: 'IT-IT', pais: 'IT', moeda: 'eur',
-        rotas: { modelos: 'modelli-gratuiti', diario: 'giornale-dei-lavori', ajuda: 'assistenza', assunto: 'argomento', termos: 'termini-di-servizio', privacidade: 'informativa-privacy', pagamento: 'pagamento-confermato', compras: { pro: 'pro', acesso: 'accesso-cliente', downloads: 'download-extra', armazenamento: 'piu-20-gb' }, perfil: 'profilo', suporte: 'supporto', secoes: { sobre: 'chi-siamo', recursos: 'funzionalita', equipe: 'squadra', precos: 'prezzi', faq: 'domande-frequenti' } },
+        rotas: { ia: 'ia-per-edilizia', trazer: 'importare-computo-cantiere-excel', modelos: 'modelli-gratuiti', diario: 'giornale-dei-lavori', ajuda: 'assistenza', assunto: 'argomento', termos: 'termini-di-servizio', privacidade: 'informativa-privacy', pagamento: 'pagamento-confermato', compras: { pro: 'pro', acesso: 'accesso-cliente', downloads: 'download-extra', armazenamento: 'piu-20-gb' }, perfil: 'profilo', suporte: 'supporto', secoes: { sobre: 'chi-siamo', recursos: 'funzionalita', equipe: 'squadra', precos: 'prezzi', faq: 'domande-frequenti' } },
     },
     {
         codigo: 'tr-TR', nome: 'Türkçe (Türkiye)', curto: 'TR-TR', pais: 'TR', moeda: 'try',
@@ -147,7 +147,7 @@ export const IDIOMAS = [
     },
     {
         codigo: 'nl-NL', nome: 'Nederlands (Nederland)', curto: 'NL-NL', pais: 'NL', moeda: 'eur',
-        rotas: { modelos: 'gratis-sjablonen', diario: 'bouwdagboek', ajuda: 'help', assunto: 'onderwerp', termos: 'voorwaarden', privacidade: 'privacy', pagamento: 'betaling', compras: { pro: 'pro', acesso: 'klanttoegang', downloads: 'downloads', armazenamento: 'opslag' }, perfil: 'profiel', suporte: 'ondersteuning', secoes: { sobre: 'over-ons', recursos: 'functies', equipe: 'team', precos: 'prijzen', faq: 'veelgestelde-vragen' } },
+        rotas: { ia: 'ai-in-de-bouw', trazer: 'bouwplanning-excel-importeren', modelos: 'gratis-sjablonen', diario: 'bouwdagboek', ajuda: 'help', assunto: 'onderwerp', termos: 'voorwaarden', privacidade: 'privacy', pagamento: 'betaling', compras: { pro: 'pro', acesso: 'klanttoegang', downloads: 'downloads', armazenamento: 'opslag' }, perfil: 'profiel', suporte: 'ondersteuning', secoes: { sobre: 'over-ons', recursos: 'functies', equipe: 'team', precos: 'prijzen', faq: 'veelgestelde-vragen' } },
     },
     {
         codigo: 'ko-KR', nome: '한국어 (대한민국)', curto: 'KO-KR', pais: 'KR', moeda: 'krw', escrita: 'coreana',

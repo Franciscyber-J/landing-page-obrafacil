@@ -210,7 +210,15 @@
             "rGratisVarias": "Essayez pendant 30 jours avec un de vos chantiers, sans payer. Pour tous les mener en même temps, choisissez PRO.",
             "rUnica": "Vous avez tout le PRO pour un chantier actif à la fois. Terminé ? Archivez-le et lancez le suivant.",
             "rPro": "Seul PRO ne limite pas le nombre de chantiers actifs.",
-            "rMarca": "Avec l'offre gratuite, les PDF portent un filigrane."
+            "rMarca": "Avec l'offre gratuite, les PDF portent un filigrane.",
+            "ia": "IA connectée",
+            "iaNota": "Claude ou ChatGPT consulte et note sur vos chantiers",
+            "trazer": "Importer un chantier depuis un fichier",
+            "trazerNota": "Excel, Google Sheets, MS Project en XML et autres",
+            "trazerGratis": "1 chantier",
+            "trazerUnica": "1 par mois",
+            "trazerPro": "10 le premier mois",
+            "trazerProNota": "puis 3 par mois"
         }
     },
     "popup": {
@@ -750,5 +758,459 @@
         "titulo": "Page **introuvable**",
         "texto": "L'adresse que vous avez ouverte n'existe pas ou a été déplacée. Repartez de la page d'accueil ou cherchez ce qu'il vous faut dans le Centre d'aide.",
         "inicio": "Aller à la page d'accueil"
+    },
+    "ia": {
+        "nome": "IA connectée",
+        "menu": "IA",
+        "metaTitulo": "IA pour le BTP : Claude et ChatGPT dans ObraFácil",
+        "metaDescricao": "Demandez le journal de chantier, les échéances et le planning à Claude ou ChatGPT. L'IA consulte et note dans ObraFácil, avec vos droits d'accès.",
+        "titulo": "Racontez votre journée.\nL'IA remplit le journal de chantier.",
+        "texto": "Connectez Claude ou ChatGPT à ObraFácil et demandez comme vous demanderiez à quelqu'un de l'équipe. Le résultat s'affiche dans l'application.",
+        "verComo": "Voir comment la connecter",
+        "soPagos": "Avec Chantier Unique et PRO. Pas avec l'offre Gratuit.",
+        "demo": {
+            "escolher": "Exemples de demandes",
+            "pausar": "Mettre l'exemple en pause",
+            "continuar": "Reprendre l'exemple",
+            "voce": "Vous",
+            "ia": "Votre IA",
+            "pensando": "Consultation des données du chantier…",
+            "aviso": "Conversation d'exemple. Les écrans sont ceux de l'application, avec des données d'exemple.",
+            "cenas": {
+                "diario": {
+                    "aba": "Journal",
+                    "pedido": "Fais le rapport du jour : coulage de la dalle de l'étage, décoffrage des poutres du rez-de-chaussée, 5 personnes, soleil.",
+                    "resposta": "C'est fait. Le rapport du jour est en brouillon, avec les deux tâches et les 5 personnes. Vérifiez-le et publiez-le dans l'application.",
+                    "registro": "Brouillon dans le Journal",
+                    "tela": "Le journal de chantier dans l'application, avec ce que l'IA a rempli"
+                },
+                "contas": {
+                    "aba": "Échéances",
+                    "pedido": "Combien j'ai à payer dans les 30 prochains jours aux Tilleuls ?",
+                    "resposta": "{{total}}, en deux échéances : {{mao}} pour le sous-traitant maçonnerie, dans 2 jours, et {{andaime}} pour la location d'échafaudage, dans 9 jours.",
+                    "registro": "Le montant dans Finances",
+                    "tela": "Les finances du chantier dans l'application, avec ce qui est à payer dans les 30 prochains jours"
+                },
+                "cronograma": {
+                    "aba": "Planning",
+                    "pedido": "Le gros œuvre est à 80 %. Note-le et dis-moi si on est dans les temps.",
+                    "resposta": "Gros œuvre et structure est passé à 80 %. L'étape est en retard : elle devrait déjà être terminée.",
+                    "registro": "Gros œuvre à 80 %",
+                    "tela": "La chronologie du chantier dans l'application, avec l'étape Gros œuvre et structure à 80 % et l'alerte de retard"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "Une journée de chantier, une demande à la fois",
+            "texto": "Écrivez ou parlez comme d'habitude. S'il manque une information, elle peut vous la demander.",
+            "artigo": "Tout ce que l'IA peut faire",
+            "momentos": {
+                "cedo": {
+                    "hora": "6 h 40",
+                    "quando": "avant de partir",
+                    "pedido": "Qu'est-ce qui est en retard, et qu'est-ce qui tombe cette semaine ?",
+                    "volta": "Elle regarde le planning et les échéances, et répond avec une liste, chantier par chantier."
+                },
+                "canteiro": {
+                    "hora": "10 h 15",
+                    "quando": "sur le chantier",
+                    "pedido": "Ouvre un incident : infiltration dans le mur de la chambre parentale, priorité haute.",
+                    "volta": "L'incident est enregistré sur le chantier, avec la priorité que vous avez donnée."
+                },
+                "loja": {
+                    "hora": "13 h 30",
+                    "quando": "chez le négociant en matériaux",
+                    "pedido": "Combien j'ai déjà dépensé en maçonnerie ?",
+                    "volta": "Elle additionne ce qui est saisi sur l'étape et vous donne le montant."
+                },
+                "fim": {
+                    "hora": "17 h 10",
+                    "quando": "en fin de journée",
+                    "pedido": "Fais le rapport : enduit de la façade, 4 maçons, pluie après 15 h.",
+                    "volta": "Le rapport reste en brouillon dans le Journal. Vous vérifiez, vous ajoutez les photos et vous publiez."
+                },
+                "noite": {
+                    "hora": "20 h",
+                    "quando": "à la maison",
+                    "pedido": "Écris un résumé de la semaine à envoyer au client.",
+                    "volta": "Le texte arrive tout prêt dans la conversation. C'est vous qui l'envoyez."
+                }
+            },
+            "chaves": {
+                "titulo": "Ce qu'elle peut faire",
+                "ligadas": "Activé dès le départ",
+                "desligadas": "À activer si vous voulez",
+                "nomes": {
+                    "obras": "Voir les chantiers",
+                    "financeiro": "Voir les Finances",
+                    "rdo": "Journal de chantier",
+                    "cronograma": "Planning",
+                    "ocorrencias": "Incidents, rappels et fiches de contrôle",
+                    "relatorios": "Rapports et PDF",
+                    "lancar": "Saisir dans les Finances",
+                    "almoxarifado": "Dépôt et approvisionnements",
+                    "equipe": "Équipe et paie",
+                    "fotos": "Photos et fichiers",
+                    "convidar": "Inviter des personnes",
+                    "apagar": "Supprimer",
+                    "conta": "Compte et données personnelles"
+                }
+            }
+        },
+        "ligar": {
+            "titulo": "Trois étapes pour la connecter",
+            "texto": "La connexion dure jusqu'à 180 jours. Après 30 jours sans l'utiliser, il faut la refaire.",
+            "passos": {
+                "copiar": {
+                    "titulo": "Copiez l'adresse",
+                    "texto": "Dans l'application, ouvrez Profil, Compte, IA connectée. Collez l'adresse dans votre IA, comme connecteur personnalisé.",
+                    "tela": "L'écran IA connectée de l'application, avec l'adresse à copier et les étapes pour Claude"
+                },
+                "permitir": {
+                    "titulo": "Connectez-vous et touchez Autoriser",
+                    "texto": "C'est une page d'ObraFácil, et elle montre ce que l'IA pourra faire. Votre mot de passe n'est jamais transmis à l'IA.",
+                    "tela": "La page d'ObraFácil où l'on autorise l'accès de l'IA"
+                },
+                "pronto": {
+                    "titulo": "C'est connecté",
+                    "texto": "L'application vous le confirme. Revenez à la conversation et faites votre première demande.",
+                    "tela": "L'écran IA connectée de l'application, qui annonce que Claude est connecté"
+                }
+            },
+            "qualTitulo": "Quelle IA utilisez-vous ?",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "Accepte un connecteur personnalisé même avec l'offre gratuite. Vous le connectez depuis le site, puis vous l'utilisez aussi dans l'application Claude, sur le téléphone.",
+                    "artigo": "Connecter Claude"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "La connexion se fait depuis le site, sur ordinateur. L'option dépend de votre offre et de votre compte ChatGPT.",
+                    "artigo": "Connecter ChatGPT"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "Google l'ouvre petit à petit, selon le pays et l'offre. Si l'option n'est pas encore sur votre compte, il faut patienter.",
+                    "artigo": "Connecter Gemini"
+                },
+                "outra": {
+                    "nome": "Une autre IA",
+                    "texto": "Ça marche si elle accepte les connecteurs MCP avec identification. Si ObraFácil ne la connaît pas, la page d'autorisation vous le dit.",
+                    "artigo": "Connecter une autre IA"
+                }
+            },
+            "marcas": "Claude, ChatGPT et Gemini sont des marques de leurs propriétaires respectifs. ObraFácil n'est ni leur partenaire ni soutenu par eux."
+        },
+        "controle": {
+            "titulo": "L'IA entre avec votre badge",
+            "texto": "Sur chaque chantier, elle voit et fait seulement ce que vous pouvez voir et faire. Là où vous êtes ingénieur, elle s'arrête où l'ingénieur s'arrête.",
+            "teste": {
+                "titulo": "Ce qui est définitif attend votre oui",
+                "pedido": "Supprime le rapport en double du 12.",
+                "previa": "Je vais supprimer le rapport du 12 décembre de Résidence Les Tilleuls, avec 4 photos. C'est définitif.",
+                "nao": "Refuser",
+                "sim": "Oui, autoriser",
+                "ficou": "Rien n'a été supprimé. Le rapport est toujours dans le Journal.",
+                "apagou": "Rapport supprimé. C'est noté dans Ce que l'IA a fait.",
+                "deNovo": "Revoir",
+                "aviso": "Exemple avec l'autorisation Supprimer activée. Au départ, elle est désactivée. Pour supprimer un chantier, une écriture, un achat ou le compte, il faut aussi votre oui dans l'application."
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "Les autorisations, c'est vous seul",
+                    "texto": "Activez ou coupez chaque groupe à tout moment. L'IA ne peut en activer aucune, et elle ne fait pas de paiement.",
+                    "tela": "L'écran Autorisations de l'IA dans l'application"
+                },
+                "registro": {
+                    "titulo": "Ce qu'elle a fait reste noté",
+                    "texto": "L'application garde pendant 180 jours ce que l'IA a créé, modifié ou supprimé, avec le chantier et l'heure.",
+                    "tela": "L'écran Ce que l'IA a fait dans l'application, avec chaque action du jour"
+                },
+                "desligar": {
+                    "titulo": "Un geste pour déconnecter",
+                    "texto": "L'IA perd l'accès immédiatement. Ce qu'elle a déjà noté reste sur le chantier.",
+                    "tela": "L'écran IA connectée de l'application, avec le bouton Déconnecter"
+                },
+                "convidados": {
+                    "titulo": "L'IA des invités dépend de vous",
+                    "texto": "L'ingénieur, l'équipe et le client n'utilisent leur IA sur votre chantier que si vous l'autorisez.",
+                    "tela": "L'écran IA des invités dans l'application, par chantier et par rôle"
+                }
+            },
+            "artigo": "Sécurité et autorisations de l'IA"
+        },
+        "voz": {
+            "titulo": "Les mains dans le mortier ? Parlez.",
+            "texto": "ObraFácil a aussi un chat IA dans l'application. Maintenez le micro et racontez ce qui s'est passé sur le chantier ou, une fois garé, dans la camionnette. Le texte s'affiche pour que vous le relisiez avant de l'envoyer.",
+            "tela": "Le chat IA dans l'application, avec la demande de rapport, trois photos et le brouillon créé",
+            "pontos": {
+                "fotos": "Envoyez jusqu'à 20 photos avec. Elles vont dans le rapport, pas à l'IA.",
+                "chave": "Il utilise la clé d'API de votre compte Anthropic (Claude) ou OpenAI (ChatGPT). C'est elles qui facturent l'utilisation, et vous fixez un plafond par mois.",
+                "internet": "Il faut internet. Sous Windows, pas de micro : vous écrivez."
+            },
+            "artigo": "Comment utiliser le chat IA dans l'application"
+        },
+        "planos": {
+            "titulo": "Compris dans Chantier Unique et PRO",
+            "texto": "ObraFácil ne facture rien de plus pour l'IA. L'offre Gratuit ne l'a pas.",
+            "unica": "Un chantier à la fois",
+            "pro": "Chantiers illimités"
+        },
+        "faq": {
+            "titulo": "Avant de la connecter",
+            "itens": {
+                "pagar": {
+                    "p": "Est-ce que je dois payer l'IA ?",
+                    "r": "Ça dépend de laquelle. Claude accepte le connecteur même avec l'offre gratuite, dans ses limites d'utilisation. Pour ChatGPT, ça dépend de l'offre et du compte. Dans le chat de l'application, Anthropic ou OpenAI facture ce que vous utilisez, jusqu'au plafond que vous choisissez. ObraFácil ne facture rien de plus."
+                },
+                "plano": {
+                    "p": "Quelle offre ObraFácil me faut-il ?",
+                    "r": "Chantier Unique ou PRO. L'offre Gratuit n'a pas l'IA connectée."
+                },
+                "ve": {
+                    "p": "L'IA voit-elle tout mon compte ?",
+                    "r": "Non. Elle voit seulement ce que vous pouvez voir sur chaque chantier, et seulement dans les groupes autorisés. Elle ne voit pas les photos. Ce qu'elle consulte est transmis à l'entreprise de l'IA que vous avez choisie, pour qu'elle puisse répondre."
+                },
+                "treino": {
+                    "p": "Mes données servent-elles à entraîner l'IA ?",
+                    "r": "C'est l'entreprise de l'IA qui en décide. Avec Claude et ChatGPT, sur un compte personnel, vous choisissez dans les réglages si vos conversations peuvent servir à améliorer le modèle. La règle peut changer : vérifiez sur la page de chacune."
+                },
+                "erro": {
+                    "p": "Et si l'IA comprend de travers ?",
+                    "r": "Le rapport commence en brouillon, et vous êtes seul à le voir jusqu'à la publication. Le reste se modifie dans l'application, comme n'importe quelle saisie. Vérifiez toujours les chiffres avant de décider : une IA peut se tromper."
+                },
+                "equipe": {
+                    "p": "Mon équipe peut-elle l'utiliser ?",
+                    "r": "Oui, si vous l'autorisez. Vous choisissez par chantier et par rôle. Chaque invité utilise sa propre IA, avec ce qu'il peut déjà voir et faire sur ce chantier."
+                },
+                "internet": {
+                    "p": "Ça marche sans internet ?",
+                    "r": "L'IA a besoin d'internet. Le reste de l'application continue de marcher sans, et vous saisissez à la main comme d'habitude."
+                }
+            },
+            "claude": "Confidentialité chez Claude",
+            "chatgpt": "Confidentialité chez ChatGPT"
+        },
+        "faixa": {
+            "titulo": "Vous parlez, l'IA note tout sur le chantier",
+            "texto": "Connectez Claude ou ChatGPT à ObraFácil et demandez le journal, les échéances et le planning dans une conversation. Avec Chantier Unique et PRO.",
+            "acao": "Voir l'IA sur le chantier",
+            "legenda": "Conversation d'exemple, avec des données d'exemple"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Importer un devis ou un planning de chantier Excel",
+        "metaDescricao": "Importez le devis et le planning du chantier depuis Excel, Google Sheets, MS Project (XML) ou ProjectLibre. Commencez gratuitement avec ObraFácil.",
+        "nome": "Importer le chantier depuis un fichier",
+        "titulo": "Ne repartez pas de zéro.\n**Importez le fichier du chantier.**",
+        "texto": "Étapes, montants, équipe et achats arrivent directement dans le chantier. Vous jetez un œil, vous changez ce que vous voulez, et c'est parti.",
+        "formatosLinha": "Compatible avec Excel, Google Sheets, CSV, MS Project enregistré en XML, ProjectLibre et GanttProject.",
+        "noGratis": "Avec l'offre Gratuit, vous importez 1 chantier.",
+        "verTudo": "Voir ce que vous pouvez importer",
+        "abertura": "Votre chantier est déjà dans un tableur ? Importez-le.",
+        "passos": {
+            "escolha": {
+                "titulo": "Choisissez le fichier",
+                "texto": "Le tableur ou le planning que vous utilisez déjà. Pas besoin de le remettre au propre."
+            },
+            "olhada": {
+                "titulo": "Jetez un œil",
+                "texto": "Vous voyez tout ce qui va entrer dans le chantier. Envie de changer quelque chose ? Ça se fait sur place."
+            },
+            "criada": {
+                "titulo": "Chantier créé",
+                "texto": "Planning, finances, équipe et achats à leur place. Il n'y a plus qu'à attaquer."
+            }
+        },
+        "planilha": {
+            "arquivo": "chantier les tilleuls.xlsx",
+            "rotulo": "Tableur d'exemple",
+            "abas": "Onglets du tableur",
+            "aviso": "Tableur d'exemple et écran de l'application avec des données d'exemple.",
+            "deNovo": "Revoir",
+            "cenas": {
+                "cronograma": {
+                    "aba": "Planning",
+                    "tela": "Le planning du chantier dans l'application, avec les premières étapes et l'avancement de chacune"
+                },
+                "financeiro": {
+                    "aba": "Argent",
+                    "tela": "Les finances du chantier dans l'application, avec le solde, les entrées, les sorties et les échéances des 30 prochains jours"
+                }
+            },
+            "celulas": {
+                "controle": "SUIVI DU CHANTIER",
+                "total": "Montant du marché",
+                "etapa": "Étape",
+                "inicio": "Début",
+                "fim": "Fin",
+                "pronto": "Fait",
+                "valor": "Montant (€)",
+                "dinheiro": "ARGENT DU CHANTIER",
+                "oque": "À ce jour",
+                "recebido": "Reçu du client",
+                "pago": "Déjà payé",
+                "aVencer": "À venir",
+                "empreita": "Sous-traitant maçonnerie",
+                "andaime": "Location échafaudage",
+                "apagar": "Reste à payer",
+                "areceber": "Reste à encaisser",
+                "sobra": "Il restera",
+                "comecou": "Commencé le",
+                "entrega": "Livraison",
+                "anotado": "Notes",
+                "feito": "fait",
+                "laje": "dalle du haut à couler",
+                "terreo": "rez-de-chaussée fermé",
+                "tubos": "on passe les gaines",
+                "piso": "le client choisit le sol",
+                "gastos": "Ce que j'ai acheté",
+                "dia": "Date",
+                "onde": "Où",
+                "bloco": "Parpaings, 2 400",
+                "aco": "Acier HA 500, 2,4 t",
+                "concreto": "Béton C25/30, 18 m³",
+                "ceramica": "Matériaux Exemple",
+                "ferragens": "Aciers Exemple",
+                "concreteira": "Béton Exemple"
+            }
+        },
+        "saida": {
+            "titulo": "Avant de partir : importez le tableur que vous utilisez déjà",
+            "texto": "Créez votre compte gratuit, sans carte bancaire, et choisissez le fichier du chantier. Étapes, montants, équipe et achats arrivent directement. Vous jetez un œil, et c'est parti."
+        },
+        "inicial": {
+            "p": "J'ai déjà le chantier dans un tableur. Faut-il tout ressaisir ?",
+            "r": "Non. Choisissez le fichier : les étapes, les montants, l'équipe et les achats arrivent directement dans le chantier. Vous voyez tout avant et vous changez ce que vous voulez. Compatible avec Excel, Google Sheets, CSV, MS Project enregistré en XML, ProjectLibre et GanttProject."
+        },
+        "pagina": {
+            "texto": "Le devis est dans Excel ? Le planning dans MS Project ? Choisissez le fichier, et le chantier démarre avec ses étapes, ses montants, son équipe et ses achats.",
+            "marcas": "Excel et MS Project sont des marques de Microsoft ; Google Sheets, de Google. Elles sont citées ici, avec ProjectLibre et GanttProject, uniquement pour indiquer les fichiers que l'application ouvre. ObraFácil n'a aucun lien avec eux.",
+            "formatos": {
+                "titulo": "Quel fichier convient ?",
+                "texto": "Un seul fichier avec tout dans des onglets, ou plusieurs du même chantier. Jusqu'à 20 Mo chacun.",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "Devis, planning, dépenses, équipe et achats. Importez-le avec les onglets qu'il a."
+                    },
+                    "google": {
+                        "nome": "Google Sheets",
+                        "texto": "Dans la feuille, allez dans Fichier > Télécharger > Microsoft Excel (.xlsx)."
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "Un tableau par fichier. Vous en avez plusieurs ? Choisissez-les tous ensemble."
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "Dans Project, allez dans Fichier > Enregistrer sous et choisissez Format XML. C'est ce fichier que vous importez : étapes, dates, avancement, coûts et personnes."
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "Le fichier du logiciel, tel qu'il l'enregistre, à partir de la version 1.5.5."
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "Le fichier du logiciel, tel qu'il l'enregistre."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Chaque chose à sa place",
+                "texto": "Ce qui est dans le tableur se retrouve au bon endroit dans l'application.",
+                "de": "Dans le tableur",
+                "para": "Dans l'application",
+                "itens": {
+                    "etapas": {
+                        "de": "Étapes, dates et avancement",
+                        "para": "Planning"
+                    },
+                    "valores": {
+                        "de": "Ce que coûte chaque étape",
+                        "para": "Budget de l'étape"
+                    },
+                    "dinheiro": {
+                        "de": "Ce que vous avez payé et encaissé",
+                        "para": "Finances"
+                    },
+                    "contas": {
+                        "de": "Ce qui arrive à échéance",
+                        "para": "Échéances des Finances"
+                    },
+                    "equipe": {
+                        "de": "Maçon, tarif jour, sous-traitance",
+                        "para": "Équipe"
+                    },
+                    "compras": {
+                        "de": "Ciment, parpaings, tuiles",
+                        "para": "Approvisionnements"
+                    },
+                    "ferramentas": {
+                        "de": "Bétonnière, échafaudage, perceuse",
+                        "para": "Dépôt"
+                    },
+                    "recados": {
+                        "de": "Les notes en vrac",
+                        "para": "Rappels"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "Combien de chantiers importer",
+                "texto": "Ça ne compte qu'une fois le chantier créé. Plusieurs fichiers du même chantier comptent pour un.",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 chantier"
+                    },
+                    "obraUnica": {
+                        "valor": "1 par mois"
+                    },
+                    "pro": {
+                        "valor": "10 le premier mois",
+                        "nota": "puis 3 par mois"
+                    }
+                },
+                "leitura": "Avec l'offre Gratuit, les échéances à venir, le détail des achats et les outils à partir du deuxième arrivent en consultation seule. Vous vous abonnez, et tout se débloque."
+            },
+            "faq": {
+                "titulo": "Les questions avant d'importer un chantier",
+                "itens": {
+                    "mudar": {
+                        "p": "Puis-je changer quelque chose avant de créer le chantier ?",
+                        "r": "Oui. Vous voyez tout avant et vous changez ce que vous voulez. Le chantier n'est créé que quand vous le décidez."
+                    },
+                    "arrumar": {
+                        "p": "Faut-il remettre le tableur au propre avant ?",
+                        "r": "Non. Importez-le tel que vous l'utilisez tous les jours."
+                    },
+                    "project": {
+                        "p": "Mon planning est dans MS Project. Comment l'importer ?",
+                        "r": "Ouvrez le planning dans Project, allez dans Fichier > Enregistrer sous et choisissez Format XML. Ensuite, il suffit de choisir ce fichier dans ObraFácil."
+                    },
+                    "varios": {
+                        "p": "Le devis est dans un fichier et le planning dans un autre. Je fais comment ?",
+                        "r": "Choisissez les deux ensemble. Ils donnent un seul chantier, et comptent pour un."
+                    },
+                    "quantas": {
+                        "p": "Combien de chantiers puis-je importer avec chaque offre ?",
+                        "r": "Avec Gratuit, 1 chantier. Avec Chantier Unique, 1 par mois. Avec PRO, 10 le premier mois, puis 3 par mois."
+                    },
+                    "convite": {
+                        "p": "Mon équipe reçoit-elle une invitation ?",
+                        "r": "Non. Les personnes entrent dans votre liste. C'est vous qui les invitez dans l'application, quand vous voulez."
+                    },
+                    "aparelho": {
+                        "p": "Ça marche sur téléphone et sur ordinateur ?",
+                        "r": "Oui, sur Android, iPhone, Windows et dans le navigateur. Le tableur est sur l'ordinateur ? Importez-le de là, et le chantier apparaît sur le téléphone."
+                    },
+                    "privacidade": {
+                        "p": "Mon fichier part-il sur internet ?",
+                        "r": "Seulement si vous acceptez que l'intelligence artificielle aide à la lecture. Dans ce cas, le contenu du tableur, avec tous ses onglets, est envoyé à l'intelligence artificielle d'Anthropic, qui dit à quoi correspond chaque partie. Avant l'envoi, l'application masque les numéros de documents, téléphones, e-mails et comptes bancaires qu'elle reconnaît. Les noms, adresses et montants écrits dans le tableur peuvent être transmis. C'est l'application qui recopie les montants, et ObraFácil ne garde pas le fichier. Si vous n'acceptez pas, le fichier est lu uniquement sur votre appareil. Les plannings de MS Project, ProjectLibre et GanttProject sont lus par l'application seule. Le chantier que vous créez reste dans votre compte, comme les autres."
+                    }
+                }
+            }
+        }
     }
 }

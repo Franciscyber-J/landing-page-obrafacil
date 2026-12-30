@@ -210,7 +210,15 @@
             "rGratisVarias": "Test 30 dagen met een van je projecten, zonder te betalen. Wil je ze allemaal tegelijk doen, kies dan PRO.",
             "rUnica": "Je hebt alles van PRO voor één actief project tegelijk. Klaar? Archiveer het en begin het volgende.",
             "rPro": "Alleen PRO heeft geen limiet voor actieve projecten.",
-            "rMarca": "In het gratis abonnement staat er een watermerk op de pdf's."
+            "rMarca": "In het gratis abonnement staat er een watermerk op de pdf's.",
+            "ia": "Gekoppelde AI",
+            "iaNota": "Claude of ChatGPT zoekt op en noteert in je projecten",
+            "trazer": "Project importeren uit een bestand",
+            "trazerNota": "Excel, Google Spreadsheets, MS Project als XML en meer",
+            "trazerGratis": "1 project",
+            "trazerUnica": "1 per maand",
+            "trazerPro": "10 in de eerste maand",
+            "trazerProNota": "daarna 3 per maand"
         }
     },
     "popup": {
@@ -745,5 +753,459 @@
         "titulo": "Pagina **niet gevonden**",
         "texto": "Het adres dat je hebt geopend bestaat niet of is verplaatst. Begin op de startpagina of zoek wat je nodig hebt in het Helpcentrum.",
         "inicio": "Naar de startpagina"
+    },
+    "ia": {
+        "nome": "Gekoppelde AI",
+        "menu": "AI",
+        "metaTitulo": "AI in de bouw: Claude en ChatGPT in ObraFácil",
+        "metaDescricao": "Vraag het dagrapport, de rekeningen en de planning gewoon in een chat met Claude of ChatGPT. De AI zoekt op en noteert in ObraFácil, met jouw rechten.",
+        "titulo": "Vertel hoe de dag was.\nDe AI vult het bouwdagboek in.",
+        "texto": "Koppel Claude of ChatGPT aan ObraFácil en vraag het zoals je het iemand van je ploeg zou vragen. Het resultaat staat in de app.",
+        "verComo": "Zo koppel je hem",
+        "soPagos": "In Eén Project en PRO. Niet in Gratis.",
+        "demo": {
+            "escolher": "Voorbeelden van vragen",
+            "pausar": "Voorbeeld pauzeren",
+            "continuar": "Voorbeeld hervatten",
+            "voce": "Jij",
+            "ia": "Jouw AI",
+            "pensando": "Bekijkt de projectgegevens…",
+            "aviso": "Voorbeeldgesprek. De schermen komen uit de app, met voorbeeldgegevens.",
+            "cenas": {
+                "diario": {
+                    "aba": "Dagboek",
+                    "pedido": "Maak het dagrapport van vandaag: vloer van de eerste verdieping gestort, balken op de begane grond ontkist, 5 man, zon.",
+                    "resposta": "Klaar. Het dagrapport van vandaag staat als concept klaar, met beide werkzaamheden en de 5 man. Kijk het na en publiceer het in de app.",
+                    "registro": "Concept in het Dagboek",
+                    "tela": "Het bouwdagboek in de app, ingevuld door de AI"
+                },
+                "contas": {
+                    "aba": "Rekeningen",
+                    "pedido": "Hoeveel moet ik de komende 30 dagen betalen voor de Lindehof?",
+                    "resposta": "{{total}}, in twee rekeningen: {{mao}} voor de onderaannemer metselwerk, over 2 dagen, en {{andaime}} voor de steigerhuur, over 9 dagen.",
+                    "registro": "Het bedrag in Financiën",
+                    "tela": "De financiën van het project in de app, met wat er de komende 30 dagen te betalen is"
+                },
+                "cronograma": {
+                    "aba": "Planning",
+                    "pedido": "De ruwbouw zit op 80%. Zet dat erin en zeg of we op schema liggen.",
+                    "resposta": "Ruwbouw en draagconstructie staat nu op 80%. De fase loopt achter: die had al klaar moeten zijn.",
+                    "registro": "Ruwbouw op 80%",
+                    "tela": "De tijdlijn van het project in de app, met Ruwbouw en draagconstructie op 80% en de melding dat het achterloopt"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "Een dag op de bouw, één vraag tegelijk",
+            "texto": "Typ of praat zoals je altijd doet. Ontbreekt er iets, dan kan de AI ernaar vragen.",
+            "artigo": "Alles wat de AI kan",
+            "momentos": {
+                "cedo": {
+                    "hora": "06.40",
+                    "quando": "voor je vertrekt",
+                    "pedido": "Wat loopt er achter en wat moet er deze week betaald worden?",
+                    "volta": "Hij bekijkt de planning en de rekeningen en geeft een lijstje, project voor project."
+                },
+                "canteiro": {
+                    "hora": "10.15",
+                    "quando": "op de bouwplaats",
+                    "pedido": "Maak een incident aan: vochtplek in de muur van de slaapkamer, hoge prioriteit.",
+                    "volta": "Het incident staat in het project, met de prioriteit die jij noemde."
+                },
+                "loja": {
+                    "hora": "13.30",
+                    "quando": "bij de bouwmaterialenhandel",
+                    "pedido": "Wat heb ik tot nu toe uitgegeven aan metselwerk?",
+                    "volta": "Hij telt op wat er bij die fase is geboekt en geeft je het bedrag."
+                },
+                "fim": {
+                    "hora": "17.10",
+                    "quando": "einde werkdag",
+                    "pedido": "Maak het dagrapport: gevel gestuct, 4 metselaars, regen na drieën.",
+                    "volta": "Het dagrapport blijft als concept in het Dagboek staan. Jij kijkt het na, zet de foto's erbij en publiceert."
+                },
+                "noite": {
+                    "hora": "20.00",
+                    "quando": "thuis",
+                    "pedido": "Schrijf een samenvatting van de week voor de klant.",
+                    "volta": "De tekst komt kant-en-klaar in de chat. Versturen doe je zelf."
+                }
+            },
+            "chaves": {
+                "titulo": "Wat hij mag",
+                "ligadas": "Staat al aan",
+                "desligadas": "Zet je aan als je wilt",
+                "nomes": {
+                    "obras": "Projecten bekijken",
+                    "financeiro": "Financiën bekijken",
+                    "rdo": "Dagrapporten",
+                    "cronograma": "Planning",
+                    "ocorrencias": "Incidenten, herinneringen en checklists",
+                    "relatorios": "Rapporten en pdf's",
+                    "lancar": "Boeken in Financiën",
+                    "almoxarifado": "Magazijn en inkoop",
+                    "equipe": "Team en lonen",
+                    "fotos": "Foto's en bestanden",
+                    "convidar": "Mensen uitnodigen",
+                    "apagar": "Verwijderen",
+                    "conta": "Account en persoonsgegevens"
+                }
+            }
+        },
+        "ligar": {
+            "titulo": "Koppelen in drie stappen",
+            "texto": "De koppeling blijft tot 180 dagen geldig. Gebruik je hem 30 dagen niet, dan moet je opnieuw koppelen.",
+            "passos": {
+                "copiar": {
+                    "titulo": "Kopieer het adres",
+                    "texto": "Open in de app Profiel, Account, Gekoppelde AI. Plak het adres in je AI als aangepaste connector.",
+                    "tela": "Het scherm Gekoppelde AI in de app, met het adres om te kopiëren en de stappen voor Claude"
+                },
+                "permitir": {
+                    "titulo": "Log in en tik op Toestaan",
+                    "texto": "De pagina is van ObraFácil en laat zien wat de AI straks mag. Je wachtwoord gaat nooit naar de AI.",
+                    "tela": "De pagina van ObraFácil waar je de AI toegang geeft"
+                },
+                "pronto": {
+                    "titulo": "Gekoppeld",
+                    "texto": "De app laat weten dat het gelukt is. Ga terug naar de chat en stel je eerste vraag.",
+                    "tela": "Het scherm Gekoppelde AI in de app, met de melding dat Claude gekoppeld is"
+                }
+            },
+            "qualTitulo": "Welke AI gebruik je?",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "Eén aangepaste connector kan ook met het gratis abonnement. Je koppelt via de website en gebruikt het daarna ook in de Claude-app op je telefoon.",
+                    "artigo": "Claude koppelen"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "Je koppelt via de website, op de computer. Of de optie er is, hangt af van je abonnement en je account bij ChatGPT.",
+                    "artigo": "ChatGPT koppelen"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "Google zet het stap voor stap open, per land en abonnement. Zie je de optie nog niet in je account, dan is het even wachten.",
+                    "artigo": "Gemini koppelen"
+                },
+                "outra": {
+                    "nome": "Andere AI",
+                    "texto": "Werkt als die MCP-connectors met inloggen aankan. Kent ObraFácil de AI niet, dan zegt de toestemmingspagina dat.",
+                    "artigo": "Andere AI koppelen"
+                }
+            },
+            "marcas": "Claude, ChatGPT en Gemini zijn merken van hun eigenaren. ObraFácil is geen partner van deze bedrijven en wordt niet door hen aanbevolen."
+        },
+        "controle": {
+            "titulo": "De AI komt binnen met jouw pasje",
+            "texto": "In elk project ziet en doet hij alleen wat jij mag zien en doen. Ben je daar ingenieur, dan stopt hij waar de ingenieur stopt.",
+            "teste": {
+                "titulo": "Wat je niet kunt terugdraaien, wacht op jouw ja",
+                "pedido": "Verwijder het dubbele dagrapport van de 12e.",
+                "previa": "Ik ga het dagrapport van 12 december van Woonhuis Lindehof verwijderen, met 4 foto's. Dit kan niet ongedaan worden gemaakt.",
+                "nao": "Niet doen",
+                "sim": "Ja, ga je gang",
+                "ficou": "Er is niets verwijderd. Het dagrapport staat nog in het Dagboek.",
+                "apagou": "Dagrapport verwijderd. Het staat genoteerd in Wat de AI heeft gedaan.",
+                "deNovo": "Opnieuw bekijken",
+                "aviso": "Voorbeeld met de schakelaar Verwijderen aan. Die staat eerst uit. Voor het verwijderen van een project, een boeking, een inkoop of je account is ook jouw ja in de app nodig."
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "Alleen jij zet de schakelaars om",
+                    "texto": "Zet elke groep aan of uit wanneer je wilt. De AI kan er zelf geen aanzetten, en betalen doet hij niet.",
+                    "tela": "Het scherm AI-schakelaars in de app"
+                },
+                "registro": {
+                    "titulo": "Wat hij deed, blijft genoteerd",
+                    "texto": "De app bewaart 180 dagen wat de AI heeft aangemaakt, gewijzigd of verwijderd, met het project en de tijd.",
+                    "tela": "Het scherm Wat de AI heeft gedaan in de app, met alles van die dag"
+                },
+                "desligar": {
+                    "titulo": "Ontkoppelen is één tik",
+                    "texto": "De AI heeft meteen geen toegang meer. Wat al genoteerd is, blijft in het project staan.",
+                    "tela": "Het scherm Gekoppelde AI in de app, met de knop Ontkoppelen"
+                },
+                "convidados": {
+                    "titulo": "Over de AI van gasten ga jij",
+                    "texto": "Ingenieur, team en klant gebruiken hun eigen AI alleen in jouw project als jij dat toestaat.",
+                    "tela": "Het scherm AI van gasten in de app, per project en per rol"
+                }
+            },
+            "artigo": "Veiligheid en schakelaars van de AI"
+        },
+        "voz": {
+            "titulo": "Handen onder de specie? Praat gewoon.",
+            "texto": "ObraFácil heeft ook een AI-chat in de app zelf. Houd de microfoon ingedrukt en vertel wat er op de bouw gebeurde, of daarna in je geparkeerde bus. De tekst verschijnt, zodat je hem nakijkt voor je verstuurt.",
+            "tela": "De AI-chat in de app, met de vraag om het dagrapport, drie foto's en het gemaakte concept",
+            "pontos": {
+                "fotos": "Stuur tot 20 foto's mee. Die gaan naar het dagrapport, niet naar de AI.",
+                "chave": "Hij werkt met de API-sleutel van je eigen account bij Anthropic (Claude) of OpenAI (ChatGPT). Zij rekenen af wat je gebruikt, en jij stelt een maximum per maand in.",
+                "internet": "Je hebt internet nodig. Op Windows is er geen microfoon, daar typ je."
+            },
+            "artigo": "Zo gebruik je de AI-chat in de app"
+        },
+        "planos": {
+            "titulo": "Zit al in Eén Project en PRO",
+            "texto": "ObraFácil rekent niets extra voor de AI. In Gratis zit hij niet.",
+            "unica": "Eén project tegelijk",
+            "pro": "Onbeperkt projecten"
+        },
+        "faq": {
+            "titulo": "Voor je koppelt",
+            "itens": {
+                "pagar": {
+                    "p": "Moet ik voor de AI betalen?",
+                    "r": "Dat hangt van de AI af. Bij Claude werkt de connector ook met het gratis abonnement, binnen de gebruikslimieten. Bij ChatGPT hangt het af van je abonnement en account. Voor de chat in de app rekent Anthropic of OpenAI wat je gebruikt, tot het maximum dat jij kiest. ObraFácil rekent niets extra."
+                },
+                "plano": {
+                    "p": "Welk abonnement van ObraFácil heb ik nodig?",
+                    "r": "Eén Project of PRO. Gratis heeft geen gekoppelde AI."
+                },
+                "ve": {
+                    "p": "Ziet de AI alles in mijn account?",
+                    "r": "Nee. Hij ziet alleen wat jij in elk project mag zien, en alleen de groepen die aanstaan. De foto's ziet hij niet. Wat hij opzoekt, gaat naar het bedrijf achter de AI die jij koos, zodat die kan antwoorden."
+                },
+                "treino": {
+                    "p": "Wordt de AI getraind met mijn gegevens?",
+                    "r": "Daar gaat het AI-bedrijf over. Bij Claude en ChatGPT kies je met een persoonlijk account zelf in de instellingen of je gesprekken gebruikt mogen worden om het model te verbeteren. De regels kunnen veranderen: kijk op de pagina van het bedrijf."
+                },
+                "erro": {
+                    "p": "En als de AI iets verkeerd begrijpt?",
+                    "r": "Het dagrapport begint als concept, en alleen jij ziet het tot je publiceert. De rest pas je aan in de app, zoals elke andere invoer. Controleer altijd de cijfers voor je beslist: AI kan zich vergissen."
+                },
+                "equipe": {
+                    "p": "Mag mijn team hem gebruiken?",
+                    "r": "Ja, als jij dat toestaat. Je kiest per project en per rol. Elke gast gebruikt zijn eigen AI, met wat hij in dat project al mag zien en doen."
+                },
+                "internet": {
+                    "p": "Werkt het zonder internet?",
+                    "r": "De AI heeft internet nodig. De rest van de app werkt gewoon door, en je vult het met de hand in zoals altijd."
+                }
+            },
+            "claude": "Privacy bij Claude",
+            "chatgpt": "Privacy bij ChatGPT"
+        },
+        "faixa": {
+            "titulo": "Jij praat, de AI noteert het",
+            "texto": "Koppel Claude of ChatGPT aan ObraFácil en vraag het dagrapport, de rekeningen en de planning in een chat. In Eén Project en PRO.",
+            "acao": "Bekijk de AI op de bouw",
+            "legenda": "Voorbeeldgesprek met voorbeeldgegevens"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Bouwplanning importeren uit Excel of MS Project",
+        "metaDescricao": "Haal je begroting en planning uit Excel, Google Spreadsheets, MS Project (XML) of ProjectLibre naar ObraFácil. Gratis starten.",
+        "nome": "Project importeren uit een bestand",
+        "titulo": "Begin niet vanaf nul.\n**Importeer je projectbestand.**",
+        "texto": "Fasen, bedragen, team en inkopen staan meteen in het project. Je kijkt er even naar, past aan wat je wilt en klaar.",
+        "formatosLinha": "Werkt met Excel, Google Spreadsheets, CSV, MS Project opgeslagen als XML, ProjectLibre en GanttProject.",
+        "noGratis": "Met Gratis importeer je 1 project.",
+        "verTudo": "Bekijk wat je kunt importeren",
+        "abertura": "Staat je project al in een spreadsheet? Importeer het.",
+        "passos": {
+            "escolha": {
+                "titulo": "Kies het bestand",
+                "texto": "De spreadsheet of planning die je al gebruikt. Eerst opruimen hoeft niet."
+            },
+            "olhada": {
+                "titulo": "Kijk er even naar",
+                "texto": "Je ziet alles wat in het project komt. Iets aanpassen? Dat doe je ter plekke."
+            },
+            "criada": {
+                "titulo": "Project aangemaakt",
+                "texto": "Planning, financiën, team en inkopen staan op hun plek. Nu aan de slag."
+            }
+        },
+        "planilha": {
+            "arquivo": "woonhuis lindehof.xlsx",
+            "rotulo": "Voorbeeldspreadsheet",
+            "abas": "Tabbladen",
+            "aviso": "Voorbeeldspreadsheet en appscherm met voorbeeldgegevens.",
+            "deNovo": "Opnieuw bekijken",
+            "cenas": {
+                "cronograma": {
+                    "aba": "Planning",
+                    "tela": "De planning van het project in de app, met de eerste fasen en hoe ver elke fase is"
+                },
+                "financeiro": {
+                    "aba": "Geld",
+                    "tela": "De financiën van het project in de app, met saldo, inkomsten, uitgaven en wat er de komende 30 dagen betaald moet worden"
+                }
+            },
+            "celulas": {
+                "controle": "PROJECTOVERZICHT",
+                "total": "Aanneemsom",
+                "etapa": "Fase",
+                "inicio": "Start",
+                "fim": "Eind",
+                "pronto": "Klaar",
+                "valor": "Bedrag (€)",
+                "dinheiro": "GELD VAN HET PROJECT",
+                "oque": "Tot nu toe",
+                "recebido": "Van de klant gekregen",
+                "pago": "Al betaald",
+                "aVencer": "Komt eraan",
+                "empreita": "Onderaannemer metselwerk",
+                "andaime": "Steigerhuur",
+                "apagar": "Nog te betalen",
+                "areceber": "Nog te krijgen",
+                "sobra": "Blijft over",
+                "comecou": "Begonnen op",
+                "entrega": "Oplevering",
+                "anotado": "Notities",
+                "feito": "klaar",
+                "laje": "bovenste vloer nog storten",
+                "terreo": "begane grond dicht",
+                "tubos": "leidingen erin",
+                "piso": "klant kiest de vloer",
+                "gastos": "Wat ik heb gekocht",
+                "dia": "Datum",
+                "onde": "Waar",
+                "bloco": "Kalkzandsteen, 1.600",
+                "aco": "Betonstaal B500B, 2,4 t",
+                "concreto": "Beton C25/30, 18 m³",
+                "ceramica": "Steenhandel Voorbeeld",
+                "ferragens": "Staal Voorbeeld",
+                "concreteira": "Betoncentrale Voorbeeld"
+            }
+        },
+        "saida": {
+            "titulo": "Voor je gaat: importeer de spreadsheet die je al gebruikt",
+            "texto": "Maak gratis een account, zonder creditcard, en kies je projectbestand. Fasen, bedragen, team en inkopen staan er meteen in. Even kijken en klaar."
+        },
+        "inicial": {
+            "p": "Mijn project staat al in een spreadsheet. Moet ik alles opnieuw intypen?",
+            "r": "Nee. Kies het bestand, en de fasen, bedragen, het team en de inkopen staan meteen in het project. Je ziet alles vooraf en past aan wat je wilt. Werkt met Excel, Google Spreadsheets, CSV, MS Project opgeslagen als XML, ProjectLibre en GanttProject."
+        },
+        "pagina": {
+            "texto": "Begroting in Excel? Planning in MS Project? Kies het bestand, en je project begint meteen met fasen, bedragen, team en inkopen.",
+            "marcas": "Excel en MS Project zijn merken van Microsoft; Google Spreadsheets is van Google. Ze staan hier, net als ProjectLibre en GanttProject, alleen om te laten zien welke bestanden de app opent. ObraFácil heeft met geen van hen een band.",
+            "formatos": {
+                "titulo": "Welk bestand werkt?",
+                "texto": "Eén bestand met alles in tabbladen, of meerdere van hetzelfde project. Tot 20 MB per stuk.",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "Begroting, planning, uitgaven, team en inkopen. Met alle tabbladen die erin zitten."
+                    },
+                    "google": {
+                        "nome": "Google Spreadsheets",
+                        "texto": "Ga in de spreadsheet naar Bestand > Downloaden > Microsoft Excel (.xlsx)."
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "Eén tabel per bestand. Heb je er meer? Kies ze allemaal tegelijk."
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "Ga in Project naar Bestand > Opslaan als en kies XML-indeling. Dat bestand importeer je: fasen, data, voortgang, kosten en mensen."
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "Het bestand van het programma, zoals het wordt opgeslagen, vanaf versie 1.5.5."
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "Het bestand van het programma, zoals het wordt opgeslagen."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Alles op zijn plek",
+                "texto": "Wat in de spreadsheet staat, komt meteen op de juiste plek in de app.",
+                "de": "In de spreadsheet",
+                "para": "In de app",
+                "itens": {
+                    "etapas": {
+                        "de": "Fasen, data en voortgang",
+                        "para": "Planning"
+                    },
+                    "valores": {
+                        "de": "Wat elke fase kost",
+                        "para": "Begroot per fase"
+                    },
+                    "dinheiro": {
+                        "de": "Wat je hebt betaald en ontvangen",
+                        "para": "Financiën"
+                    },
+                    "contas": {
+                        "de": "Wat nog betaald moet worden",
+                        "para": "Rekeningen in Financiën"
+                    },
+                    "equipe": {
+                        "de": "Metselaar, dagtarief, onderaanneming",
+                        "para": "Team"
+                    },
+                    "compras": {
+                        "de": "Cement, stenen, dakpannen",
+                        "para": "Inkoop"
+                    },
+                    "ferramentas": {
+                        "de": "Betonmolen, steiger, boormachine",
+                        "para": "Magazijn"
+                    },
+                    "recados": {
+                        "de": "Losse notities",
+                        "para": "Herinneringen"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "Hoeveel projecten je importeert",
+                "texto": "Het telt pas als het project is aangemaakt. Meerdere bestanden van hetzelfde project tellen als één.",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 project"
+                    },
+                    "obraUnica": {
+                        "valor": "1 per maand"
+                    },
+                    "pro": {
+                        "valor": "10 in de eerste maand",
+                        "nota": "daarna 3 per maand"
+                    }
+                },
+                "leitura": "In Gratis kun je rekeningen die eraan komen, inkoopdetails en gereedschap vanaf het tweede stuk alleen bekijken. Neem een abonnement en het komt meteen vrij."
+            },
+            "faq": {
+                "titulo": "Vragen voor je importeert",
+                "itens": {
+                    "mudar": {
+                        "p": "Kan ik nog iets aanpassen voor ik het project aanmaak?",
+                        "r": "Ja. Je ziet alles vooraf en past aan wat je wilt. Het project wordt pas aangemaakt als jij het zegt."
+                    },
+                    "arrumar": {
+                        "p": "Moet ik de spreadsheet eerst opruimen?",
+                        "r": "Nee. Neem hem zoals je hem elke dag gebruikt."
+                    },
+                    "project": {
+                        "p": "Mijn planning staat in MS Project. Hoe importeer ik die?",
+                        "r": "Open de planning in Project, ga naar Bestand > Opslaan als en kies XML-indeling. Daarna kies je gewoon dat bestand in ObraFácil."
+                    },
+                    "varios": {
+                        "p": "De begroting zit in het ene bestand en de planning in het andere. En nu?",
+                        "r": "Kies ze allebei tegelijk. Het wordt één project, en telt als één."
+                    },
+                    "quantas": {
+                        "p": "Hoeveel projecten kan ik per abonnement importeren?",
+                        "r": "Met Gratis 1 project. Met Eén Project 1 per maand. Met PRO 10 in de eerste maand en daarna 3 per maand."
+                    },
+                    "convite": {
+                        "p": "Krijgt mijn team een uitnodiging?",
+                        "r": "Nee. De mensen komen in jouw lijst. Uitnodigen voor de app doe je zelf, wanneer je wilt."
+                    },
+                    "aparelho": {
+                        "p": "Werkt het op de telefoon en de computer?",
+                        "r": "Het werkt op Android, iPhone, Windows en in de browser. Staat de spreadsheet op de computer? Importeer hem daar, en het project verschijnt op je telefoon."
+                    },
+                    "privacidade": {
+                        "p": "Gaat mijn bestand het internet op?",
+                        "r": "Alleen als je ermee akkoord gaat dat kunstmatige intelligentie helpt bij het lezen. Dan gaat de inhoud van de spreadsheet, met alle tabbladen, naar de AI van Anthropic, die zegt wat elk deel is. Daarvoor verbergt de app documentnummers, telefoonnummers, e-mailadressen en bankrekeningen die hij herkent. Namen, adressen en bedragen in de spreadsheet kunnen meegaan. De app neemt de bedragen zelf over, en ObraFácil bewaart het bestand niet. Ga je niet akkoord, dan wordt het bestand alleen op je eigen apparaat gelezen. Planningen uit MS Project, ProjectLibre en GanttProject leest de app zelf. Het project dat je aanmaakt, blijft in je account, net als de andere."
+                    }
+                }
+            }
+        }
     }
 }
