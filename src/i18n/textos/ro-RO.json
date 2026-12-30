@@ -210,7 +210,15 @@
             "rGratisVarias": "Încercați 30 de zile cu una dintre lucrări, fără să plătiți. Pentru toate în același timp, planul potrivit este PRO.",
             "rUnica": "Aveți tot din PRO pentru o lucrare activă pe rând. Ați terminat-o? Arhivați-o și începeți-o pe următoarea.",
             "rPro": "Numai în PRO lucrările active nu au limită.",
-            "rMarca": "În planul gratuit, PDF-urile au filigran."
+            "rMarca": "În planul gratuit, PDF-urile au filigran.",
+            "ia": "IA conectată",
+            "iaNota": "Claude sau ChatGPT caută și notează la lucrările dvs.",
+            "trazer": "Import de lucrare dintr-un fișier",
+            "trazerNota": "Excel, Foi de calcul Google, MS Project ca XML și altele",
+            "trazerGratis": "1 lucrare",
+            "trazerUnica": "1 pe lună",
+            "trazerPro": "10 în prima lună",
+            "trazerProNota": "apoi 3 pe lună"
         }
     },
     "popup": {
@@ -750,5 +758,459 @@
         "titulo": "Pagina **nu a fost găsită**",
         "texto": "Adresa pe care ați deschis-o nu există sau a fost mutată. Începeți de la pagina de pornire sau căutați ce vă trebuie în Centrul de ajutor.",
         "inicio": "Mergeți la pagina de pornire"
+    },
+    "ia": {
+        "nome": "IA conectată",
+        "menu": "IA",
+        "metaTitulo": "IA pentru șantier: Claude și ChatGPT în ObraFácil",
+        "metaDescricao": "Cereți raportul zilnic, scadențele și graficul într-o discuție cu Claude sau ChatGPT. IA caută și notează în ObraFácil, cu permisiunile dvs.",
+        "titulo": "Povestiți cum a fost ziua.\nIA completează jurnalul de șantier.",
+        "texto": "Conectați Claude sau ChatGPT la ObraFácil și cereți cum i-ați cere cuiva din echipă. Rezultatul apare în aplicație.",
+        "verComo": "Vedeți cum se conectează",
+        "soPagos": "În planurile Lucrare Unică și PRO. Planul Gratuit nu o are.",
+        "demo": {
+            "escolher": "Exemple de cereri",
+            "pausar": "Opriți exemplul",
+            "continuar": "Continuați exemplul",
+            "voce": "Dvs.",
+            "ia": "IA dvs.",
+            "pensando": "Consultă datele lucrării…",
+            "aviso": "Conversație de exemplu. Ecranele sunt din aplicație, cu date de exemplu.",
+            "cenas": {
+                "diario": {
+                    "aba": "Jurnal",
+                    "pedido": "Fă raportul de azi: am turnat placa peste parter, am decofrat grinzile de la parter, 5 oameni, soare.",
+                    "resposta": "Gata. Raportul de azi este salvat ca ciornă, cu cele două activități și cei 5 oameni. Verificați-l și publicați-l în aplicație.",
+                    "registro": "Ciornă în Jurnal",
+                    "tela": "Jurnalul de șantier în aplicație, cu ce a completat IA"
+                },
+                "contas": {
+                    "aba": "Scadențe",
+                    "pedido": "Cât am de plătit în următoarele 30 de zile la Casa Teilor?",
+                    "resposta": "{{total}}, în două plăți: {{mao}} pentru subantreprenorul de zidărie, peste 2 zile, și {{andaime}} pentru închirierea schelelor, peste 9 zile.",
+                    "registro": "Suma din Financiar",
+                    "tela": "Partea financiară a lucrării în aplicație, cu ce este de plătit în următoarele 30 de zile"
+                },
+                "cronograma": {
+                    "aba": "Grafic",
+                    "pedido": "Structura e la 80%. Notează și spune-mi dacă suntem în grafic.",
+                    "resposta": "Structură din beton armat este acum la 80%. Etapa e întârziată: trebuia să fie deja gata.",
+                    "registro": "Structura la 80%",
+                    "tela": "Cronologia lucrării în aplicație, cu etapa Structură din beton armat la 80% și avertizarea de întârziere"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "O zi de șantier, câte o cerere pe rând",
+            "texto": "Scrieți sau vorbiți cum vă vine. Dacă lipsește ceva, IA vă poate întreba.",
+            "artigo": "Tot ce poate face IA",
+            "momentos": {
+                "cedo": {
+                    "hora": "6:40",
+                    "quando": "înainte de plecare",
+                    "pedido": "Ce e întârziat și ce e scadent săptămâna asta?",
+                    "volta": "Verifică graficul și scadențele și răspunde cu o listă, lucrare cu lucrare."
+                },
+                "canteiro": {
+                    "hora": "10:15",
+                    "quando": "pe șantier",
+                    "pedido": "Deschide un incident: infiltrație în peretele dormitorului, prioritate mare.",
+                    "volta": "Incidentul intră la lucrare, cu prioritatea pe care ați spus-o."
+                },
+                "loja": {
+                    "hora": "13:30",
+                    "quando": "la depozitul de materiale",
+                    "pedido": "Cât am cheltuit până acum pe zidărie?",
+                    "volta": "Adună ce este înregistrat la etapa respectivă și vă spune suma."
+                },
+                "fim": {
+                    "hora": "17:10",
+                    "quando": "la sfârșitul programului",
+                    "pedido": "Fă raportul: tencuială la fațadă, 4 zidari, ploaie după ora trei.",
+                    "volta": "Raportul rămâne ciornă în Jurnal. Îl verificați, puneți fotografiile și îl publicați."
+                },
+                "noite": {
+                    "hora": "20:00",
+                    "quando": "acasă",
+                    "pedido": "Scrie un rezumat al săptămânii pe care să-l trimit clientului.",
+                    "volta": "Textul apare gata scris în conversație. De trimis, îl trimiteți dvs."
+                }
+            },
+            "chaves": {
+                "titulo": "Ce poate face",
+                "ligadas": "Pornite de la început",
+                "desligadas": "Le porniți dacă vreți",
+                "nomes": {
+                    "obras": "Vedere lucrări",
+                    "financeiro": "Vedere Financiar",
+                    "rdo": "Rapoarte zilnice",
+                    "cronograma": "Grafic de execuție",
+                    "ocorrencias": "Incidente, mementouri și liste de verificare",
+                    "relatorios": "Rapoarte și PDF",
+                    "lancar": "Înregistrare în Financiar",
+                    "almoxarifado": "Magazie și aprovizionare",
+                    "equipe": "Echipă și stat de plată",
+                    "fotos": "Fotografii și fișiere",
+                    "convidar": "Invitare persoane",
+                    "apagar": "Ștergere",
+                    "conta": "Cont și date personale"
+                }
+            }
+        },
+        "ligar": {
+            "titulo": "Trei pași pentru conectare",
+            "texto": "Conexiunea ține până la 180 de zile. După 30 de zile fără folosire, trebuie făcută din nou.",
+            "passos": {
+                "copiar": {
+                    "titulo": "Copiați adresa",
+                    "texto": "În aplicație, deschideți Profil, Cont, IA conectată. Lipiți adresa în IA dvs., ca un conector personalizat.",
+                    "tela": "Ecranul IA conectată din aplicație, cu adresa de copiat și pașii pentru Claude"
+                },
+                "permitir": {
+                    "titulo": "Intrați în cont și atingeți Permiteți",
+                    "texto": "Pagina este a ObraFácil și arată ce va putea face IA. Parola dvs. nu ajunge niciodată la IA.",
+                    "tela": "Pagina ObraFácil în care se permite accesul IA"
+                },
+                "pronto": {
+                    "titulo": "Conectată",
+                    "texto": "Aplicația vă anunță că e gata. Reveniți la conversație și faceți prima cerere.",
+                    "tela": "Ecranul IA conectată din aplicație, care anunță că Claude este conectat"
+                }
+            },
+            "qualTitulo": "Ce IA folosiți?",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "Acceptă un conector personalizat chiar și în planul gratuit. Îl conectați de pe site, apoi îl folosiți și în aplicația Claude, pe telefon.",
+                    "artigo": "Conectați Claude"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "Conectarea se face de pe site, la calculator. Opțiunea depinde de planul și de contul dvs. ChatGPT.",
+                    "artigo": "Conectați ChatGPT"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "Google o activează treptat, în funcție de țară și de plan. Dacă opțiunea nu apare încă în contul dvs., trebuie să mai așteptați.",
+                    "artigo": "Conectați Gemini"
+                },
+                "outra": {
+                    "nome": "Altă IA",
+                    "texto": "Merge dacă acceptă conectori MCP cu autentificare. Dacă ObraFácil nu o cunoaște, pagina de permisiuni vă anunță.",
+                    "artigo": "Conectați altă IA"
+                }
+            },
+            "marcas": "Claude, ChatGPT și Gemini sunt mărci ale companiilor care le dețin. ObraFácil nu este partenerul lor și nu este recomandat de ele."
+        },
+        "controle": {
+            "titulo": "IA intră cu legitimația dvs.",
+            "texto": "La fiecare lucrare vede și face doar ce puteți vedea și face dvs. Unde sunteți inginer, se oprește unde se oprește inginerul.",
+            "teste": {
+                "titulo": "Ce nu se mai poate anula așteaptă acordul dvs.",
+                "pedido": "Șterge raportul dublat din 12.",
+                "previa": "Voi șterge raportul din 12 decembrie de la Casa Teilor, cu 4 fotografii. Acest lucru nu poate fi anulat.",
+                "nao": "Refuzați",
+                "sim": "Da, continuați",
+                "ficou": "Nu s-a șters nimic. Raportul este în continuare în Jurnal.",
+                "apagou": "Raport șters. E notat în Ce a făcut IA.",
+                "deNovo": "Vedeți din nou",
+                "aviso": "Exemplu cu permisiunea Ștergere pornită. La început este oprită. Pentru a șterge o lucrare, o înregistrare financiară, o achiziție sau contul este nevoie și de acordul dvs. în aplicație."
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "Permisiunile le schimbați doar dvs.",
+                    "texto": "Porniți și opriți fiecare grupă oricând. IA nu poate porni niciuna și nu face plăți.",
+                    "tela": "Ecranul Permisiunile IA din aplicație"
+                },
+                "registro": {
+                    "titulo": "Ce a făcut rămâne notat",
+                    "texto": "Aplicația păstrează 180 de zile ce a creat, a modificat sau a șters IA, cu lucrarea și ora.",
+                    "tela": "Ecranul Ce a făcut IA din aplicație, cu fiecare înregistrare a zilei"
+                },
+                "desligar": {
+                    "titulo": "O deconectați dintr-o atingere",
+                    "texto": "IA pierde accesul pe loc. Ce a notat deja rămâne la lucrare.",
+                    "tela": "Ecranul IA conectată din aplicație, cu butonul Deconectați"
+                },
+                "convidados": {
+                    "titulo": "IA invitaților depinde de dvs.",
+                    "texto": "Inginerul, echipa și clientul își folosesc propria IA la lucrarea dvs. doar dacă permiteți.",
+                    "tela": "Ecranul IA invitaților din aplicație, pe lucrări și pe roluri"
+                }
+            },
+            "artigo": "Siguranța și permisiunile IA"
+        },
+        "voz": {
+            "titulo": "Mâinile pline de mortar? Vorbiți.",
+            "texto": "ObraFácil are și un chat cu IA chiar în aplicație. Țineți apăsat pe microfon și povestiți ce s-a întâmplat pe șantier sau, după ce ați parcat, din dubă. Textul apare ca să-l verificați înainte de trimitere.",
+            "tela": "Chatul cu IA din aplicație, cu cererea raportului, trei fotografii și ciorna creată",
+            "pontos": {
+                "fotos": "Trimiteți odată până la 20 de fotografii. Ajung în raport, nu la IA.",
+                "chave": "Folosește cheia API din contul dvs. Anthropic (Claude) sau OpenAI (ChatGPT). Ele taxează consumul, iar dvs. puneți o limită pe lună.",
+                "internet": "Are nevoie de internet. Pe Windows nu există microfon, acolo se scrie."
+            },
+            "artigo": "Cum folosiți chatul cu IA din aplicație"
+        },
+        "planos": {
+            "titulo": "Vine deja în Lucrare Unică și PRO",
+            "texto": "ObraFácil nu taxează nimic în plus pentru IA. Planul Gratuit nu o are.",
+            "unica": "Câte o lucrare pe rând",
+            "pro": "Lucrări fără limită"
+        },
+        "faq": {
+            "titulo": "Înainte de conectare",
+            "itens": {
+                "pagar": {
+                    "p": "Trebuie să plătesc IA?",
+                    "r": "Depinde care. Claude acceptă conectorul chiar și în planul gratuit, în limitele lui de folosire. La ChatGPT depinde de plan și de cont. În chatul din aplicație, Anthropic sau OpenAI taxează cât folosiți, până la limita aleasă. ObraFácil nu taxează nimic în plus."
+                },
+                "plano": {
+                    "p": "Ce plan ObraFácil îmi trebuie?",
+                    "r": "Lucrare Unică sau PRO. Planul Gratuit nu are IA conectată."
+                },
+                "ve": {
+                    "p": "IA vede tot contul meu?",
+                    "r": "Nu. Vede doar ce puteți vedea dvs. la fiecare lucrare și doar grupele cu permisiunea pornită. Fotografiile nu le vede. Ce consultă ajunge la compania IA alese, ca să poată răspunde."
+                },
+                "treino": {
+                    "p": "Datele mele antrenează IA?",
+                    "r": "De asta răspunde compania IA. La Claude și ChatGPT, într-un cont personal, alegeți în setări dacă discuțiile pot fi folosite pentru îmbunătățirea modelului. Regula se poate schimba: verificați pe pagina fiecăreia."
+                },
+                "erro": {
+                    "p": "Și dacă IA înțelege altceva?",
+                    "r": "Raportul apare mai întâi ca ciornă și doar dvs. îl vedeți până la publicare. Restul se schimbă în aplicație, ca orice înregistrare. Verificați mereu cifrele înainte de a decide: IA poate greși."
+                },
+                "equipe": {
+                    "p": "Echipa mea o poate folosi?",
+                    "r": "Da, dacă permiteți. Alegeți pe lucrare și pe rol. Fiecare invitat își folosește propria IA, cu ce poate deja vedea și face la acea lucrare."
+                },
+                "internet": {
+                    "p": "Funcționează fără internet?",
+                    "r": "IA are nevoie de internet. Restul aplicației merge mai departe și fără, iar dvs. notați manual, ca de obicei."
+                }
+            },
+            "claude": "Confidențialitatea la Claude",
+            "chatgpt": "Confidențialitatea la ChatGPT"
+        },
+        "faixa": {
+            "titulo": "Dvs. vorbiți, IA notează la lucrare",
+            "texto": "Conectați Claude sau ChatGPT la ObraFácil și cereți raportul, scadențele și graficul într-o conversație. În Lucrare Unică și PRO.",
+            "acao": "Vedeți IA pe șantier",
+            "legenda": "Conversație de exemplu, cu date de exemplu"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Import deviz și grafic de execuție din Excel",
+        "metaDescricao": "Aduceți devizul și graficul lucrării din Excel, Foi de calcul Google, MS Project (XML) sau ProjectLibre. Începeți gratuit cu ObraFácil.",
+        "nome": "Importați lucrarea dintr-un fișier",
+        "titulo": "Nu începeți de la zero.\n**Importați fișierul lucrării.**",
+        "texto": "Etapele, sumele, echipa și achizițiile intră direct la lucrare. Aruncați o privire, schimbați ce vreți și gata.",
+        "formatosLinha": "Merge cu Excel, Foi de calcul Google, CSV, MS Project salvat ca XML, ProjectLibre și GanttProject.",
+        "noGratis": "În planul Gratuit importați 1 lucrare.",
+        "verTudo": "Vedeți ce puteți importa",
+        "abertura": "Aveți deja lucrarea într-o foaie de calcul? Importați-o.",
+        "passos": {
+            "escolha": {
+                "titulo": "Alegeți fișierul",
+                "texto": "Foaia de calcul sau graficul pe care îl folosiți deja. Nu trebuie aranjat înainte."
+            },
+            "olhada": {
+                "titulo": "Aruncați o privire",
+                "texto": "Vedeți tot ce va intra la lucrare. Vreți să schimbați ceva? Schimbați pe loc."
+            },
+            "criada": {
+                "titulo": "Lucrare creată",
+                "texto": "Graficul, banii, echipa și achizițiile sunt la locul lor. Acum, la treabă."
+            }
+        },
+        "planilha": {
+            "arquivo": "lucrare casa teilor.xlsx",
+            "rotulo": "Foaie de calcul de exemplu",
+            "abas": "Filele foii de calcul",
+            "aviso": "Foaie de exemplu și ecran din aplicație cu date de exemplu.",
+            "deNovo": "Vedeți din nou",
+            "cenas": {
+                "cronograma": {
+                    "aba": "Grafic",
+                    "tela": "Graficul de execuție al lucrării în aplicație, cu primele etape și stadiul fiecăreia"
+                },
+                "financeiro": {
+                    "aba": "Bani",
+                    "tela": "Partea financiară a lucrării în aplicație, cu sold, intrări, ieșiri și ce e scadent în următoarele 30 de zile"
+                }
+            },
+            "celulas": {
+                "controle": "EVIDENȚA LUCRĂRII",
+                "total": "Total contract",
+                "etapa": "Etapă",
+                "inicio": "Început",
+                "fim": "Sfârșit",
+                "pronto": "Gata",
+                "valor": "Sumă (lei)",
+                "dinheiro": "BANII LUCRĂRII",
+                "oque": "Până azi",
+                "recebido": "Încasat de la client",
+                "pago": "Deja plătit",
+                "aVencer": "Urmează",
+                "empreita": "Zidărie, subantreprenor",
+                "andaime": "Închiriere schele",
+                "apagar": "Rămas de plătit",
+                "areceber": "Rămas de încasat",
+                "sobra": "Rămâne",
+                "comecou": "Început la",
+                "entrega": "Predare",
+                "anotado": "Note",
+                "feito": "gata",
+                "laje": "lipsește placa de sus",
+                "terreo": "parter închis",
+                "tubos": "tragem țevile",
+                "piso": "clientul alege parchetul",
+                "gastos": "Ce am cumpărat",
+                "dia": "Data",
+                "onde": "De unde",
+                "bloco": "Blocuri ceramice, 1.800",
+                "aco": "Oțel beton PC52, 2,4 t",
+                "concreto": "Beton C25/30, 18 m³",
+                "ceramica": "Ceramica Exemplu",
+                "ferragens": "Fier Exemplu",
+                "concreteira": "Betoane Exemplu"
+            }
+        },
+        "saida": {
+            "titulo": "Înainte de a pleca: aduceți foaia pe care o folosiți deja",
+            "texto": "Creați contul gratuit, fără card, și alegeți fișierul lucrării. Etapele, sumele, echipa și achizițiile intră direct. Aruncați o privire și gata."
+        },
+        "inicial": {
+            "p": "Am deja lucrarea într-o foaie de calcul. Trebuie să scriu totul din nou?",
+            "r": "Nu. Alegeți fișierul, iar etapele, sumele, echipa și achizițiile intră direct la lucrare. Vedeți totul înainte și schimbați ce vreți. Merge cu Excel, Foi de calcul Google, CSV, MS Project salvat ca XML, ProjectLibre și GanttProject."
+        },
+        "pagina": {
+            "texto": "Devizul e în Excel? Graficul e în MS Project? Alegeți fișierul și lucrarea pornește direct cu etape, sume, echipă și achiziții.",
+            "marcas": "Excel și MS Project sunt mărci Microsoft; Foi de calcul Google aparține Google. Ele, ProjectLibre și GanttProject apar aici doar ca să arătăm ce fișiere deschide aplicația. ObraFácil nu are legătură cu niciunul dintre ele.",
+            "formatos": {
+                "titulo": "Ce fișier este bun?",
+                "texto": "Poate fi unul singur, cu totul pe file, sau mai multe de la aceeași lucrare. Până la 20 MB fiecare.",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "Deviz, grafic, cheltuieli, echipă și achiziții. Aduceți-l cu câte file are."
+                    },
+                    "google": {
+                        "nome": "Foi de calcul Google",
+                        "texto": "În foaia de calcul, mergeți la Fișier > Descarcă > Microsoft Excel (.xlsx)."
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "Un tabel pe fișier. Aveți mai multe? Alegeți-le pe toate odată."
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "În Project, mergeți la Fișier > Salvare ca și alegeți Format XML. Acesta este fișierul de importat: etape, date, stadiu, costuri și persoane."
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "Fișierul programului, așa cum îl salvează, începând cu versiunea 1.5.5."
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "Fișierul programului, așa cum îl salvează."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Fiecare lucru la locul lui",
+                "texto": "Ce este în foaia de calcul apare direct în partea potrivită din aplicație.",
+                "de": "În foaia de calcul",
+                "para": "În aplicație",
+                "itens": {
+                    "etapas": {
+                        "de": "Etape, date și cât s-a lucrat",
+                        "para": "Grafic de execuție"
+                    },
+                    "valores": {
+                        "de": "Cât costă fiecare etapă",
+                        "para": "Bugetat pe etapă"
+                    },
+                    "dinheiro": {
+                        "de": "Ce ați plătit și ați încasat",
+                        "para": "Financiar"
+                    },
+                    "contas": {
+                        "de": "Ce urmează să fie scadent",
+                        "para": "Scadențe din Financiar"
+                    },
+                    "equipe": {
+                        "de": "Zidar, plata la zi, subantrepriză",
+                        "para": "Echipă"
+                    },
+                    "compras": {
+                        "de": "Ciment, cărămidă, țiglă",
+                        "para": "Aprovizionare"
+                    },
+                    "ferramentas": {
+                        "de": "Betonieră, schelă, bormașină",
+                        "para": "Magazie"
+                    },
+                    "recados": {
+                        "de": "Notițele răzlețe",
+                        "para": "Mementouri"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "Câte lucrări puteți importa",
+                "texto": "Se numără doar când lucrarea este creată. Mai multe fișiere ale aceleiași lucrări se numără ca una.",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 lucrare"
+                    },
+                    "obraUnica": {
+                        "valor": "1 pe lună"
+                    },
+                    "pro": {
+                        "valor": "10 în prima lună",
+                        "nota": "apoi 3 pe lună"
+                    }
+                },
+                "leitura": "În planul Gratuit, plățile viitoare, detaliile achizițiilor și sculele începând cu a doua intră doar pentru consultare. Vă abonați și se deblochează pe loc."
+            },
+            "faq": {
+                "titulo": "Întrebări înainte de import",
+                "itens": {
+                    "mudar": {
+                        "p": "Pot schimba ceva înainte de a crea lucrarea?",
+                        "r": "Da. Vedeți totul înainte și schimbați ce vreți. Lucrarea se creează doar când spuneți dvs."
+                    },
+                    "arrumar": {
+                        "p": "Trebuie să aranjez foaia de calcul înainte?",
+                        "r": "Nu. Aduceți-o așa cum o folosiți zi de zi."
+                    },
+                    "project": {
+                        "p": "Graficul meu este în MS Project. Cum îl import?",
+                        "r": "Deschideți graficul în Project, mergeți la Fișier > Salvare ca și alegeți Format XML. Apoi trebuie doar să alegeți acel fișier în ObraFácil."
+                    },
+                    "varios": {
+                        "p": "Devizul este într-un fișier și graficul în altul. Cum fac?",
+                        "r": "Alegeți-le pe amândouă odată. Devin o singură lucrare și se numără ca una."
+                    },
+                    "quantas": {
+                        "p": "Câte lucrări pot importa în fiecare plan?",
+                        "r": "În planul Gratuit, 1 lucrare. În Lucrare Unică, 1 pe lună. În PRO, 10 în prima lună și apoi 3 pe lună."
+                    },
+                    "convite": {
+                        "p": "Echipa mea primește invitație?",
+                        "r": "Nu. Persoanele intră în lista dvs. În aplicație le invitați dvs., când doriți."
+                    },
+                    "aparelho": {
+                        "p": "Merge pe telefon și pe calculator?",
+                        "r": "Merge pe Android, iPhone, Windows și în browser. Foaia e pe calculator? Importați-o de acolo și lucrarea apare pe telefon."
+                    },
+                    "privacidade": {
+                        "p": "Fișierul meu ajunge pe internet?",
+                        "r": "Doar dacă acceptați ca inteligența artificială să ajute la citire. În acest caz, conținutul foii de calcul, cu toate filele, ajunge la inteligența artificială a companiei Anthropic, care spune ce este fiecare parte. Înainte, aplicația ascunde numerele de documente, telefoanele, e-mailurile și conturile bancare pe care le recunoaște. Numele, adresele și sumele scrise în foaie pot fi transmise. Sumele le copiază aplicația, iar ObraFácil nu păstrează fișierul. Dacă nu acceptați, fișierul este citit doar pe dispozitivul dvs. Graficele din MS Project, ProjectLibre și GanttProject le citește aplicația singură. Lucrarea creată rămâne în contul dvs., ca și celelalte."
+                    }
+                }
+            }
+        }
     }
 }

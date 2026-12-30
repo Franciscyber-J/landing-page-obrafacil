@@ -127,7 +127,7 @@ export const IDIOMAS = [
     },
     {
         codigo: 'pl-PL', nome: 'Polski (Polska)', curto: 'PL-PL', pais: 'PL', moeda: 'pln',
-        rotas: { modelos: 'darmowe-wzory', diario: 'dziennik-prac', ajuda: 'pomoc', assunto: 'temat', termos: 'regulamin', privacidade: 'polityka-prywatnosci', pagamento: 'potwierdzenie-platnosci', compras: { pro: 'pro', acesso: 'dostep-klienta', downloads: 'dodatkowe-pobrania', armazenamento: 'plus-20-gb' }, perfil: 'profil', suporte: 'wsparcie', secoes: { sobre: 'o-nas', recursos: 'funkcje', equipe: 'zespol', precos: 'cennik', faq: 'czeste-pytania' } },
+        rotas: { ia: 'ai-na-budowie', trazer: 'import-harmonogramu-budowy-z-excela', modelos: 'darmowe-wzory', diario: 'dziennik-prac', ajuda: 'pomoc', assunto: 'temat', termos: 'regulamin', privacidade: 'polityka-prywatnosci', pagamento: 'potwierdzenie-platnosci', compras: { pro: 'pro', acesso: 'dostep-klienta', downloads: 'dodatkowe-pobrania', armazenamento: 'plus-20-gb' }, perfil: 'profil', suporte: 'wsparcie', secoes: { sobre: 'o-nas', recursos: 'funkcje', equipe: 'zespol', precos: 'cennik', faq: 'czeste-pytania' } },
     },
     {
         codigo: 'id-ID', nome: 'Bahasa Indonesia (Indonesia)', curto: 'ID-ID', pais: 'ID', moeda: 'idr',
@@ -159,7 +159,7 @@ export const IDIOMAS = [
     },
     {
         codigo: 'ro-RO', nome: 'Română (România)', curto: 'RO-RO', pais: 'RO', moeda: 'ron',
-        rotas: { modelos: 'modele-gratuite', diario: 'jurnal-de-santier', ajuda: 'ajutor', assunto: 'subiect', termos: 'termeni', privacidade: 'confidentialitate', pagamento: 'plata', compras: { pro: 'pro', acesso: 'acces-client', downloads: 'descarcari', armazenamento: 'stocare' }, perfil: 'profil', suporte: 'asistenta', secoes: { sobre: 'despre-noi', recursos: 'functionalitati', equipe: 'echipa', precos: 'preturi', faq: 'intrebari-frecvente' } },
+        rotas: { ia: 'ia-pentru-santier', trazer: 'import-deviz-si-grafic-din-excel', modelos: 'modele-gratuite', diario: 'jurnal-de-santier', ajuda: 'ajutor', assunto: 'subiect', termos: 'termeni', privacidade: 'confidentialitate', pagamento: 'plata', compras: { pro: 'pro', acesso: 'acces-client', downloads: 'descarcari', armazenamento: 'stocare' }, perfil: 'profil', suporte: 'asistenta', secoes: { sobre: 'despre-noi', recursos: 'functionalitati', equipe: 'echipa', precos: 'preturi', faq: 'intrebari-frecvente' } },
     },
     {
         codigo: 'th-TH', nome: 'ไทย (ประเทศไทย)', curto: 'TH-TH', pais: 'TH', moeda: 'thb', escrita: 'tailandesa',
@@ -176,7 +176,7 @@ export const IDIOMAS = [
     },
     {
         codigo: 'cs-CZ', nome: 'Čeština (Česko)', curto: 'CS-CZ', pais: 'CZ', moeda: 'czk',
-        rotas: { modelos: 'sablony-zdarma', diario: 'stavebni-denik', ajuda: 'napoveda', assunto: 'tema', termos: 'podminky', privacidade: 'soukromi', pagamento: 'platba', compras: { pro: 'pro', acesso: 'klientsky-pristup', downloads: 'stahovani', armazenamento: 'uloziste' }, perfil: 'profil', suporte: 'podpora', secoes: { sobre: 'o-nas', recursos: 'funkce', equipe: 'tym', precos: 'ceny', faq: 'caste-dotazy' } },
+        rotas: { ia: 'ai-na-stavbe', trazer: 'import-harmonogramu-stavby-z-excelu', modelos: 'sablony-zdarma', diario: 'stavebni-denik', ajuda: 'napoveda', assunto: 'tema', termos: 'podminky', privacidade: 'soukromi', pagamento: 'platba', compras: { pro: 'pro', acesso: 'klientsky-pristup', downloads: 'stahovani', armazenamento: 'uloziste' }, perfil: 'profil', suporte: 'podpora', secoes: { sobre: 'o-nas', recursos: 'funkce', equipe: 'tym', precos: 'ceny', faq: 'caste-dotazy' } },
     },
     {
         codigo: 'el-GR', nome: 'Ελληνικά (Ελλάδα)', curto: 'EL-GR', pais: 'GR', moeda: 'eur',
@@ -184,7 +184,7 @@ export const IDIOMAS = [
     },
     {
         codigo: 'hu-HU', nome: 'Magyar (Magyarország)', curto: 'HU-HU', pais: 'HU', moeda: 'huf',
-        rotas: { modelos: 'ingyenes-sablonok', diario: 'epitesi-naplo', ajuda: 'sugo', assunto: 'temakor', termos: 'felhasznalasi-feltetelek', privacidade: 'adatvedelmi-tajekoztato', pagamento: 'sikeres-fizetes', compras: { pro: 'pro', acesso: 'ugyfel-hozzaferes', downloads: 'extra-letoltesek', armazenamento: 'plusz-20-gb' }, perfil: 'profil', suporte: 'ugyfelszolgalat', secoes: { sobre: 'rolunk', recursos: 'funkciok', equipe: 'csapat', precos: 'arak', faq: 'gyakori-kerdesek' } },
+        rotas: { ia: 'mi-az-epitoiparban', trazer: 'epitesi-utemterv-importalasa-excelbol', modelos: 'ingyenes-sablonok', diario: 'epitesi-naplo', ajuda: 'sugo', assunto: 'temakor', termos: 'felhasznalasi-feltetelek', privacidade: 'adatvedelmi-tajekoztato', pagamento: 'sikeres-fizetes', compras: { pro: 'pro', acesso: 'ugyfel-hozzaferes', downloads: 'extra-letoltesek', armazenamento: 'plusz-20-gb' }, perfil: 'profil', suporte: 'ugyfelszolgalat', secoes: { sobre: 'rolunk', recursos: 'funkciok', equipe: 'csapat', precos: 'arak', faq: 'gyakori-kerdesek' } },
     },
     {
         codigo: 'he-IL', nome: 'עברית (ישראל)', curto: 'HE-IL', pais: 'IL', moeda: 'ils', direcao: 'rtl', escrita: 'hebraica',

@@ -210,7 +210,15 @@
             "rGratisVarias": "Sprawdź aplikację przez 30 dni na jednej ze swoich budów, bez płacenia. Do prowadzenia wszystkich naraz wybierz PRO.",
             "rUnica": "Masz wszystko z PRO dla jednej aktywnej budowy naraz. Koniec prac? Zarchiwizuj ją i zacznij następną.",
             "rPro": "Tylko PRO nie ma limitu aktywnych budów.",
-            "rMarca": "W planie bezpłatnym PDF-y mają znak wodny."
+            "rMarca": "W planie bezpłatnym PDF-y mają znak wodny.",
+            "ia": "Połączenie z AI",
+            "iaNota": "Claude albo ChatGPT sprawdza i zapisuje na Twoich budowach",
+            "trazer": "Wczytanie budowy z pliku",
+            "trazerNota": "Excel, Arkusze Google, MS Project jako XML i inne",
+            "trazerGratis": "1 budowa",
+            "trazerUnica": "1 na miesiąc",
+            "trazerPro": "10 w pierwszym miesiącu",
+            "trazerProNota": "a potem 3 na miesiąc"
         }
     },
     "popup": {
@@ -755,5 +763,459 @@
         "titulo": "**Nie znaleziono** strony",
         "texto": "Otwarty adres nie istnieje albo został przeniesiony. Zacznij od strony głównej albo poszukaj tego, czego potrzebujesz, w Centrum pomocy.",
         "inicio": "Przejdź na stronę główną"
+    },
+    "ia": {
+        "nome": "Połączenie z AI",
+        "menu": "AI",
+        "metaTitulo": "AI na budowie: Claude i ChatGPT w ObraFácil",
+        "metaDescricao": "Raport dzienny, płatności i harmonogram w zwykłej rozmowie z Claude albo ChatGPT. AI sprawdza i zapisuje w ObraFácil, z Twoimi uprawnieniami.",
+        "titulo": "Opowiedz, jak minął dzień.\nAI wypełni dziennik budowy.",
+        "texto": "Połącz Claude albo ChatGPT z ObraFácil i pytaj tak, jak pytasz kogoś z ekipy. Wynik widać w aplikacji.",
+        "verComo": "Zobacz, jak połączyć",
+        "soPagos": "W planach Jedna Budowa i PRO. W Bezpłatnym tego nie ma.",
+        "demo": {
+            "escolher": "Przykładowe polecenia",
+            "pausar": "Zatrzymaj przykład",
+            "continuar": "Wznów przykład",
+            "voce": "Ty",
+            "ia": "Twoja AI",
+            "pensando": "Sprawdza dane budowy…",
+            "aviso": "Przykładowa rozmowa. Ekrany pochodzą z aplikacji, dane są przykładowe.",
+            "cenas": {
+                "diario": {
+                    "aba": "Dziennik",
+                    "pedido": "Zrób raport z dzisiaj: betonowanie stropu nad parterem, rozszalowanie belek parteru, 5 osób, słońce.",
+                    "resposta": "Gotowe. Dzisiejszy raport jest zapisany jako wersja robocza, z obiema pracami i 5 osobami. Sprawdź go i opublikuj w aplikacji.",
+                    "registro": "Wersja robocza w Dzienniku",
+                    "tela": "Dziennik budowy w aplikacji, wypełniony przez AI"
+                },
+                "contas": {
+                    "aba": "Płatności",
+                    "pedido": "Ile mam do zapłaty w ciągu najbliższych 30 dni na osiedlu Pod Lipami?",
+                    "resposta": "{{total}}, w dwóch płatnościach: {{mao}} dla podwykonawcy ścian murowanych, za 2 dni, i {{andaime}} za wynajem rusztowań, za 9 dni.",
+                    "registro": "Kwota w Finansach",
+                    "tela": "Finanse budowy w aplikacji, z tym, co jest do zapłaty w ciągu najbliższych 30 dni"
+                },
+                "cronograma": {
+                    "aba": "Harmonogram",
+                    "pedido": "Konstrukcja jest na 80%. Zaznacz to i powiedz, czy idzie zgodnie z planem.",
+                    "resposta": "Konstrukcja żelbetowa ma teraz 80%. Etap jest opóźniony: powinien być już skończony.",
+                    "registro": "Konstrukcja na 80%",
+                    "tela": "Oś czasu budowy w aplikacji, z etapem Konstrukcja żelbetowa na 80% i informacją o opóźnieniu"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "Dzień na budowie, jedno polecenie po drugim",
+            "texto": "Piszesz albo mówisz po swojemu. Jeśli czegoś brakuje, AI może dopytać.",
+            "artigo": "Wszystko, co potrafi AI",
+            "momentos": {
+                "cedo": {
+                    "hora": "6:40",
+                    "quando": "przed wyjazdem",
+                    "pedido": "Co się opóźnia i co trzeba zapłacić w tym tygodniu?",
+                    "volta": "AI sprawdza harmonogram i płatności, a potem podaje listę, budowa po budowie."
+                },
+                "canteiro": {
+                    "hora": "10:15",
+                    "quando": "na budowie",
+                    "pedido": "Dodaj zdarzenie: zaciek na ścianie sypialni, wysoki priorytet.",
+                    "volta": "Zdarzenie trafia do budowy, z priorytetem podanym w poleceniu."
+                },
+                "loja": {
+                    "hora": "13:30",
+                    "quando": "w hurtowni budowlanej",
+                    "pedido": "Ile już poszło na murowanie?",
+                    "volta": "AI sumuje to, co jest zapisane przy tym etapie, i podaje kwotę."
+                },
+                "fim": {
+                    "hora": "17:10",
+                    "quando": "koniec dniówki",
+                    "pedido": "Zrób raport: tynkowanie elewacji, 4 murarzy, po trzeciej deszcz.",
+                    "volta": "Raport zostaje w Dzienniku jako wersja robocza. Sprawdzasz go, dodajesz zdjęcia i publikujesz."
+                },
+                "noite": {
+                    "hora": "20:00",
+                    "quando": "w domu",
+                    "pedido": "Napisz podsumowanie tygodnia, do wysłania inwestorowi.",
+                    "volta": "Gotowy tekst pojawia się w rozmowie. Wysyłasz go Ty."
+                }
+            },
+            "chaves": {
+                "titulo": "Co może robić AI",
+                "ligadas": "Włączone od początku",
+                "desligadas": "Włączasz, jeśli chcesz",
+                "nomes": {
+                    "obras": "Podgląd budów",
+                    "financeiro": "Podgląd finansów",
+                    "rdo": "Dziennik budowy",
+                    "cronograma": "Harmonogram",
+                    "ocorrencias": "Zdarzenia, przypomnienia i listy kontrolne",
+                    "relatorios": "Raporty i PDF",
+                    "lancar": "Wpisy w finansach",
+                    "almoxarifado": "Magazyn i zaopatrzenie",
+                    "equipe": "Zespół i lista płac",
+                    "fotos": "Zdjęcia i pliki",
+                    "convidar": "Zapraszanie osób",
+                    "apagar": "Usuwanie",
+                    "conta": "Konto i dane osobowe"
+                }
+            }
+        },
+        "ligar": {
+            "titulo": "Trzy kroki do połączenia",
+            "texto": "Połączenie działa do 180 dni. Po 30 dniach bez używania trzeba połączyć jeszcze raz.",
+            "passos": {
+                "copiar": {
+                    "titulo": "Skopiuj adres",
+                    "texto": "W aplikacji otwórz Profil, Konto, Połączenie z AI. Wklej adres w swojej AI jako konektor niestandardowy.",
+                    "tela": "Ekran Połączenie z AI w aplikacji, z adresem do skopiowania i krokami dla Claude"
+                },
+                "permitir": {
+                    "titulo": "Zaloguj się i dotknij Zezwól",
+                    "texto": "To strona ObraFácil. Pokazuje, co AI będzie mogła robić. Twoje hasło nigdy nie trafia do AI.",
+                    "tela": "Strona ObraFácil, na której zezwala się AI na dostęp"
+                },
+                "pronto": {
+                    "titulo": "Połączone",
+                    "texto": "Aplikacja potwierdza, że się udało. Wróć do rozmowy i wydaj pierwsze polecenie.",
+                    "tela": "Ekran Połączenie z AI w aplikacji z informacją, że Claude jest połączony"
+                }
+            },
+            "qualTitulo": "Z jakiej AI korzystasz?",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "Jeden konektor niestandardowy działa nawet w bezpłatnym planie. Łączysz się na stronie, a potem korzystasz też w aplikacji Claude na telefonie.",
+                    "artigo": "Połącz Claude"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "Łączysz się na stronie, na komputerze. To, czy opcja jest dostępna, zależy od Twojego planu i konta ChatGPT.",
+                    "artigo": "Połącz ChatGPT"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "Google udostępnia to stopniowo, zależnie od kraju i planu. Jeśli na Twoim koncie nie ma jeszcze tej opcji, trzeba poczekać.",
+                    "artigo": "Połącz Gemini"
+                },
+                "outra": {
+                    "nome": "Inna AI",
+                    "texto": "Zadziała, jeśli obsługuje konektory MCP z logowaniem. Jeśli ObraFácil jej nie zna, strona ze zgodą o tym uprzedzi.",
+                    "artigo": "Połącz inną AI"
+                }
+            },
+            "marcas": "Claude, ChatGPT i Gemini to znaki towarowe ich właścicieli. ObraFácil nie jest ich partnerem i nie jest przez nich polecany."
+        },
+        "controle": {
+            "titulo": "AI wchodzi na Twoją przepustkę",
+            "texto": "Na każdej budowie widzi i robi tylko to, co możesz zobaczyć i zrobić Ty. Tam, gdzie jesteś inżynierem, zatrzymuje się tam, gdzie inżynier.",
+            "teste": {
+                "titulo": "To, czego nie da się cofnąć, czeka na Twoje „tak”",
+                "pedido": "Usuń powtórzony raport z 12.",
+                "previa": "Usunę raport z 12 grudnia z budowy Osiedle Pod Lipami, razem z 4 zdjęciami. Tego nie można cofnąć.",
+                "nao": "Odrzuć",
+                "sim": "Tak, wykonaj",
+                "ficou": "Nic nie zostało usunięte. Raport nadal jest w Dzienniku.",
+                "apagou": "Raport usunięty. Zapisano to w Działaniach AI.",
+                "deNovo": "Zobacz jeszcze raz",
+                "aviso": "Przykład z włączonym przełącznikiem Usuwanie. Na początku jest wyłączony. Usunięcie budowy, wpisu finansowego, zakupu albo konta wymaga też Twojego „tak” w aplikacji."
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "Przełączniki zmieniasz tylko Ty",
+                    "texto": "Włączaj i wyłączaj każdą grupę, kiedy chcesz. AI sama niczego nie włączy, a płatności nie wykonuje.",
+                    "tela": "Ekran Przełączniki AI w aplikacji"
+                },
+                "registro": {
+                    "titulo": "To, co zrobiła, zostaje zapisane",
+                    "texto": "Aplikacja przez 180 dni przechowuje to, co AI utworzyła, zmieniła albo usunęła, z nazwą budowy i godziną.",
+                    "tela": "Ekran Działania AI w aplikacji, z każdym wpisem z danego dnia"
+                },
+                "desligar": {
+                    "titulo": "Odłączasz jednym dotknięciem",
+                    "texto": "AI od razu traci dostęp. To, co już zapisała, zostaje na budowie.",
+                    "tela": "Ekran Połączenie z AI w aplikacji, z przyciskiem Odłącz"
+                },
+                "convidados": {
+                    "titulo": "O AI gości decydujesz Ty",
+                    "texto": "Inżynier, zespół i klient korzystają ze swojej AI na Twojej budowie tylko za Twoją zgodą.",
+                    "tela": "Ekran AI gości w aplikacji, według budowy i roli"
+                }
+            },
+            "artigo": "Bezpieczeństwo i przełączniki AI"
+        },
+        "voz": {
+            "titulo": "Ręce w zaprawie? Po prostu mów.",
+            "texto": "ObraFácil ma też czat z AI w samej aplikacji. Przytrzymaj mikrofon i opowiedz, co się działo na budowie, albo zrób to już po zaparkowaniu, w busie. Tekst pojawi się na ekranie, żeby sprawdzić go przed wysłaniem.",
+            "tela": "Czat z AI w aplikacji, z poleceniem raportu, trzema zdjęciami i gotową wersją roboczą",
+            "pontos": {
+                "fotos": "Dodaj do 20 zdjęć naraz. Trafiają do raportu, nie do AI.",
+                "chave": "Działa na kluczu API z Twojego konta Anthropic (Claude) albo OpenAI (ChatGPT). One naliczają opłaty za użycie, a Ty ustawiasz miesięczny limit.",
+                "internet": "Potrzebny jest internet. W Windows nie ma mikrofonu, tam się pisze."
+            },
+            "artigo": "Jak korzystać z czatu z AI w aplikacji"
+        },
+        "planos": {
+            "titulo": "Jest już w planach Jedna Budowa i PRO",
+            "texto": "ObraFácil nie dolicza nic za AI. W planie Bezpłatnym jej nie ma.",
+            "unica": "Jedna budowa naraz",
+            "pro": "Budowy bez limitu"
+        },
+        "faq": {
+            "titulo": "Zanim połączysz",
+            "itens": {
+                "pagar": {
+                    "p": "Czy muszę płacić za AI?",
+                    "r": "Zależy za którą. Claude obsługuje konektor nawet w bezpłatnym planie, w ramach swoich limitów. W ChatGPT zależy to od planu i konta. W czacie w aplikacji Anthropic albo OpenAI nalicza opłatę za użycie, do limitu, który wybierzesz. ObraFácil nic nie dolicza."
+                },
+                "plano": {
+                    "p": "Jaki plan ObraFácil jest potrzebny?",
+                    "r": "Jedna Budowa albo PRO. Plan Bezpłatny nie ma połączenia z AI."
+                },
+                "ve": {
+                    "p": "Czy AI widzi wszystko na moim koncie?",
+                    "r": "Nie. Widzi tylko to, co Ty możesz zobaczyć na każdej budowie, i tylko w grupach z włączonym przełącznikiem. Zdjęć nie widzi. To, co sprawdza, trafia do firmy wybranej przez Ciebie AI, żeby mogła odpowiedzieć."
+                },
+                "treino": {
+                    "p": "Czy AI uczy się na moich danych?",
+                    "r": "O tym decyduje firma, do której należy AI. W Claude i ChatGPT na koncie osobistym wybór należy do Ciebie: w ustawieniach zaznaczasz, czy rozmowy mogą służyć do ulepszania modelu. Zasady mogą się zmienić, więc sprawdź je na stronie danej firmy."
+                },
+                "erro": {
+                    "p": "A jeśli AI coś źle zrozumie?",
+                    "r": "Raport powstaje jako wersja robocza i do publikacji widzisz go tylko Ty. Resztę zmieniasz w aplikacji jak każdy inny wpis. Zawsze sprawdzaj liczby przed decyzją: AI może się pomylić."
+                },
+                "equipe": {
+                    "p": "Czy mój zespół może z niej korzystać?",
+                    "r": "Tak, za Twoją zgodą. Wybierasz według budowy i roli. Każdy gość korzysta ze swojej AI, w zakresie tego, co i tak może zobaczyć i zrobić na tej budowie."
+                },
+                "internet": {
+                    "p": "Czy to działa bez internetu?",
+                    "r": "AI potrzebuje internetu. Reszta aplikacji działa dalej bez niego, a wpisy dodajesz ręcznie, jak zawsze."
+                }
+            },
+            "claude": "Prywatność w Claude",
+            "chatgpt": "Prywatność w ChatGPT"
+        },
+        "faixa": {
+            "titulo": "Ty mówisz, AI zapisuje na budowie",
+            "texto": "Połącz Claude albo ChatGPT z ObraFácil i poproś w rozmowie o raport, płatności i harmonogram. W planach Jedna Budowa i PRO.",
+            "acao": "Zobacz AI na budowie",
+            "legenda": "Przykładowa rozmowa z przykładowymi danymi"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Import harmonogramu i kosztorysu budowy z Excela",
+        "metaDescricao": "Wczytaj kosztorys i harmonogram budowy z Excela, Arkuszy Google, MS Project (XML) albo ProjectLibre. Zacznij za darmo w ObraFácil.",
+        "nome": "Wczytaj budowę z pliku",
+        "titulo": "Nie zaczynaj od zera.\n**Wczytaj plik budowy.**",
+        "texto": "Etapy, kwoty, zespół i zakupy od razu trafiają na budowę. Rzucasz okiem, zmieniasz, co chcesz, i gotowe.",
+        "formatosLinha": "Pasuje Excel, Arkusze Google, CSV, MS Project zapisany jako XML, ProjectLibre i GanttProject.",
+        "noGratis": "W planie Bezpłatnym wczytasz 1 budowę.",
+        "verTudo": "Zobacz, co można wczytać",
+        "abertura": "Masz już budowę w arkuszu? Wczytaj ją.",
+        "passos": {
+            "escolha": {
+                "titulo": "Wybierz plik",
+                "texto": "Arkusz albo harmonogram, z którego już korzystasz. Nie musisz go najpierw porządkować."
+            },
+            "olhada": {
+                "titulo": "Rzuć okiem",
+                "texto": "Widzisz wszystko, co trafi na budowę. Chcesz coś zmienić? Zmieniasz od razu na miejscu."
+            },
+            "criada": {
+                "titulo": "Budowa utworzona",
+                "texto": "Harmonogram, finanse, zespół i zakupy na swoim miejscu. Można budować."
+            }
+        },
+        "planilha": {
+            "arquivo": "budowa pod lipami.xlsx",
+            "rotulo": "Przykładowy arkusz",
+            "abas": "Zakładki arkusza",
+            "aviso": "Przykładowy arkusz i ekran aplikacji z przykładowymi danymi.",
+            "deNovo": "Zobacz jeszcze raz",
+            "cenas": {
+                "cronograma": {
+                    "aba": "Harmonogram",
+                    "tela": "Harmonogram budowy w aplikacji, z pierwszymi etapami i postępem każdego z nich"
+                },
+                "financeiro": {
+                    "aba": "Pieniądze",
+                    "tela": "Finanse budowy w aplikacji: saldo, wpływy, wydatki i płatności na najbliższe 30 dni"
+                }
+            },
+            "celulas": {
+                "controle": "KONTROLA BUDOWY",
+                "total": "Wartość umowy",
+                "etapa": "Etap",
+                "inicio": "Początek",
+                "fim": "Koniec",
+                "pronto": "Gotowe",
+                "valor": "Kwota (zł)",
+                "dinheiro": "PIENIĄDZE NA BUDOWIE",
+                "oque": "Do dziś",
+                "recebido": "Od inwestora",
+                "pago": "Już zapłacone",
+                "aVencer": "Do zapłaty wkrótce",
+                "empreita": "Murarze, podwykonawca",
+                "andaime": "Wynajem rusztowań",
+                "apagar": "Zostało do zapłaty",
+                "areceber": "Zostało do otrzymania",
+                "sobra": "Zostanie",
+                "comecou": "Rozpoczęcie",
+                "entrega": "Oddanie",
+                "anotado": "Notatki",
+                "feito": "zrobione",
+                "laje": "brakuje górnego stropu",
+                "terreo": "parter zamknięty",
+                "tubos": "kładziemy rury",
+                "piso": "inwestor wybiera podłogę",
+                "gastos": "Zakupy",
+                "dia": "Data",
+                "onde": "Gdzie",
+                "bloco": "Pustaki 25 cm, 1 800 szt.",
+                "aco": "Stal B500SP, 2,4 t",
+                "concreto": "Beton C25/30, 18 m³",
+                "ceramica": "Hurtownia Przykład",
+                "ferragens": "Stal Przykład",
+                "concreteira": "Betoniarnia Przykład"
+            }
+        },
+        "saida": {
+            "titulo": "Zanim wyjdziesz: wczytaj arkusz, z którego już korzystasz",
+            "texto": "Załóż darmowe konto, bez karty, i wybierz plik budowy. Etapy, kwoty, zespół i zakupy od razu są w środku. Rzucasz okiem i gotowe."
+        },
+        "inicial": {
+            "p": "Mam już budowę w arkuszu. Czy muszę wszystko przepisywać?",
+            "r": "Nie. Wybierz plik, a etapy, kwoty, zespół i zakupy od razu trafią na budowę. Najpierw widzisz wszystko i zmieniasz, co chcesz. Pasuje Excel, Arkusze Google, CSV, MS Project zapisany jako XML, ProjectLibre i GanttProject."
+        },
+        "pagina": {
+            "texto": "Kosztorys w Excelu? Harmonogram w MS Project? Wybierz plik, a budowa zacznie się od razu z etapami, kwotami, zespołem i zakupami.",
+            "marcas": "Excel i MS Project to znaki towarowe Microsoft, a Arkusze Google należą do Google. Wymieniamy je tu, razem z ProjectLibre i GanttProject, tylko po to, żeby pokazać, jakie pliki otwiera aplikacja. ObraFácil nie jest z nimi powiązany.",
+            "formatos": {
+                "titulo": "Jaki plik się nada?",
+                "texto": "Może być jeden, ze wszystkim w zakładkach, albo kilka z tej samej budowy. Do 20 MB każdy.",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "Kosztorys, harmonogram, wydatki, zespół i zakupy. Z tyloma zakładkami, ile ma."
+                    },
+                    "google": {
+                        "nome": "Arkusze Google",
+                        "texto": "W arkuszu wejdź w Plik > Pobierz > Microsoft Excel (.xlsx)."
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "Jedna tabela w pliku. Masz więcej? Wybierz wszystkie naraz."
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "W Project wejdź w Plik > Zapisz jako i wybierz Format XML. Ten plik wczytujesz: etapy, daty, postęp, koszty i osoby."
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "Plik programu taki, jak go zapisuje, od wersji 1.5.5."
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "Plik programu taki, jak go zapisuje."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Wszystko na swoim miejscu",
+                "texto": "To, co jest w arkuszu, od razu widać we właściwym miejscu aplikacji.",
+                "de": "W arkuszu",
+                "para": "W aplikacji",
+                "itens": {
+                    "etapas": {
+                        "de": "Etapy, daty i postęp",
+                        "para": "Harmonogram"
+                    },
+                    "valores": {
+                        "de": "Ile kosztuje każdy etap",
+                        "para": "Budżet etapu"
+                    },
+                    "dinheiro": {
+                        "de": "Co zapłacone i co wpłynęło",
+                        "para": "Finanse"
+                    },
+                    "contas": {
+                        "de": "Co jeszcze do zapłaty",
+                        "para": "Płatności w Finansach"
+                    },
+                    "equipe": {
+                        "de": "Murarz, dniówka, podwykonawca",
+                        "para": "Zespół"
+                    },
+                    "compras": {
+                        "de": "Cement, pustaki, dachówka",
+                        "para": "Zaopatrzenie"
+                    },
+                    "ferramentas": {
+                        "de": "Betoniarka, rusztowanie, wiertarka",
+                        "para": "Magazyn"
+                    },
+                    "recados": {
+                        "de": "Luźne notatki",
+                        "para": "Przypomnienia"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "Ile budów możesz wczytać",
+                "texto": "Liczy się dopiero po utworzeniu budowy. Kilka plików z tej samej budowy liczy się jako jedna.",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 budowa"
+                    },
+                    "obraUnica": {
+                        "valor": "1 na miesiąc"
+                    },
+                    "pro": {
+                        "valor": "10 w pierwszym miesiącu",
+                        "nota": "a potem 3 na miesiąc"
+                    }
+                },
+                "leitura": "W planie Bezpłatnym nadchodzące płatności, szczegóły zakupów i narzędzia od drugiego wchodzą tylko do podglądu. Wykupujesz plan i wszystko od razu się odblokowuje."
+            },
+            "faq": {
+                "titulo": "Pytania przed wczytaniem budowy",
+                "itens": {
+                    "mudar": {
+                        "p": "Czy mogę coś zmienić przed utworzeniem?",
+                        "r": "Tak. Najpierw widzisz wszystko i zmieniasz, co chcesz. Budowa powstaje dopiero na Twoje polecenie."
+                    },
+                    "arrumar": {
+                        "p": "Czy muszę najpierw uporządkować arkusz?",
+                        "r": "Nie. Wczytaj go tak, jak używasz go na co dzień."
+                    },
+                    "project": {
+                        "p": "Mój harmonogram jest w MS Project. Jak go wczytać?",
+                        "r": "Otwórz harmonogram w Project, wejdź w Plik > Zapisz jako i wybierz Format XML. Potem wystarczy wybrać ten plik w ObraFácil."
+                    },
+                    "varios": {
+                        "p": "Kosztorys jest w jednym pliku, a harmonogram w drugim. Co wtedy?",
+                        "r": "Wybierz oba naraz. Powstanie z nich jedna budowa i policzy się jako jedna."
+                    },
+                    "quantas": {
+                        "p": "Ile budów można wczytać w każdym planie?",
+                        "r": "W Bezpłatnym 1 budowę. W planie Jedna Budowa 1 na miesiąc. W PRO 10 w pierwszym miesiącu, a potem 3 na miesiąc."
+                    },
+                    "convite": {
+                        "p": "Czy mój zespół dostanie zaproszenie?",
+                        "r": "Nie. Osoby trafiają na Twoją listę. Do aplikacji zapraszasz je Ty, kiedy chcesz."
+                    },
+                    "aparelho": {
+                        "p": "Czy to działa na telefonie i na komputerze?",
+                        "r": "Działa na Androidzie, iPhonie, w Windows i w przeglądarce. Arkusz jest na komputerze? Wczytaj go tam, a budowa pojawi się w telefonie."
+                    },
+                    "privacidade": {
+                        "p": "Czy mój plik trafia do internetu?",
+                        "r": "Tylko jeśli zgodzisz się, żeby sztuczna inteligencja pomogła w odczycie. Wtedy zawartość arkusza, ze wszystkimi zakładkami, trafia do sztucznej inteligencji firmy Anthropic, która określa, czym jest każda część. Przedtem aplikacja ukrywa numery dokumentów, telefony, e-maile i konta bankowe, które rozpozna. Nazwiska, adresy i kwoty z arkusza mogą zostać przesłane. Kwoty przepisuje aplikacja, a ObraFácil nie przechowuje pliku. Bez Twojej zgody plik jest czytany tylko na Twoim urządzeniu. Harmonogramy z MS Project, ProjectLibre i GanttProject aplikacja czyta sama. Utworzona budowa zostaje na Twoim koncie, tak jak pozostałe."
+                    }
+                }
+            }
+        }
     }
 }

@@ -210,7 +210,15 @@
             "rGratisVarias": "Próbáld ki 30 napig az egyik projekteddel, fizetés nélkül. Ha mindet egyszerre vinnéd, a PRO a jó választás.",
             "rUnica": "A PRO minden funkciója a tiéd, egyszerre egy aktív projekthez. Elkészült? Archiváld, és indítsd a következőt.",
             "rPro": "Csak a PRO csomagban nincs korlát az aktív projektekre.",
-            "rMarca": "Az ingyenes csomagban a PDF-eken vízjel van."
+            "rMarca": "Az ingyenes csomagban a PDF-eken vízjel van.",
+            "ia": "Csatlakoztatott MI",
+            "iaNota": "A Claude vagy a ChatGPT keres és rögzít a projektjeidben",
+            "trazer": "Projekt beolvasása fájlból",
+            "trazerNota": "Excel, Google Táblázatok, MS Project XML-ként és mások",
+            "trazerGratis": "1 projekt",
+            "trazerUnica": "havonta 1",
+            "trazerPro": "10 az első hónapban",
+            "trazerProNota": "utána havonta 3"
         }
     },
     "popup": {
@@ -745,5 +753,459 @@
         "titulo": "Az oldal **nem található**",
         "texto": "A megnyitott cím nem létezik, vagy máshová került. Kezdd a kezdőlapon, vagy keresd meg a Súgóközpontban, amire szükséged van.",
         "inicio": "Ugrás a kezdőlapra"
+    },
+    "ia": {
+        "nome": "Csatlakoztatott MI",
+        "menu": "MI",
+        "metaTitulo": "MI az építkezésen: Claude és ChatGPT az ObraFácilban",
+        "metaDescricao": "Napi jelentés, esedékes tételek, ütemterv egy beszélgetésben a Claude-dal vagy a ChatGPT-vel. Az MI a te jogosultságaiddal keres és rögzít.",
+        "titulo": "Meséld el, milyen napotok volt.\nAz MI kitölti az építési naplót.",
+        "texto": "Csatlakoztasd a Claude-ot vagy a ChatGPT-t az ObraFácilhoz, és kérj tőle úgy, ahogy a csapatodtól kérnél. Az eredmény az alkalmazásban jelenik meg.",
+        "verComo": "Így csatlakoztathatod",
+        "soPagos": "Az Egy projekt és a PRO csomagban. Az Ingyenes csomagban nincs benne.",
+        "demo": {
+            "escolher": "Példák, mit kérhetsz",
+            "pausar": "Példa megállítása",
+            "continuar": "Példa folytatása",
+            "voce": "Te",
+            "ia": "A te MI-d",
+            "pensando": "Átnézi a projekt adatait…",
+            "aviso": "Példabeszélgetés. A képernyők az alkalmazásból vannak, példaadatokkal.",
+            "cenas": {
+                "diario": {
+                    "aba": "Napló",
+                    "pedido": "Írd meg a mai jelentést: a földszint feletti födém betonozása, a földszinti gerendák kizsaluzása, 5 ember, napsütés.",
+                    "resposta": "Kész. A mai jelentés piszkozatként el van mentve, benne a két munkával és az 5 emberrel. Nézd át, és tedd közzé az alkalmazásban.",
+                    "registro": "Piszkozat a Naplóban",
+                    "tela": "Az építési napló az alkalmazásban, az MI által kitöltve"
+                },
+                "contas": {
+                    "aba": "Tételek",
+                    "pedido": "Mennyit kell fizetnem a következő 30 napban a Hársfa utcai háznál?",
+                    "resposta": "{{total}}, két tételben: {{mao}} a falazó alvállalkozónak, 2 nap múlva, és {{andaime}} az állványbérlésért, 9 nap múlva.",
+                    "registro": "Az összeg a Pénzügyekben",
+                    "tela": "A projekt pénzügyei az alkalmazásban, a következő 30 napban fizetendő tételekkel"
+                },
+                "cronograma": {
+                    "aba": "Ütemterv",
+                    "pedido": "A szerkezet 80%-on áll. Írd be, és mondd meg, tartjuk-e a határidőt.",
+                    "resposta": "A Vasbeton szerkezet most 80%-on áll. Késésben van: már késznek kellene lennie.",
+                    "registro": "Szerkezet 80%-on",
+                    "tela": "A projekt idővonala az alkalmazásban, a Vasbeton szerkezet szakasszal 80%-on és a késés jelzésével"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "Egy nap az építkezésen, egyszerre egy kérés",
+            "texto": "Írd vagy mondd úgy, ahogy szoktad. Ha hiányzik valami, az MI rákérdezhet.",
+            "artigo": "Minden, amit az MI tud",
+            "momentos": {
+                "cedo": {
+                    "hora": "6:40",
+                    "quando": "indulás előtt",
+                    "pedido": "Mi van késésben, és mit kell kifizetni a héten?",
+                    "volta": "Megnézi az ütemtervet és az esedékes tételeket, és listában válaszol, projektenként."
+                },
+                "canteiro": {
+                    "hora": "10:15",
+                    "quando": "az építkezésen",
+                    "pedido": "Nyiss egy eseményt: beázás a hálószoba falán, magas prioritás.",
+                    "volta": "Az esemény bekerül a projektbe, azzal a prioritással, amit mondtál."
+                },
+                "loja": {
+                    "hora": "13:30",
+                    "quando": "a tüzépen",
+                    "pedido": "Mennyit költöttem eddig a falazásra?",
+                    "volta": "Összeadja, ami annál a szakasznál rögzítve van, és megmondja az összeget."
+                },
+                "fim": {
+                    "hora": "17:10",
+                    "quando": "műszak végén",
+                    "pedido": "Írd meg a jelentést: homlokzatvakolás, 4 kőműves, három után eső.",
+                    "volta": "A jelentés piszkozatként marad a Naplóban. Átnézed, hozzáteszed a fotókat, és közzéteszed."
+                },
+                "noite": {
+                    "hora": "20:00",
+                    "quando": "otthon",
+                    "pedido": "Írj egy összefoglalót a hétről, amit elküldhetek a megrendelőnek.",
+                    "volta": "A szöveg készen megjelenik a beszélgetésben. Elküldeni te küldöd el."
+                }
+            },
+            "chaves": {
+                "titulo": "Mit tehet az MI",
+                "ligadas": "Eleve bekapcsolva",
+                "desligadas": "Te kapcsolod be, ha akarod",
+                "nomes": {
+                    "obras": "Projektek megtekintése",
+                    "financeiro": "Pénzügyek megtekintése",
+                    "rdo": "Építési napló",
+                    "cronograma": "Ütemterv",
+                    "ocorrencias": "Események, emlékeztetők és ellenőrzőlisták",
+                    "relatorios": "Jelentések és PDF",
+                    "lancar": "Rögzítés a pénzügyekben",
+                    "almoxarifado": "Raktár és beszerzés",
+                    "equipe": "Csapat és bérlista",
+                    "fotos": "Fotók és fájlok",
+                    "convidar": "Személyek meghívása",
+                    "apagar": "Törlés",
+                    "conta": "Fiók és személyes adatok"
+                }
+            }
+        },
+        "ligar": {
+            "titulo": "Csatlakoztatás három lépésben",
+            "texto": "A kapcsolat legfeljebb 180 napig él. Ha 30 napig nem használod, újra kell csatlakoztatni.",
+            "passos": {
+                "copiar": {
+                    "titulo": "Másold ki a címet",
+                    "texto": "Az alkalmazásban nyisd meg: Profil, Fiók, Csatlakoztatott MI. A címet illeszd be az MI-dbe egyéni összekötőként.",
+                    "tela": "A Csatlakoztatott MI képernyő az alkalmazásban, a kimásolható címmel és a Claude lépéseivel"
+                },
+                "permitir": {
+                    "titulo": "Jelentkezz be, és koppints az Engedélyezés gombra",
+                    "texto": "Az oldal az ObraFácilé, és megmutatja, mit tehet majd az MI. A jelszavad soha nem jut el az MI-hez.",
+                    "tela": "Az ObraFácil oldala, ahol engedélyezed az MI hozzáférését"
+                },
+                "pronto": {
+                    "titulo": "Csatlakoztatva",
+                    "texto": "Az alkalmazás jelzi, hogy sikerült. Menj vissza a beszélgetéshez, és jöhet az első kérés.",
+                    "tela": "A Csatlakoztatott MI képernyő az alkalmazásban, a Claude csatlakoztatásáról szóló üzenettel"
+                }
+            },
+            "qualTitulo": "Melyik MI-t használod?",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "Egy egyéni összekötő az ingyenes csomagban is használható. A weboldalon csatlakoztatod, utána a telefonodon, a Claude alkalmazásban is működik.",
+                    "artigo": "A Claude csatlakoztatása"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "A weboldalon, számítógépen csatlakoztatható. Hogy elérhető-e, az a ChatGPT-csomagodtól és a fiókodtól függ.",
+                    "artigo": "A ChatGPT csatlakoztatása"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "A Google fokozatosan nyitja meg, országonként és csomagonként. Ha a fiókodban még nem látod, várni kell rá.",
+                    "artigo": "A Gemini csatlakoztatása"
+                },
+                "outra": {
+                    "nome": "Másik MI",
+                    "texto": "Működik, ha kezeli a bejelentkezéses MCP-összekötőket. Ha az ObraFácil nem ismeri, az engedélyező oldal szól.",
+                    "artigo": "Másik MI csatlakoztatása"
+                }
+            },
+            "marcas": "A Claude, a ChatGPT és a Gemini a tulajdonosaik védjegyei. Az ObraFácil nem partnerük, és nem is az ő ajánlásukkal működik."
+        },
+        "controle": {
+            "titulo": "Az MI a te belépőkártyáddal jön be",
+            "texto": "Minden projektben csak azt látja és teszi, amit te is láthatsz és megtehetsz. Ahol mérnök vagy, ott megáll, ahol a mérnök.",
+            "teste": {
+                "titulo": "Ami nem vonható vissza, az a te igenedre vár",
+                "pedido": "Töröld a 12-i dupla jelentést.",
+                "previa": "Törlöm a Hársfa utcai családi ház december 12-i jelentését, 4 fotóval együtt. Ez nem vonható vissza.",
+                "nao": "Elutasítás",
+                "sim": "Igen, mehet",
+                "ficou": "Semmi nem törlődött. A jelentés továbbra is ott van a Naplóban.",
+                "apagou": "A jelentés törölve. Megtalálod Az MI tevékenysége alatt.",
+                "deNovo": "Újranézés",
+                "aviso": "Példa bekapcsolt Törlés kapcsolóval. Alapból ki van kapcsolva. Projekt, pénzügyi tétel, beszerzés vagy a fiók törléséhez az alkalmazásban is kell az igened."
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "A kapcsolókat csak te állítod",
+                    "texto": "Bármelyik csoportot bármikor be- vagy kikapcsolhatod. Az MI egyet sem tud bekapcsolni, és fizetni sem fizet.",
+                    "tela": "Az MI-kapcsolók képernyő az alkalmazásban"
+                },
+                "registro": {
+                    "titulo": "Amit tett, annak nyoma marad",
+                    "texto": "Az alkalmazás 180 napig megőrzi, mit hozott létre, mit módosított vagy törölt az MI, a projekttel és az időponttal.",
+                    "tela": "Az MI tevékenysége képernyő az alkalmazásban, az aznapi bejegyzésekkel"
+                },
+                "desligar": {
+                    "titulo": "Egy koppintás, és nincs kapcsolat",
+                    "texto": "Az MI azonnal elveszíti a hozzáférést. Amit már rögzített, az a projektben marad.",
+                    "tela": "A Csatlakoztatott MI képernyő az alkalmazásban, a Kapcsolat bontása gombbal"
+                },
+                "convidados": {
+                    "titulo": "A meghívottak MI-jéről te döntesz",
+                    "texto": "A mérnök, a csapat és az ügyfél csak akkor használhatja a saját MI-jét a projektedben, ha megengeded.",
+                    "tela": "A Meghívottak MI-je képernyő az alkalmazásban, projektenként és szerepenként"
+                }
+            },
+            "artigo": "Az MI biztonsága és kapcsolói"
+        },
+        "voz": {
+            "titulo": "Csupa malter a kezed? Mondd el szóban.",
+            "texto": "Az ObraFácilban saját MI-csevegés is van. Tartsd nyomva a mikrofont, és mondd el, mi történt az építkezésen, vagy majd leparkolva, a kisbuszban. A szöveg megjelenik, hogy küldés előtt átnézhesd.",
+            "tela": "Az MI-csevegés az alkalmazásban, a jelentés kérésével, három fotóval és az elkészült piszkozattal",
+            "pontos": {
+                "fotos": "Küldj vele legfeljebb 20 fotót. A jelentésbe kerülnek, nem az MI-hez.",
+                "chave": "A saját Anthropic- (Claude) vagy OpenAI-fiókod (ChatGPT) API-kulcsával működik. A használatot ők számlázzák, a havi keretet te állítod be.",
+                "internet": "Internet kell hozzá. Windowson nincs mikrofon, ott írni kell."
+            },
+            "artigo": "Így használd az MI-csevegést az alkalmazásban"
+        },
+        "planos": {
+            "titulo": "Az Egy projekt és a PRO csomagban benne van",
+            "texto": "Az ObraFácil nem kér külön pénzt az MI-ért. Az Ingyenes csomagban nincs benne.",
+            "unica": "Egyszerre egy projekt",
+            "pro": "Korlátlan számú projekt"
+        },
+        "faq": {
+            "titulo": "Mielőtt csatlakoztatod",
+            "itens": {
+                "pagar": {
+                    "p": "Fizetnem kell az MI-ért?",
+                    "r": "Attól függ, melyikért. A Claude-nál az összekötő az ingyenes csomagban is megy, a saját használati korlátaival. A ChatGPT-nél a csomagtól és a fióktól függ. Az alkalmazáson belüli csevegésnél az Anthropic vagy az OpenAI számlázza, amit használsz, az általad választott keretig. Az ObraFácil nem kér többet."
+                },
+                "plano": {
+                    "p": "Melyik ObraFácil-csomag kell hozzá?",
+                    "r": "Az Egy projekt vagy a PRO. Az Ingyenes csomagban nincs csatlakoztatott MI."
+                },
+                "ve": {
+                    "p": "Az MI mindent lát a fiókomban?",
+                    "r": "Nem. Csak azt látja, amit te is láthatsz az adott projektben, és csak a bekapcsolt csoportokban. A fotókat nem látja. Amit megnéz, az eljut az általad választott MI cégéhez, hogy válaszolni tudjon."
+                },
+                "treino": {
+                    "p": "Az én adataimmal tanítják az MI-t?",
+                    "r": "Ez az MI cégén múlik. A Claude-nál és a ChatGPT-nél személyes fiókban te döntöd el a beállításokban, hogy a beszélgetéseid felhasználhatók-e a modell fejlesztésére. A szabály változhat: nézd meg a cég oldalán."
+                },
+                "erro": {
+                    "p": "És ha az MI valamit félreért?",
+                    "r": "A jelentés piszkozatként jön létre, és a közzétételig csak te látod. A többit az alkalmazásban módosítod, mint bármelyik bejegyzést. Döntés előtt mindig ellenőrizd a számokat: az MI tévedhet."
+                },
+                "equipe": {
+                    "p": "A csapatom is használhatja?",
+                    "r": "Igen, ha megengeded. Projektenként és szerepenként döntesz. Minden meghívott a saját MI-jét használja, azzal, amit abban a projektben amúgy is láthat és megtehet."
+                },
+                "internet": {
+                    "p": "Internet nélkül is működik?",
+                    "r": "Az MI-hez internet kell. Az alkalmazás többi része nélküle is működik, és kézzel rögzítesz, mint mindig."
+                }
+            },
+            "claude": "Adatvédelem a Claude-nál",
+            "chatgpt": "Adatvédelem a ChatGPT-nél"
+        },
+        "faixa": {
+            "titulo": "Te mondod, az MI beírja",
+            "texto": "Csatlakoztasd a Claude-ot vagy a ChatGPT-t az ObraFácilhoz, és kérd el egy beszélgetésben a jelentést, az esedékes tételeket és az ütemtervet. Az Egy projekt és a PRO csomagban.",
+            "acao": "Az MI az építkezésen",
+            "legenda": "Példabeszélgetés példaadatokkal"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Építési ütemterv és költségvetés importálása Excelből",
+        "metaDescricao": "Hozd át a költségvetést és az ütemtervet Excelből, Google Táblázatokból, MS Projectből (XML) vagy ProjectLibre-ből. Kezdj ingyen az ObraFácillal.",
+        "nome": "Projekt beolvasása fájlból",
+        "titulo": "Ne kezdd nulláról.\n**Olvasd be a projekted fájlját.**",
+        "texto": "A szakaszok, az összegek, a csapat és a beszerzések rögtön bekerülnek a projektbe. Átfutod, módosítasz, amin akarsz, és kész.",
+        "formatosLinha": "Jó hozzá az Excel, a Google Táblázatok, a CSV, az XML-ként mentett MS Project, a ProjectLibre és a GanttProject.",
+        "noGratis": "Az Ingyenes csomagban 1 projektet olvashatsz be.",
+        "verTudo": "Mi mindent olvashatsz be",
+        "abertura": "Már táblázatban vezeted a projektet? Olvasd be.",
+        "passos": {
+            "escolha": {
+                "titulo": "Válaszd ki a fájlt",
+                "texto": "A táblázat vagy az ütemterv, amit most is használsz. Nem kell előtte rendbe tenni."
+            },
+            "olhada": {
+                "titulo": "Fusd át",
+                "texto": "Látod, mi minden kerül a projektbe. Módosítanál rajta? Ott helyben megteheted."
+            },
+            "criada": {
+                "titulo": "A projekt létrejött",
+                "texto": "Ütemterv, pénzügyek, csapat és beszerzések a helyükön. Mehet a munka."
+            }
+        },
+        "planilha": {
+            "arquivo": "hársfa utcai ház.xlsx",
+            "rotulo": "Példatáblázat",
+            "abas": "A táblázat munkalapjai",
+            "aviso": "Példatáblázat és az alkalmazás képernyője példaadatokkal.",
+            "deNovo": "Újranézés",
+            "cenas": {
+                "cronograma": {
+                    "aba": "Ütemterv",
+                    "tela": "A projekt ütemterve az alkalmazásban, az első szakaszokkal és a készültségükkel"
+                },
+                "financeiro": {
+                    "aba": "Pénz",
+                    "tela": "A projekt pénzügyei az alkalmazásban: egyenleg, bevételek, kiadások és a következő 30 nap esedékes tételei"
+                }
+            },
+            "celulas": {
+                "controle": "ÉPÍTKEZÉS KÖVETÉSE",
+                "total": "Szerződéses összeg",
+                "etapa": "Szakasz",
+                "inicio": "Kezdés",
+                "fim": "Vége",
+                "pronto": "Kész",
+                "valor": "Összeg (Ft)",
+                "dinheiro": "AZ ÉPÍTKEZÉS PÉNZE",
+                "oque": "Eddig",
+                "recebido": "Megrendelőtől kaptam",
+                "pago": "Már kifizettem",
+                "aVencer": "Hamarosan esedékes",
+                "empreita": "Falazás, alvállalkozó",
+                "andaime": "Állványbérlés",
+                "apagar": "Még fizetendő",
+                "areceber": "Még jön be",
+                "sobra": "Ennyi marad",
+                "comecou": "Kezdés napja",
+                "entrega": "Átadás",
+                "anotado": "Megjegyzés",
+                "feito": "kész",
+                "laje": "felső födém még hátravan",
+                "terreo": "földszint zárva",
+                "tubos": "megy a csövezés",
+                "piso": "a megrendelő burkolatot választ",
+                "gastos": "Amit vettem",
+                "dia": "Dátum",
+                "onde": "Honnan",
+                "bloco": "Falazóblokk 30 cm, 1 600 db",
+                "aco": "Betonacél B500B, 2,4 t",
+                "concreto": "Beton C25/30, 18 m³",
+                "ceramica": "Minta Tüzép",
+                "ferragens": "Minta Betonacél",
+                "concreteira": "Minta Betonüzem"
+            }
+        },
+        "saida": {
+            "titulo": "Mielőtt elmész: olvasd be a táblázatot, amit most is használsz",
+            "texto": "Hozz létre ingyenes fiókot, bankkártya nélkül, és válaszd ki a projekt fájlját. A szakaszok, az összegek, a csapat és a beszerzések rögtön benne vannak. Átfutod, és kész."
+        },
+        "inicial": {
+            "p": "Már táblázatban van a projektem. Mindent újra be kell gépelnem?",
+            "r": "Nem. Válaszd ki a fájlt, és a szakaszok, az összegek, a csapat és a beszerzések rögtön bekerülnek a projektbe. Előtte mindent látsz, és módosítasz, amin akarsz. Jó hozzá az Excel, a Google Táblázatok, a CSV, az XML-ként mentett MS Project, a ProjectLibre és a GanttProject."
+        },
+        "pagina": {
+            "texto": "Excelben van a költségvetés? MS Projectben az ütemterv? Válaszd ki a fájlt, és a projekt rögtön szakaszokkal, összegekkel, csapattal és beszerzésekkel indul.",
+            "marcas": "Az Excel és az MS Project a Microsoft, a Google Táblázatok a Google védjegye. Ezeket, valamint a ProjectLibre-t és a GanttProjectet csak azért említjük, hogy lásd, milyen fájlokat nyit meg az alkalmazás. Az ObraFácil egyikükkel sem áll kapcsolatban.",
+            "formatos": {
+                "titulo": "Melyik fájl jó?",
+                "texto": "Lehet egyetlen fájl, mindennel külön munkalapon, vagy több fájl ugyanabból a projektből. Fájlonként legfeljebb 20 MB.",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "Költségvetés, ütemterv, kiadások, csapat és beszerzések. Annyi munkalappal, amennyi van benne."
+                    },
+                    "google": {
+                        "nome": "Google Táblázatok",
+                        "texto": "A táblázatban: Fájl > Letöltés > Microsoft Excel (.xlsx)."
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "Fájlonként egy táblázat. Több is van? Válaszd ki mindet egyszerre."
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "A Projectben: Fájl > Mentés másként, és válaszd az XML formátumot. Ezt a fájlt olvasod be: szakaszok, dátumok, készültség, költségek és emberek."
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "A program saját fájlja, úgy, ahogy menti, az 1.5.5-ös verziótól."
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "A program saját fájlja, úgy, ahogy menti."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Minden a helyére kerül",
+                "texto": "Ami a táblázatban van, az az alkalmazás megfelelő részén jelenik meg.",
+                "de": "A táblázatban",
+                "para": "Az alkalmazásban",
+                "itens": {
+                    "etapas": {
+                        "de": "Szakaszok, dátumok, készültség",
+                        "para": "Ütemterv"
+                    },
+                    "valores": {
+                        "de": "Mibe kerül egy-egy szakasz",
+                        "para": "A szakasz tervezett költsége"
+                    },
+                    "dinheiro": {
+                        "de": "Amit kifizettél és megkaptál",
+                        "para": "Pénzügyek"
+                    },
+                    "contas": {
+                        "de": "Ami még esedékes lesz",
+                        "para": "Esedékes tételek a Pénzügyekben"
+                    },
+                    "equipe": {
+                        "de": "Kőműves, napibér, alvállalkozó",
+                        "para": "Csapat"
+                    },
+                    "compras": {
+                        "de": "Cement, tégla, cserép",
+                        "para": "Beszerzés"
+                    },
+                    "ferramentas": {
+                        "de": "Betonkeverő, állvány, fúró",
+                        "para": "Raktár"
+                    },
+                    "recados": {
+                        "de": "Elszórt megjegyzések",
+                        "para": "Emlékeztetők"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "Hány projektet olvashatsz be",
+                "texto": "Csak akkor számít, amikor a projekt létrejön. Ugyanannak a projektnek több fájlja egynek számít.",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 projekt"
+                    },
+                    "obraUnica": {
+                        "valor": "havonta 1"
+                    },
+                    "pro": {
+                        "valor": "10 az első hónapban",
+                        "nota": "utána havonta 3"
+                    }
+                },
+                "leitura": "Az Ingyenes csomagban a közelgő fizetések, a beszerzések részletei és a szerszámok a másodiktól csak megtekinthetők. Előfizetsz, és azonnal feloldódnak."
+            },
+            "faq": {
+                "titulo": "Kérdések beolvasás előtt",
+                "itens": {
+                    "mudar": {
+                        "p": "Módosíthatok valamit, mielőtt létrejön a projekt?",
+                        "r": "Igen. Előtte mindent látsz, és módosítasz, amin akarsz. A projekt csak akkor jön létre, amikor te mondod."
+                    },
+                    "arrumar": {
+                        "p": "Előtte rendbe kell tennem a táblázatot?",
+                        "r": "Nem. Úgy hozd, ahogy nap mint nap használod."
+                    },
+                    "project": {
+                        "p": "Az ütemtervem MS Projectben van. Hogyan olvasom be?",
+                        "r": "Nyisd meg az ütemtervet a Projectben: Fájl > Mentés másként, és válaszd az XML formátumot. Utána csak ki kell választanod ezt a fájlt az ObraFácilban."
+                    },
+                    "varios": {
+                        "p": "A költségvetés az egyik fájlban van, az ütemterv a másikban. Mit csináljak?",
+                        "r": "Válaszd ki a kettőt együtt. Egyetlen projekt lesz belőlük, és egynek is számít."
+                    },
+                    "quantas": {
+                        "p": "Hány projektet olvashatok be az egyes csomagokban?",
+                        "r": "Az Ingyenesben 1 projektet. Az Egy projekt csomagban havonta 1-et. A PRO-ban az első hónapban 10-et, utána havonta 3-at."
+                    },
+                    "convite": {
+                        "p": "Kap meghívót a csapatom?",
+                        "r": "Nem. Az emberek a te listádba kerülnek. Az alkalmazásba te hívod meg őket, amikor akarod."
+                    },
+                    "aparelho": {
+                        "p": "Telefonon és számítógépen is működik?",
+                        "r": "Működik Androidon, iPhone-on, Windowson és böngészőben. A számítógépen van a táblázat? Olvasd be ott, és a projekt megjelenik a telefonodon."
+                    },
+                    "privacidade": {
+                        "p": "Felkerül a fájlom az internetre?",
+                        "r": "Csak akkor, ha elfogadod, hogy a mesterséges intelligencia segítsen a beolvasásban. Ilyenkor a táblázat tartalma, minden munkalappal együtt, az Anthropic mesterséges intelligenciájához kerül, amely megmondja, melyik rész micsoda. Előtte az alkalmazás elrejti a felismert okmányszámokat, telefonszámokat, e-mail-címeket és bankszámlákat. A táblázatban szereplő nevek, címek és összegek továbbkerülhetnek. Az összegeket az alkalmazás másolja át, és az ObraFácil nem őrzi meg a fájlt. Ha nem fogadod el, a fájlt csak a te eszközöd olvassa be. Az MS Project, a ProjectLibre és a GanttProject ütemterveit az alkalmazás egyedül olvassa be. A létrehozott projekt a fiókodban marad, mint a többi."
+                    }
+                }
+            }
+        }
     }
 }

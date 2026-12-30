@@ -210,7 +210,15 @@
             "rGratisVarias": "Vyzkoušejte 30 dní s jednou ze svých staveb, bez placení. Na všechny současně je tu PRO.",
             "rUnica": "Máte vše z PRO vždy pro jednu aktivní stavbu. Hotovo? Archivujte ji a začněte další.",
             "rPro": "Jen v PRO nejsou aktivní stavby nijak omezené.",
-            "rMarca": "V bezplatném plánu mají PDF vodoznak."
+            "rMarca": "V bezplatném plánu mají PDF vodoznak.",
+            "ia": "Připojená AI",
+            "iaNota": "Claude nebo ChatGPT vyhledává a zapisuje na vašich stavbách",
+            "trazer": "Načtení stavby ze souboru",
+            "trazerNota": "Excel, Tabulky Google, MS Project jako XML a další",
+            "trazerGratis": "1 stavba",
+            "trazerUnica": "1 za měsíc",
+            "trazerPro": "10 v prvním měsíci",
+            "trazerProNota": "a potom 3 za měsíc"
         }
     },
     "popup": {
@@ -755,5 +763,459 @@
         "titulo": "Stránka **nenalezena**",
         "texto": "Adresa, kterou jste otevřeli, neexistuje nebo byla přesunuta. Začněte na úvodní stránce nebo najděte, co potřebujete, v Centru nápovědy.",
         "inicio": "Přejít na úvodní stránku"
+    },
+    "ia": {
+        "nome": "Připojená AI",
+        "menu": "AI",
+        "metaTitulo": "AI na stavbě: Claude a ChatGPT v ObraFácil",
+        "metaDescricao": "Denní záznam, platby a harmonogram v běžném chatu s Claude nebo ChatGPT. AI vyhledává a zapisuje v ObraFácil, s vašimi oprávněními.",
+        "titulo": "Řekněte, jaký byl den.\nAI vyplní stavební deník.",
+        "texto": "Připojte Claude nebo ChatGPT k ObraFácil a ptejte se, jako byste se ptali někoho z party. Výsledek uvidíte v aplikaci.",
+        "verComo": "Jak ji připojit",
+        "soPagos": "V plánech Jedna stavba a PRO. V plánu Zdarma není.",
+        "demo": {
+            "escolher": "Příklady požadavků",
+            "pausar": "Pozastavit ukázku",
+            "continuar": "Pokračovat v ukázce",
+            "voce": "Vy",
+            "ia": "Vaše AI",
+            "pensando": "Prochází data stavby…",
+            "aviso": "Ukázkový rozhovor. Obrazovky jsou z aplikace, údaje jsou ukázkové.",
+            "cenas": {
+                "diario": {
+                    "aba": "Deník",
+                    "pedido": "Udělej záznam za dnešek: betonáž stropu nad přízemím, odbednění trámů v přízemí, 5 lidí, slunečno.",
+                    "resposta": "Hotovo. Dnešní záznam je uložený jako koncept, s oběma pracemi a 5 lidmi. Zkontrolujte ho a zveřejněte v aplikaci.",
+                    "registro": "Koncept v Deníku",
+                    "tela": "Stavební deník v aplikaci, vyplněný od AI"
+                },
+                "contas": {
+                    "aba": "Platby",
+                    "pedido": "Kolik musím zaplatit v příštích 30 dnech na domě Pod Lipami?",
+                    "resposta": "{{total}}, ve dvou platbách: {{mao}} za subdodávku zednických prací, za 2 dny, a {{andaime}} za pronájem lešení, za 9 dní.",
+                    "registro": "Částka ve Financích",
+                    "tela": "Finance stavby v aplikaci, s tím, co je třeba zaplatit v příštích 30 dnech"
+                },
+                "cronograma": {
+                    "aba": "Harmonogram",
+                    "pedido": "Konstrukce je na 80 %. Zapiš to a řekni mi, jestli stíháme.",
+                    "resposta": "Železobetonová konstrukce je teď na 80 %. Etapa má zpoždění: už měla být hotová.",
+                    "registro": "Konstrukce na 80 %",
+                    "tela": "Časová osa stavby v aplikaci, s etapou Železobetonová konstrukce na 80 % a upozorněním na zpoždění"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "Den na stavbě, jeden požadavek za druhým",
+            "texto": "Pište nebo mluvte po svém. Když něco chybí, AI se může doptat.",
+            "artigo": "Všechno, co AI umí",
+            "momentos": {
+                "cedo": {
+                    "hora": "6:40",
+                    "quando": "než vyrazíte",
+                    "pedido": "Co má zpoždění a co je třeba tento týden zaplatit?",
+                    "volta": "AI projde harmonogram a platby a odpoví seznamem, stavbu po stavbě."
+                },
+                "canteiro": {
+                    "hora": "10:15",
+                    "quando": "na stavbě",
+                    "pedido": "Založ událost: zatéká do zdi v ložnici, vysoká priorita.",
+                    "volta": "Událost je hned u stavby, s prioritou, kterou jste řekli."
+                },
+                "loja": {
+                    "hora": "13:30",
+                    "quando": "ve stavebninách",
+                    "pedido": "Kolik už mě stálo zdivo?",
+                    "volta": "AI sečte, co je u té etapy zapsané, a řekne částku."
+                },
+                "fim": {
+                    "hora": "17:10",
+                    "quando": "padla",
+                    "pedido": "Udělej záznam: omítání fasády, 4 zedníci, po třetí déšť.",
+                    "volta": "Záznam zůstane v Deníku jako koncept. Zkontrolujete ho, přidáte fotky a zveřejníte."
+                },
+                "noite": {
+                    "hora": "20:00",
+                    "quando": "doma",
+                    "pedido": "Napiš shrnutí týdne, které pošlu investorovi.",
+                    "volta": "Hotový text se objeví v chatu. Odesíláte ho vy."
+                }
+            },
+            "chaves": {
+                "titulo": "Co AI smí",
+                "ligadas": "Zapnuté od začátku",
+                "desligadas": "Zapnete, když chcete",
+                "nomes": {
+                    "obras": "Zobrazit stavby",
+                    "financeiro": "Zobrazit finance",
+                    "rdo": "Stavební deník",
+                    "cronograma": "Harmonogram",
+                    "ocorrencias": "Události, připomínky a kontrolní listy",
+                    "relatorios": "Reporty a PDF",
+                    "lancar": "Zapisovat do financí",
+                    "almoxarifado": "Sklad a zásobování",
+                    "equipe": "Tým a mzdy",
+                    "fotos": "Fotky a soubory",
+                    "convidar": "Zvát lidi",
+                    "apagar": "Mazat",
+                    "conta": "Účet a osobní údaje"
+                }
+            }
+        },
+        "ligar": {
+            "titulo": "Připojení ve třech krocích",
+            "texto": "Připojení platí až 180 dní. Když ho 30 dní nepoužijete, je třeba se připojit znovu.",
+            "passos": {
+                "copiar": {
+                    "titulo": "Zkopírujte adresu",
+                    "texto": "V aplikaci otevřete Profil, Účet, Připojená AI. Adresu vložte do své AI jako vlastní konektor.",
+                    "tela": "Obrazovka Připojená AI v aplikaci, s adresou ke zkopírování a kroky pro Claude"
+                },
+                "permitir": {
+                    "titulo": "Přihlaste se a klepněte na Povolit",
+                    "texto": "Stránka patří ObraFácil a ukazuje, co AI bude smět dělat. Vaše heslo se k AI nikdy nedostane.",
+                    "tela": "Stránka ObraFácil, kde se AI povoluje přístup"
+                },
+                "pronto": {
+                    "titulo": "Připojeno",
+                    "texto": "Aplikace potvrdí, že je hotovo. Vraťte se do chatu a zadejte první požadavek.",
+                    "tela": "Obrazovka Připojená AI v aplikaci s oznámením, že je Claude připojený"
+                }
+            },
+            "qualTitulo": "Jakou AI používáte?",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "Jeden vlastní konektor funguje i v bezplatném plánu. Připojíte ho na webu a potom ho používáte i v aplikaci Claude v telefonu.",
+                    "artigo": "Připojit Claude"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "Připojuje se na webu, na počítači. Jestli tu možnost máte, záleží na vašem plánu a účtu ChatGPT.",
+                    "artigo": "Připojit ChatGPT"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "Google to spouští postupně, podle země a plánu. Pokud tu možnost ve svém účtu ještě nevidíte, je třeba počkat.",
+                    "artigo": "Připojit Gemini"
+                },
+                "outra": {
+                    "nome": "Jiná AI",
+                    "texto": "Funguje, pokud umí konektory MCP s přihlášením. Když ji ObraFácil nezná, stránka s povolením na to upozorní.",
+                    "artigo": "Připojit jinou AI"
+                }
+            },
+            "marcas": "Claude, ChatGPT a Gemini jsou ochranné známky svých vlastníků. ObraFácil není jejich partnerem a není jimi doporučován."
+        },
+        "controle": {
+            "titulo": "AI chodí na vaši vstupní kartu",
+            "texto": "Na každé stavbě vidí a dělá jen to, co smíte vidět a dělat vy. Kde jste inženýr, tam končí tam, kde končí inženýr.",
+            "teste": {
+                "titulo": "Co nejde vzít zpátky, čeká na vaše ano",
+                "pedido": "Smaž zdvojený záznam ze 12.",
+                "previa": "Smažu denní záznam z 12. prosince ze stavby Rodinný dům Pod Lipami, i se 4 fotkami. Nejde to vrátit zpět.",
+                "nao": "Neprovádět",
+                "sim": "Ano, provést",
+                "ficou": "Nic se nesmazalo. Záznam je dál v Deníku.",
+                "apagou": "Záznam je smazaný. Je to zapsané v Co AI udělala.",
+                "deNovo": "Přehrát znovu",
+                "aviso": "Příklad se zapnutým přepínačem Mazat. Na začátku je vypnutý. Smazání stavby, finančního zápisu, nákupu nebo účtu potřebuje i vaše ano přímo v aplikaci."
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "Přepínače měníte jen vy",
+                    "texto": "Každou skupinu zapnete nebo vypnete, kdy chcete. AI si sama nic nezapne a platby neprovádí.",
+                    "tela": "Obrazovka Přepínače AI v aplikaci"
+                },
+                "registro": {
+                    "titulo": "Co udělala, zůstane zapsané",
+                    "texto": "Aplikace 180 dní uchovává, co AI vytvořila, změnila nebo smazala, se stavbou a časem.",
+                    "tela": "Obrazovka Co AI udělala v aplikaci, s každým zápisem toho dne"
+                },
+                "desligar": {
+                    "titulo": "Odpojíte ji jedním klepnutím",
+                    "texto": "AI okamžitě ztratí přístup. Co už zapsala, na stavbě zůstane.",
+                    "tela": "Obrazovka Připojená AI v aplikaci, s tlačítkem Odpojit"
+                },
+                "convidados": {
+                    "titulo": "O AI pozvaných rozhodujete vy",
+                    "texto": "Inženýr, tým a klient používají na vaší stavbě svou AI, jen když to povolíte.",
+                    "tela": "Obrazovka AI pozvaných v aplikaci, podle stavby a role"
+                }
+            },
+            "artigo": "Bezpečnost a přepínače AI"
+        },
+        "voz": {
+            "titulo": "Ruce od malty? Prostě mluvte.",
+            "texto": "ObraFácil má i chat s AI přímo v aplikaci. Podržte mikrofon a řekněte, co se na stavbě dělo, nebo až zaparkujete, v dodávce. Text se objeví, abyste si ho před odesláním zkontrolovali.",
+            "tela": "Chat s AI v aplikaci, s požadavkem na záznam, třemi fotkami a hotovým konceptem",
+            "pontos": {
+                "fotos": "Pošlete s tím až 20 fotek. Jdou do záznamu, ne k AI.",
+                "chave": "Běží na klíči API z vašeho účtu u Anthropic (Claude) nebo OpenAI (ChatGPT). Ty si účtují spotřebu a vy si nastavíte měsíční strop.",
+                "internet": "Potřebuje internet. Ve Windows mikrofon není, tam se píše."
+            },
+            "artigo": "Jak používat chat s AI v aplikaci"
+        },
+        "planos": {
+            "titulo": "V plánech Jedna stavba a PRO už je",
+            "texto": "ObraFácil si za AI nic navíc neúčtuje. V plánu Zdarma není.",
+            "unica": "Jedna stavba po druhé",
+            "pro": "Stavby bez omezení"
+        },
+        "faq": {
+            "titulo": "Než ji připojíte",
+            "itens": {
+                "pagar": {
+                    "p": "Musím za AI platit?",
+                    "r": "Podle toho, za kterou. U Claude funguje konektor i v bezplatném plánu, v rámci jeho limitů. U ChatGPT záleží na plánu a účtu. V chatu v aplikaci si Anthropic nebo OpenAI účtuje, co spotřebujete, až do stropu, který zvolíte. ObraFácil si nic navíc neúčtuje."
+                },
+                "plano": {
+                    "p": "Jaký plán ObraFácil potřebuji?",
+                    "r": "Jedna stavba nebo PRO. Plán Zdarma připojenou AI nemá."
+                },
+                "ve": {
+                    "p": "Vidí AI celý můj účet?",
+                    "r": "Ne. Vidí jen to, co na každé stavbě smíte vidět vy, a jen ve skupinách se zapnutým přepínačem. Fotky nevidí. Co vyhledá, jde firmě, které patří zvolená AI, aby mohla odpovědět."
+                },
+                "treino": {
+                    "p": "Učí se AI z mých dat?",
+                    "r": "O tom rozhoduje firma, které AI patří. U Claude a ChatGPT si na osobním účtu v nastavení sami zvolíte, jestli se vaše konverzace smí použít ke zlepšování modelu. Pravidla se mohou změnit: podívejte se na stránku dané firmy."
+                },
+                "erro": {
+                    "p": "A když AI něco špatně pochopí?",
+                    "r": "Záznam vzniká jako koncept a do zveřejnění ho vidíte jen vy. Zbytek změníte v aplikaci jako každý jiný zápis. Čísla si před rozhodnutím vždycky zkontrolujte: AI se může splést."
+                },
+                "equipe": {
+                    "p": "Může ji používat můj tým?",
+                    "r": "Ano, když to povolíte. Vybíráte podle stavby a role. Každý pozvaný používá svou AI, s tím, co na té stavbě smí vidět a dělat už teď."
+                },
+                "internet": {
+                    "p": "Funguje to bez internetu?",
+                    "r": "AI internet potřebuje. Zbytek aplikace běží dál i bez něj a zapisujete ručně jako vždycky."
+                }
+            },
+            "claude": "Soukromí u Claude",
+            "chatgpt": "Soukromí u ChatGPT"
+        },
+        "faixa": {
+            "titulo": "Vy mluvíte, AI zapisuje",
+            "texto": "Připojte Claude nebo ChatGPT k ObraFácil a řekněte si v chatu o záznam, platby a harmonogram. V plánech Jedna stavba a PRO.",
+            "acao": "Podívat se na AI na stavbě",
+            "legenda": "Ukázkový rozhovor s ukázkovými údaji"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Import harmonogramu stavby z Excelu a MS Project",
+        "metaDescricao": "Načtěte rozpočet a harmonogram stavby z Excelu, Tabulek Google, MS Project (XML) nebo ProjectLibre. Začněte zdarma v ObraFácil.",
+        "nome": "Načíst stavbu ze souboru",
+        "titulo": "Nezačínejte od nuly.\n**Načtěte soubor stavby.**",
+        "texto": "Etapy, částky, tým a nákupy jsou hned na stavbě. Mrknete na to, změníte, co chcete, a je hotovo.",
+        "formatosLinha": "Jde to s Excelem, Tabulkami Google, CSV, MS Project uloženým jako XML, ProjectLibre a GanttProject.",
+        "noGratis": "V plánu Zdarma načtete 1 stavbu.",
+        "verTudo": "Podívat se, co jde načíst",
+        "abertura": "Máte už stavbu v tabulce? Načtěte ji.",
+        "passos": {
+            "escolha": {
+                "titulo": "Vyberte soubor",
+                "texto": "Tabulku nebo harmonogram, se kterým už pracujete. Uklízet v něm předem nemusíte."
+            },
+            "olhada": {
+                "titulo": "Mrkněte na to",
+                "texto": "Vidíte všechno, co na stavbu přijde. Chcete něco změnit? Změníte to rovnou tam."
+            },
+            "criada": {
+                "titulo": "Stavba vytvořena",
+                "texto": "Harmonogram, finance, tým a nákupy na svém místě. A můžete stavět."
+            }
+        },
+        "planilha": {
+            "arquivo": "stavba pod lipami.xlsx",
+            "rotulo": "Ukázková tabulka",
+            "abas": "Listy tabulky",
+            "aviso": "Ukázková tabulka a obrazovka aplikace s ukázkovými údaji.",
+            "deNovo": "Přehrát znovu",
+            "cenas": {
+                "cronograma": {
+                    "aba": "Harmonogram",
+                    "tela": "Harmonogram stavby v aplikaci, s prvními etapami a tím, jak je která daleko"
+                },
+                "financeiro": {
+                    "aba": "Peníze",
+                    "tela": "Finance stavby v aplikaci: zůstatek, příjmy, výdaje a platby na příštích 30 dní"
+                }
+            },
+            "celulas": {
+                "controle": "PŘEHLED STAVBY",
+                "total": "Cena díla",
+                "etapa": "Etapa",
+                "inicio": "Začátek",
+                "fim": "Konec",
+                "pronto": "Hotovo",
+                "valor": "Částka (Kč)",
+                "dinheiro": "PENÍZE NA STAVBĚ",
+                "oque": "Dodnes",
+                "recebido": "Od investora",
+                "pago": "Už zaplaceno",
+                "aVencer": "Bude splatné",
+                "empreita": "Zedníci, subdodávka",
+                "andaime": "Pronájem lešení",
+                "apagar": "Zbývá zaplatit",
+                "areceber": "Zbývá dostat",
+                "sobra": "Zůstane",
+                "comecou": "Zahájení",
+                "entrega": "Předání",
+                "anotado": "Poznámky",
+                "feito": "hotovo",
+                "laje": "chybí horní strop",
+                "terreo": "přízemí zavřené",
+                "tubos": "táhneme trubky",
+                "piso": "investor vybírá podlahu",
+                "gastos": "Nákupy",
+                "dia": "Datum",
+                "onde": "Kde",
+                "bloco": "Cihelné bloky, 1 600 ks",
+                "aco": "Ocel B500B, 2,4 t",
+                "concreto": "Beton C25/30, 18 m³",
+                "ceramica": "Stavebniny Příklad",
+                "ferragens": "Ocel Příklad",
+                "concreteira": "Betonárna Příklad"
+            }
+        },
+        "saida": {
+            "titulo": "Než odejdete: načtěte tabulku, kterou už používáte",
+            "texto": "Založte si účet zdarma, bez karty, a vyberte soubor stavby. Etapy, částky, tým a nákupy jsou hned uvnitř. Mrknete na to a je hotovo."
+        },
+        "inicial": {
+            "p": "Stavbu už mám v tabulce. Musím všechno přepisovat?",
+            "r": "Ne. Vyberte soubor a etapy, částky, tým i nákupy jsou hned na stavbě. Všechno vidíte předem a změníte, co chcete. Jde to s Excelem, Tabulkami Google, CSV, MS Project uloženým jako XML, ProjectLibre a GanttProject."
+        },
+        "pagina": {
+            "texto": "Rozpočet v Excelu? Harmonogram v MS Project? Vyberte soubor a stavba začne rovnou s etapami, částkami, týmem a nákupy.",
+            "marcas": "Excel a MS Project jsou ochranné známky společnosti Microsoft, Tabulky Google patří společnosti Google. Uvádíme je zde, stejně jako ProjectLibre a GanttProject, jen proto, aby bylo jasné, které soubory aplikace otevře. ObraFácil s nimi není nijak spojen.",
+            "formatos": {
+                "titulo": "Jaký soubor se hodí?",
+                "texto": "Stačí jeden se vším v listech, nebo víc souborů z jedné stavby. Každý do 20 MB.",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "Rozpočet, harmonogram, výdaje, tým a nákupy. Se všemi listy, které má."
+                    },
+                    "google": {
+                        "nome": "Tabulky Google",
+                        "texto": "V tabulce jděte na Soubor > Stáhnout > Microsoft Excel (.xlsx)."
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "Jedna tabulka v souboru. Máte jich víc? Vyberte všechny najednou."
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "V Projectu jděte na Soubor > Uložit jako a zvolte Formát XML. Tenhle soubor načtete: etapy, termíny, postup, náklady a lidi."
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "Soubor programu tak, jak ho ukládá, od verze 1.5.5."
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "Soubor programu tak, jak ho ukládá."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Všechno na svém místě",
+                "texto": "Co je v tabulce, najdete hned na správném místě v aplikaci.",
+                "de": "V tabulce",
+                "para": "V aplikaci",
+                "itens": {
+                    "etapas": {
+                        "de": "Etapy, termíny a postup",
+                        "para": "Harmonogram"
+                    },
+                    "valores": {
+                        "de": "Kolik stojí každá etapa",
+                        "para": "Rozpočet etapy"
+                    },
+                    "dinheiro": {
+                        "de": "Co jste zaplatili a dostali",
+                        "para": "Finance"
+                    },
+                    "contas": {
+                        "de": "Co bude ještě splatné",
+                        "para": "Platby ve Financích"
+                    },
+                    "equipe": {
+                        "de": "Zedník, denní sazba, subdodávka",
+                        "para": "Tým"
+                    },
+                    "compras": {
+                        "de": "Cement, cihly, tašky",
+                        "para": "Zásobování"
+                    },
+                    "ferramentas": {
+                        "de": "Míchačka, lešení, vrtačka",
+                        "para": "Sklad"
+                    },
+                    "recados": {
+                        "de": "Volné poznámky",
+                        "para": "Připomínky"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "Kolik staveb načtete",
+                "texto": "Počítá se až ve chvíli, kdy se stavba vytvoří. Víc souborů z jedné stavby se počítá jako jedna.",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 stavba"
+                    },
+                    "obraUnica": {
+                        "valor": "1 za měsíc"
+                    },
+                    "pro": {
+                        "valor": "10 v prvním měsíci",
+                        "nota": "a potom 3 za měsíc"
+                    }
+                },
+                "leitura": "V plánu Zdarma jsou nadcházející platby, podrobnosti nákupů a nářadí od druhého kusu jen k prohlížení. S předplatným se hned odemknou."
+            },
+            "faq": {
+                "titulo": "Otázky před načtením stavby",
+                "itens": {
+                    "mudar": {
+                        "p": "Můžu před vytvořením něco změnit?",
+                        "r": "Ano. Všechno vidíte předem a změníte, co chcete. Stavba se vytvoří, až když to potvrdíte."
+                    },
+                    "arrumar": {
+                        "p": "Musím si tabulku nejdřív uklidit?",
+                        "r": "Ne. Načtěte ji tak, jak ji běžně používáte."
+                    },
+                    "project": {
+                        "p": "Harmonogram mám v MS Project. Jak ho načtu?",
+                        "r": "Otevřete harmonogram v Projectu, jděte na Soubor > Uložit jako a zvolte Formát XML. Pak už jen vyberete tenhle soubor v ObraFácil."
+                    },
+                    "varios": {
+                        "p": "Rozpočet je v jednom souboru a harmonogram v druhém. Co s tím?",
+                        "r": "Vyberte oba najednou. Bude z nich jedna stavba a počítá se jako jedna."
+                    },
+                    "quantas": {
+                        "p": "Kolik staveb načtu v jednotlivých plánech?",
+                        "r": "V plánu Zdarma 1 stavbu. V plánu Jedna stavba 1 za měsíc. V PRO 10 v prvním měsíci a potom 3 za měsíc."
+                    },
+                    "convite": {
+                        "p": "Dostane můj tým pozvánku?",
+                        "r": "Ne. Lidé se přidají do vašeho seznamu. Do aplikace je zvete vy, kdy chcete."
+                    },
+                    "aparelho": {
+                        "p": "Funguje to v telefonu i na počítači?",
+                        "r": "Funguje na Androidu, iPhonu, ve Windows i v prohlížeči. Tabulku máte v počítači? Načtěte ji tam a stavba se objeví v telefonu."
+                    },
+                    "privacidade": {
+                        "p": "Jde můj soubor na internet?",
+                        "r": "Jen když souhlasíte, aby se čtením pomohla umělá inteligence. V tom případě jde obsah tabulky se všemi listy k umělé inteligenci společnosti Anthropic, která určí, co která část je. Předtím aplikace skryje čísla dokladů, telefony, e-maily a bankovní účty, které pozná. Jména, adresy a částky z tabulky se odeslat mohou. Částky přebírá sama aplikace a ObraFácil soubor neuchovává. Když nesouhlasíte, soubor se čte jen ve vašem zařízení. Harmonogramy z MS Project, ProjectLibre a GanttProject čte aplikace sama. Vytvořená stavba zůstává ve vašem účtu jako všechny ostatní."
+                    }
+                }
+            }
+        }
     }
 }
