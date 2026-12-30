@@ -123,7 +123,7 @@ export const IDIOMAS = [
     },
     {
         codigo: 'tr-TR', nome: 'Türkçe (Türkiye)', curto: 'TR-TR', pais: 'TR', moeda: 'try',
-        rotas: { modelos: 'ucretsiz-sablonlar', diario: 'santiye-gunlugu', ajuda: 'yardim', assunto: 'konu', termos: 'kullanim-kosullari', privacidade: 'gizlilik-politikasi', pagamento: 'odeme-onaylandi', compras: { pro: 'pro', acesso: 'musteri-erisimi', downloads: 'ek-indirilmeler', armazenamento: 'arti-20-gb' }, perfil: 'profil', suporte: 'destek', secoes: { sobre: 'hakkimizda', recursos: 'ozellikler', equipe: 'ekip', precos: 'fiyatlar', faq: 'sikca-sorulan-sorular' } },
+        rotas: { ia: 'insaat-yapay-zeka', trazer: 'excel-is-programi-ice-aktarma', modelos: 'ucretsiz-sablonlar', diario: 'santiye-gunlugu', ajuda: 'yardim', assunto: 'konu', termos: 'kullanim-kosullari', privacidade: 'gizlilik-politikasi', pagamento: 'odeme-onaylandi', compras: { pro: 'pro', acesso: 'musteri-erisimi', downloads: 'ek-indirilmeler', armazenamento: 'arti-20-gb' }, perfil: 'profil', suporte: 'destek', secoes: { sobre: 'hakkimizda', recursos: 'ozellikler', equipe: 'ekip', precos: 'fiyatlar', faq: 'sikca-sorulan-sorular' } },
     },
     {
         codigo: 'pl-PL', nome: 'Polski (Polska)', curto: 'PL-PL', pais: 'PL', moeda: 'pln',
@@ -168,11 +168,11 @@ export const IDIOMAS = [
     {
         // A App Store vende na Ucrânia em dólar (sem preço em hryvnia): o site mostra o mesmo preço da loja.
         codigo: 'uk-UA', nome: 'Українська (Україна)', curto: 'UK-UA', pais: 'UA', moeda: 'usd',
-        rotas: { modelos: 'безкоштовні-шаблони', diario: 'журнал-робіт', ajuda: 'довідка', assunto: 'тема', termos: 'умови', privacidade: 'конфіденційність', pagamento: 'оплата', compras: { pro: 'pro', acesso: 'доступ-клієнта', downloads: 'завантаження', armazenamento: 'сховище' }, perfil: 'профіль', suporte: 'підтримка', secoes: { sobre: 'про-нас', recursos: 'можливості', equipe: 'команда', precos: 'ціни', faq: 'часті-запитання' } },
+        rotas: { ia: 'ші-для-будівництва', trazer: 'імпорт-кошторису-і-графіка-з-excel', modelos: 'безкоштовні-шаблони', diario: 'журнал-робіт', ajuda: 'довідка', assunto: 'тема', termos: 'умови', privacidade: 'конфіденційність', pagamento: 'оплата', compras: { pro: 'pro', acesso: 'доступ-клієнта', downloads: 'завантаження', armazenamento: 'сховище' }, perfil: 'профіль', suporte: 'підтримка', secoes: { sobre: 'про-нас', recursos: 'можливості', equipe: 'команда', precos: 'ціни', faq: 'часті-запитання' } },
     },
     {
         codigo: 'ru-KZ', nome: 'Русский (Казахстан)', curto: 'RU-KZ', pais: 'KZ', moeda: 'kzt',
-        rotas: { modelos: 'бесплатные-шаблоны', diario: 'журнал-работ', ajuda: 'справка', assunto: 'тема', termos: 'условия', privacidade: 'конфиденциальность', pagamento: 'оплата', compras: { pro: 'pro', acesso: 'доступ-заказчика', downloads: 'скачивания', armazenamento: 'хранилище' }, perfil: 'профиль', suporte: 'поддержка', secoes: { sobre: 'о-нас', recursos: 'возможности', equipe: 'команда', precos: 'цены', faq: 'частые-вопросы' } },
+        rotas: { ia: 'ии-для-стройки', trazer: 'импорт-сметы-и-графика-из-excel', modelos: 'бесплатные-шаблоны', diario: 'журнал-работ', ajuda: 'справка', assunto: 'тема', termos: 'условия', privacidade: 'конфиденциальность', pagamento: 'оплата', compras: { pro: 'pro', acesso: 'доступ-заказчика', downloads: 'скачивания', armazenamento: 'хранилище' }, perfil: 'профиль', suporte: 'поддержка', secoes: { sobre: 'о-нас', recursos: 'возможности', equipe: 'команда', precos: 'цены', faq: 'частые-вопросы' } },
     },
     {
         codigo: 'cs-CZ', nome: 'Čeština (Česko)', curto: 'CS-CZ', pais: 'CZ', moeda: 'czk',
@@ -180,7 +180,7 @@ export const IDIOMAS = [
     },
     {
         codigo: 'el-GR', nome: 'Ελληνικά (Ελλάδα)', curto: 'EL-GR', pais: 'GR', moeda: 'eur',
-        rotas: { modelos: 'δωρεάν-πρότυπα', diario: 'ημερολόγιο-έργου', ajuda: 'βοήθεια', assunto: 'θέμα', termos: 'όροι-χρήσης', privacidade: 'πολιτική-απορρήτου', pagamento: 'επιβεβαίωση-πληρωμής', compras: { pro: 'pro', acesso: 'πρόσβαση-πελάτη', downloads: 'πρόσθετες-λήψεις', armazenamento: 'επιπλέον-20-gb' }, perfil: 'προφίλ', suporte: 'υποστήριξη', secoes: { sobre: 'σχετικά', recursos: 'δυνατότητες', equipe: 'ομάδα', precos: 'τιμές', faq: 'συχνές-ερωτήσεις' } },
+        rotas: { ia: 'τεχνητή-νοημοσύνη-για-έργα', trazer: 'εισαγωγή-χρονοδιαγράμματος-έργου-excel', modelos: 'δωρεάν-πρότυπα', diario: 'ημερολόγιο-έργου', ajuda: 'βοήθεια', assunto: 'θέμα', termos: 'όροι-χρήσης', privacidade: 'πολιτική-απορρήτου', pagamento: 'επιβεβαίωση-πληρωμής', compras: { pro: 'pro', acesso: 'πρόσβαση-πελάτη', downloads: 'πρόσθετες-λήψεις', armazenamento: 'επιπλέον-20-gb' }, perfil: 'προφίλ', suporte: 'υποστήριξη', secoes: { sobre: 'σχετικά', recursos: 'δυνατότητες', equipe: 'ομάδα', precos: 'τιμές', faq: 'συχνές-ερωτήσεις' } },
     },
     {
         codigo: 'hu-HU', nome: 'Magyar (Magyarország)', curto: 'HU-HU', pais: 'HU', moeda: 'huf',

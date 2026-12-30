@@ -210,7 +210,15 @@
             "rGratisVarias": "Şantiyelerinizden biriyle ücret ödemeden 30 gün deneyin. Hepsini aynı anda yürütmek için doğru plan PRO.",
             "rUnica": "Aynı anda bir aktif şantiye için PRO'nun tümü sizde. Bitti mi? Arşivleyin, sıradakine başlayın.",
             "rPro": "Aktif şantiye sayısında sınır olmayan tek plan PRO.",
-            "rMarca": "Ücretsiz planda PDF'ler filigranlı çıkar."
+            "rMarca": "Ücretsiz planda PDF'ler filigranlı çıkar.",
+            "ia": "Bağlı yapay zekâ",
+            "iaNota": "Claude veya ChatGPT şantiyelerinizde bakar ve kaydeder",
+            "trazer": "Dosyadan şantiye aktarma",
+            "trazerNota": "Excel, Google E-Tablolar, XML olarak MS Project ve diğerleri",
+            "trazerGratis": "1 şantiye",
+            "trazerUnica": "Ayda 1",
+            "trazerPro": "İlk ay 10",
+            "trazerProNota": "sonra ayda 3"
         }
     },
     "popup": {
@@ -745,5 +753,459 @@
         "titulo": "Sayfa **bulunamadı**",
         "texto": "Açtığınız adres mevcut değil ya da taşınmış. Ana sayfadan başlayın veya ihtiyacınız olanı Yardım Merkezi'nde arayın.",
         "inicio": "Ana sayfaya git"
+    },
+    "ia": {
+        "nome": "Bağlı yapay zekâ",
+        "menu": "Yapay zekâ",
+        "metaTitulo": "İnşaat için yapay zekâ: Claude ve ChatGPT, ObraFácil’de",
+        "metaDescricao": "Günlük raporu, ödemeleri ve iş programını Claude veya ChatGPT’ye yazarak isteyin. Yapay zekâ ObraFácil’de bakar ve kaydeder, sizin yetkilerinizle.",
+        "titulo": "Günün nasıl geçtiğini anlatın.\nŞantiye günlüğünü yapay zekâ doldursun.",
+        "texto": "Claude veya ChatGPT’yi ObraFácil’e bağlayın, ekipten birinden ister gibi isteyin. Sonuç uygulamada görünür.",
+        "verComo": "Nasıl bağlandığını görün",
+        "soPagos": "Tek Şantiye ve PRO planlarında var. Ücretsiz planda yok.",
+        "demo": {
+            "escolher": "Örnek istekler",
+            "pausar": "Örneği duraklat",
+            "continuar": "Örneği sürdür",
+            "voce": "Siz",
+            "ia": "Yapay zekânız",
+            "pensando": "Şantiye verilerine bakıyor…",
+            "aviso": "Örnek konuşma. Ekranlar uygulamadan, veriler örnektir.",
+            "cenas": {
+                "diario": {
+                    "aba": "Günlük",
+                    "pedido": "Bugünün günlük raporunu yaz: birinci kat döşeme betonu döküldü, zemin kat kiriş kalıpları söküldü, 5 kişi, hava güneşli.",
+                    "resposta": "Tamam. Bugünün raporu iki iş ve 5 kişiyle taslak olarak hazır. Uygulamada kontrol edip yayımlayabilirsiniz.",
+                    "registro": "Günlük’te taslak",
+                    "tela": "Uygulamadaki şantiye günlüğü, yapay zekânın doldurduğu haliyle"
+                },
+                "contas": {
+                    "aba": "Ödemeler",
+                    "pedido": "Ihlamur Konutları’nda önümüzdeki 30 günde ne kadar ödemem var?",
+                    "resposta": "Toplam {{total}}, iki ödeme: duvar taşeronuna 2 gün sonra {{mao}}, iskele kirasına 9 gün sonra {{andaime}}.",
+                    "registro": "Finans’taki tutar",
+                    "tela": "Uygulamada şantiyenin finansı, önümüzdeki 30 günde ödenecek tutarla"
+                },
+                "cronograma": {
+                    "aba": "Program",
+                    "pedido": "Kaba yapı %80’de. İşle, bir de programa uyuyor muyuz söyle.",
+                    "resposta": "Betonarme taşıyıcı sistem %80 oldu. Gecikmede: şimdiye bitmiş olmalıydı.",
+                    "registro": "Betonarme %80’de",
+                    "tela": "Uygulamada şantiyenin zaman çizelgesi, Betonarme taşıyıcı sistem %80’de ve gecikme uyarısıyla"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "Şantiyede bir gün, her seferinde bir istek",
+            "texto": "Nasıl konuşuyorsanız öyle yazın veya söyleyin. Eksik bir bilgi varsa size sorabilir.",
+            "artigo": "Yapay zekânın yapabildiği her şey",
+            "momentos": {
+                "cedo": {
+                    "hora": "06.40",
+                    "quando": "yola çıkmadan",
+                    "pedido": "Neler gecikti, bu hafta neyin ödemesi var?",
+                    "volta": "İş programına ve ödemelere bakar, şantiye şantiye bir listeyle cevap verir."
+                },
+                "canteiro": {
+                    "hora": "10.15",
+                    "quando": "şantiyede",
+                    "pedido": "Bir sorun kaydı aç: yatak odası duvarında su sızıntısı, öncelik yüksek.",
+                    "volta": "Sorun, söylediğiniz öncelikle şantiyeye eklenir."
+                },
+                "loja": {
+                    "hora": "13.30",
+                    "quando": "yapı markette",
+                    "pedido": "Duvar işine şimdiye kadar ne harcadım?",
+                    "volta": "O aşamaya girilen kayıtları toplar, tutarı söyler."
+                },
+                "fim": {
+                    "hora": "17.10",
+                    "quando": "paydosta",
+                    "pedido": "Günlük raporu yaz: cephe sıvası, 4 usta, üçten sonra yağmur.",
+                    "volta": "Rapor Günlük’te taslak olarak kalır. Siz kontrol eder, fotoğrafları ekler, yayımlarsınız."
+                },
+                "noite": {
+                    "hora": "20.00",
+                    "quando": "evde",
+                    "pedido": "Müşteriye göndermem için haftanın özetini yaz.",
+                    "volta": "Metin konuşmada hazır gelir. Gönderen siz olursunuz."
+                }
+            },
+            "chaves": {
+                "titulo": "Neler yapabilir",
+                "ligadas": "Baştan açık gelir",
+                "desligadas": "İsterseniz siz açarsınız",
+                "nomes": {
+                    "obras": "Şantiyeleri görüntüleme",
+                    "financeiro": "Finansı görüntüleme",
+                    "rdo": "Şantiye günlüğü",
+                    "cronograma": "İş programı",
+                    "ocorrencias": "Sorunlar, hatırlatıcılar ve kontrol listeleri",
+                    "relatorios": "Raporlar ve PDF",
+                    "lancar": "Finansa kayıt girme",
+                    "almoxarifado": "Depo ve tedarik",
+                    "equipe": "Ekip ve bordro",
+                    "fotos": "Fotoğraflar ve dosyalar",
+                    "convidar": "Kişi davet etme",
+                    "apagar": "Silme",
+                    "conta": "Hesap ve kişisel veriler"
+                }
+            }
+        },
+        "ligar": {
+            "titulo": "Üç adımda bağlayın",
+            "texto": "Bağlantı en fazla 180 gün geçerlidir. 30 gün kullanılmazsa yeniden bağlamak gerekir.",
+            "passos": {
+                "copiar": {
+                    "titulo": "Adresi kopyalayın",
+                    "texto": "Uygulamada Profil, Hesap, Bağlı yapay zekâ bölümünü açın. Adresi yapay zekânıza özel bağlayıcı olarak yapıştırın.",
+                    "tela": "Uygulamadaki Bağlı yapay zekâ ekranı, kopyalanacak adres ve Claude adımlarıyla"
+                },
+                "permitir": {
+                    "titulo": "Giriş yapın ve İzin ver’e dokunun",
+                    "texto": "Sayfa ObraFácil’indir ve yapay zekânın neler yapabileceğini gösterir. Parolanız yapay zekâya hiçbir zaman gitmez.",
+                    "tela": "Yapay zekânın erişimine izin verilen ObraFácil sayfası"
+                },
+                "pronto": {
+                    "titulo": "Bağlandı",
+                    "texto": "Uygulama bağlantının kurulduğunu bildirir. Konuşmaya dönün ve ilk isteğinizi yazın.",
+                    "tela": "Uygulamadaki Bağlı yapay zekâ ekranı, Claude’un bağlandığını bildiriyor"
+                }
+            },
+            "qualTitulo": "Hangi yapay zekâyı kullanıyorsunuz?",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "Ücretsiz planda bile bir özel bağlayıcı kabul eder. Web sitesinden bağlarsınız, sonra telefondaki Claude uygulamasında da kullanırsınız.",
+                    "artigo": "Claude’u bağlayın"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "Web sitesinden, bilgisayarda bağlanır. Seçeneğin çıkması ChatGPT planınıza ve hesabınıza bağlıdır.",
+                    "artigo": "ChatGPT’yi bağlayın"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "Google bunu ülkeye ve plana göre yavaş yavaş açıyor. Hesabınızda seçenek henüz yoksa beklemek gerekiyor.",
+                    "artigo": "Gemini’yi bağlayın"
+                },
+                "outra": {
+                    "nome": "Başka bir yapay zekâ",
+                    "texto": "Oturum açmalı MCP bağlayıcılarını kabul ediyorsa çalışır. ObraFácil onu tanımıyorsa izin sayfası bunu söyler.",
+                    "artigo": "Başka bir yapay zekâ bağlayın"
+                }
+            },
+            "marcas": "Claude, ChatGPT ve Gemini, sahibi olan şirketlerin markalarıdır. ObraFácil bu şirketlerin iş ortağı değildir ve onlar tarafından desteklenmez."
+        },
+        "controle": {
+            "titulo": "Yapay zekâ sizin giriş kartınızla girer",
+            "texto": "Her şantiyede yalnızca sizin görüp yapabildiklerinizi görür ve yapar. Mühendis olduğunuz yerde, mühendisin durduğu yerde durur.",
+            "teste": {
+                "titulo": "Geri alınamayan işler sizin onayınızı bekler",
+                "pedido": "Ayın 12’sindeki mükerrer raporu sil.",
+                "previa": "Ihlamur Konutları’nın 12 Aralık tarihli raporunu 4 fotoğrafla birlikte sileceğim. Bu işlem geri alınamaz.",
+                "nao": "Reddet",
+                "sim": "Evet, onaylıyorum",
+                "ficou": "Hiçbir şey silinmedi. Rapor hâlâ Günlük’te.",
+                "apagou": "Rapor silindi. Yapay zekânın yaptıkları bölümünde kayıtlı.",
+                "deNovo": "Yeniden izleyin",
+                "aviso": "Silme anahtarı açıkken bir örnek. Başta kapalı gelir. Bir şantiyeyi, finans kaydını, satın almayı veya hesabı silmek için uygulamanın içinde de onayınız gerekir."
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "Anahtarları yalnızca siz değiştirirsiniz",
+                    "texto": "Her grubu istediğiniz an açıp kapatın. Yapay zekâ hiçbir anahtarı açamaz, ödeme de yapmaz.",
+                    "tela": "Uygulamadaki Yapay zekâ anahtarları ekranı"
+                },
+                "registro": {
+                    "titulo": "Yaptığı her şey kayıtta kalır",
+                    "texto": "Uygulama, yapay zekânın oluşturduğu, değiştirdiği veya sildiği her şeyi şantiyesi ve saatiyle 180 gün saklar.",
+                    "tela": "Uygulamadaki Yapay zekânın yaptıkları ekranı, günün bütün kayıtlarıyla"
+                },
+                "desligar": {
+                    "titulo": "Bağlantıyı kesmek tek dokunuş",
+                    "texto": "Yapay zekânın erişimi o anda biter. Kaydettikleri şantiyede kalır.",
+                    "tela": "Uygulamadaki Bağlı yapay zekâ ekranı, Bağlantıyı kes düğmesiyle"
+                },
+                "convidados": {
+                    "titulo": "Davetlilerin yapay zekâsı size bağlı",
+                    "texto": "Mühendis, ekip ve müşteri kendi yapay zekâsını sizin şantiyenizde ancak siz izin verirseniz kullanır.",
+                    "tela": "Uygulamadaki Davetlilerin yapay zekâsı ekranı, şantiyeye ve role göre"
+                }
+            },
+            "artigo": "Yapay zekâ güvenliği ve anahtarları"
+        },
+        "voz": {
+            "titulo": "Eliniz harçlı mı? Söyleyin yeter.",
+            "texto": "ObraFácil’in içinde de bir yapay zekâ sohbeti var. Mikrofona basılı tutun, şantiyede olanları anlatın; ya da park ettikten sonra araçta söyleyin. Metin ekrana gelir, göndermeden önce kontrol edersiniz.",
+            "tela": "Uygulamadaki yapay zekâ sohbeti, rapor isteği, üç fotoğraf ve oluşan taslakla",
+            "pontos": {
+                "fotos": "Yanında 20 fotoğrafa kadar gönderin. Yapay zekâya değil, rapora giderler.",
+                "chave": "Anthropic (Claude) veya OpenAI (ChatGPT) hesabınızın API anahtarıyla çalışır. Kullanım ücretini onlar alır, aylık tavanı siz belirlersiniz.",
+                "internet": "İnternet gerekir. Windows’ta mikrofon yoktur, orada yazarsınız."
+            },
+            "artigo": "Uygulamadaki yapay zekâ sohbeti nasıl kullanılır"
+        },
+        "planos": {
+            "titulo": "Tek Şantiye ve PRO’da hazır gelir",
+            "texto": "ObraFácil yapay zekâ için ek ücret almaz. Ücretsiz planda yoktur.",
+            "unica": "Aynı anda tek şantiye",
+            "pro": "Sınırsız şantiye"
+        },
+        "faq": {
+            "titulo": "Bağlamadan önce",
+            "itens": {
+                "pagar": {
+                    "p": "Yapay zekâya para ödemem gerekiyor mu?",
+                    "r": "Hangisi olduğuna bağlı. Claude, kendi kullanım sınırlarıyla, ücretsiz planda bile bağlayıcıyı kabul eder. ChatGPT’de plana ve hesaba göre değişir. Uygulamanın içindeki sohbette Anthropic veya OpenAI, seçtiğiniz tavana kadar kullandığınız kadarını ücretlendirir. ObraFácil ek ücret almaz."
+                },
+                "plano": {
+                    "p": "Hangi ObraFácil planı gerekiyor?",
+                    "r": "Tek Şantiye veya PRO. Ücretsiz planda bağlı yapay zekâ yoktur."
+                },
+                "ve": {
+                    "p": "Yapay zekâ hesabımdaki her şeyi görür mü?",
+                    "r": "Hayır. Her şantiyede yalnızca sizin görebildiklerinizi, o da anahtarı açık olan gruplarda görür. Fotoğrafları görmez. Baktığı bilgiler, cevap verebilmesi için seçtiğiniz yapay zekânın şirketine gider."
+                },
+                "treino": {
+                    "p": "Verilerim yapay zekâyı eğitmek için kullanılır mı?",
+                    "r": "Buna yapay zekânın şirketi karar verir. Claude ve ChatGPT’de kişisel hesapta, konuşmalarınızın modeli geliştirmek için kullanılıp kullanılmayacağını ayarlardan siz seçersiniz. Kural değişebilir: ilgili şirketin sayfasına bakın."
+                },
+                "erro": {
+                    "p": "Yapay zekâ yanlış anlarsa ne olur?",
+                    "r": "Rapor taslak olarak oluşur, yayımlayana kadar yalnızca siz görürsünüz. Gerisini uygulamada, herhangi bir kayıt gibi değiştirirsiniz. Karar vermeden önce rakamları mutlaka kontrol edin: yapay zekâ yanılabilir."
+                },
+                "equipe": {
+                    "p": "Ekibim kullanabilir mi?",
+                    "r": "Siz izin verirseniz evet. Şantiyeye ve role göre seçersiniz. Her davetli kendi yapay zekâsını, o şantiyede zaten görüp yapabildikleriyle kullanır."
+                },
+                "internet": {
+                    "p": "İnternetsiz çalışır mı?",
+                    "r": "Yapay zekâ için internet gerekir. Uygulamanın geri kalanı internetsiz de çalışır, siz de her zamanki gibi elle girersiniz."
+                }
+            },
+            "claude": "Claude’da gizlilik",
+            "chatgpt": "ChatGPT’de gizlilik"
+        },
+        "faixa": {
+            "titulo": "Siz söyleyin, yapay zekâ kaydetsin",
+            "texto": "Claude veya ChatGPT’yi ObraFácil’e bağlayın; raporu, ödemeleri ve iş programını konuşarak isteyin. Tek Şantiye ve PRO’da.",
+            "acao": "Şantiyede yapay zekâyı görün",
+            "legenda": "Örnek verilerle örnek konuşma"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Excel ve MS Project iş programını içe aktarma",
+        "metaDescricao": "Keşfi ve iş programını Excel, Google E-Tablolar, MS Project (XML) veya ProjectLibre’den aktarın. ObraFácil’e ücretsiz başlayın.",
+        "nome": "Dosyadan şantiye aktarma",
+        "titulo": "Sıfırdan başlamayın.\n**Şantiye dosyanızı içe aktarın.**",
+        "texto": "Aşamalar, tutarlar, ekip ve satın almalar doğrudan şantiyeye girer. Bir göz atar, istediğinizi değiştirirsiniz, tamam.",
+        "formatosLinha": "Excel, Google E-Tablolar, CSV, XML olarak kaydedilmiş MS Project, ProjectLibre ve GanttProject olur.",
+        "noGratis": "Ücretsiz planda 1 şantiye aktarırsınız.",
+        "verTudo": "Neler aktarılıyor, görün",
+        "abertura": "Şantiyeniz zaten Excel’de mi? İçe aktarın.",
+        "passos": {
+            "escolha": {
+                "titulo": "Dosyayı seçin",
+                "texto": "Zaten kullandığınız tablo veya iş programı. Önce düzenlemeniz gerekmez."
+            },
+            "olhada": {
+                "titulo": "Bir göz atın",
+                "texto": "Şantiyeye girecek her şeyi görürsünüz. Değiştirmek mi istiyorsunuz? Oracıkta değiştirin."
+            },
+            "criada": {
+                "titulo": "Şantiye oluşturuldu",
+                "texto": "İş programı, finans, ekip ve satın almalar yerinde. Şimdi iş başına."
+            }
+        },
+        "planilha": {
+            "arquivo": "ıhlamur konutları.xlsx",
+            "rotulo": "Örnek tablo",
+            "abas": "Tablonun sayfaları",
+            "aviso": "Örnek tablo ve örnek verilerle uygulama ekranı.",
+            "deNovo": "Yeniden izleyin",
+            "cenas": {
+                "cronograma": {
+                    "aba": "İş programı",
+                    "tela": "Uygulamada şantiyenin iş programı, ilk aşamalar ve her birinin ilerlemesiyle"
+                },
+                "financeiro": {
+                    "aba": "Para",
+                    "tela": "Uygulamada şantiyenin finansı: bakiye, girenler, çıkanlar ve önümüzdeki 30 günün ödemeleri"
+                }
+            },
+            "celulas": {
+                "controle": "ŞANTİYE TAKİBİ",
+                "total": "Sözleşme bedeli",
+                "etapa": "Aşama",
+                "inicio": "Başlangıç",
+                "fim": "Bitiş",
+                "pronto": "Yapılan",
+                "valor": "Tutar (₺)",
+                "dinheiro": "ŞANTİYENİN PARASI",
+                "oque": "Bugüne kadar",
+                "recebido": "Müşteriden alınan",
+                "pago": "Ödenen",
+                "aVencer": "Ödemesi yaklaşan",
+                "empreita": "Duvar taşeronu",
+                "andaime": "İskele kirası",
+                "apagar": "Kalan ödeme",
+                "areceber": "Kalan tahsilat",
+                "sobra": "Elde kalacak",
+                "comecou": "Başlama tarihi",
+                "entrega": "Teslim",
+                "anotado": "Notlar",
+                "feito": "bitti",
+                "laje": "üst döşeme kaldı",
+                "terreo": "zemin kat kapandı",
+                "tubos": "borular çekiliyor",
+                "piso": "müşteri zemin seçiyor",
+                "gastos": "Satın aldıklarım",
+                "dia": "Tarih",
+                "onde": "Nereden",
+                "bloco": "Tuğla, 4.000 adet",
+                "aco": "Demir B420C, 2,4 ton",
+                "concreto": "Beton C25/30, 18 m³",
+                "ceramica": "Örnek Tuğla",
+                "ferragens": "Örnek Demir",
+                "concreteira": "Örnek Beton"
+            }
+        },
+        "saida": {
+            "titulo": "Gitmeden önce: kullandığınız Excel’i içe aktarın",
+            "texto": "Kart olmadan ücretsiz hesap açın ve şantiye dosyasını seçin. Aşamalar, tutarlar, ekip ve satın almalar doğrudan girer. Bir göz atın, tamam."
+        },
+        "inicial": {
+            "p": "Şantiyem zaten Excel’de. Hepsini baştan mı yazacağım?",
+            "r": "Hayır. Dosyayı seçin; aşamalar, tutarlar, ekip ve satın almalar doğrudan şantiyeye girer. Önce her şeyi görür, istediğinizi değiştirirsiniz. Excel, Google E-Tablolar, CSV, XML olarak kaydedilmiş MS Project, ProjectLibre ve GanttProject olur."
+        },
+        "pagina": {
+            "texto": "Keşif Excel’de mi? İş programı MS Project’te mi? Dosyayı seçin; şantiye aşamaları, tutarları, ekibi ve satın almalarıyla başlasın.",
+            "marcas": "Excel ve MS Project, Microsoft’un; Google E-Tablolar, Google’ın markasıdır. ProjectLibre ve GanttProject ile birlikte burada yalnızca uygulamanın hangi dosyaları açtığını göstermek için yer alırlar. ObraFácil’in hiçbiriyle bağlantısı yoktur.",
+            "formatos": {
+                "titulo": "Hangi dosya olur?",
+                "texto": "Her şeyin sayfalarda olduğu tek dosya da olur, aynı şantiyeye ait birkaç dosya da. Her biri en fazla 20 MB.",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "Keşif, iş programı, harcamalar, ekip ve satın almalar. Kaç sayfası varsa öyle getirin."
+                    },
+                    "google": {
+                        "nome": "Google E-Tablolar",
+                        "texto": "Tabloda Dosya > İndir > Microsoft Excel (.xlsx) yolunu izleyin."
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "Her dosyada bir tablo. Birden fazla mı var? Hepsini birlikte seçin."
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "Project’te Dosya > Farklı Kaydet yolunu izleyin ve XML Biçimi’ni seçin. İçe aktaracağınız dosya budur: aşamalar, tarihler, ilerleme, maliyetler ve kişiler."
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "Programın kaydettiği dosya olduğu gibi, 1.5.5 sürümünden itibaren."
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "Programın kaydettiği dosya olduğu gibi."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Her şey yerli yerinde",
+                "texto": "Tablodakiler uygulamanın doğru bölümünde hemen görünür.",
+                "de": "Tabloda",
+                "para": "Uygulamada",
+                "itens": {
+                    "etapas": {
+                        "de": "Aşamalar, tarihler ve ilerleme",
+                        "para": "İş programı"
+                    },
+                    "valores": {
+                        "de": "Her aşamanın maliyeti",
+                        "para": "Aşamanın bütçesi"
+                    },
+                    "dinheiro": {
+                        "de": "Ödediğiniz ve tahsil ettiğiniz",
+                        "para": "Finans"
+                    },
+                    "contas": {
+                        "de": "Sırada bekleyen ödemeler",
+                        "para": "Finans’taki Ödemeler"
+                    },
+                    "equipe": {
+                        "de": "Duvarcı, yevmiye, taşeron",
+                        "para": "Ekip"
+                    },
+                    "compras": {
+                        "de": "Çimento, tuğla, kiremit",
+                        "para": "Tedarik"
+                    },
+                    "ferramentas": {
+                        "de": "Betoniyer, iskele, matkap",
+                        "para": "Depo"
+                    },
+                    "recados": {
+                        "de": "Dağınık notlar",
+                        "para": "Hatırlatıcılar"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "Kaç şantiye aktarabilirsiniz",
+                "texto": "Yalnızca şantiye oluşturulunca sayılır. Aynı şantiyenin birkaç dosyası bir sayılır.",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 şantiye"
+                    },
+                    "obraUnica": {
+                        "valor": "Ayda 1"
+                    },
+                    "pro": {
+                        "valor": "İlk ay 10",
+                        "nota": "sonra ayda 3"
+                    }
+                },
+                "leitura": "Ücretsiz planda yaklaşan ödemeler, satın alma ayrıntıları ve ikinciden itibaren aletler yalnızca görüntülenir. Abone olunca hemen açılır."
+            },
+            "faq": {
+                "titulo": "Aktarmadan önce sorulanlar",
+                "itens": {
+                    "mudar": {
+                        "p": "Oluşturmadan önce bir şey değiştirebilir miyim?",
+                        "r": "Evet. Önce her şeyi görür, istediğinizi değiştirirsiniz. Şantiye ancak siz söyleyince oluşturulur."
+                    },
+                    "arrumar": {
+                        "p": "Önce tabloyu düzenlemem gerekir mi?",
+                        "r": "Hayır. Her gün nasıl kullanıyorsanız öyle getirin."
+                    },
+                    "project": {
+                        "p": "İş programım MS Project’te. Nasıl aktarırım?",
+                        "r": "Programı Project’te açın, Dosya > Farklı Kaydet yolunu izleyin ve XML Biçimi’ni seçin. Sonra ObraFácil’de o dosyayı seçmeniz yeterli."
+                    },
+                    "varios": {
+                        "p": "Keşif bir dosyada, iş programı başka dosyada. Ne yapacağım?",
+                        "r": "İkisini birlikte seçin. Tek bir şantiye olurlar ve bir sayılırlar."
+                    },
+                    "quantas": {
+                        "p": "Her planda kaç şantiye aktarabilirim?",
+                        "r": "Ücretsiz planda 1 şantiye. Tek Şantiye’de ayda 1. PRO’da ilk ay 10, sonra ayda 3."
+                    },
+                    "convite": {
+                        "p": "Ekibime davet gider mi?",
+                        "r": "Hayır. Kişiler sizin listenize eklenir. Uygulamaya ne zaman isterseniz siz davet edersiniz."
+                    },
+                    "aparelho": {
+                        "p": "Telefonda da bilgisayarda da çalışıyor mu?",
+                        "r": "Android, iPhone, Windows ve tarayıcıda çalışır. Tablo bilgisayarda mı? Oradan aktarın, şantiye telefonunuzda görünür."
+                    },
+                    "privacidade": {
+                        "p": "Dosyam internete gider mi?",
+                        "r": "Yalnızca okumaya yapay zekânın yardım etmesini kabul ederseniz. O zaman tablonun içeriği, bütün sayfalarıyla, her bölümün ne olduğunu söyleyen Anthropic yapay zekâsına gider. Öncesinde uygulama, tanıdığı kimlik ve vergi numaralarını, telefonları, e-postaları ve banka hesaplarını gizler. Tabloda yazan isimler, adresler ve tutarlar gidebilir. Tutarları uygulama kendisi aktarır, ObraFácil dosyayı saklamaz. Kabul etmezseniz dosya yalnızca cihazınızda okunur. MS Project, ProjectLibre ve GanttProject programlarını uygulama tek başına okur. Oluşturduğunuz şantiye, diğerleri gibi hesabınızda kalır."
+                    }
+                }
+            }
+        }
     }
 }
