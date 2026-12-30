@@ -210,7 +210,15 @@
             "rGratisVarias": "先用其中一項工程試用 30 天，無須付費。若要同時進行所有工程，請選擇 PRO。",
             "rUnica": "一次一項進行中的工程，享有 PRO 全部功能。完工了？封存後即可開始下一項。",
             "rPro": "只有 PRO 不限制進行中工程的數量。",
-            "rMarca": "免費方案的 PDF 會帶有浮水印。"
+            "rMarca": "免費方案的 PDF 會帶有浮水印。",
+            "ia": "AI 連結",
+            "iaNota": "Claude 或 ChatGPT 查看並記錄您的工程",
+            "trazer": "從檔案匯入工程",
+            "trazerNota": "Excel、Google 試算表、XML 格式的 MS Project 等",
+            "trazerGratis": "1 個工程",
+            "trazerUnica": "每月 1 個",
+            "trazerPro": "第一個月 10 個",
+            "trazerProNota": "之後每月 3 個"
         }
     },
     "popup": {
@@ -740,5 +748,459 @@
         "titulo": "**找不到**網頁",
         "texto": "您開啟的網址不存在或已移至其他位置。請從首頁開始瀏覽，或到說明中心搜尋您需要的資訊。",
         "inicio": "前往首頁"
+    },
+    "ia": {
+        "nome": "AI 連結",
+        "menu": "AI",
+        "metaTitulo": "營造工程 AI：在 ObraFácil 使用 Claude 與 ChatGPT",
+        "metaDescricao": "跟 Claude 或 ChatGPT 聊天，就能要施工日誌、待付款和進度表。AI 依照您的權限，在 ObraFácil 查看並記錄。",
+        "titulo": "說說今天工地的狀況，\n施工日誌交給 AI 寫。",
+        "texto": "把 Claude 或 ChatGPT 連到 ObraFácil，像交代工班一樣開口就行。結果會直接出現在 App 裡。",
+        "verComo": "看看怎麼連結",
+        "soPagos": "單一工程與 PRO 方案提供，免費方案沒有。",
+        "demo": {
+            "escolher": "可以交代的事",
+            "pausar": "暫停範例",
+            "continuar": "繼續範例",
+            "voce": "您",
+            "ia": "您的 AI",
+            "pensando": "正在查看工程資料…",
+            "aviso": "這是範例對話。畫面來自 App，資料為範例。",
+            "cenas": {
+                "diario": {
+                    "aba": "日誌",
+                    "pedido": "幫我寫今天的施工日誌：二樓樓板混凝土澆置、一樓梁拆模，5 個人，晴天。",
+                    "resposta": "好了。今天的施工日誌已存成草稿，兩項工作和 5 個人都寫進去了。請確認內容，再到 App 發布。",
+                    "registro": "日誌裡的草稿",
+                    "tela": "App 裡由 AI 填好的施工日誌"
+                },
+                "contas": {
+                    "aba": "應付",
+                    "pedido": "楓林那個案子，未來 30 天要付多少錢？",
+                    "resposta": "一共 {{total}}，兩筆：砌磚工資 {{mao}}，2 天後到期；鷹架租金 {{andaime}}，9 天後到期。",
+                    "registro": "財務裡的金額",
+                    "tela": "App 裡的工程財務，看得到未來 30 天要付的款項"
+                },
+                "cronograma": {
+                    "aba": "進度",
+                    "pedido": "結構做到 80% 了，幫我記下來，再看看有沒有照進度走。",
+                    "resposta": "鋼筋混凝土結構已記為 80%。目前落後，照進度應該已經完成了。",
+                    "registro": "結構 80%",
+                    "tela": "App 裡的工程時間軸，鋼筋混凝土結構在 80%，並顯示落後"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "工地的一天，一次交代一件事",
+            "texto": "打字或用說的都行，照您平常的講法。如果少了什麼資訊，AI 可能會問您。",
+            "artigo": "AI 能做的所有事情",
+            "momentos": {
+                "cedo": {
+                    "hora": "06:40",
+                    "quando": "出門前",
+                    "pedido": "哪些進度落後？這週有什麼款項到期？",
+                    "volta": "AI 會查進度表和應付款，再依工程列出清單回覆。"
+                },
+                "canteiro": {
+                    "hora": "10:15",
+                    "quando": "在工地",
+                    "pedido": "開一個問題：主臥牆面滲水，優先順序高。",
+                    "volta": "問題會記進工程，優先順序就照您說的。"
+                },
+                "loja": {
+                    "hora": "13:30",
+                    "quando": "在建材行",
+                    "pedido": "砌磚到現在花了多少？",
+                    "volta": "AI 會把這個項目記錄的金額加總，告訴您數字。"
+                },
+                "fim": {
+                    "hora": "17:10",
+                    "quando": "收工時",
+                    "pedido": "寫日誌：外牆粉刷，4 位泥作師傅，三點過後下雨。",
+                    "volta": "日誌會先存成草稿。您確認、放上照片，再發布。"
+                },
+                "noite": {
+                    "hora": "20:00",
+                    "quando": "在家裡",
+                    "pedido": "幫我寫這週的摘要，我要傳給業主。",
+                    "volta": "寫好的內容會出現在對話裡。要不要傳，由您決定。"
+                }
+            },
+            "chaves": {
+                "titulo": "AI 可以做什麼",
+                "ligadas": "一開始就開啟",
+                "desligadas": "需要時由您開啟",
+                "nomes": {
+                    "obras": "查看工程",
+                    "financeiro": "查看財務",
+                    "rdo": "施工日誌",
+                    "cronograma": "進度表",
+                    "ocorrencias": "問題、提醒與檢查表",
+                    "relatorios": "報告與 PDF",
+                    "lancar": "記入財務",
+                    "almoxarifado": "倉庫與物料採購",
+                    "equipe": "團隊與薪資表",
+                    "fotos": "照片與檔案",
+                    "convidar": "邀請成員",
+                    "apagar": "刪除",
+                    "conta": "帳號與個人資料"
+                }
+            }
+        },
+        "ligar": {
+            "titulo": "三個步驟就能連結",
+            "texto": "連結最長 180 天有效。如果 30 天沒使用，就要重新連結。",
+            "passos": {
+                "copiar": {
+                    "titulo": "複製網址",
+                    "texto": "在 App 裡依序打開「個人檔案」、「帳號」、「AI 連結」，再把網址貼到您的 AI，設為自訂連接器。",
+                    "tela": "App 的 AI 連結畫面，有可複製的網址和 Claude 的步驟"
+                },
+                "permitir": {
+                    "titulo": "登入後點「允許」",
+                    "texto": "這是 ObraFácil 的頁面，會列出 AI 將能做的事。您的密碼絕不會傳給 AI。",
+                    "tela": "允許 AI 存取的 ObraFácil 頁面"
+                },
+                "pronto": {
+                    "titulo": "連結完成",
+                    "texto": "App 會通知您已經連好。回到對話，交代第一件事吧。",
+                    "tela": "App 的 AI 連結畫面，通知 Claude 已連結"
+                }
+            },
+            "qualTitulo": "您用哪一個 AI？",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "免費方案也能使用一個自訂連接器。在網站上連結後，手機的 Claude App 也能用。",
+                    "artigo": "連結 Claude"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "要用電腦在網站上連結。有沒有這個選項，要看您的 ChatGPT 方案和帳號。",
+                    "artigo": "連結 ChatGPT"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "Google 正依國家和方案逐步開放。如果您的帳號還沒有這個選項，就要再等等。",
+                    "artigo": "連結 Gemini"
+                },
+                "outra": {
+                    "nome": "其他 AI",
+                    "texto": "只要支援需登入的 MCP 連接器就能用。如果 ObraFácil 不認識這個 AI，允許頁面會提醒您。",
+                    "artigo": "連結其他 AI"
+                }
+            },
+            "marcas": "Claude、ChatGPT 和 Gemini 是各公司的商標。ObraFácil 不是這些公司的合作夥伴，也未獲其推薦。"
+        },
+        "controle": {
+            "titulo": "AI 拿的是您的識別證",
+            "texto": "在每個工程裡，AI 只能看到和做到您能看、能做的事。您在哪個工程是工程師，AI 就只到工程師的範圍。",
+            "teste": {
+                "titulo": "無法復原的事，要等您點頭",
+                "pedido": "把 12 號重複的日誌刪掉。",
+                "previa": "我要刪除楓林透天住宅 12 月 12 日的施工日誌，連同 4 張照片。刪除後無法復原。",
+                "nao": "不要執行",
+                "sim": "確認執行",
+                "ficou": "什麼都沒刪。日誌還在。",
+                "apagou": "日誌已刪除，AI 活動紀錄裡有記錄。",
+                "deNovo": "再看一次",
+                "aviso": "這是開啟「刪除」權限的範例，一開始是關閉的。要刪除工程、財務紀錄、採購或帳號，還需要您在 App 裡同意。"
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "權限只有您能改",
+                    "texto": "每一組都能隨時開啟或關閉。AI 無法自己開啟權限，也不會付款。",
+                    "tela": "App 裡的 AI 權限畫面"
+                },
+                "registro": {
+                    "titulo": "AI 做過的事都有紀錄",
+                    "texto": "AI 建立、修改或刪除的內容，App 會保存 180 天，並標明工程和時間。",
+                    "tela": "App 裡的 AI 活動紀錄畫面，列出當天的每一筆"
+                },
+                "desligar": {
+                    "titulo": "點一下就能中斷連結",
+                    "texto": "AI 會立刻失去存取權。已經記下的內容仍留在工程裡。",
+                    "tela": "App 的 AI 連結畫面，有「中斷連結」按鈕"
+                },
+                "convidados": {
+                    "titulo": "受邀者的 AI 由您決定",
+                    "texto": "工程師、團隊和業主，要您同意，才能在您的工程使用他們自己的 AI。",
+                    "tela": "App 裡的受邀者的 AI 畫面，依工程和角色設定"
+                }
+            },
+            "artigo": "AI 的安全與權限"
+        },
+        "voz": {
+            "titulo": "滿手水泥？用說的就好。",
+            "texto": "ObraFácil 的 App 裡也有 AI 聊天。按住麥克風，說說工地發生的事，或等車停好再說也行。文字會先出現，讓您確認後再送出。",
+            "tela": "App 裡的 AI 聊天，有寫日誌的要求、三張照片和建好的草稿",
+            "pontos": {
+                "fotos": "一次最多可附 20 張照片。照片會放進日誌，不會傳給 AI。",
+                "chave": "使用您自己在 Anthropic（Claude）或 OpenAI（ChatGPT）帳號的 API 金鑰。費用由該公司依用量收取，每月上限由您設定。",
+                "internet": "需要網路。Windows 上沒有麥克風，請用打字的。"
+            },
+            "artigo": "如何使用 App 裡的 AI 聊天"
+        },
+        "planos": {
+            "titulo": "單一工程與 PRO 已經包含",
+            "texto": "ObraFácil 不會為 AI 另外收費。免費方案沒有這項功能。",
+            "unica": "一次一個工程",
+            "pro": "工程數量不限"
+        },
+        "faq": {
+            "titulo": "連結之前",
+            "itens": {
+                "pagar": {
+                    "p": "要付 AI 的費用嗎？",
+                    "r": "要看是哪一個。Claude 的免費方案也能用連接器，但有它的用量限制。ChatGPT 則要看方案和帳號。App 裡的聊天由 Anthropic 或 OpenAI 依用量收費，最多到您設定的上限。ObraFácil 不另外收費。"
+                },
+                "plano": {
+                    "p": "需要哪個 ObraFácil 方案？",
+                    "r": "單一工程或 PRO。免費方案沒有 AI 連結。"
+                },
+                "ve": {
+                    "p": "AI 看得到我帳號裡的所有東西嗎？",
+                    "r": "不會。AI 只看得到您在每個工程能看的內容，而且只限您開啟權限的項目。照片它看不到。AI 查到的內容會傳給您所選 AI 的公司，這樣它才能回答。"
+                },
+                "treino": {
+                    "p": "我的資料會拿去訓練 AI 嗎？",
+                    "r": "這由 AI 公司決定。用 Claude 和 ChatGPT 的個人帳號時，您可以在設定裡選擇對話能不能用來改善模型。規定可能會變，請到各公司的頁面查看。"
+                },
+                "erro": {
+                    "p": "如果 AI 理解錯了呢？",
+                    "r": "日誌會先存成草稿，發布前只有您看得到。其他內容就像一般紀錄一樣，在 App 裡修改即可。做決定前請務必核對數字：AI 也可能出錯。"
+                },
+                "equipe": {
+                    "p": "我的團隊可以用嗎？",
+                    "r": "可以，只要您同意。您可以依工程和角色選擇。每位受邀者用自己的 AI，範圍就是他在那個工程原本能看、能做的事。"
+                },
+                "internet": {
+                    "p": "沒有網路也能用嗎？",
+                    "r": "AI 需要網路。App 的其他功能沒有網路也能繼續用，您照常自己記錄就好。"
+                }
+            },
+            "claude": "Claude 的隱私說明",
+            "chatgpt": "ChatGPT 的隱私說明"
+        },
+        "faixa": {
+            "titulo": "您開口，AI 幫您記進工程",
+            "texto": "把 Claude 或 ChatGPT 連到 ObraFácil，用聊天就能要日誌、應付款和進度表。單一工程與 PRO 方案提供。",
+            "acao": "看看工地上的 AI",
+            "legenda": "使用範例資料的範例對話"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "從 Excel、MS Project 匯入工程進度表與估價單",
+        "metaDescricao": "把 Excel、Google 試算表、MS Project（XML）或 ProjectLibre 的估價單和進度表帶進 ObraFácil。免費開始使用。",
+        "nome": "從檔案匯入工程",
+        "titulo": "不必從頭輸入，\n**把現有的工程檔案帶進來。**",
+        "texto": "工項、金額、團隊和採購直接進到工程裡。您看一眼，想改就改，這樣就好了。",
+        "formatosLinha": "支援 Excel、Google 試算表、CSV、另存為 XML 的 MS Project、ProjectLibre 和 GanttProject。",
+        "noGratis": "免費方案可以匯入 1 個工程。",
+        "verTudo": "看看可以帶進哪些資料",
+        "abertura": "工程已經在 Excel 裡了？直接帶進來。",
+        "passos": {
+            "escolha": {
+                "titulo": "選擇檔案",
+                "texto": "您現在用的試算表或進度表就行，不用先整理。"
+            },
+            "olhada": {
+                "titulo": "看一眼",
+                "texto": "要進到工程的內容全都看得到。想改？當場就能改。"
+            },
+            "criada": {
+                "titulo": "工程建立完成",
+                "texto": "進度表、財務、團隊和採購都就定位，接下來專心做工程就好。"
+            }
+        },
+        "planilha": {
+            "arquivo": "楓林透天住宅.xlsx",
+            "rotulo": "範例試算表",
+            "abas": "試算表的工作表",
+            "aviso": "範例試算表，以及使用範例資料的 App 畫面。",
+            "deNovo": "再看一次",
+            "cenas": {
+                "cronograma": {
+                    "aba": "進度表",
+                    "tela": "App 裡的工程進度表，有前幾個工項和各自的完成度"
+                },
+                "financeiro": {
+                    "aba": "錢",
+                    "tela": "App 裡的工程財務：餘額、收入、支出，以及未來 30 天到期的款項"
+                }
+            },
+            "celulas": {
+                "controle": "工程控管表",
+                "total": "合約總價",
+                "etapa": "工項",
+                "inicio": "開始",
+                "fim": "結束",
+                "pronto": "完成",
+                "valor": "金額（元）",
+                "dinheiro": "工程款",
+                "oque": "到今天",
+                "recebido": "業主已付",
+                "pago": "已付出",
+                "aVencer": "快到期",
+                "empreita": "砌磚工資",
+                "andaime": "鷹架租金",
+                "apagar": "還要付",
+                "areceber": "還要收",
+                "sobra": "會剩下",
+                "comecou": "開工",
+                "entrega": "交屋",
+                "anotado": "備註",
+                "feito": "完成",
+                "laje": "上層樓板還沒灌",
+                "terreo": "一樓牆面已砌好",
+                "tubos": "正在配管",
+                "piso": "業主在選地磚",
+                "gastos": "買了什麼",
+                "dia": "日期",
+                "onde": "哪裡買",
+                "bloco": "紅磚 8,000 塊",
+                "aco": "鋼筋 SD420，2.4 噸",
+                "concreto": "混凝土 18m³",
+                "ceramica": "範例磚行",
+                "ferragens": "範例鋼鐵",
+                "concreteira": "範例預拌"
+            }
+        },
+        "saida": {
+            "titulo": "離開之前：把您正在用的 Excel 帶進來",
+            "texto": "免費建立帳號，不用信用卡，再選工程檔案。工項、金額、團隊和採購直接進去，看一眼就好了。"
+        },
+        "inicial": {
+            "p": "工程已經在 Excel 裡了，要全部重打嗎？",
+            "r": "不用。選好檔案，工項、金額、團隊和採購就直接進到工程裡。您可以先看過全部內容，想改就改。支援 Excel、Google 試算表、CSV、另存為 XML 的 MS Project、ProjectLibre 和 GanttProject。"
+        },
+        "pagina": {
+            "texto": "估價單在 Excel？進度表在 MS Project？選好檔案，工程一開始就有工項、金額、團隊和採購。",
+            "marcas": "Excel 和 MS Project 是 Microsoft 的商標，Google 試算表是 Google 的商標。這裡提到它們以及 ProjectLibre 和 GanttProject，只是為了說明 App 能開啟哪些檔案。ObraFácil 與它們都沒有關聯。",
+            "formatos": {
+                "titulo": "哪些檔案可以用？",
+                "texto": "可以是把所有內容分成工作表的一個檔案，也可以是同一個工程的多個檔案。每個最多 20 MB。",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "估價單、進度表、支出、團隊和採購。有幾個工作表都可以帶進來。"
+                    },
+                    "google": {
+                        "nome": "Google 試算表",
+                        "texto": "在試算表中，依序點選 檔案 > 下載 > Microsoft Excel (.xlsx)。"
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "一個檔案一張表。有好幾張？一起選就行。"
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "在 Project 中，點選 檔案 > 另存新檔，再選 XML 格式。要匯入的就是這個檔案：工項、日期、進度、成本和人員。"
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "程式存下來的檔案直接用，1.5.5 版以上皆可。"
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "程式存下來的檔案直接用。"
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "每樣東西都放對位置",
+                "texto": "試算表裡的內容，會直接出現在 App 對應的地方。",
+                "de": "在試算表",
+                "para": "在 App",
+                "itens": {
+                    "etapas": {
+                        "de": "工項、日期和完成度",
+                        "para": "進度表"
+                    },
+                    "valores": {
+                        "de": "每個工項的成本",
+                        "para": "工項預算"
+                    },
+                    "dinheiro": {
+                        "de": "已付和已收的錢",
+                        "para": "財務"
+                    },
+                    "contas": {
+                        "de": "之後才到期的款項",
+                        "para": "財務裡的應付應收"
+                    },
+                    "equipe": {
+                        "de": "泥作師傅、日薪、包工",
+                        "para": "團隊"
+                    },
+                    "compras": {
+                        "de": "水泥、磚、磁磚",
+                        "para": "物料採購"
+                    },
+                    "ferramentas": {
+                        "de": "攪拌機、鷹架、電鑽",
+                        "para": "倉庫"
+                    },
+                    "recados": {
+                        "de": "零散的備註",
+                        "para": "提醒"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "可以匯入幾個工程",
+                "texto": "建立工程後才會計算。同一個工程的多個檔案只算一個。",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 個工程"
+                    },
+                    "obraUnica": {
+                        "valor": "每月 1 個"
+                    },
+                    "pro": {
+                        "valor": "第一個月 10 個",
+                        "nota": "之後每月 3 個"
+                    }
+                },
+                "leitura": "在免費方案中，即將到期的款項、採購明細和第二件起的工具僅供查看。訂閱後立即開放。"
+            },
+            "faq": {
+                "titulo": "匯入工程前的常見問題",
+                "itens": {
+                    "mudar": {
+                        "p": "建立之前可以修改嗎？",
+                        "r": "可以。您先看過全部內容，想改就改。要您按下建立，工程才會建立。"
+                    },
+                    "arrumar": {
+                        "p": "要先整理試算表嗎？",
+                        "r": "不用。平常怎麼用，就怎麼帶進來。"
+                    },
+                    "project": {
+                        "p": "我的進度表在 MS Project，要怎麼匯入？",
+                        "r": "在 Project 開啟進度表，點選 檔案 > 另存新檔，再選 XML 格式。接著在 ObraFácil 選這個檔案就好。"
+                    },
+                    "varios": {
+                        "p": "估價單和進度表在不同檔案，怎麼辦？",
+                        "r": "兩個一起選。它們會變成同一個工程，也只算一個。"
+                    },
+                    "quantas": {
+                        "p": "每個方案可以匯入幾個工程？",
+                        "r": "免費方案 1 個工程。單一工程方案每月 1 個。PRO 第一個月 10 個，之後每月 3 個。"
+                    },
+                    "convite": {
+                        "p": "我的團隊會收到邀請嗎？",
+                        "r": "不會。人員只會加入您的名單。什麼時候邀請他們使用 App，由您決定。"
+                    },
+                    "aparelho": {
+                        "p": "手機和電腦都能用嗎？",
+                        "r": "Android、iPhone、Windows 和瀏覽器都能用。試算表在電腦上？從電腦匯入，工程就會出現在手機上。"
+                    },
+                    "privacidade": {
+                        "p": "我的檔案會傳到網路上嗎？",
+                        "r": "只有在您同意讓人工智慧協助讀取時才會。這時，試算表所有工作表的內容會傳給 Anthropic 的人工智慧，由它判斷每個部分是什麼。在那之前，App 會先遮蔽它辨識出的證件號碼、電話、電子郵件和銀行帳號。試算表裡寫的姓名、地址和金額可能會一併傳送。金額由 App 自行抄錄，ObraFácil 不會保留檔案。如果您不同意，檔案只會在您的裝置上讀取。MS Project、ProjectLibre 和 GanttProject 的進度表由 App 自行讀取。您建立的工程會留在您的帳號裡，和其他工程一樣。"
+                    }
+                }
+            }
+        }
     }
 }

@@ -131,11 +131,11 @@ export const IDIOMAS = [
     },
     {
         codigo: 'id-ID', nome: 'Bahasa Indonesia (Indonesia)', curto: 'ID-ID', pais: 'ID', moeda: 'idr',
-        rotas: { modelos: 'template-gratis', diario: 'laporan-harian-proyek', ajuda: 'bantuan', assunto: 'topik', termos: 'ketentuan-layanan', privacidade: 'kebijakan-privasi', pagamento: 'pembayaran-berhasil', compras: { pro: 'pro', acesso: 'akses-klien', downloads: 'unduhan-tambahan', armazenamento: 'tambah-20-gb' }, perfil: 'profil', suporte: 'dukungan', secoes: { sobre: 'tentang-kami', recursos: 'fitur', equipe: 'tim', precos: 'harga', faq: 'tanya-jawab' } },
+        rotas: { ia: 'ai-untuk-konstruksi', trazer: 'impor-rab-dan-jadwal-proyek-excel', modelos: 'template-gratis', diario: 'laporan-harian-proyek', ajuda: 'bantuan', assunto: 'topik', termos: 'ketentuan-layanan', privacidade: 'kebijakan-privasi', pagamento: 'pembayaran-berhasil', compras: { pro: 'pro', acesso: 'akses-klien', downloads: 'unduhan-tambahan', armazenamento: 'tambah-20-gb' }, perfil: 'profil', suporte: 'dukungan', secoes: { sobre: 'tentang-kami', recursos: 'fitur', equipe: 'tim', precos: 'harga', faq: 'tanya-jawab' } },
     },
     {
         codigo: 'ja-JP', nome: '日本語 (日本)', curto: 'JA-JP', pais: 'JP', moeda: 'jpy', escrita: 'japonesa',
-        rotas: { modelos: '無料テンプレート', diario: '工事日報', ajuda: 'ヘルプ', assunto: 'トピック', termos: '利用規約', privacidade: 'プライバシーポリシー', pagamento: '決済完了', compras: { pro: 'pro', acesso: '施主アクセス', downloads: '追加ダウンロード', armazenamento: 'ストレージ追加' }, perfil: 'プロフィール', suporte: 'サポート', secoes: { sobre: '概要', recursos: '機能', equipe: 'チーム', precos: '料金', faq: 'よくある質問' } },
+        rotas: { ia: '建設業向けai', trazer: '工程表エクセル取り込み', modelos: '無料テンプレート', diario: '工事日報', ajuda: 'ヘルプ', assunto: 'トピック', termos: '利用規約', privacidade: 'プライバシーポリシー', pagamento: '決済完了', compras: { pro: 'pro', acesso: '施主アクセス', downloads: '追加ダウンロード', armazenamento: 'ストレージ追加' }, perfil: 'プロフィール', suporte: 'サポート', secoes: { sobre: '概要', recursos: '機能', equipe: 'チーム', precos: '料金', faq: 'よくある質問' } },
     },
     {
         codigo: 'hi-IN', nome: 'हिन्दी (भारत)', curto: 'HI-IN', pais: 'IN', moeda: 'inr', escrita: 'devanagari',
@@ -143,7 +143,7 @@ export const IDIOMAS = [
     },
     {
         codigo: 'vi-VN', nome: 'Tiếng Việt (Việt Nam)', curto: 'VI-VN', pais: 'VN', moeda: 'vnd',
-        rotas: { modelos: 'mau-mien-phi', diario: 'nhat-ky-cong-trinh', ajuda: 'tro-giup', assunto: 'chu-de', termos: 'dieu-khoan', privacidade: 'quyen-rieng-tu', pagamento: 'thanh-toan', compras: { pro: 'pro', acesso: 'truy-cap-khach-hang', downloads: 'tai-xuong', armazenamento: 'dung-luong' }, perfil: 'ho-so', suporte: 'ho-tro', secoes: { sobre: 'gioi-thieu', recursos: 'tinh-nang', equipe: 'doi-ngu', precos: 'bang-gia', faq: 'cau-hoi-thuong-gap' } },
+        rotas: { ia: 'ai-cho-xay-dung', trazer: 'nhap-du-toan-tien-do-tu-excel', modelos: 'mau-mien-phi', diario: 'nhat-ky-cong-trinh', ajuda: 'tro-giup', assunto: 'chu-de', termos: 'dieu-khoan', privacidade: 'quyen-rieng-tu', pagamento: 'thanh-toan', compras: { pro: 'pro', acesso: 'truy-cap-khach-hang', downloads: 'tai-xuong', armazenamento: 'dung-luong' }, perfil: 'ho-so', suporte: 'ho-tro', secoes: { sobre: 'gioi-thieu', recursos: 'tinh-nang', equipe: 'doi-ngu', precos: 'bang-gia', faq: 'cau-hoi-thuong-gap' } },
     },
     {
         codigo: 'nl-NL', nome: 'Nederlands (Nederland)', curto: 'NL-NL', pais: 'NL', moeda: 'eur',
@@ -151,11 +151,11 @@ export const IDIOMAS = [
     },
     {
         codigo: 'ko-KR', nome: '한국어 (대한민국)', curto: 'KO-KR', pais: 'KR', moeda: 'krw', escrita: 'coreana',
-        rotas: { modelos: '무료-양식', diario: '공사일보', ajuda: '도움말', assunto: '주제', termos: '이용약관', privacidade: '개인정보처리방침', pagamento: '결제', compras: { pro: 'pro', acesso: '건축주-액세스', downloads: '다운로드', armazenamento: '저장공간' }, perfil: '프로필', suporte: '지원', secoes: { sobre: '소개', recursos: '기능', equipe: '팀', precos: '요금', faq: '자주-묻는-질문' } },
+        rotas: { ia: '건설-ai', trazer: '엑셀-공정표-가져오기', modelos: '무료-양식', diario: '공사일보', ajuda: '도움말', assunto: '주제', termos: '이용약관', privacidade: '개인정보처리방침', pagamento: '결제', compras: { pro: 'pro', acesso: '건축주-액세스', downloads: '다운로드', armazenamento: '저장공간' }, perfil: '프로필', suporte: '지원', secoes: { sobre: '소개', recursos: '기능', equipe: '팀', precos: '요금', faq: '자주-묻는-질문' } },
     },
     {
         codigo: 'zh-TW', nome: '繁體中文 (台灣)', curto: 'ZH-TW', pais: 'TW', moeda: 'twd', escrita: 'chinesaTradicional',
-        rotas: { modelos: '免費範本', diario: '施工日誌', ajuda: '說明', assunto: '主題', termos: '服務條款', privacidade: '隱私權政策', pagamento: '付款', compras: { pro: 'pro', acesso: '業主存取', downloads: '下載', armazenamento: '儲存空間' }, perfil: '個人檔案', suporte: '支援', secoes: { sobre: '關於我們', recursos: '功能', equipe: '團隊', precos: '方案費用', faq: '常見問題' } },
+        rotas: { ia: '營造工程ai', trazer: '匯入excel工程進度表', modelos: '免費範本', diario: '施工日誌', ajuda: '說明', assunto: '主題', termos: '服務條款', privacidade: '隱私權政策', pagamento: '付款', compras: { pro: 'pro', acesso: '業主存取', downloads: '下載', armazenamento: '儲存空間' }, perfil: '個人檔案', suporte: '支援', secoes: { sobre: '關於我們', recursos: '功能', equipe: '團隊', precos: '方案費用', faq: '常見問題' } },
     },
     {
         codigo: 'ro-RO', nome: 'Română (România)', curto: 'RO-RO', pais: 'RO', moeda: 'ron',

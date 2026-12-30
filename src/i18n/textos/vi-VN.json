@@ -210,7 +210,15 @@
             "rGratisVarias": "Dùng thử 30 ngày với một công trình của bạn mà không phải trả tiền. Muốn làm tất cả cùng lúc, hãy chọn PRO.",
             "rUnica": "Có mọi tính năng PRO cho mỗi lúc một công trình. Xong rồi? Lưu trữ và bắt đầu công trình tiếp theo.",
             "rPro": "Chỉ PRO không giới hạn số công trình đang hoạt động.",
-            "rMarca": "Ở gói miễn phí, file PDF có hình mờ."
+            "rMarca": "Ở gói miễn phí, file PDF có hình mờ.",
+            "ia": "AI đã kết nối",
+            "iaNota": "Claude hoặc ChatGPT xem và ghi vào công trình của bạn",
+            "trazer": "Nhập công trình từ tệp",
+            "trazerNota": "Excel, Google Trang tính, MS Project dạng XML và loại khác",
+            "trazerGratis": "1 công trình",
+            "trazerUnica": "1 mỗi tháng",
+            "trazerPro": "10 trong tháng đầu",
+            "trazerProNota": "sau đó 3 mỗi tháng"
         }
     },
     "popup": {
@@ -740,5 +748,459 @@
         "titulo": "**Không tìm thấy** trang",
         "texto": "Địa chỉ bạn vừa mở không tồn tại hoặc đã được chuyển đi. Hãy bắt đầu từ trang chủ hoặc tìm thông tin bạn cần trong Trung tâm trợ giúp.",
         "inicio": "Về trang chủ"
+    },
+    "ia": {
+        "nome": "AI đã kết nối",
+        "menu": "AI",
+        "metaTitulo": "AI cho xây dựng: Claude và ChatGPT trong ObraFácil",
+        "metaDescricao": "Hỏi nhật ký, khoản phải trả và tiến độ ngay khi trò chuyện với Claude hoặc ChatGPT. AI xem và ghi vào ObraFácil theo đúng quyền của bạn.",
+        "titulo": "Kể xem hôm nay công trình làm gì.\nAI ghi nhật ký công trình giúp bạn.",
+        "texto": "Kết nối Claude hoặc ChatGPT với ObraFácil rồi nhờ như nhờ anh em trong đội. Kết quả hiện ngay trong ứng dụng.",
+        "verComo": "Xem cách kết nối",
+        "soPagos": "Có trong gói Một Công Trình và PRO. Gói Miễn phí không có.",
+        "demo": {
+            "escolher": "Ví dụ những việc có thể nhờ",
+            "pausar": "Tạm dừng ví dụ",
+            "continuar": "Xem tiếp ví dụ",
+            "voce": "Bạn",
+            "ia": "AI của bạn",
+            "pensando": "Đang xem dữ liệu công trình…",
+            "aviso": "Đây là cuộc trò chuyện mẫu. Màn hình lấy từ ứng dụng, dùng dữ liệu mẫu.",
+            "cenas": {
+                "diario": {
+                    "aba": "Nhật ký",
+                    "pedido": "Viết nhật ký hôm nay: đổ bê tông sàn tầng 1, tháo cốp pha dầm tầng trệt, 5 người, trời nắng.",
+                    "resposta": "Xong rồi. Nhật ký hôm nay đã lưu ở dạng bản nháp, có đủ hai việc và 5 người. Bạn kiểm tra rồi đăng trong ứng dụng nhé.",
+                    "registro": "Bản nháp trong Nhật ký",
+                    "tela": "Nhật ký công trình trong ứng dụng, do AI ghi"
+                },
+                "contas": {
+                    "aba": "Công nợ",
+                    "pedido": "30 ngày tới nhà phố An Thượng phải trả bao nhiêu?",
+                    "resposta": "{{total}}, gồm hai khoản: {{mao}} tiền nhân công xây tường, còn 2 ngày, và {{andaime}} tiền thuê giàn giáo, còn 9 ngày.",
+                    "registro": "Con số trong Tài chính",
+                    "tela": "Tài chính của công trình trong ứng dụng, có khoản phải trả trong 30 ngày tới"
+                },
+                "cronograma": {
+                    "aba": "Tiến độ",
+                    "pedido": "Phần kết cấu được 80% rồi. Ghi lại giúp, rồi cho biết có kịp tiến độ không.",
+                    "resposta": "Đã ghi Kết cấu bê tông cốt thép 80%. Hạng mục này đang trễ: đáng lẽ đã phải xong.",
+                    "registro": "Kết cấu 80%",
+                    "tela": "Dòng thời gian của công trình trong ứng dụng, Kết cấu bê tông cốt thép ở mức 80% kèm cảnh báo trễ"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "Một ngày ở công trình, mỗi lần một việc",
+            "texto": "Bạn cứ gõ hoặc nói theo cách của mình. Nếu thiếu thông tin, AI có thể hỏi lại.",
+            "artigo": "Tất cả những gì AI làm được",
+            "momentos": {
+                "cedo": {
+                    "hora": "6:40",
+                    "quando": "trước khi đi làm",
+                    "pedido": "Việc nào đang trễ, và tuần này có khoản nào đến hạn?",
+                    "volta": "AI xem tiến độ và công nợ rồi trả lời bằng danh sách theo từng công trình."
+                },
+                "canteiro": {
+                    "hora": "10:15",
+                    "quando": "ở công trình",
+                    "pedido": "Mở một sự cố: tường phòng ngủ chính bị thấm, ưu tiên cao.",
+                    "volta": "Sự cố được đưa vào công trình, đúng mức ưu tiên bạn nói."
+                },
+                "loja": {
+                    "hora": "13:30",
+                    "quando": "ở cửa hàng vật liệu",
+                    "pedido": "Phần xây tường đến giờ tốn bao nhiêu rồi?",
+                    "volta": "AI cộng những khoản đã ghi ở hạng mục đó và báo số tiền."
+                },
+                "fim": {
+                    "hora": "17:10",
+                    "quando": "hết giờ làm",
+                    "pedido": "Viết nhật ký: tô mặt tiền, 4 thợ hồ, sau ba giờ thì mưa.",
+                    "volta": "Nhật ký nằm ở dạng bản nháp. Bạn kiểm tra, thêm ảnh rồi đăng."
+                },
+                "noite": {
+                    "hora": "20:00",
+                    "quando": "ở nhà",
+                    "pedido": "Viết tóm tắt tuần này để gửi cho khách hàng.",
+                    "volta": "Nội dung có sẵn trong cuộc trò chuyện. Người gửi vẫn là bạn."
+                }
+            },
+            "chaves": {
+                "titulo": "AI được làm gì",
+                "ligadas": "Bật sẵn từ đầu",
+                "desligadas": "Bạn bật nếu muốn",
+                "nomes": {
+                    "obras": "Xem công trình",
+                    "financeiro": "Xem tài chính",
+                    "rdo": "Nhật ký công trình",
+                    "cronograma": "Tiến độ",
+                    "ocorrencias": "Sự cố, nhắc việc và phiếu kiểm tra",
+                    "relatorios": "Báo cáo và PDF",
+                    "lancar": "Ghi vào Tài chính",
+                    "almoxarifado": "Kho và vật tư",
+                    "equipe": "Đội ngũ và bảng lương",
+                    "fotos": "Ảnh và tệp",
+                    "convidar": "Mời người khác",
+                    "apagar": "Xóa",
+                    "conta": "Tài khoản và dữ liệu cá nhân"
+                }
+            }
+        },
+        "ligar": {
+            "titulo": "Ba bước để kết nối",
+            "texto": "Kết nối dùng được tối đa 180 ngày. Nếu 30 ngày không dùng thì phải kết nối lại.",
+            "passos": {
+                "copiar": {
+                    "titulo": "Sao chép địa chỉ",
+                    "texto": "Trong ứng dụng, mở Hồ sơ, Tài khoản, AI đã kết nối. Dán địa chỉ vào AI của bạn dưới dạng trình kết nối tùy chỉnh.",
+                    "tela": "Màn hình AI đã kết nối trong ứng dụng, có địa chỉ để sao chép và các bước cho Claude"
+                },
+                "permitir": {
+                    "titulo": "Đăng nhập rồi nhấn Cho phép",
+                    "texto": "Trang này là của ObraFácil và cho biết AI sẽ được làm gì. Mật khẩu của bạn không bao giờ đến tay AI.",
+                    "tela": "Trang của ObraFácil để cho phép AI truy cập"
+                },
+                "pronto": {
+                    "titulo": "Đã kết nối",
+                    "texto": "Ứng dụng báo là đã xong. Quay lại cuộc trò chuyện và nhờ việc đầu tiên.",
+                    "tela": "Màn hình AI đã kết nối trong ứng dụng, báo rằng Claude đã được kết nối"
+                }
+            },
+            "qualTitulo": "Bạn dùng AI nào?",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "Gói miễn phí cũng thêm được một trình kết nối tùy chỉnh. Bạn kết nối trên trang web, sau đó dùng được cả trong ứng dụng Claude trên điện thoại.",
+                    "artigo": "Kết nối Claude"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "Kết nối trên trang web, bằng máy tính. Có tùy chọn này hay không còn tùy gói và tài khoản ChatGPT của bạn.",
+                    "artigo": "Kết nối ChatGPT"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "Google đang mở dần theo từng nước và từng gói. Nếu tài khoản của bạn chưa có tùy chọn này thì phải chờ thêm.",
+                    "artigo": "Kết nối Gemini"
+                },
+                "outra": {
+                    "nome": "AI khác",
+                    "texto": "Dùng được nếu AI đó nhận trình kết nối MCP có đăng nhập. Nếu ObraFácil không biết AI đó, trang cho phép sẽ báo cho bạn.",
+                    "artigo": "Kết nối AI khác"
+                }
+            },
+            "marcas": "Claude, ChatGPT và Gemini là nhãn hiệu của các công ty sở hữu chúng. ObraFácil không phải đối tác và không được các công ty này bảo trợ."
+        },
+        "controle": {
+            "titulo": "AI vào công trình bằng thẻ của bạn",
+            "texto": "Ở mỗi công trình, AI chỉ xem và làm được những gì bạn xem và làm được. Nơi nào bạn là kỹ sư, AI cũng dừng ở quyền của kỹ sư.",
+            "teste": {
+                "titulo": "Việc không hoàn tác được phải chờ bạn đồng ý",
+                "pedido": "Xóa nhật ký ngày 12 bị trùng.",
+                "previa": "Tôi sắp xóa nhật ký ngày 12 tháng 12 của Nhà phố An Thượng, kèm 4 ảnh. Việc này không hoàn tác được.",
+                "nao": "Không thực hiện",
+                "sim": "Đồng ý, thực hiện",
+                "ficou": "Chưa xóa gì cả. Nhật ký vẫn còn nguyên.",
+                "apagou": "Đã xóa nhật ký. Có ghi lại trong Việc AI đã làm.",
+                "deNovo": "Xem lại",
+                "aviso": "Ví dụ khi quyền Xóa đang bật. Lúc đầu quyền này tắt. Muốn xóa công trình, khoản tài chính, khoản mua hàng hay tài khoản thì bạn còn phải đồng ý ngay trong ứng dụng."
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "Chỉ bạn mới đổi được quyền",
+                    "texto": "Bật hoặc tắt từng nhóm bất cứ lúc nào. AI không tự bật được quyền nào, và cũng không thực hiện thanh toán.",
+                    "tela": "Màn hình Quyền của AI trong ứng dụng"
+                },
+                "registro": {
+                    "titulo": "Việc AI làm đều được ghi lại",
+                    "texto": "Ứng dụng lưu 180 ngày những gì AI đã tạo, sửa hoặc xóa, kèm tên công trình và giờ.",
+                    "tela": "Màn hình Việc AI đã làm trong ứng dụng, có đủ từng việc trong ngày"
+                },
+                "desligar": {
+                    "titulo": "Ngắt kết nối chỉ một chạm",
+                    "texto": "AI mất quyền truy cập ngay lập tức. Những gì đã ghi vẫn ở lại trong công trình.",
+                    "tela": "Màn hình AI đã kết nối trong ứng dụng, có nút Ngắt kết nối"
+                },
+                "convidados": {
+                    "titulo": "AI của khách mời do bạn quyết định",
+                    "texto": "Kỹ sư, đội ngũ và khách hàng chỉ dùng được AI của họ trong công trình của bạn khi bạn cho phép.",
+                    "tela": "Màn hình AI của khách mời trong ứng dụng, theo từng công trình và vai trò"
+                }
+            },
+            "artigo": "Bảo mật và quyền của AI"
+        },
+        "voz": {
+            "titulo": "Tay dính đầy vữa? Cứ nói thôi.",
+            "texto": "Trong ứng dụng ObraFácil cũng có mục trò chuyện với AI. Nhấn giữ micrô rồi kể ở công trình đã làm gì, hoặc đỗ xe xong hãy kể. Nội dung hiện ra để bạn kiểm tra trước khi gửi.",
+            "tela": "Mục trò chuyện với AI trong ứng dụng, có lời nhờ viết nhật ký, ba tấm ảnh và bản nháp đã tạo",
+            "pontos": {
+                "fotos": "Gửi kèm tối đa 20 ảnh. Ảnh vào nhật ký, không gửi cho AI.",
+                "chave": "Dùng khóa API từ tài khoản Anthropic (Claude) hoặc OpenAI (ChatGPT) của bạn. Họ tính tiền theo mức sử dụng, còn bạn đặt mức trần mỗi tháng.",
+                "internet": "Cần có internet. Trên Windows không có micrô, bạn gõ chữ."
+            },
+            "artigo": "Cách dùng mục trò chuyện với AI trong ứng dụng"
+        },
+        "planos": {
+            "titulo": "Có sẵn trong Một Công Trình và PRO",
+            "texto": "ObraFácil không thu thêm tiền cho AI. Gói Miễn phí không có.",
+            "unica": "Mỗi lúc một công trình",
+            "pro": "Không giới hạn công trình"
+        },
+        "faq": {
+            "titulo": "Trước khi kết nối",
+            "itens": {
+                "pagar": {
+                    "p": "Tôi có phải trả tiền cho AI không?",
+                    "r": "Tùy AI nào. Claude nhận trình kết nối ngay cả ở gói miễn phí, trong giới hạn sử dụng của họ. Với ChatGPT thì tùy gói và tài khoản. Với mục trò chuyện trong ứng dụng, Anthropic hoặc OpenAI tính tiền theo mức bạn dùng, tới mức trần bạn chọn. ObraFácil không thu thêm."
+                },
+                "plano": {
+                    "p": "Tôi cần gói ObraFácil nào?",
+                    "r": "Một Công Trình hoặc PRO. Gói Miễn phí không có AI đã kết nối."
+                },
+                "ve": {
+                    "p": "AI có xem hết tài khoản của tôi không?",
+                    "r": "Không. AI chỉ xem những gì bạn xem được ở từng công trình, và chỉ trong các nhóm đang bật quyền. Ảnh thì AI không xem. Những gì AI xem được gửi tới công ty của AI bạn chọn để AI trả lời."
+                },
+                "treino": {
+                    "p": "Dữ liệu của tôi có được dùng để huấn luyện AI không?",
+                    "r": "Việc này do công ty của AI quyết định. Với Claude và ChatGPT, dùng tài khoản cá nhân, bạn chọn trong phần cài đặt xem các cuộc trò chuyện có được dùng để cải thiện mô hình hay không. Quy định có thể thay đổi: hãy xem trên trang của từng công ty."
+                },
+                "erro": {
+                    "p": "Nếu AI hiểu sai thì sao?",
+                    "r": "Nhật ký được tạo ở dạng bản nháp, và chỉ mình bạn thấy cho đến khi đăng. Những mục khác bạn sửa trong ứng dụng như bình thường. Luôn kiểm tra con số trước khi quyết định: AI có thể nhầm."
+                },
+                "equipe": {
+                    "p": "Đội của tôi có dùng được không?",
+                    "r": "Được, nếu bạn cho phép. Bạn chọn theo công trình và vai trò. Mỗi khách mời dùng AI của chính họ, với những gì họ vốn xem và làm được ở công trình đó."
+                },
+                "internet": {
+                    "p": "Không có internet thì dùng được không?",
+                    "r": "AI cần có internet. Phần còn lại của ứng dụng vẫn chạy, và bạn tự ghi bằng tay như thường lệ."
+                }
+            },
+            "claude": "Quyền riêng tư của Claude",
+            "chatgpt": "Quyền riêng tư của ChatGPT"
+        },
+        "faixa": {
+            "titulo": "Bạn nói, AI ghi vào công trình",
+            "texto": "Kết nối Claude hoặc ChatGPT với ObraFácil rồi hỏi nhật ký, công nợ và tiến độ ngay khi trò chuyện. Có trong Một Công Trình và PRO.",
+            "acao": "Xem AI ở công trình",
+            "legenda": "Cuộc trò chuyện mẫu, dùng dữ liệu mẫu"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Nhập dự toán, tiến độ thi công từ Excel, MS Project",
+        "metaDescricao": "Đưa dự toán và tiến độ thi công từ Excel, Google Trang tính, MS Project (XML) hoặc ProjectLibre vào ObraFácil. Bắt đầu miễn phí.",
+        "nome": "Nhập công trình từ tệp",
+        "titulo": "Đừng làm lại từ đầu.\n**Đưa tệp công trình vào đây.**",
+        "texto": "Hạng mục, số tiền, đội ngũ và mua hàng vào thẳng công trình. Bạn xem qua, sửa chỗ nào muốn sửa, thế là xong.",
+        "formatosLinha": "Dùng được Excel, Google Trang tính, CSV, MS Project lưu dạng XML, ProjectLibre và GanttProject.",
+        "noGratis": "Gói Miễn phí nhập được 1 công trình.",
+        "verTudo": "Xem nhập được những gì",
+        "abertura": "Công trình đang nằm trong Excel? Đưa vào luôn.",
+        "passos": {
+            "escolha": {
+                "titulo": "Chọn tệp",
+                "texto": "Bảng tính hoặc bảng tiến độ bạn đang dùng. Không cần sắp xếp lại trước."
+            },
+            "olhada": {
+                "titulo": "Xem qua một lượt",
+                "texto": "Bạn thấy hết những gì sẽ vào công trình. Muốn sửa? Sửa ngay tại chỗ."
+            },
+            "criada": {
+                "titulo": "Đã tạo công trình",
+                "texto": "Tiến độ, tài chính, đội ngũ và mua hàng đâu vào đấy. Giờ thì làm thôi."
+            }
+        },
+        "planilha": {
+            "arquivo": "nhà phố an thượng.xlsx",
+            "rotulo": "Bảng tính mẫu",
+            "abas": "Các trang tính",
+            "aviso": "Bảng tính mẫu và màn hình ứng dụng với dữ liệu mẫu.",
+            "deNovo": "Xem lại",
+            "cenas": {
+                "cronograma": {
+                    "aba": "Tiến độ",
+                    "tela": "Tiến độ công trình trong ứng dụng, có các hạng mục đầu tiên và mức hoàn thành của từng hạng mục"
+                },
+                "financeiro": {
+                    "aba": "Tiền",
+                    "tela": "Tài chính công trình trong ứng dụng: số dư, tiền vào, tiền ra và khoản đến hạn trong 30 ngày tới"
+                }
+            },
+            "celulas": {
+                "controle": "THEO DÕI CÔNG TRÌNH",
+                "total": "Giá trị hợp đồng",
+                "etapa": "Hạng mục",
+                "inicio": "Bắt đầu",
+                "fim": "Kết thúc",
+                "pronto": "Xong",
+                "valor": "Số tiền (₫)",
+                "dinheiro": "TIỀN CÔNG TRÌNH",
+                "oque": "Đến hôm nay",
+                "recebido": "Khách đã trả",
+                "pago": "Đã chi",
+                "aVencer": "Sắp đến hạn",
+                "empreita": "Nhân công xây tường",
+                "andaime": "Thuê giàn giáo",
+                "apagar": "Còn phải trả",
+                "areceber": "Còn phải thu",
+                "sobra": "Sẽ còn lại",
+                "comecou": "Khởi công",
+                "entrega": "Bàn giao",
+                "anotado": "Ghi chú",
+                "feito": "xong",
+                "laje": "còn sàn tầng trên",
+                "terreo": "tầng trệt đã xây kín",
+                "tubos": "đang đi ống",
+                "piso": "khách đang chọn gạch",
+                "gastos": "Đã mua",
+                "dia": "Ngày",
+                "onde": "Ở đâu",
+                "bloco": "Gạch ống, 8.000 viên",
+                "aco": "Thép CB400, 2,4 tấn",
+                "concreto": "Bê tông mác 300, 18 m³",
+                "ceramica": "Gạch Ví Dụ",
+                "ferragens": "Thép Ví Dụ",
+                "concreteira": "Bê tông Ví Dụ"
+            }
+        },
+        "saida": {
+            "titulo": "Trước khi đi: đưa luôn file Excel bạn đang dùng vào",
+            "texto": "Tạo tài khoản miễn phí, không cần thẻ, rồi chọn tệp công trình. Hạng mục, số tiền, đội ngũ và mua hàng vào thẳng. Xem qua là xong."
+        },
+        "inicial": {
+            "p": "Công trình của tôi đã có trong Excel. Có phải gõ lại hết không?",
+            "r": "Không. Chọn tệp, rồi hạng mục, số tiền, đội ngũ và mua hàng vào thẳng công trình. Bạn xem hết trước và sửa chỗ nào muốn sửa. Dùng được Excel, Google Trang tính, CSV, MS Project lưu dạng XML, ProjectLibre và GanttProject."
+        },
+        "pagina": {
+            "texto": "Dự toán trong Excel? Tiến độ trong MS Project? Chọn tệp là công trình có ngay hạng mục, số tiền, đội ngũ và mua hàng.",
+            "marcas": "Excel và MS Project là nhãn hiệu của Microsoft; Google Trang tính là của Google. Các tên này cùng ProjectLibre và GanttProject chỉ được nêu ở đây để cho biết ứng dụng mở được tệp nào. ObraFácil không liên kết với bên nào trong số đó.",
+            "formatos": {
+                "titulo": "Tệp nào dùng được?",
+                "texto": "Có thể là một tệp chia thành nhiều trang tính, hoặc nhiều tệp của cùng một công trình. Mỗi tệp tối đa 20 MB.",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "Dự toán, tiến độ, chi phí, đội ngũ và mua hàng. Có bao nhiêu trang tính cứ để nguyên."
+                    },
+                    "google": {
+                        "nome": "Google Trang tính",
+                        "texto": "Trong bảng tính, vào Tệp > Tải xuống > Microsoft Excel (.xlsx)."
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "Mỗi tệp một bảng. Có nhiều bảng? Chọn tất cả cùng lúc."
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "Trong Project, vào File > Save As rồi chọn XML Format. Đó là tệp bạn cần nhập: hạng mục, ngày tháng, tiến độ, chi phí và người làm."
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "Tệp của chương trình, lưu sao để vậy, từ phiên bản 1.5.5."
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "Tệp của chương trình, lưu sao để vậy."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Cái gì vào chỗ nấy",
+                "texto": "Những gì trong bảng tính hiện ngay ở đúng phần của ứng dụng.",
+                "de": "Trong bảng tính",
+                "para": "Trong ứng dụng",
+                "itens": {
+                    "etapas": {
+                        "de": "Hạng mục, ngày tháng và mức hoàn thành",
+                        "para": "Tiến độ"
+                    },
+                    "valores": {
+                        "de": "Chi phí của từng hạng mục",
+                        "para": "Dự toán của hạng mục"
+                    },
+                    "dinheiro": {
+                        "de": "Khoản đã trả và đã thu",
+                        "para": "Tài chính"
+                    },
+                    "contas": {
+                        "de": "Khoản sắp đến hạn",
+                        "para": "Công nợ trong Tài chính"
+                    },
+                    "equipe": {
+                        "de": "Thợ hồ, công nhật, khoán",
+                        "para": "Đội ngũ"
+                    },
+                    "compras": {
+                        "de": "Xi măng, gạch, ngói",
+                        "para": "Vật tư"
+                    },
+                    "ferramentas": {
+                        "de": "Máy trộn, giàn giáo, máy khoan",
+                        "para": "Kho"
+                    },
+                    "recados": {
+                        "de": "Những ghi chú rời",
+                        "para": "Nhắc việc"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "Nhập được bao nhiêu công trình",
+                "texto": "Chỉ tính khi công trình đã được tạo. Nhiều tệp của cùng một công trình tính là một.",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 công trình"
+                    },
+                    "obraUnica": {
+                        "valor": "1 mỗi tháng"
+                    },
+                    "pro": {
+                        "valor": "10 trong tháng đầu",
+                        "nota": "sau đó 3 mỗi tháng"
+                    }
+                },
+                "leitura": "Ở gói Miễn phí, khoản sắp phải trả, chi tiết mua hàng và dụng cụ từ cái thứ hai chỉ để xem. Đăng ký gói là mở ngay."
+            },
+            "faq": {
+                "titulo": "Câu hỏi trước khi nhập công trình",
+                "itens": {
+                    "mudar": {
+                        "p": "Có sửa được gì trước khi tạo không?",
+                        "r": "Được. Bạn xem hết trước và sửa chỗ nào muốn sửa. Công trình chỉ được tạo khi bạn bấm tạo."
+                    },
+                    "arrumar": {
+                        "p": "Có cần sắp xếp lại bảng tính trước không?",
+                        "r": "Không. Ngày thường dùng thế nào thì đưa vào thế ấy."
+                    },
+                    "project": {
+                        "p": "Tiến độ của tôi nằm trong MS Project. Nhập thế nào?",
+                        "r": "Mở tiến độ trong Project, vào File > Save As rồi chọn XML Format. Sau đó chỉ cần chọn tệp này trong ObraFácil."
+                    },
+                    "varios": {
+                        "p": "Dự toán ở một tệp, tiến độ ở tệp khác. Làm sao?",
+                        "r": "Chọn cả hai cùng lúc. Chúng thành một công trình và tính là một."
+                    },
+                    "quantas": {
+                        "p": "Mỗi gói nhập được bao nhiêu công trình?",
+                        "r": "Gói Miễn phí: 1 công trình. Một Công Trình: 1 mỗi tháng. PRO: 10 trong tháng đầu, sau đó 3 mỗi tháng."
+                    },
+                    "convite": {
+                        "p": "Đội của tôi có nhận lời mời không?",
+                        "r": "Không. Mọi người được thêm vào danh sách của bạn. Mời vào ứng dụng là việc của bạn, lúc nào cũng được."
+                    },
+                    "aparelho": {
+                        "p": "Dùng được trên điện thoại và máy tính không?",
+                        "r": "Dùng được trên Android, iPhone, Windows và trình duyệt. Bảng tính nằm trong máy tính? Nhập từ đó, công trình sẽ hiện trên điện thoại."
+                    },
+                    "privacidade": {
+                        "p": "Tệp của tôi có bị gửi lên internet không?",
+                        "r": "Chỉ khi bạn đồng ý để trí tuệ nhân tạo giúp đọc. Khi đó, nội dung bảng tính với mọi trang tính được gửi tới trí tuệ nhân tạo của Anthropic để xác định từng phần là gì. Trước đó, ứng dụng che số giấy tờ, số điện thoại, email và số tài khoản ngân hàng mà nó nhận ra. Tên, địa chỉ và số tiền ghi trong bảng có thể được gửi theo. Ứng dụng tự chép số tiền, và ObraFácil không giữ lại tệp. Nếu bạn không đồng ý, tệp chỉ được đọc trên thiết bị của bạn. Tiến độ từ MS Project, ProjectLibre và GanttProject do ứng dụng tự đọc. Công trình bạn tạo nằm trong tài khoản của bạn như các công trình khác."
+                    }
+                }
+            }
+        }
     }
 }

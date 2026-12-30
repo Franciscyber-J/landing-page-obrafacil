@@ -210,7 +210,15 @@
             "rGratisVarias": "Coba 30 hari dengan salah satu proyek Anda, tanpa membayar. Untuk menjalankan semuanya sekaligus, pilih PRO.",
             "rUnica": "Semua fitur PRO untuk satu proyek aktif dalam satu waktu. Sudah selesai? Arsipkan dan mulai yang berikutnya.",
             "rPro": "Hanya PRO yang tidak membatasi jumlah proyek aktif.",
-            "rMarca": "Di paket gratis, PDF memakai watermark."
+            "rMarca": "Di paket gratis, PDF memakai watermark.",
+            "ia": "AI terhubung",
+            "iaNota": "Claude atau ChatGPT mengecek dan mencatat di proyek Anda",
+            "trazer": "Impor proyek dari file",
+            "trazerNota": "Excel, Google Spreadsheet, MS Project dalam XML, dan lainnya",
+            "trazerGratis": "1 proyek",
+            "trazerUnica": "1 per bulan",
+            "trazerPro": "10 di bulan pertama",
+            "trazerProNota": "lalu 3 per bulan"
         }
     },
     "popup": {
@@ -740,5 +748,459 @@
         "titulo": "Halaman **tidak ditemukan**",
         "texto": "Alamat yang Anda buka tidak ada atau sudah dipindahkan. Mulai dari beranda atau cari yang Anda perlukan di Pusat Bantuan.",
         "inicio": "Ke beranda"
+    },
+    "ia": {
+        "nome": "AI terhubung",
+        "menu": "AI",
+        "metaTitulo": "AI untuk konstruksi: Claude dan ChatGPT di ObraFácil",
+        "metaDescricao": "Minta laporan harian, tagihan, dan jadwal lewat chat dengan Claude atau ChatGPT. AI mengecek dan mencatat di ObraFácil, sesuai izin akses Anda.",
+        "titulo": "Ceritakan kejadian di proyek hari ini.\nAI yang mengisi laporan hariannya.",
+        "texto": "Hubungkan Claude atau ChatGPT ke ObraFácil, lalu minta seperti Anda meminta ke orang di tim. Hasilnya muncul di aplikasi.",
+        "verComo": "Lihat cara menghubungkannya",
+        "soPagos": "Ada di paket Satu Proyek dan PRO. Paket Gratis tidak punya.",
+        "demo": {
+            "escolher": "Contoh permintaan",
+            "pausar": "Jeda contoh",
+            "continuar": "Lanjutkan contoh",
+            "voce": "Anda",
+            "ia": "AI Anda",
+            "pensando": "Memeriksa data proyek…",
+            "aviso": "Ini contoh percakapan. Layarnya dari aplikasi, dengan data contoh.",
+            "cenas": {
+                "diario": {
+                    "aba": "Harian",
+                    "pedido": "Buatkan laporan harian hari ini: pengecoran pelat lantai 2, bongkar bekisting balok lantai 1, 5 orang, cuaca cerah.",
+                    "resposta": "Sudah. Laporan hari ini tersimpan sebagai draf, dengan kedua pekerjaan dan 5 orangnya. Silakan periksa lalu terbitkan di aplikasi.",
+                    "registro": "Draf di Harian",
+                    "tela": "Laporan harian di aplikasi, sudah diisi AI"
+                },
+                "contas": {
+                    "aba": "Tagihan",
+                    "pedido": "Berapa yang harus dibayar 30 hari ke depan di Taman Kenanga?",
+                    "resposta": "{{total}}, dua tagihan: {{mao}} untuk upah borongan pasangan dinding, 2 hari lagi, dan {{andaime}} untuk sewa perancah, 9 hari lagi.",
+                    "registro": "Angka di Keuangan",
+                    "tela": "Keuangan proyek di aplikasi, dengan yang harus dibayar 30 hari ke depan"
+                },
+                "cronograma": {
+                    "aba": "Jadwal",
+                    "pedido": "Struktur sudah 80%. Catat, lalu kasih tahu saya, masih sesuai jadwal atau tidak.",
+                    "resposta": "Struktur beton bertulang sekarang 80%. Pekerjaan ini terlambat: seharusnya sudah selesai.",
+                    "registro": "Struktur 80%",
+                    "tela": "Linimasa proyek di aplikasi, dengan Struktur beton bertulang di 80% dan tanda terlambat"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "Sehari di proyek, satu permintaan setiap kali",
+            "texto": "Tulis atau bicara dengan gaya Anda sendiri. Kalau ada yang kurang, AI bisa bertanya.",
+            "artigo": "Semua yang bisa dilakukan AI",
+            "momentos": {
+                "cedo": {
+                    "hora": "06.40",
+                    "quando": "sebelum berangkat",
+                    "pedido": "Apa yang terlambat, dan apa yang jatuh tempo minggu ini?",
+                    "volta": "AI mengecek jadwal dan tagihan, lalu menjawab dengan daftar per proyek."
+                },
+                "canteiro": {
+                    "hora": "10.15",
+                    "quando": "di lokasi proyek",
+                    "pedido": "Buka kejadian baru: rembesan di dinding kamar utama, prioritas tinggi.",
+                    "volta": "Kejadian masuk ke proyek, dengan prioritas yang Anda sebut."
+                },
+                "loja": {
+                    "hora": "13.30",
+                    "quando": "di toko bangunan",
+                    "pedido": "Sudah habis berapa untuk pasangan dinding?",
+                    "volta": "AI menjumlahkan yang tercatat di tahap itu dan memberi angkanya."
+                },
+                "fim": {
+                    "hora": "17.10",
+                    "quando": "jam pulang kerja",
+                    "pedido": "Buatkan laporan harian: plester dinding depan, 4 tukang, hujan setelah jam tiga.",
+                    "volta": "Laporan tetap jadi draf di Harian. Anda periksa, tambahkan foto, lalu terbitkan."
+                },
+                "noite": {
+                    "hora": "20.00",
+                    "quando": "di rumah",
+                    "pedido": "Tuliskan ringkasan minggu ini untuk saya kirim ke klien.",
+                    "volta": "Teksnya siap pakai di chat. Yang mengirim tetap Anda."
+                }
+            },
+            "chaves": {
+                "titulo": "Yang boleh dilakukan AI",
+                "ligadas": "Sudah aktif dari awal",
+                "desligadas": "Anda aktifkan kalau mau",
+                "nomes": {
+                    "obras": "Lihat proyek",
+                    "financeiro": "Lihat keuangan",
+                    "rdo": "Laporan harian proyek",
+                    "cronograma": "Jadwal",
+                    "ocorrencias": "Kejadian, pengingat, dan daftar periksa",
+                    "relatorios": "Laporan dan PDF",
+                    "lancar": "Catat transaksi",
+                    "almoxarifado": "Gudang dan pengadaan",
+                    "equipe": "Tim dan penggajian",
+                    "fotos": "Foto dan file",
+                    "convidar": "Undang orang",
+                    "apagar": "Hapus",
+                    "conta": "Akun dan data pribadi"
+                }
+            }
+        },
+        "ligar": {
+            "titulo": "Tiga langkah untuk menghubungkan",
+            "texto": "Koneksi berlaku sampai 180 hari. Kalau 30 hari tidak dipakai, Anda perlu menghubungkan lagi.",
+            "passos": {
+                "copiar": {
+                    "titulo": "Salin alamatnya",
+                    "texto": "Di aplikasi, buka Profil, Akun, AI terhubung. Tempel alamatnya di AI Anda sebagai konektor kustom.",
+                    "tela": "Layar AI terhubung di aplikasi, dengan alamat untuk disalin dan langkah untuk Claude"
+                },
+                "permitir": {
+                    "titulo": "Masuk lalu ketuk Izinkan",
+                    "texto": "Halaman ini milik ObraFácil dan menunjukkan apa saja yang bisa dilakukan AI. Kata sandi Anda tidak pernah sampai ke AI.",
+                    "tela": "Halaman ObraFácil untuk mengizinkan akses AI"
+                },
+                "pronto": {
+                    "titulo": "Terhubung",
+                    "texto": "Aplikasi memberi tahu kalau sudah berhasil. Kembali ke chat dan mulai minta sesuatu.",
+                    "tela": "Layar AI terhubung di aplikasi, dengan pemberitahuan bahwa Claude sudah terhubung"
+                }
+            },
+            "qualTitulo": "AI mana yang Anda pakai?",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "Bisa memakai satu konektor kustom, bahkan di paket gratis. Hubungkan lewat situs webnya, lalu pakai juga di aplikasi Claude di ponsel.",
+                    "artigo": "Hubungkan Claude"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "Dihubungkan lewat situs webnya, di komputer. Ada tidaknya pilihan ini tergantung paket dan akun ChatGPT Anda.",
+                    "artigo": "Hubungkan ChatGPT"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "Google membukanya bertahap, menurut negara dan paket. Kalau pilihannya belum muncul di akun Anda, tunggu dulu.",
+                    "artigo": "Hubungkan Gemini"
+                },
+                "outra": {
+                    "nome": "AI lain",
+                    "texto": "Bisa, asalkan menerima konektor MCP dengan login. Kalau ObraFácil tidak mengenalnya, halaman izin akan memberi tahu.",
+                    "artigo": "Hubungkan AI lain"
+                }
+            },
+            "marcas": "Claude, ChatGPT, dan Gemini adalah merek dagang perusahaan pemiliknya. ObraFácil bukan mitra mereka dan tidak didukung oleh mereka."
+        },
+        "controle": {
+            "titulo": "AI masuk dengan kartu akses Anda",
+            "texto": "Di setiap proyek, AI hanya melihat dan melakukan yang bisa Anda lihat dan lakukan. Kalau di situ Anda insinyur, batasnya sama dengan insinyur.",
+            "teste": {
+                "titulo": "Yang tidak bisa dibatalkan menunggu persetujuan Anda",
+                "pedido": "Hapus laporan tanggal 12 yang dobel.",
+                "previa": "Saya akan menghapus laporan 12 Desember dari Rumah Tinggal Taman Kenanga, beserta 4 foto. Ini tidak bisa dibatalkan.",
+                "nao": "Jangan lakukan",
+                "sim": "Ya, lanjutkan",
+                "ficou": "Tidak ada yang dihapus. Laporannya masih ada di Harian.",
+                "apagou": "Laporan dihapus. Tercatat di Riwayat aktivitas AI.",
+                "deNovo": "Lihat lagi",
+                "aviso": "Contoh dengan izin Hapus aktif. Awalnya izin ini nonaktif. Untuk menghapus proyek, transaksi, pembelian, atau akun, Anda juga harus menyetujuinya di dalam aplikasi."
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "Hanya Anda yang mengubah izin",
+                    "texto": "Aktifkan atau matikan setiap kelompok kapan saja. AI tidak bisa mengaktifkan izin sendiri, dan tidak melakukan pembayaran.",
+                    "tela": "Layar Izin AI di aplikasi"
+                },
+                "registro": {
+                    "titulo": "Yang dilakukan AI tetap tercatat",
+                    "texto": "Aplikasi menyimpan selama 180 hari apa yang dibuat, diubah, atau dihapus AI, lengkap dengan proyek dan jamnya.",
+                    "tela": "Layar Riwayat aktivitas AI di aplikasi, dengan semua catatan hari itu"
+                },
+                "desligar": {
+                    "titulo": "Putuskan koneksi dengan sekali ketuk",
+                    "texto": "AI langsung kehilangan akses. Yang sudah dicatatnya tetap ada di proyek.",
+                    "tela": "Layar AI terhubung di aplikasi, dengan tombol Putuskan koneksi"
+                },
+                "convidados": {
+                    "titulo": "AI milik tamu, Anda yang menentukan",
+                    "texto": "Insinyur, tim, dan klien hanya bisa memakai AI mereka di proyek Anda kalau Anda izinkan.",
+                    "tela": "Layar AI milik tamu di aplikasi, per proyek dan per peran"
+                }
+            },
+            "artigo": "Keamanan dan izin AI"
+        },
+        "voz": {
+            "titulo": "Tangan penuh semen? Bicara saja.",
+            "texto": "Di dalam aplikasi ObraFácil juga ada chat AI. Tahan tombol mikrofon dan ceritakan kejadian di proyek, atau nanti setelah mobil diparkir. Teksnya muncul supaya Anda bisa memeriksanya sebelum dikirim.",
+            "tela": "Chat AI di dalam aplikasi, dengan permintaan laporan, tiga foto, dan draf yang sudah dibuat",
+            "pontos": {
+                "fotos": "Kirim sampai 20 foto sekaligus. Fotonya masuk ke laporan, bukan ke AI.",
+                "chave": "Memakai kunci API dari akun Anthropic (Claude) atau OpenAI (ChatGPT) Anda. Mereka menagih sesuai pemakaian, dan Anda menentukan batas per bulan.",
+                "internet": "Perlu internet. Di Windows tidak ada mikrofon, jadi ditulis."
+            },
+            "artigo": "Cara memakai chat AI di aplikasi"
+        },
+        "planos": {
+            "titulo": "Sudah termasuk di Satu Proyek dan PRO",
+            "texto": "ObraFácil tidak menarik biaya tambahan untuk AI. Paket Gratis tidak punya.",
+            "unica": "Satu proyek dalam satu waktu",
+            "pro": "Proyek tanpa batas"
+        },
+        "faq": {
+            "titulo": "Sebelum menghubungkan",
+            "itens": {
+                "pagar": {
+                    "p": "Apakah saya harus membayar AI-nya?",
+                    "r": "Tergantung AI yang mana. Claude menerima konektor bahkan di paket gratis, dengan batas pemakaiannya. Di ChatGPT, tergantung paket dan akun. Untuk chat di dalam aplikasi, Anthropic atau OpenAI menagih sesuai pemakaian, sampai batas yang Anda pilih. ObraFácil tidak menarik biaya tambahan."
+                },
+                "plano": {
+                    "p": "Paket ObraFácil mana yang saya perlukan?",
+                    "r": "Satu Proyek atau PRO. Paket Gratis tidak punya AI terhubung."
+                },
+                "ve": {
+                    "p": "Apakah AI melihat seluruh isi akun saya?",
+                    "r": "Tidak. AI hanya melihat yang bisa Anda lihat di setiap proyek, dan hanya di kelompok yang izinnya aktif. Foto tidak dilihatnya. Data yang diperiksa dikirim ke perusahaan AI pilihan Anda supaya bisa dijawab."
+                },
+                "treino": {
+                    "p": "Apakah data saya dipakai untuk melatih AI?",
+                    "r": "Itu ditentukan perusahaan AI-nya. Di Claude dan ChatGPT, dengan akun pribadi, Anda memilih di pengaturan apakah percakapan Anda boleh dipakai untuk meningkatkan model. Aturannya bisa berubah: cek di halaman masing-masing."
+                },
+                "erro": {
+                    "p": "Bagaimana kalau AI salah paham?",
+                    "r": "Laporan dimulai sebagai draf, dan hanya Anda yang melihatnya sampai diterbitkan. Sisanya Anda ubah di aplikasi seperti catatan biasa. Selalu periksa angkanya sebelum memutuskan: AI bisa keliru."
+                },
+                "equipe": {
+                    "p": "Apakah tim saya bisa memakainya?",
+                    "r": "Bisa, kalau Anda izinkan. Anda memilih per proyek dan per peran. Setiap tamu memakai AI-nya sendiri, sebatas yang memang bisa ia lihat dan lakukan di proyek itu."
+                },
+                "internet": {
+                    "p": "Apakah bisa tanpa internet?",
+                    "r": "AI memerlukan internet. Bagian lain aplikasi tetap jalan tanpa internet, dan Anda mencatat sendiri seperti biasa."
+                }
+            },
+            "claude": "Privasi di Claude",
+            "chatgpt": "Privasi di ChatGPT"
+        },
+        "faixa": {
+            "titulo": "Anda bicara, AI yang mencatat",
+            "texto": "Hubungkan Claude atau ChatGPT ke ObraFácil, lalu minta laporan, tagihan, dan jadwal lewat chat. Di Satu Proyek dan PRO.",
+            "acao": "Lihat AI di proyek",
+            "legenda": "Contoh percakapan, dengan data contoh"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Impor RAB dan jadwal proyek dari Excel, MS Project",
+        "metaDescricao": "Bawa RAB dan jadwal proyek dari Excel, Google Spreadsheet, MS Project (XML), atau ProjectLibre ke ObraFácil. Mulai gratis.",
+        "nome": "Impor proyek dari file",
+        "titulo": "Jangan mulai dari nol.\n**Bawa file proyek Anda.**",
+        "texto": "Tahap, nilai, tim, dan pembelian langsung masuk ke proyek. Anda lihat sebentar, ubah yang perlu, lalu selesai.",
+        "formatosLinha": "Bisa Excel, Google Spreadsheet, CSV, MS Project yang disimpan sebagai XML, ProjectLibre, dan GanttProject.",
+        "noGratis": "Di paket Gratis, Anda bisa membawa 1 proyek.",
+        "verTudo": "Lihat apa saja yang bisa dibawa",
+        "abertura": "Proyeknya sudah ada di Excel? Bawa ke sini.",
+        "passos": {
+            "escolha": {
+                "titulo": "Pilih filenya",
+                "texto": "Spreadsheet atau jadwal yang sudah Anda pakai. Tidak perlu dirapikan dulu."
+            },
+            "olhada": {
+                "titulo": "Lihat sebentar",
+                "texto": "Semua yang akan masuk ke proyek terlihat. Mau diubah? Ubah langsung di situ."
+            },
+            "criada": {
+                "titulo": "Proyek dibuat",
+                "texto": "Jadwal, keuangan, tim, dan pembelian sudah di tempatnya. Tinggal kerja."
+            }
+        },
+        "planilha": {
+            "arquivo": "rumah taman kenanga.xlsx",
+            "rotulo": "Contoh spreadsheet",
+            "abas": "Sheet di spreadsheet",
+            "aviso": "Contoh spreadsheet dan layar aplikasi dengan data contoh.",
+            "deNovo": "Lihat lagi",
+            "cenas": {
+                "cronograma": {
+                    "aba": "Jadwal",
+                    "tela": "Jadwal proyek di aplikasi, dengan tahap-tahap pertama dan kemajuan masing-masing"
+                },
+                "financeiro": {
+                    "aba": "Uang",
+                    "tela": "Keuangan proyek di aplikasi: saldo, uang masuk, uang keluar, dan yang jatuh tempo 30 hari ke depan"
+                }
+            },
+            "celulas": {
+                "controle": "KONTROL PROYEK",
+                "total": "Nilai kontrak",
+                "etapa": "Tahap",
+                "inicio": "Mulai",
+                "fim": "Selesai",
+                "pronto": "Progres",
+                "valor": "Nilai (Rp)",
+                "dinheiro": "UANG PROYEK",
+                "oque": "Sampai hari ini",
+                "recebido": "Diterima dari klien",
+                "pago": "Sudah dibayar",
+                "aVencer": "Akan jatuh tempo",
+                "empreita": "Borongan dinding",
+                "andaime": "Sewa perancah",
+                "apagar": "Sisa bayar",
+                "areceber": "Sisa tagih",
+                "sobra": "Akan tersisa",
+                "comecou": "Mulai kerja",
+                "entrega": "Serah terima",
+                "anotado": "Catatan",
+                "feito": "beres",
+                "laje": "pelat atas belum dicor",
+                "terreo": "lantai 1 sudah tertutup",
+                "tubos": "sedang pasang pipa",
+                "piso": "klien pilih keramik",
+                "gastos": "Yang sudah dibeli",
+                "dia": "Tanggal",
+                "onde": "Di mana",
+                "bloco": "Bata merah, 12.000",
+                "aco": "Besi D13, 2,4 ton",
+                "concreto": "Beton K-300, 18 m³",
+                "ceramica": "TB Contoh",
+                "ferragens": "Besi Contoh",
+                "concreteira": "Beton Contoh"
+            }
+        },
+        "saida": {
+            "titulo": "Sebelum pergi: bawa Excel yang sudah Anda pakai",
+            "texto": "Buat akun gratis, tanpa kartu, lalu pilih file proyeknya. Tahap, nilai, tim, dan pembelian langsung masuk. Lihat sebentar, selesai."
+        },
+        "inicial": {
+            "p": "Proyek saya sudah ada di Excel. Harus ketik ulang semuanya?",
+            "r": "Tidak. Pilih filenya, lalu tahap, nilai, tim, dan pembelian langsung masuk ke proyek. Anda lihat semuanya dulu dan ubah yang perlu. Bisa Excel, Google Spreadsheet, CSV, MS Project yang disimpan sebagai XML, ProjectLibre, dan GanttProject."
+        },
+        "pagina": {
+            "texto": "RAB di Excel? Jadwal di MS Project? Pilih filenya, dan proyek langsung mulai dengan tahap, nilai, tim, dan pembelian.",
+            "marcas": "Excel dan MS Project adalah merek dagang Microsoft; Google Spreadsheet milik Google. Nama-nama itu, serta ProjectLibre dan GanttProject, disebut di sini hanya untuk menjelaskan file apa yang bisa dibuka aplikasi. ObraFácil tidak terkait dengan satu pun di antaranya.",
+            "formatos": {
+                "titulo": "File apa yang bisa dipakai?",
+                "texto": "Boleh satu file dengan semuanya dalam beberapa sheet, atau beberapa file dari proyek yang sama. Maksimal 20 MB per file.",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "RAB, jadwal, pengeluaran, tim, dan pembelian. Bawa dengan semua sheet yang ada."
+                    },
+                    "google": {
+                        "nome": "Google Spreadsheet",
+                        "texto": "Di spreadsheet, buka File > Download > Microsoft Excel (.xlsx)."
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "Satu tabel per file. Punya lebih dari satu? Pilih semuanya sekaligus."
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "Di Project, buka File > Save As lalu pilih XML Format. File itulah yang dibawa: tahap, tanggal, progres, biaya, dan orang."
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "File dari programnya, persis seperti saat disimpan, mulai versi 1.5.5."
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "File dari programnya, persis seperti saat disimpan."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Semua di tempatnya",
+                "texto": "Yang ada di spreadsheet langsung muncul di bagian aplikasi yang tepat.",
+                "de": "Di spreadsheet",
+                "para": "Di aplikasi",
+                "itens": {
+                    "etapas": {
+                        "de": "Tahap, tanggal, dan progres",
+                        "para": "Jadwal"
+                    },
+                    "valores": {
+                        "de": "Biaya setiap tahap",
+                        "para": "Anggaran tahap"
+                    },
+                    "dinheiro": {
+                        "de": "Yang sudah dibayar dan diterima",
+                        "para": "Keuangan"
+                    },
+                    "contas": {
+                        "de": "Yang akan jatuh tempo",
+                        "para": "Tagihan di Keuangan"
+                    },
+                    "equipe": {
+                        "de": "Tukang, upah harian, borongan",
+                        "para": "Tim"
+                    },
+                    "compras": {
+                        "de": "Semen, bata, genteng",
+                        "para": "Pengadaan"
+                    },
+                    "ferramentas": {
+                        "de": "Molen, perancah, bor",
+                        "para": "Gudang"
+                    },
+                    "recados": {
+                        "de": "Catatan lepas",
+                        "para": "Pengingat"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "Berapa proyek yang bisa dibawa",
+                "texto": "Baru dihitung setelah proyek dibuat. Beberapa file dari proyek yang sama dihitung satu.",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 proyek"
+                    },
+                    "obraUnica": {
+                        "valor": "1 per bulan"
+                    },
+                    "pro": {
+                        "valor": "10 di bulan pertama",
+                        "nota": "lalu 3 per bulan"
+                    }
+                },
+                "leitura": "Di paket Gratis, tagihan mendatang, detail pembelian, dan alat mulai dari yang kedua hanya bisa dilihat. Begitu berlangganan, langsung terbuka."
+            },
+            "faq": {
+                "titulo": "Pertanyaan sebelum membawa proyek",
+                "itens": {
+                    "mudar": {
+                        "p": "Bisa mengubah sesuatu sebelum dibuat?",
+                        "r": "Bisa. Anda lihat semuanya dulu dan ubah yang perlu. Proyek baru dibuat saat Anda memintanya."
+                    },
+                    "arrumar": {
+                        "p": "Apakah spreadsheet-nya harus dirapikan dulu?",
+                        "r": "Tidak. Bawa apa adanya, seperti yang Anda pakai sehari-hari."
+                    },
+                    "project": {
+                        "p": "Jadwal saya ada di MS Project. Bagaimana membawanya?",
+                        "r": "Buka jadwal di Project, masuk ke File > Save As, lalu pilih XML Format. Setelah itu tinggal pilih file tersebut di ObraFácil."
+                    },
+                    "varios": {
+                        "p": "RAB di satu file dan jadwal di file lain. Bagaimana?",
+                        "r": "Pilih keduanya sekaligus. Hasilnya satu proyek, dan dihitung satu."
+                    },
+                    "quantas": {
+                        "p": "Berapa proyek yang bisa dibawa di setiap paket?",
+                        "r": "Di Gratis, 1 proyek. Di Satu Proyek, 1 per bulan. Di PRO, 10 di bulan pertama lalu 3 per bulan."
+                    },
+                    "convite": {
+                        "p": "Apakah tim saya menerima undangan?",
+                        "r": "Tidak. Orang-orangnya masuk ke daftar Anda. Yang mengundang ke aplikasi adalah Anda, kapan pun Anda mau."
+                    },
+                    "aparelho": {
+                        "p": "Bisa di ponsel dan komputer?",
+                        "r": "Bisa di Android, iPhone, Windows, dan browser. Spreadsheet-nya di komputer? Bawa dari sana, dan proyeknya muncul di ponsel."
+                    },
+                    "privacidade": {
+                        "p": "Apakah file saya dikirim ke internet?",
+                        "r": "Hanya kalau Anda setuju kecerdasan buatan ikut membantu membaca. Dalam hal itu, isi spreadsheet dengan semua sheet-nya dikirim ke AI milik Anthropic, yang menentukan setiap bagian itu apa. Sebelumnya, aplikasi menyembunyikan nomor identitas, telepon, email, dan rekening bank yang dikenalinya. Nama, alamat, dan nilai yang tertulis di spreadsheet bisa ikut terkirim. Yang menyalin nilai adalah aplikasi, dan ObraFácil tidak menyimpan filenya. Kalau Anda tidak setuju, file hanya dibaca di perangkat Anda. Jadwal dari MS Project, ProjectLibre, dan GanttProject dibaca sendiri oleh aplikasi. Proyek yang Anda buat tetap ada di akun Anda, seperti yang lain."
+                    }
+                }
+            }
+        }
     }
 }
