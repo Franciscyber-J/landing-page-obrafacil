@@ -138,7 +138,8 @@
             "zip": "Reportes diarios en ZIP y archivos sin conexión",
             "acessoPagoNota": "pago único por obra",
             "p3a": "Por ahora, no",
-            "rUnica": "Tiene todo lo de PRO para una obra activa a la vez. ¿Ya la terminaste? Archívala y empieza la siguiente."
+            "rUnica": "Tiene todo lo de PRO para una obra activa a la vez. ¿Ya la terminaste? Archívala y empieza la siguiente.",
+            "iaNota": "Claude o ChatGPT consulta y anota en tus obras"
         }
     },
     "faq": {
@@ -272,5 +273,241 @@
     "naoEncontrado": {
         "metaDescricao": "Esta dirección no existe en el sitio web de ObraFácil. Ve a la página de inicio o busca lo que necesitas en el Centro de Ayuda.",
         "texto": "La dirección que abriste no existe o cambió de lugar. Empieza por la página de inicio o busca lo que necesitas en el Centro de Ayuda."
+    },
+    "ia": {
+        "metaTitulo": "IA para construcción: Claude y ChatGPT en ObraFácil",
+        "metaDescricao": "Pide el reporte diario, las cuentas por pagar y el cronograma platicando con Claude o ChatGPT. La IA consulta y anota en ObraFácil, con tus permisos.",
+        "titulo": "Cuéntale cómo estuvo el día.\nLa IA llena el reporte de obra.",
+        "demo": {
+            "cenas": {
+                "diario": {
+                    "aba": "Reporte",
+                    "pedido": "Haz el reporte de hoy: colado de la losa de planta alta, descimbrado de las trabes de planta baja, 5 personas, soleado.",
+                    "resposta": "Listo. El reporte de hoy quedó como borrador, con las dos actividades y las 5 personas. Revíselo y publíquelo en la app.",
+                    "registro": "Borrador en el Reporte diario",
+                    "tela": "El reporte diario en la app, con lo que llenó la IA"
+                },
+                "contas": {
+                    "pedido": "¿Cuánto tengo que pagar en los próximos 30 días en Los Encinos?",
+                    "resposta": "{{total}}, en dos cuentas: {{mao}} del destajo de albañilería, que vence en 2 días, y {{andaime}} de la renta de andamios, en 9 días."
+                },
+                "cronograma": {
+                    "pedido": "La estructura ya va al 80%. Anótalo y dime si va a tiempo.",
+                    "resposta": "Estructura quedó al 80%. Va atrasada: ya debería estar terminada.",
+                    "registro": "Estructura al 80%",
+                    "tela": "Línea de tiempo de la obra en la app, con la etapa Estructura al 80% y el aviso de atraso"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "Un día de obra, un pedido a la vez",
+            "momentos": {
+                "cedo": {
+                    "hora": "6:40 a.m.",
+                    "pedido": "¿Qué va atrasado y qué vence esta semana?",
+                    "volta": "Revisa el cronograma y las cuentas y te contesta con una lista, obra por obra."
+                },
+                "canteiro": {
+                    "hora": "10:15 a.m.",
+                    "quando": "en la obra",
+                    "pedido": "Abre una incidencia: humedad en el muro de la recámara principal, prioridad alta.",
+                    "volta": "La incidencia entra a la obra, con la prioridad que le dijiste."
+                },
+                "loja": {
+                    "hora": "1:30 p.m.",
+                    "quando": "en la casa de materiales",
+                    "pedido": "¿Cuánto llevo gastado en muros y albañilería?",
+                    "volta": "Suma lo que está anotado en esa etapa y te da el monto."
+                },
+                "fim": {
+                    "hora": "5:10 p.m.",
+                    "quando": "al terminar la jornada",
+                    "pedido": "Haz el reporte: aplanado de la fachada, 4 albañiles, lluvia después de las tres.",
+                    "volta": "El reporte queda como borrador. Tú lo revisas, pones las fotos y lo publicas."
+                },
+                "noite": {
+                    "hora": "8:00 p.m."
+                }
+            },
+            "chaves": {
+                "nomes": {
+                    "rdo": "Reporte diario"
+                }
+            }
+        },
+        "ligar": {
+            "texto": "La conexión dura hasta 180 días. Si pasas 30 días sin usarla, hay que conectarla de nuevo.",
+            "passos": {
+                "permitir": {
+                    "titulo": "Entra y toca Permitir"
+                }
+            },
+            "ias": {
+                "claude": {
+                    "texto": "Acepta un conector personalizado hasta en el plan gratuito. Lo conectas desde el sitio y luego lo usas también en la app de Claude, en el celular."
+                },
+                "chatgpt": {
+                    "texto": "Se conecta desde el sitio, en la computadora. La opción depende de tu plan y de tu cuenta de ChatGPT."
+                },
+                "gemini": {
+                    "texto": "Google lo está activando poco a poco, según el país y el plan. Si tu cuenta todavía no tiene la opción, hay que esperar."
+                },
+                "outra": {
+                    "texto": "Funciona si acepta conectores MCP con inicio de sesión. Si ObraFácil no la conoce, la página de permitir te avisa."
+                }
+            }
+        },
+        "controle": {
+            "titulo": "La IA entra con tu gafete",
+            "teste": {
+                "pedido": "Elimina el reporte repetido del día 12.",
+                "previa": "Voy a eliminar el reporte del 12 de diciembre de Residencia Los Encinos, con 4 fotos. Esto no se puede deshacer.",
+                "ficou": "No se eliminó nada. El reporte sigue en su lugar.",
+                "apagou": "Reporte eliminado. Queda anotado en Lo que hizo la IA.",
+                "deNovo": "Ver de nuevo"
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "Los interruptores solo los mueves tú"
+                },
+                "registro": {
+                    "titulo": "Lo que hizo queda anotado",
+                    "texto": "La app guarda por 180 días lo que la IA creó, cambió o eliminó, con la obra y la hora."
+                },
+                "desligar": {
+                    "texto": "La IA pierde el acceso en ese mismo momento. Lo que ya anotó se queda en la obra."
+                }
+            }
+        },
+        "voz": {
+            "titulo": "¿Las manos llenas de mezcla? Háblale.",
+            "texto": "ObraFácil también tiene un chat de IA dentro de la app. Mantén presionado el micrófono y cuenta lo que pasó en la obra o, ya estacionado, en la camioneta. El texto aparece para que lo revises antes de enviarlo.",
+            "tela": "Chat de IA dentro de la app, con el pedido del reporte, tres fotos y el borrador creado",
+            "pontos": {
+                "fotos": "Manda hasta 20 fotos junto con el mensaje. Se van al reporte, no a la IA."
+            }
+        },
+        "planos": {
+            "unica": "Una obra a la vez"
+        },
+        "faq": {
+            "itens": {
+                "pagar": {
+                    "r": "Depende de cuál. Claude acepta el conector hasta en el plan gratuito, con sus límites de uso. En ChatGPT depende del plan y de la cuenta. En el chat de adentro de la app, Anthropic u OpenAI cobran lo que uses, hasta el tope que elijas. ObraFácil no cobra nada más."
+                },
+                "ve": {
+                    "r": "No. Ve solo lo que tú puedes ver en cada obra y solo en los grupos que tienen el interruptor activado. Las fotos no las ve. Lo que consulta le llega a la empresa de la IA que elegiste, para que pueda contestar."
+                },
+                "treino": {
+                    "r": "Eso depende de la empresa de la IA. En Claude y en ChatGPT, con una cuenta personal, tú eliges en la configuración si tus conversaciones sirven para mejorar el modelo. La regla puede cambiar: revísala en la página de cada una."
+                },
+                "erro": {
+                    "p": "¿Y si la IA entiende mal algo?",
+                    "r": "El reporte nace como borrador y solo lo ves tú hasta que lo publicas. Lo demás lo cambias en la app, como cualquier otro registro. Revisa siempre los números antes de decidir: la IA puede equivocarse."
+                },
+                "internet": {
+                    "r": "La IA necesita internet. El resto de la app sigue funcionando sin conexión, y anotas a mano como siempre."
+                }
+            }
+        },
+        "faixa": {
+            "titulo": "Tú hablas y la IA lo anota",
+            "texto": "Conecta Claude o ChatGPT a ObraFácil y pide el reporte, las cuentas y el cronograma en una conversación. En Obra Única y en PRO."
+        }
+    },
+    "trazer": {
+        "texto": "Etapas, montos, equipo y compras entran directo a la obra. Le echas un ojo, cambias lo que quieras y listo.",
+        "formatosLinha": "Sirve Excel, Hojas de cálculo de Google, CSV, MS Project guardado en XML, ProjectLibre y GanttProject.",
+        "passos": {
+            "olhada": {
+                "titulo": "Échale un ojo",
+                "texto": "Ves todo lo que va a entrar a la obra. ¿Quieres cambiar algo? Lo cambias ahí mismo."
+            },
+            "criada": {
+                "texto": "Cronograma, finanzas, equipo y compras en su lugar. Ahora sí, a darle a la obra."
+            }
+        },
+        "planilha": {
+            "arquivo": "casa los encinos.xlsx",
+            "deNovo": "Ver de nuevo",
+            "celulas": {
+                "valor": "Monto ($)",
+                "recebido": "Me pagó el cliente",
+                "pago": "Ya pagué",
+                "empreita": "Destajo de albañilería",
+                "andaime": "Renta de andamios",
+                "apagar": "Falta por pagar",
+                "areceber": "Falta por cobrar",
+                "laje": "falta la losa de arriba",
+                "tubos": "metiendo tubería",
+                "piso": "el cliente escoge el piso",
+                "gastos": "Lo que compré",
+                "bloco": "Block 15×20×40, 3,000",
+                "aco": "Varilla 3/8\", 2.4 t",
+                "concreto": "Concreto, 18 m³",
+                "ceramica": "Blockera Ejemplo",
+                "ferragens": "Aceros Ejemplo",
+                "concreteira": "Concretera Ejemplo"
+            }
+        },
+        "saida": {
+            "texto": "Crea tu cuenta gratis, sin tarjeta, y elige el archivo de la obra. Etapas, montos, equipo y compras entran directo. Le echas un ojo y listo."
+        },
+        "inicial": {
+            "p": "Ya tengo la obra en un Excel. ¿Tengo que capturar todo otra vez?",
+            "r": "No. Elige el archivo y las etapas, los montos, el equipo y las compras entran directo a la obra. Ves todo antes y cambias lo que quieras. Sirve Excel, Hojas de cálculo de Google, CSV, MS Project guardado en XML, ProjectLibre y GanttProject."
+        },
+        "pagina": {
+            "texto": "¿El presupuesto en Excel? ¿El cronograma en MS Project? Elige el archivo y la obra ya empieza con etapas, montos, equipo y compras.",
+            "formatos": {
+                "titulo": "¿Qué archivo sirve?",
+                "itens": {
+                    "project": {
+                        "texto": "En Project, ve a Archivo > Guardar como y elige Formato XML. Ese es el archivo que traes: etapas, fechas, avance, costos y personas."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Cada cosa en su lugar",
+                "texto": "Lo que está en la hoja aparece ya en la parte de la app que le toca.",
+                "itens": {
+                    "dinheiro": {
+                        "de": "Lo que ya pagaste y te pagaron"
+                    },
+                    "equipe": {
+                        "de": "Albañil, jornal, destajo"
+                    },
+                    "compras": {
+                        "de": "Cemento, block, lámina"
+                    },
+                    "ferramentas": {
+                        "de": "Revolvedora, andamio, taladro"
+                    }
+                }
+            },
+            "planos": {
+                "leitura": "En el plan Gratis, las cuentas por vencer, los detalles de las compras y las herramientas a partir de la segunda entran solo para consulta. Te suscribes y se desbloquean al momento."
+            },
+            "faq": {
+                "itens": {
+                    "mudar": {
+                        "r": "Sí. Ves todo antes y cambias lo que quieras. La obra solo se crea cuando tú lo dices."
+                    },
+                    "arrumar": {
+                        "r": "No. Tráelo tal como lo usas todos los días."
+                    },
+                    "varios": {
+                        "r": "Elige los dos juntos. Quedan como una sola obra y cuentan como una."
+                    },
+                    "aparelho": {
+                        "p": "¿Funciona en el celular y en la computadora?",
+                        "r": "Funciona en Android, en iPhone, en Windows y en el navegador. ¿Tienes el Excel en la computadora? Tráelo desde ahí y la obra aparece en el celular."
+                    },
+                    "privacidade": {
+                        "r": "Solo si aceptas que la inteligencia artificial ayude con la lectura. En ese caso, el contenido de la hoja, con todas las pestañas, va a la inteligencia artificial de Anthropic, que dice qué es cada parte. Antes, la app oculta los documentos, teléfonos, correos y cuentas de banco que reconoce. Los nombres, direcciones y montos escritos en la hoja pueden ir incluidos. Quien copia los montos es la app, y ObraFácil no guarda el archivo. Si no aceptas, el archivo se lee solo en tu dispositivo. Los cronogramas de MS Project, ProjectLibre y GanttProject los lee la app sola. La obra que creas queda en tu cuenta, como las demás."
+                    }
+                }
+            }
+        }
     }
 }

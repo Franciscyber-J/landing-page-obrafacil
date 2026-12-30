@@ -247,7 +247,11 @@
             "rGratis": "Tem 30 dias para experimentar com 1 obra, sem pagar. Depois, decide se subscreve.",
             "rGratisVarias": "Experimente durante 30 dias com uma das suas obras, sem pagar. Para gerir todas em simultâneo, o plano é o PRO.",
             "rUnica": "Tem tudo do PRO para uma obra ativa de cada vez. Terminou? Arquive-a e comece a próxima.",
-            "rMarca": "No plano grátis, os PDF saem com marca de água."
+            "rMarca": "No plano grátis, os PDF saem com marca de água.",
+            "ia": "IA ligada",
+            "iaNota": "O Claude ou o ChatGPT consulta e regista nas suas obras",
+            "trazer": "Trazer obra de um ficheiro",
+            "trazerNota": "Excel, Google Sheets, MS Project em XML e outros"
         }
     },
     "faq": {
@@ -463,5 +467,334 @@
     "naoEncontrado": {
         "metaDescricao": "Este endereço não existe no site do ObraFácil. Vá para a página inicial ou procure o que precisa no Centro de Ajuda.",
         "texto": "O endereço que abriu não existe ou mudou de sítio. Comece pela página inicial ou procure o que precisa no Centro de Ajuda."
+    },
+    "ia": {
+        "nome": "IA ligada",
+        "metaTitulo": "IA para obras: Claude e ChatGPT no ObraFácil",
+        "metaDescricao": "Peça o relatório diário, as contas a pagar e o cronograma a conversar com o Claude ou o ChatGPT. A IA consulta e regista, com as suas permissões.",
+        "titulo": "Conte como correu o dia.\nA IA preenche o diário da obra.",
+        "texto": "Ligue o Claude ou o ChatGPT ao ObraFácil e peça como pediria a alguém da equipa. O resultado aparece na aplicação.",
+        "soPagos": "Nos planos Obra Única e PRO. O plano Grátis não tem.",
+        "demo": {
+            "escolher": "Exemplos do que pode pedir",
+            "pensando": "A consultar os dados da obra…",
+            "aviso": "Conversa de exemplo. Os ecrãs são da aplicação, com dados de exemplo.",
+            "cenas": {
+                "diario": {
+                    "pedido": "Faz o relatório de hoje: betonagem da laje do 1.º andar, descofragem das vigas do rés do chão, 5 pessoas, sol.",
+                    "resposta": "Já está. O relatório de hoje ficou como rascunho, com as duas atividades e as 5 pessoas. Reveja-o e publique-o na aplicação.",
+                    "tela": "O diário de obra na aplicação, com o que a IA preencheu"
+                },
+                "contas": {
+                    "pedido": "Quanto tenho a pagar nos próximos 30 dias na Quinta da Fonte?",
+                    "resposta": "{{total}}, em duas contas: {{mao}} da subempreitada das alvenarias, que vence daqui a 2 dias, e {{andaime}} do aluguer de andaimes, daqui a 9.",
+                    "tela": "Financeiro da obra na aplicação, com o que há a pagar nos próximos 30 dias"
+                },
+                "cronograma": {
+                    "pedido": "A estrutura já vai em 80%. Regista e diz-me se está dentro do prazo.",
+                    "resposta": "Registei 80% na Estrutura. Está atrasada: já devia estar terminada.",
+                    "tela": "Cronologia da obra na aplicação, com a etapa Estrutura em 80% e o aviso de atraso"
+                }
+            }
+        },
+        "dia": {
+            "texto": "Escreva ou fale à sua maneira. Se faltar alguma informação, ela pode perguntar.",
+            "momentos": {
+                "canteiro": {
+                    "quando": "na obra",
+                    "pedido": "Abre uma ocorrência: infiltração na parede da suíte, prioridade alta."
+                },
+                "loja": {
+                    "quando": "no armazém de materiais",
+                    "pedido": "Quanto já gastei nas alvenarias?"
+                },
+                "fim": {
+                    "quando": "ao fim do dia de trabalho",
+                    "pedido": "Faz o relatório: reboco da fachada, 4 pedreiros, chuva depois das três.",
+                    "volta": "O relatório fica como rascunho no Diário. Confere, junta as fotografias e publica."
+                },
+                "noite": {
+                    "pedido": "Escreve um resumo da semana para eu enviar ao cliente.",
+                    "volta": "O texto aparece pronto na conversa. O envio fica consigo."
+                }
+            },
+            "chaves": {
+                "desligadas": "Liga se quiser",
+                "nomes": {
+                    "rdo": "Relatório diário",
+                    "almoxarifado": "Armazém e compras",
+                    "equipe": "Equipa e folha",
+                    "fotos": "Fotos e ficheiros"
+                }
+            }
+        },
+        "ligar": {
+            "texto": "A ligação dura até 180 dias. Se passar 30 dias sem a usar, é preciso ligar de novo.",
+            "passos": {
+                "copiar": {
+                    "texto": "Na aplicação, abra Perfil, Conta e IA ligada. Cole o endereço na sua IA, como conector personalizado.",
+                    "tela": "Ecrã IA ligada da aplicação, com o endereço para copiar e os passos do Claude"
+                },
+                "permitir": {
+                    "texto": "A página é do ObraFácil e mostra o que a IA vai poder fazer. A sua palavra-passe nunca vai para a IA."
+                },
+                "pronto": {
+                    "titulo": "Ligada",
+                    "texto": "A aplicação avisa que já está. Volte à conversa e faça o primeiro pedido.",
+                    "tela": "Ecrã IA ligada da aplicação, a avisar que o Claude está ligado"
+                }
+            },
+            "qualTitulo": "Que IA usa?",
+            "ias": {
+                "claude": {
+                    "texto": "Aceita um conector personalizado até no plano gratuito. Liga-se pelo site e depois também se usa na aplicação do Claude, no telemóvel."
+                },
+                "chatgpt": {
+                    "texto": "Liga-se pelo site, no computador. A opção depende do seu plano e da sua conta no ChatGPT."
+                },
+                "gemini": {
+                    "texto": "A Google está a disponibilizar aos poucos, por país e plano. Se a opção ainda não aparece na sua conta, é preciso esperar."
+                },
+                "outra": {
+                    "texto": "Funciona se aceitar conectores MCP com início de sessão. Se o ObraFácil não a conhecer, a página de permitir avisa."
+                }
+            },
+            "marcas": "Claude, ChatGPT e Gemini são marcas das empresas que as detêm. O ObraFácil não é parceiro delas nem tem o seu apoio."
+        },
+        "controle": {
+            "titulo": "A IA entra com o seu cartão de acesso",
+            "texto": "Em cada obra, a IA vê e faz só o que a sua conta pode ver e fazer. Onde tem o papel de engenheiro, ela para onde o engenheiro para.",
+            "teste": {
+                "titulo": "O que não tem volta espera pelo seu sim",
+                "pedido": "Apaga o relatório repetido do dia 12.",
+                "previa": "Vou apagar o relatório de 12 de dezembro da Moradia T4 Quinta da Fonte, com 4 fotografias. Isto não tem volta.",
+                "ficou": "Nada foi apagado. O relatório continua no Diário.",
+                "apagou": "Relatório apagado. Fica registado em O que a IA fez.",
+                "aviso": "Exemplo com a chave Apagar ligada. De origem vem desligada. Apagar uma obra, um lançamento, uma compra ou a conta pede também o seu sim dentro da aplicação."
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "As chaves só mudam pela sua mão",
+                    "texto": "Ligue e desligue cada grupo na hora. A IA não consegue ligar nenhuma chave, e pagamentos não faz.",
+                    "tela": "Ecrã Chaves da IA na aplicação"
+                },
+                "registro": {
+                    "titulo": "O que ela fez fica registado",
+                    "texto": "A aplicação guarda durante 180 dias o que a IA criou, mudou ou apagou, com a obra e a hora.",
+                    "tela": "Ecrã O que a IA fez na aplicação, com cada registo do dia"
+                },
+                "desligar": {
+                    "titulo": "Para desligar, basta um toque",
+                    "texto": "A IA perde o acesso nesse momento. O que já registou continua na obra.",
+                    "tela": "Ecrã IA ligada da aplicação, com o botão Desconectar"
+                },
+                "convidados": {
+                    "titulo": "A IA dos convidados depende de si",
+                    "texto": "Engenheiro, equipa e cliente só usam a IA deles na sua obra com a sua autorização.",
+                    "tela": "Ecrã IA dos convidados na aplicação, por obra e por função"
+                }
+            }
+        },
+        "voz": {
+            "texto": "O ObraFácil também tem um chat de IA dentro da aplicação. Mantenha o microfone premido e conte o que se passou na obra ou, já parado, na carrinha. O texto aparece para conferir antes de enviar.",
+            "tela": "Chat de IA dentro da aplicação, com o pedido do relatório, três fotografias e o rascunho criado",
+            "pontos": {
+                "fotos": "Envie até 20 fotografias de uma vez. Vão para o relatório, não para a IA.",
+                "chave": "Usa a chave de API da sua conta na Anthropic (Claude) ou na OpenAI (ChatGPT). Elas cobram pelo uso, e o teto por mês é definido por si.",
+                "internet": "Precisa de internet. No Windows não há microfone: escreve-se."
+            },
+            "artigo": "Como usar o chat de IA na aplicação"
+        },
+        "planos": {
+            "texto": "O ObraFácil não cobra mais nada pela IA. O plano Grátis não tem.",
+            "unica": "Uma obra de cada vez"
+        },
+        "faq": {
+            "itens": {
+                "pagar": {
+                    "p": "Tenho de pagar a IA?",
+                    "r": "Depende de qual. O Claude aceita o conector até no plano gratuito, com os limites de utilização dele. No ChatGPT, depende do plano e da conta. No chat dentro da aplicação, a Anthropic ou a OpenAI cobra o que usar, até ao teto que escolher. O ObraFácil não cobra mais nada."
+                },
+                "plano": {
+                    "p": "De que plano do ObraFácil preciso?",
+                    "r": "Do Obra Única ou do PRO. O Grátis não tem a IA ligada."
+                },
+                "ve": {
+                    "r": "Não. Vê só o que a sua conta pode ver em cada obra e só nos grupos com a chave ligada. As fotografias não vê. O que consulta vai para a empresa da IA que escolheu, para ela responder."
+                },
+                "treino": {
+                    "p": "Os meus dados treinam a IA?",
+                    "r": "Isso é com a empresa da IA. No Claude e no ChatGPT, em conta pessoal, escolhe nas definições se as suas conversas podem servir para melhorar o modelo. A regra pode mudar: confirme na página de cada uma."
+                },
+                "erro": {
+                    "p": "E se a IA perceber mal?",
+                    "r": "O relatório nasce como rascunho, e mais ninguém o vê até publicar. O resto muda-se na aplicação, como qualquer registo. Confira sempre os números antes de decidir: a IA pode enganar-se."
+                },
+                "equipe": {
+                    "p": "A minha equipa pode usar?",
+                    "r": "Pode, com a sua autorização. Escolhe por obra e por função. Cada convidado usa a IA dele, com o que já pode ver e fazer nessa obra."
+                },
+                "internet": {
+                    "r": "A IA precisa de internet. O resto da aplicação continua a funcionar sem ela, e regista à mão como sempre."
+                }
+            }
+        },
+        "faixa": {
+            "titulo": "Fale, e a IA regista na obra",
+            "texto": "Ligue o Claude ou o ChatGPT ao ObraFácil e peça o relatório, as contas e o cronograma numa conversa. No Obra Única e no PRO."
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Importar orçamento de obra: Excel, MS Project e mais",
+        "metaDescricao": "Traga o orçamento e o cronograma da obra do Excel, Google Sheets, MS Project (XML) ou ProjectLibre. Comece grátis no ObraFácil.",
+        "nome": "Trazer a obra de um ficheiro",
+        "titulo": "Não comece do zero.\n**Traga o ficheiro da obra.**",
+        "texto": "Etapas, valores, equipa e compras entram logo na obra. Dá uma vista de olhos, muda o que quiser e está feito.",
+        "formatosLinha": "Serve Excel, Google Sheets, CSV, MS Project guardado em XML, ProjectLibre e GanttProject.",
+        "noGratis": "No plano Grátis, pode trazer 1 obra.",
+        "verTudo": "Ver o que pode trazer",
+        "abertura": "Já tem a obra num Excel? Traga-a.",
+        "passos": {
+            "escolha": {
+                "titulo": "Escolha o ficheiro",
+                "texto": "A folha de cálculo ou o cronograma que já usa. Não precisa de arrumar nada antes."
+            },
+            "olhada": {
+                "titulo": "Dê uma vista de olhos",
+                "texto": "Vê tudo o que vai entrar na obra. Quer mudar? Muda logo ali."
+            },
+            "criada": {
+                "texto": "Cronograma, financeiro, equipa e compras no sítio. Agora é tocar a obra para a frente."
+            }
+        },
+        "planilha": {
+            "arquivo": "moradia quinta da fonte.xlsx",
+            "rotulo": "Folha de cálculo de exemplo",
+            "abas": "Separadores da folha",
+            "aviso": "Folha de exemplo e ecrã da aplicação com dados de exemplo.",
+            "cenas": {
+                "cronograma": {
+                    "tela": "Cronograma da obra na aplicação, com as primeiras etapas e o avanço de cada uma"
+                },
+                "financeiro": {
+                    "tela": "Financeiro da obra na aplicação, com saldo, entradas, saídas e o que vence nos próximos 30 dias"
+                }
+            },
+            "celulas": {
+                "valor": "Valor (€)",
+                "empreita": "Subempreitada alvenarias",
+                "andaime": "Aluguer de andaimes",
+                "comecou": "Início da obra",
+                "anotado": "Notas",
+                "terreo": "rés do chão fechado",
+                "tubos": "a passar os tubos",
+                "piso": "cliente a escolher o chão",
+                "bloco": "Tijolo térmico, 4000",
+                "aco": "Varão A500, 2,4 t",
+                "concreto": "Betão C25/30, 18 m³",
+                "ferragens": "Ferro Exemplo",
+                "concreteira": "Betão Exemplo"
+            }
+        },
+        "saida": {
+            "titulo": "Antes de sair: traga a folha de cálculo que já usa",
+            "texto": "Crie a conta grátis, sem cartão, e escolha o ficheiro da obra. Etapas, valores, equipa e compras entram logo. Dá uma vista de olhos e está feito."
+        },
+        "inicial": {
+            "p": "Já tenho a obra num Excel. Tenho de escrever tudo outra vez?",
+            "r": "Não. Escolha o ficheiro e as etapas, os valores, a equipa e as compras entram logo na obra. Vê tudo antes e muda o que quiser. Serve Excel, Google Sheets, CSV, MS Project guardado em XML, ProjectLibre e GanttProject."
+        },
+        "pagina": {
+            "texto": "Tem o orçamento no Excel? O cronograma no MS Project? Escolha o ficheiro e a obra já começa com etapas, valores, equipa e compras.",
+            "marcas": "Excel e MS Project são marcas da Microsoft; Google Sheets, da Google. Estas, o ProjectLibre e o GanttProject aparecem aqui só para dizer que ficheiros a aplicação abre. O ObraFácil não tem ligação a nenhum deles.",
+            "formatos": {
+                "titulo": "Que ficheiro serve?",
+                "texto": "Pode ser um só, com tudo em separadores, ou vários da mesma obra. Até 20 MB cada.",
+                "itens": {
+                    "excel": {
+                        "texto": "Orçamento, cronograma, despesas, equipa e compras. Traga com os separadores que tiver."
+                    },
+                    "google": {
+                        "nome": "Google Sheets",
+                        "texto": "Na folha, vá a Ficheiro > Transferir > Microsoft Excel (.xlsx)."
+                    },
+                    "csv": {
+                        "texto": "Uma tabela por ficheiro. Tem mais do que uma? Escolha todas juntas."
+                    },
+                    "project": {
+                        "texto": "No Project, vá a Ficheiro > Guardar Como e escolha Formato XML. É esse o ficheiro que traz: etapas, datas, avanço, custos e pessoas."
+                    },
+                    "projectlibre": {
+                        "texto": "O ficheiro do programa, tal como ele o guarda, a partir da versão 1.5.5."
+                    },
+                    "gantt": {
+                        "texto": "O ficheiro do programa, tal como ele o guarda."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Cada coisa no seu sítio",
+                "texto": "O que está na folha aparece logo na parte certa da aplicação.",
+                "de": "Na folha de cálculo",
+                "para": "Na aplicação",
+                "itens": {
+                    "equipe": {
+                        "de": "Pedreiro, jorna, subempreitada",
+                        "para": "Equipa"
+                    },
+                    "compras": {
+                        "de": "Cimento, tijolo, telha",
+                        "para": "Compras"
+                    },
+                    "ferramentas": {
+                        "de": "Betoneira, andaime, berbequim",
+                        "para": "Armazém"
+                    },
+                    "recados": {
+                        "de": "As notas soltas"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "Quantas obras pode trazer",
+                "texto": "Só conta quando a obra é criada. Vários ficheiros da mesma obra contam como uma.",
+                "leitura": "No Grátis, as contas a vencer, os pormenores das compras e as ferramentas a partir da segunda entram só para consulta. Subscreve e fica tudo disponível na hora."
+            },
+            "faq": {
+                "itens": {
+                    "mudar": {
+                        "p": "Posso mudar alguma coisa antes de criar?",
+                        "r": "Pode. Vê tudo antes e muda o que quiser. A obra só é criada quando der a ordem."
+                    },
+                    "arrumar": {
+                        "p": "Tenho de arrumar a folha antes?",
+                        "r": "Não. Traga-a tal como a usa no dia a dia."
+                    },
+                    "project": {
+                        "p": "O meu cronograma está no MS Project. Como o trago?",
+                        "r": "Abra o cronograma no Project, vá a Ficheiro > Guardar Como e escolha Formato XML. Depois é só escolher esse ficheiro no ObraFácil."
+                    },
+                    "varios": {
+                        "p": "O orçamento está num ficheiro e o cronograma noutro. E agora?",
+                        "r": "Escolha os dois juntos. Ficam uma obra só, e contam como uma."
+                    },
+                    "quantas": {
+                        "p": "Quantas obras posso trazer em cada plano?"
+                    },
+                    "convite": {
+                        "p": "A minha equipa recebe convite?",
+                        "r": "Não. As pessoas entram na sua lista. O convite para a aplicação sai só de si, quando quiser."
+                    },
+                    "aparelho": {
+                        "p": "Funciona no telemóvel e no computador?",
+                        "r": "Funciona no Android, no iPhone, no Windows e no navegador. A folha está no computador? Traga-a por lá e a obra aparece no telemóvel."
+                    },
+                    "privacidade": {
+                        "p": "O meu ficheiro vai para a internet?",
+                        "r": "Só se aceitar que a inteligência artificial ajude na leitura. Nesse caso, o conteúdo da folha de cálculo, com todos os separadores, vai para a inteligência artificial da Anthropic, que diz o que é cada parte. Antes, a aplicação oculta os documentos, telefones, e-mails e contas bancárias que reconhece. Nomes, moradas e valores escritos na folha podem ir incluídos. Quem copia os valores é a aplicação, e o ObraFácil não guarda o ficheiro. Se não aceitar, o ficheiro é lido só no seu dispositivo. Os cronogramas do MS Project, do ProjectLibre e do GanttProject, a aplicação lê-os sozinha. A obra que criar fica na sua conta, como as outras."
+                    }
+                }
+            }
+        }
     }
 }

@@ -668,7 +668,7 @@
                     },
                     "privacidade": {
                         "p": "O meu arquivo vai para a internet?",
-                        "r": "O arquivo é lido no seu aparelho e não é enviado inteiro a ninguém. Para separar o que é cada coluna, um resumo de partes da planilha pode ir para a inteligência artificial da Anthropic: os nomes do arquivo e das abas, os títulos e algumas linhas de exemplo. Antes, o app tira documentos, telefones, e-mails, chaves PIX e contas de banco que reconhece e troca por números os nomes das colunas de pessoas. Um nome escrito no meio de outro texto pode ir junto. Quem copia os valores é o app, e o ObraFácil não guarda o arquivo. A obra que você cria fica na sua conta, como as outras."
+                        "r": "Só se você aceitar que a inteligência artificial ajude na leitura. Nesse caso, o conteúdo da planilha, com todas as abas, vai para a inteligência artificial da Anthropic, que diz o que é cada parte. Antes, o app esconde os documentos, telefones, e-mails, chaves PIX e contas de banco que reconhece. Nomes, endereços e valores escritos na planilha podem ir junto. Quem copia os valores é o app, e o ObraFácil não guarda o arquivo. Se você não aceitar, o arquivo é lido só no seu aparelho. Cronograma do MS Project, do ProjectLibre e do GanttProject o app lê sozinho. A obra que você cria fica na sua conta, como as outras."
                     }
                 }
             },

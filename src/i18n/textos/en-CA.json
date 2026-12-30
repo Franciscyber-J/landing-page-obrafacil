@@ -56,5 +56,63 @@
     "naoEncontrado": {
         "metaDescricao": "This address doesn't exist on the ObraFácil website. Go to the home page or find what you need in the Help Centre.",
         "texto": "The address you opened doesn't exist or has moved. Start from the home page or find what you need in the Help Centre."
+    },
+    "ia": {
+        "demo": {
+            "cenas": {
+                "diario": {
+                    "pedido": "Write today's daily log: second-floor slab poured, formwork stripped from the main-floor beams, 5 people on site, sunny.",
+                    "resposta": "Done. Today's daily log is saved as a draft, with both activities and the 5 people. Review it and publish it in the app."
+                },
+                "contas": {
+                    "pedido": "How much do I have to pay in the next 30 days at Lakeview?",
+                    "resposta": "{{total}}, in two bills: {{mao}} for the masonry labour, due in 2 days, and {{andaime}} for the scaffolding rental, due in 9."
+                },
+                "cronograma": {
+                    "resposta": "Framing is now at 80%. It's running late: it should be finished by now.",
+                    "tela": "The project timeline in the app, with Framing at 80% and the late warning"
+                }
+            }
+        },
+        "dia": {
+            "momentos": {
+                "cedo": {
+                    "hora": "6:40 a.m."
+                },
+                "canteiro": {
+                    "hora": "10:15 a.m."
+                },
+                "loja": {
+                    "hora": "1:30 p.m.",
+                    "quando": "at the building supply store"
+                },
+                "fim": {
+                    "hora": "5:10 p.m."
+                },
+                "noite": {
+                    "hora": "8:00 p.m."
+                }
+            }
+        },
+        "controle": {
+            "teste": {
+                "previa": "I'm going to delete the December 12 daily log for Lakeview Residence, with 4 photos. This can't be undone."
+            }
+        }
+    },
+    "trazer": {
+        "planilha": {
+            "arquivo": "lakeview house.xlsx",
+            "celulas": {
+                "empreita": "Masonry labour",
+                "terreo": "main floor closed in",
+                "bloco": "Concrete blocks 20 cm, 1,500",
+                "aco": "Rebar 15M, 2.4 t",
+                "concreto": "Concrete 32 MPa, 18 m³",
+                "ceramica": "Example Block Ltd.",
+                "ferragens": "Example Steel Ltd.",
+                "concreteira": "Example Ready-Mix Ltd."
+            }
+        }
     }
 }

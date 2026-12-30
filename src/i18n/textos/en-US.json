@@ -210,7 +210,15 @@
             "rGratisVarias": "Try it for 30 days with one of your projects, at no cost. To run them all at once, PRO is the plan.",
             "rUnica": "You get every PRO feature for one active project at a time. Finished? Archive it and start the next.",
             "rPro": "PRO is the only plan with no limit on active projects.",
-            "rMarca": "On the free plan, PDFs come with a watermark."
+            "rMarca": "On the free plan, PDFs come with a watermark.",
+            "ia": "Connected AI",
+            "iaNota": "Claude or ChatGPT looks up and logs things on your projects",
+            "trazer": "Bring in a project from a file",
+            "trazerNota": "Excel, Google Sheets, MS Project as XML and others",
+            "trazerGratis": "1 project",
+            "trazerUnica": "1 a month",
+            "trazerPro": "10 in the first month",
+            "trazerProNota": "then 3 a month"
         }
     },
     "popup": {
@@ -745,5 +753,459 @@
         "titulo": "Page **not found**",
         "texto": "The address you opened doesn't exist or has moved. Start from the home page or find what you need in the Help Center.",
         "inicio": "Go to the home page"
+    },
+    "ia": {
+        "nome": "Connected AI",
+        "menu": "AI",
+        "metaTitulo": "AI for construction: Claude and ChatGPT in ObraFácil",
+        "metaDescricao": "Ask Claude or ChatGPT for the daily log, the bills due and the schedule in a chat. The AI looks up and logs it in ObraFácil, with your permissions.",
+        "titulo": "Tell it how the day went.\nThe AI fills in the daily log.",
+        "texto": "Connect Claude or ChatGPT to ObraFácil and ask the way you'd ask someone on your crew. The result shows up in the app.",
+        "verComo": "See how to connect",
+        "soPagos": "Included in Single Project and PRO. Not in the Free plan.",
+        "demo": {
+            "escolher": "Sample requests",
+            "pausar": "Pause the example",
+            "continuar": "Resume the example",
+            "voce": "You",
+            "ia": "Your AI",
+            "pensando": "Checking the project data…",
+            "aviso": "Sample chat. The screens are from the app, with sample data.",
+            "cenas": {
+                "diario": {
+                    "aba": "Daily log",
+                    "pedido": "Write up today's daily log: poured the second-floor slab, stripped the first-floor beam forms, 5 people on site, sunny.",
+                    "resposta": "Done. Today's daily log is saved as a draft, with both activities and the 5 people. Check it and publish it in the app.",
+                    "registro": "Draft in the Daily log",
+                    "tela": "The daily log in the app, filled in by the AI"
+                },
+                "contas": {
+                    "aba": "Bills",
+                    "pedido": "How much do I have to pay in the next 30 days at Maple Grove?",
+                    "resposta": "{{total}}, in two bills: {{mao}} for the masonry sub, due in 2 days, and {{andaime}} for the scaffolding rental, due in 9.",
+                    "registro": "The number in Financial",
+                    "tela": "The project's finances in the app, with what's due in the next 30 days"
+                },
+                "cronograma": {
+                    "aba": "Schedule",
+                    "pedido": "Framing is at 80%. Update it and tell me if it's on schedule.",
+                    "resposta": "Framing and structure is now at 80%. It's running late: it should be finished by now.",
+                    "registro": "Framing at 80%",
+                    "tela": "The project timeline in the app, with Framing and structure at 80% and the late warning"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "A day on the job, one request at a time",
+            "texto": "Type it or say it your own way. If something's missing, it may ask.",
+            "artigo": "Everything the AI can do",
+            "momentos": {
+                "cedo": {
+                    "hora": "6:40 AM",
+                    "quando": "before you head out",
+                    "pedido": "What's running late, and what's due this week?",
+                    "volta": "It checks the schedule and the bills and answers with a list, project by project."
+                },
+                "canteiro": {
+                    "hora": "10:15 AM",
+                    "quando": "on the job site",
+                    "pedido": "Open an issue: water leak in the master bedroom wall, high priority.",
+                    "volta": "The issue goes into the project, with the priority you gave it."
+                },
+                "loja": {
+                    "hora": "1:30 PM",
+                    "quando": "at the supply house",
+                    "pedido": "How much have I spent on masonry so far?",
+                    "volta": "It adds up what's logged to that stage and gives you the number."
+                },
+                "fim": {
+                    "hora": "5:10 PM",
+                    "quando": "end of the shift",
+                    "pedido": "Do the daily log: stucco on the front wall, 4 masons, rain after three.",
+                    "volta": "The daily log stays as a draft. You check it, add the photos and publish."
+                },
+                "noite": {
+                    "hora": "8:00 PM",
+                    "quando": "at home",
+                    "pedido": "Write a summary of the week for me to send the client.",
+                    "volta": "The text comes back ready in the chat. You're the one who sends it."
+                }
+            },
+            "chaves": {
+                "titulo": "What it can do",
+                "ligadas": "On from the start",
+                "desligadas": "Turn on if you want",
+                "nomes": {
+                    "obras": "View projects",
+                    "financeiro": "View finances",
+                    "rdo": "Daily log",
+                    "cronograma": "Schedule",
+                    "ocorrencias": "Issues, reminders and checklists",
+                    "relatorios": "Reports and PDF",
+                    "lancar": "Add financial entries",
+                    "almoxarifado": "Inventory and supplies",
+                    "equipe": "Team and payroll",
+                    "fotos": "Photos and files",
+                    "convidar": "Invite people",
+                    "apagar": "Delete",
+                    "conta": "Account and personal data"
+                }
+            }
+        },
+        "ligar": {
+            "titulo": "Three steps to connect",
+            "texto": "The connection lasts up to 180 days. After 30 days without using it, you'll need to connect again.",
+            "passos": {
+                "copiar": {
+                    "titulo": "Copy the address",
+                    "texto": "In the app, open Profile, Account, Connected AI. Paste the address into your AI as a custom connector.",
+                    "tela": "The Connected AI screen in the app, with the address to copy and the steps for Claude"
+                },
+                "permitir": {
+                    "titulo": "Sign in and tap Allow",
+                    "texto": "It's an ObraFácil page, and it shows what the AI will be able to do. Your password never goes to the AI.",
+                    "tela": "The ObraFácil page where you allow the AI's access"
+                },
+                "pronto": {
+                    "titulo": "Connected",
+                    "texto": "The app tells you it worked. Go back to the chat and ask for the first thing.",
+                    "tela": "The Connected AI screen in the app, saying Claude is connected"
+                }
+            },
+            "qualTitulo": "Which AI do you use?",
+            "ias": {
+                "claude": {
+                    "nome": "Claude",
+                    "texto": "Takes one custom connector, even on the free plan. You connect on the website and then use it in the Claude app on your phone too.",
+                    "artigo": "Connect Claude"
+                },
+                "chatgpt": {
+                    "nome": "ChatGPT",
+                    "texto": "You connect on the website, from a computer. The option depends on your ChatGPT plan and account.",
+                    "artigo": "Connect ChatGPT"
+                },
+                "gemini": {
+                    "nome": "Gemini",
+                    "texto": "Google is rolling it out bit by bit, by country and plan. If your account doesn't show the option yet, you'll have to wait.",
+                    "artigo": "Connect Gemini"
+                },
+                "outra": {
+                    "nome": "Another AI",
+                    "texto": "It works if it takes MCP connectors with sign-in. If ObraFácil doesn't know that AI, the Allow page tells you.",
+                    "artigo": "Connect another AI"
+                }
+            },
+            "marcas": "Claude, ChatGPT and Gemini are trademarks of the companies that own them. ObraFácil is not a partner of theirs and is not endorsed by them."
+        },
+        "controle": {
+            "titulo": "The AI works under your badge",
+            "texto": "On each project, it sees and does only what you can see and do. Where you're the engineer, it stops where the engineer stops.",
+            "teste": {
+                "titulo": "What can't be undone waits for your yes",
+                "pedido": "Delete the duplicate daily log from the 12th.",
+                "previa": "I'm going to delete the December 12 daily log for Maple Grove Residence, with 4 photos. This can't be undone.",
+                "nao": "Don't do it",
+                "sim": "Yes, go ahead",
+                "ficou": "Nothing was deleted. The daily log is still there.",
+                "apagou": "Daily log deleted. It's on record in What the AI did.",
+                "deNovo": "Try it again",
+                "aviso": "Example with the Delete switch on. It comes turned off. Deleting a project, a financial entry, a purchase or your account also needs your yes inside the app."
+            },
+            "provas": {
+                "chaves": {
+                    "titulo": "Only you flip the switches",
+                    "texto": "Turn each group on or off right away. The AI can't turn a switch on, and it doesn't make payments.",
+                    "tela": "The AI switches screen in the app"
+                },
+                "registro": {
+                    "titulo": "What it did stays on record",
+                    "texto": "For 180 days, the app keeps what the AI created, changed or deleted, with the project and the time.",
+                    "tela": "The What the AI did screen in the app, with each entry of the day"
+                },
+                "desligar": {
+                    "titulo": "One tap to disconnect",
+                    "texto": "The AI loses access on the spot. What it already logged stays in the project.",
+                    "tela": "The Connected AI screen in the app, with the Disconnect button"
+                },
+                "convidados": {
+                    "titulo": "Your guests' AI is up to you",
+                    "texto": "Engineers, crew and clients can only use their own AI on your project if you allow it.",
+                    "tela": "The Guests' AI screen in the app, by project and by role"
+                }
+            },
+            "artigo": "AI security and switches"
+        },
+        "voz": {
+            "titulo": "Hands covered in mortar? Just talk.",
+            "texto": "ObraFácil also has an AI chat inside the app. Hold the microphone and say what happened on site, or once you're parked in the truck. The text shows up for you to check before you send it.",
+            "tela": "The AI chat inside the app, with the daily log request, three photos and the draft it created",
+            "pontos": {
+                "fotos": "Send up to 20 photos along with it. They go to the daily log, not to the AI.",
+                "chave": "It uses the API key from your own Anthropic (Claude) or OpenAI (ChatGPT) account. They charge for what you use, and you set a monthly cap.",
+                "internet": "It needs internet. On Windows there's no microphone, so you type."
+            },
+            "artigo": "How to use the AI chat in the app"
+        },
+        "planos": {
+            "titulo": "Included in Single Project and PRO",
+            "texto": "ObraFácil doesn't charge extra for the AI. The Free plan doesn't have it.",
+            "unica": "One project at a time",
+            "pro": "Unlimited projects"
+        },
+        "faq": {
+            "titulo": "Before you connect",
+            "itens": {
+                "pagar": {
+                    "p": "Do I have to pay for the AI?",
+                    "r": "It depends on the AI. Claude takes the connector even on its free plan, within its usage limits. With ChatGPT, it depends on your plan and account. In the chat inside the app, Anthropic or OpenAI charges for what you use, up to the cap you choose. ObraFácil doesn't charge extra."
+                },
+                "plano": {
+                    "p": "Which ObraFácil plan do I need?",
+                    "r": "Single Project or PRO. The Free plan doesn't have connected AI."
+                },
+                "ve": {
+                    "p": "Does the AI see everything in my account?",
+                    "r": "No. It sees only what you can see on each project, and only in the groups you have switched on. It doesn't see the photos. What it looks up goes to the company behind the AI you chose, so it can answer."
+                },
+                "treino": {
+                    "p": "Is my data used to train the AI?",
+                    "r": "That's up to the AI company. With Claude and ChatGPT, on a personal account, you choose in the settings whether your chats can be used to improve the model. The rules can change: check each company's page."
+                },
+                "erro": {
+                    "p": "What if the AI gets something wrong?",
+                    "r": "The daily log starts as a draft, and only you see it until you publish. Anything else you fix in the app, like any other entry. Always check the numbers before you decide: AI can make mistakes."
+                },
+                "equipe": {
+                    "p": "Can my team use it?",
+                    "r": "Yes, if you allow it. You choose by project and by role. Each guest uses their own AI, with what they can already see and do on that project."
+                },
+                "internet": {
+                    "p": "Does it work without internet?",
+                    "r": "The AI needs internet. The rest of the app keeps working without it, and you log things by hand as usual."
+                }
+            },
+            "claude": "Privacy at Claude",
+            "chatgpt": "Privacy at ChatGPT"
+        },
+        "faixa": {
+            "titulo": "You talk, the AI logs it",
+            "texto": "Connect Claude or ChatGPT to ObraFácil and ask for the daily log, the bills and the schedule in a chat. In Single Project and PRO.",
+            "acao": "See the AI at work",
+            "legenda": "Sample chat, with sample data"
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Import a construction schedule from Excel or MS Project",
+        "metaDescricao": "Bring your estimate and schedule from Excel, Google Sheets, MS Project (XML) or ProjectLibre into ObraFácil. Start free.",
+        "nome": "Bring in a project from a file",
+        "titulo": "Don't start from scratch.\n**Bring in your project file.**",
+        "texto": "Stages, costs, team and purchases go straight into the project. You look it over, change what you want, and that's it.",
+        "formatosLinha": "Works with Excel, Google Sheets, CSV, MS Project saved as XML, ProjectLibre and GanttProject.",
+        "noGratis": "The Free plan lets you bring in 1 project.",
+        "verTudo": "See what you can bring in",
+        "abertura": "Already have the job in a spreadsheet? Bring it in.",
+        "passos": {
+            "escolha": {
+                "titulo": "Choose the file",
+                "texto": "The spreadsheet or schedule you already use. No need to clean it up first."
+            },
+            "olhada": {
+                "titulo": "Look it over",
+                "texto": "You see everything that's going into the project. Want to change something? Change it right there."
+            },
+            "criada": {
+                "titulo": "Project created",
+                "texto": "Schedule, finances, team and purchases in place. Now go build."
+            }
+        },
+        "planilha": {
+            "arquivo": "maple grove house.xlsx",
+            "rotulo": "Sample spreadsheet",
+            "abas": "Spreadsheet tabs",
+            "aviso": "Sample spreadsheet and app screen, with sample data.",
+            "deNovo": "Play again",
+            "cenas": {
+                "cronograma": {
+                    "aba": "Schedule",
+                    "tela": "The project schedule in the app, with the first stages and how far along each one is"
+                },
+                "financeiro": {
+                    "aba": "Money",
+                    "tela": "The project's finances in the app, with balance, money in, money out and what's due in the next 30 days"
+                }
+            },
+            "celulas": {
+                "controle": "JOB TRACKER",
+                "total": "Contract total",
+                "etapa": "Stage",
+                "inicio": "Start",
+                "fim": "End",
+                "pronto": "Done",
+                "valor": "Amount ($)",
+                "dinheiro": "JOB MONEY",
+                "oque": "To date",
+                "recebido": "Got from client",
+                "pago": "Paid out",
+                "aVencer": "Coming due",
+                "empreita": "Masonry sub",
+                "andaime": "Scaffolding rental",
+                "apagar": "Still to pay",
+                "areceber": "Still to collect",
+                "sobra": "Left over",
+                "comecou": "Started",
+                "entrega": "Handover",
+                "anotado": "Notes",
+                "feito": "done",
+                "laje": "upper slab still to pour",
+                "terreo": "first floor closed in",
+                "tubos": "running the pipes",
+                "piso": "client picking the tile",
+                "gastos": "What I bought",
+                "dia": "Date",
+                "onde": "Where",
+                "bloco": "Concrete block, 1,200",
+                "aco": "Rebar #5, 5,300 lb",
+                "concreto": "Concrete, 24 cu yd",
+                "ceramica": "Example Block Co.",
+                "ferragens": "Example Steel Supply",
+                "concreteira": "Example Ready-Mix"
+            }
+        },
+        "saida": {
+            "titulo": "Before you go: bring in the spreadsheet you already use",
+            "texto": "Create your free account, no card, and choose your project file. Stages, costs, team and purchases go right in. You look it over and you're set."
+        },
+        "inicial": {
+            "p": "My project is already in a spreadsheet. Do I have to type it all in again?",
+            "r": "No. Choose the file, and the stages, costs, team and purchases go right into the project. You see everything first and change what you want. It works with Excel, Google Sheets, CSV, MS Project saved as XML, ProjectLibre and GanttProject."
+        },
+        "pagina": {
+            "texto": "Estimate in Excel? Schedule in MS Project? Choose the file and your project starts with stages, costs, team and purchases.",
+            "marcas": "Excel and MS Project are trademarks of Microsoft; Google Sheets is a trademark of Google. They, ProjectLibre and GanttProject are named here only to say which files the app opens. ObraFácil is not affiliated with any of them.",
+            "formatos": {
+                "titulo": "Which files work?",
+                "texto": "It can be a single file with everything in tabs, or several files for the same project. Up to 20 MB each.",
+                "itens": {
+                    "excel": {
+                        "nome": "Excel",
+                        "texto": "Estimate, schedule, expenses, team and purchases. Bring it with whatever tabs it has."
+                    },
+                    "google": {
+                        "nome": "Google Sheets",
+                        "texto": "In the sheet, go to File > Download > Microsoft Excel (.xlsx)."
+                    },
+                    "csv": {
+                        "nome": "CSV",
+                        "texto": "One table per file. Have more than one? Choose them all together."
+                    },
+                    "project": {
+                        "nome": "MS Project",
+                        "texto": "In Project, go to File > Save As and choose XML Format. That's the file you bring in: stages, dates, progress, costs and people."
+                    },
+                    "projectlibre": {
+                        "nome": "ProjectLibre",
+                        "texto": "The program's own file, just as it saves it, from version 1.5.5 on."
+                    },
+                    "gantt": {
+                        "nome": "GanttProject",
+                        "texto": "The program's own file, just as it saves it."
+                    }
+                }
+            },
+            "destinos": {
+                "titulo": "Everything in its place",
+                "texto": "What's in your spreadsheet shows up in the right part of the app.",
+                "de": "In the spreadsheet",
+                "para": "In the app",
+                "itens": {
+                    "etapas": {
+                        "de": "Stages, dates and progress",
+                        "para": "Schedule"
+                    },
+                    "valores": {
+                        "de": "What each stage costs",
+                        "para": "Stage budget"
+                    },
+                    "dinheiro": {
+                        "de": "What you've paid and collected",
+                        "para": "Financial"
+                    },
+                    "contas": {
+                        "de": "What's still coming due",
+                        "para": "Bills in Financial"
+                    },
+                    "equipe": {
+                        "de": "Mason, day rate, subcontract",
+                        "para": "Team"
+                    },
+                    "compras": {
+                        "de": "Cement, block, roofing",
+                        "para": "Supplies"
+                    },
+                    "ferramentas": {
+                        "de": "Mixer, scaffolding, drill",
+                        "para": "Inventory"
+                    },
+                    "recados": {
+                        "de": "Loose notes",
+                        "para": "Reminders"
+                    }
+                }
+            },
+            "planos": {
+                "titulo": "How many projects you can bring in",
+                "texto": "It only counts once the project is created. Several files for the same project count as one.",
+                "itens": {
+                    "gratis": {
+                        "valor": "1 project"
+                    },
+                    "obraUnica": {
+                        "valor": "1 a month"
+                    },
+                    "pro": {
+                        "valor": "10 in the first month",
+                        "nota": "then 3 a month"
+                    }
+                },
+                "leitura": "On the Free plan, upcoming bills, purchase details and tools from the second one on come in view-only. Subscribe and they unlock right away."
+            },
+            "faq": {
+                "titulo": "Questions from people bringing in a project",
+                "itens": {
+                    "mudar": {
+                        "p": "Can I change anything before creating it?",
+                        "r": "Yes. You see everything first and change what you want. The project is only created when you say so."
+                    },
+                    "arrumar": {
+                        "p": "Do I need to clean up the spreadsheet first?",
+                        "r": "No. Bring it the way you use it every day."
+                    },
+                    "project": {
+                        "p": "My schedule is in MS Project. How do I bring it in?",
+                        "r": "Open the schedule in Project, go to File > Save As and choose XML Format. Then just choose that file in ObraFácil."
+                    },
+                    "varios": {
+                        "p": "The estimate is in one file and the schedule in another. Now what?",
+                        "r": "Choose both together. They become a single project, and count as one."
+                    },
+                    "quantas": {
+                        "p": "How many projects can I bring in on each plan?",
+                        "r": "On Free, 1 project. On Single Project, 1 a month. On PRO, 10 in the first month and 3 a month after that."
+                    },
+                    "convite": {
+                        "p": "Does my team get an invitation?",
+                        "r": "No. People go into your own records. You're the one who invites them to the app, whenever you want."
+                    },
+                    "aparelho": {
+                        "p": "Does it work on the phone and on the computer?",
+                        "r": "It works on Android, iPhone, Windows and in the browser. Spreadsheet on the computer? Bring it in there and the project shows up on your phone."
+                    },
+                    "privacidade": {
+                        "p": "Does my file go to the internet?",
+                        "r": "Only if you agree to let artificial intelligence help with the reading. In that case, the contents of the spreadsheet, every tab, go to Anthropic's AI, which says what each part is. Before that, the app hides the ID numbers, phone numbers, emails and bank accounts it recognizes. Names, addresses and amounts written in the spreadsheet may go along. The app is what copies the amounts, and ObraFácil doesn't keep the file. If you don't agree, the file is read only on your device. MS Project, ProjectLibre and GanttProject schedules are read by the app alone. The project you create stays in your account, like the others."
+                    }
+                }
+            }
+        }
     }
 }

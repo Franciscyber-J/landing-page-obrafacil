@@ -70,11 +70,11 @@ export const IDIOMAS = [
     {
         codigo: 'pt-PT', base: 'pt-BR', nome: 'Português (Portugal)', curto: 'PT-PT', pais: 'PT', moeda: 'eur',
         regioes: ['AO', 'MZ', 'CV', 'GW', 'ST', 'TL', 'MO'],
-        rotas: { modelos: 'modelos-gratuitos', diario: 'diario-de-obra', termos: 'termos-de-utilizacao', suporte: 'apoio', compras: { downloads: 'transferencias-extra' } },
+        rotas: { ia: 'ia-para-obras', trazer: 'importar-folha-de-calculo-de-obra', modelos: 'modelos-gratuitos', diario: 'diario-de-obra', termos: 'termos-de-utilizacao', suporte: 'apoio', compras: { downloads: 'transferencias-extra' } },
     },
     {
         codigo: 'en-US', papel: 'carta', nome: 'English (US)', curto: 'EN-US', pais: 'US', moeda: 'usd',
-        rotas: {
+        rotas: { ia: 'ai-for-construction', trazer: 'import-construction-spreadsheet',
             modelos: 'free-templates', diario: 'construction-daily-report',
             ajuda: 'help', assunto: 'topic', termos: 'terms-of-use', privacidade: 'privacy-policy',
             pagamento: 'payment-confirmed',
@@ -86,13 +86,13 @@ export const IDIOMAS = [
     {
         codigo: 'en-GB', base: 'en-US', nome: 'English (UK)', curto: 'EN-GB', pais: 'GB', moeda: 'gbp',
         regioes: ['IE', 'IN', 'ZA', 'SG', 'HK', 'NG', 'KE'],
-        rotas: { diario: 'site-diary' },
+        rotas: { ia: 'ai-for-construction', trazer: 'import-construction-programme-spreadsheet', diario: 'site-diary' },
     },
-    { codigo: 'en-AU', base: 'en-US', nome: 'English (Australia)', curto: 'EN-AU', pais: 'AU', moeda: 'aud', regioes: ['NZ'], rotas: { diario: 'site-diary' } },
-    { codigo: 'en-CA', papel: 'carta', base: 'en-US', nome: 'English (Canada)', curto: 'EN-CA', pais: 'CA', moeda: 'cad' },
+    { codigo: 'en-AU', base: 'en-US', nome: 'English (Australia)', curto: 'EN-AU', pais: 'AU', moeda: 'aud', regioes: ['NZ'], rotas: { ia: 'ai-for-builders', trazer: 'import-building-schedule-spreadsheet', diario: 'site-diary' } },
+    { codigo: 'en-CA', papel: 'carta', base: 'en-US', nome: 'English (Canada)', curto: 'EN-CA', pais: 'CA', moeda: 'cad', rotas: { ia: 'ai-for-construction', trazer: 'import-construction-spreadsheet' } },
     {
         codigo: 'es-ES', nome: 'Español (España)', curto: 'ES-ES', pais: 'ES', moeda: 'eur',
-        rotas: {
+        rotas: { ia: 'ia-para-obras-y-reformas', trazer: 'importar-presupuesto-de-obra-excel',
             modelos: 'plantillas-gratis', diario: 'parte-diario-de-obra',
             ajuda: 'ayuda', assunto: 'tema', termos: 'terminos-de-uso', privacidade: 'politica-de-privacidad',
             pagamento: 'pago-confirmado',
@@ -102,7 +102,7 @@ export const IDIOMAS = [
         },
     },
     {
-        codigo: 'es-MX', papel: 'carta', base: 'es-ES', nome: 'Español (México/LATAM)', curto: 'ES-MX', pais: 'MX', moeda: 'mxn',
+        codigo: 'es-MX', papel: 'carta', base: 'es-ES', nome: 'Español (México/LATAM)', curto: 'ES-MX', pais: 'MX', moeda: 'mxn', rotas: { ia: 'ia-para-construccion', trazer: 'importar-presupuesto-de-obra-excel', trazer: 'importar-presupuesto-de-obra-excel' },
         regioes: ['419', 'AR', 'BO', 'CL', 'CO', 'CR', 'CU', 'DO', 'EC', 'GT', 'HN', 'NI', 'PA', 'PE', 'PR', 'PY', 'SV', 'US', 'UY', 'VE'],
     },
     {

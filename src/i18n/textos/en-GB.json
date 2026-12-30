@@ -140,5 +140,157 @@
         "comparar": {
             "contasPagoNota": "instalments and cash flow for the next 30 days"
         }
+    },
+    "ia": {
+        "texto": "Connect Claude or ChatGPT to ObraFácil and ask the way you'd ask someone on your team. The result turns up in the app.",
+        "demo": {
+            "cenas": {
+                "diario": {
+                    "pedido": "Write up today's daily log: first-floor slab poured, formwork struck from the ground-floor beams, 5 people on site, sunny.",
+                    "resposta": "All done. Today's daily log is saved as a draft, with both activities and the 5 people. Have a look and publish it in the app."
+                },
+                "contas": {
+                    "pedido": "How much have I got to pay in the next 30 days at Willow Bank?",
+                    "resposta": "{{total}}, in two bills: {{mao}} for the bricklaying subcontractor, due in 2 days, and {{andaime}} for the scaffold hire, due in 9."
+                },
+                "cronograma": {
+                    "pedido": "The frame's at 80%. Mark it up and tell me if it's on time.",
+                    "resposta": "Frame and structure is now at 80%. It's running late: it should be finished by now.",
+                    "registro": "Frame at 80%",
+                    "tela": "The project timeline in the app, with Frame and structure at 80% and the late warning"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "A day on site, one request at a time",
+            "momentos": {
+                "cedo": {
+                    "hora": "6:40am",
+                    "quando": "before you set off"
+                },
+                "canteiro": {
+                    "hora": "10:15am",
+                    "quando": "on site",
+                    "pedido": "Open an issue: damp coming through the main bedroom wall, high priority."
+                },
+                "loja": {
+                    "hora": "1:30pm",
+                    "quando": "at the builders' merchant",
+                    "pedido": "How much have I spent on blockwork so far?"
+                },
+                "fim": {
+                    "hora": "5:10pm",
+                    "quando": "knocking-off time",
+                    "pedido": "Do the daily log: rendering on the front elevation, 4 plasterers, rain after three."
+                },
+                "noite": {
+                    "hora": "8pm"
+                }
+            }
+        },
+        "ligar": {
+            "passos": {
+                "pronto": {
+                    "texto": "The app tells you it's worked. Go back to the chat and ask for the first thing."
+                }
+            },
+            "ias": {
+                "gemini": {
+                    "texto": "Google is rolling it out gradually, by country and plan. If your account doesn't show the option yet, you'll have to wait."
+                }
+            },
+            "marcas": "Claude, ChatGPT and Gemini are trade marks of the companies that own them. ObraFácil is not a partner of theirs and is not endorsed by them."
+        },
+        "controle": {
+            "teste": {
+                "previa": "I'm going to delete the 12 December daily log for Willow Bank House, with 4 photos. This can't be undone."
+            },
+            "provas": {
+                "convidados": {
+                    "texto": "Engineers, team and clients can only use their own AI on your project if you allow it."
+                }
+            }
+        },
+        "voz": {
+            "titulo": "Hands covered in muck? Just talk.",
+            "texto": "ObraFácil also has an AI chat inside the app. Hold the microphone and say what happened on site, or once you're parked up in the van. The text appears for you to check before you send it."
+        }
+    },
+    "trazer": {
+        "metaTitulo": "Import a construction programme from Excel or MS Project",
+        "metaDescricao": "Bring your estimate and programme from Excel, Google Sheets, MS Project (XML) or ProjectLibre into ObraFácil. Start free.",
+        "abertura": "Already got the job in a spreadsheet? Bring it in.",
+        "passos": {
+            "escolha": {
+                "texto": "The spreadsheet or programme you already use. No need to tidy it up first."
+            },
+            "criada": {
+                "texto": "Schedule, finances, team and purchases in place. Now get on with the job."
+            }
+        },
+        "planilha": {
+            "arquivo": "willow bank house.xlsx",
+            "celulas": {
+                "controle": "JOB SHEET",
+                "total": "Contract sum",
+                "valor": "Amount (£)",
+                "recebido": "Received from client",
+                "empreita": "Bricklaying sub",
+                "andaime": "Scaffold hire",
+                "areceber": "Still to come in",
+                "terreo": "ground floor closed in",
+                "piso": "client choosing the flooring",
+                "bloco": "Concrete blocks, 2,000",
+                "aco": "Rebar B500B, 2.4 t",
+                "concreto": "Concrete C25/30, 18 m³",
+                "ceramica": "Example Block Ltd",
+                "ferragens": "Example Steel Ltd",
+                "concreteira": "Example Concrete Ltd"
+            }
+        },
+        "pagina": {
+            "texto": "Estimate in Excel? Programme in MS Project? Choose the file and your project starts with stages, costs, team and purchases.",
+            "marcas": "Excel and MS Project are trade marks of Microsoft; Google Sheets is a trade mark of Google. They, ProjectLibre and GanttProject are named here only to say which files the app opens. ObraFácil is not affiliated with any of them.",
+            "formatos": {
+                "itens": {
+                    "excel": {
+                        "texto": "Estimate, programme, spending, team and purchases. Bring it with whatever tabs it has."
+                    }
+                }
+            },
+            "destinos": {
+                "itens": {
+                    "dinheiro": {
+                        "de": "What you've paid and received"
+                    },
+                    "equipe": {
+                        "de": "Bricklayer, day rate, subcontract"
+                    },
+                    "compras": {
+                        "de": "Cement, blocks, roof tiles"
+                    },
+                    "ferramentas": {
+                        "de": "Mixer, scaffold, drill"
+                    }
+                }
+            },
+            "faq": {
+                "itens": {
+                    "arrumar": {
+                        "p": "Do I need to tidy up the spreadsheet first?"
+                    },
+                    "project": {
+                        "p": "My programme is in MS Project. How do I bring it in?",
+                        "r": "Open the programme in Project, go to File > Save As and choose XML Format. Then just choose that file in ObraFácil."
+                    },
+                    "varios": {
+                        "p": "The estimate is in one file and the programme in another. What then?"
+                    },
+                    "aparelho": {
+                        "p": "Does it work on my phone and computer?"
+                    }
+                }
+            }
+        }
     }
 }

@@ -135,5 +135,130 @@
         "comparar": {
             "contasPagoNota": "instalments and cash flow for the next 30 days"
         }
+    },
+    "ia": {
+        "metaTitulo": "AI for builders: Claude and ChatGPT in ObraFácil",
+        "demo": {
+            "cenas": {
+                "diario": {
+                    "pedido": "Do today's daily log: poured the upper-floor slab, stripped the formwork off the ground-floor beams, 5 people on site, fine and sunny.",
+                    "resposta": "Done. Today's daily log is saved as a draft, with both activities and the 5 people. Give it a check, then publish it in the app."
+                },
+                "contas": {
+                    "pedido": "What have I got to pay in the next 30 days at Banksia Street?",
+                    "resposta": "{{total}}, in two bills: {{mao}} for the brickie's labour, due in 2 days, and {{andaime}} for the scaffold hire, due in 9."
+                },
+                "cronograma": {
+                    "pedido": "The frame's at 80%. Mark it up and tell me if we're on time.",
+                    "resposta": "Frame is now at 80%. It's running late: it should be finished by now.",
+                    "registro": "Frame at 80%",
+                    "tela": "The project timeline in the app, with Frame at 80% and the late warning"
+                }
+            }
+        },
+        "dia": {
+            "titulo": "A day on site, one request at a time",
+            "momentos": {
+                "cedo": {
+                    "hora": "6:40am",
+                    "quando": "before you head off"
+                },
+                "canteiro": {
+                    "hora": "10:15am",
+                    "quando": "on site",
+                    "pedido": "Open an issue: water coming through the main bedroom wall, high priority."
+                },
+                "loja": {
+                    "hora": "1:30pm",
+                    "quando": "at the hardware store",
+                    "pedido": "What have I spent on brickwork so far?"
+                },
+                "fim": {
+                    "hora": "5:10pm",
+                    "quando": "knock-off time",
+                    "pedido": "Do the daily log: render on the front wall, 4 renderers, rain after three."
+                },
+                "noite": {
+                    "hora": "8pm"
+                }
+            }
+        },
+        "ligar": {
+            "marcas": "Claude, ChatGPT and Gemini are trade marks of the companies that own them. ObraFácil is not a partner of theirs and is not endorsed by them."
+        },
+        "controle": {
+            "teste": {
+                "previa": "I'm going to delete the 12 December daily log for Banksia Street Residence, with 4 photos. This can't be undone."
+            },
+            "provas": {
+                "convidados": {
+                    "texto": "Engineers, team and clients can only use their own AI on your project if you allow it."
+                }
+            }
+        },
+        "voz": {
+            "texto": "ObraFácil also has an AI chat inside the app. Hold the microphone and say what happened on site, or once you're parked in the ute. The text comes up for you to check before you send it."
+        }
+    },
+    "trazer": {
+        "abertura": "Already got the job in a spreadsheet? Bring it in.",
+        "passos": {
+            "escolha": {
+                "texto": "The spreadsheet or schedule you already use. No need to tidy it up first."
+            },
+            "criada": {
+                "texto": "Schedule, finances, team and purchases in place. Now get on with the build."
+            }
+        },
+        "planilha": {
+            "arquivo": "banksia street house.xlsx",
+            "celulas": {
+                "total": "Contract price",
+                "empreita": "Brickie, labour",
+                "andaime": "Scaffold hire",
+                "terreo": "ground floor closed in",
+                "piso": "client choosing the tiles",
+                "bloco": "Face bricks, 6,000",
+                "aco": "Reo mesh SL82, 40",
+                "concreto": "Concrete N32, 24 m³",
+                "ceramica": "Example Bricks",
+                "ferragens": "Example Reo Supplies",
+                "concreteira": "Example Concrete"
+            }
+        },
+        "pagina": {
+            "texto": "Quote in Excel? Schedule in MS Project? Choose the file and your project starts with stages, costs, team and purchases.",
+            "marcas": "Excel and MS Project are trade marks of Microsoft; Google Sheets is a trade mark of Google. They, ProjectLibre and GanttProject are named here only to say which files the app opens. ObraFácil is not affiliated with any of them.",
+            "formatos": {
+                "itens": {
+                    "excel": {
+                        "texto": "Quote, schedule, spending, team and purchases. Bring it with whatever tabs it has."
+                    }
+                }
+            },
+            "destinos": {
+                "itens": {
+                    "equipe": {
+                        "de": "Brickie, day rate, labour contract"
+                    },
+                    "compras": {
+                        "de": "Cement, bricks, roofing"
+                    },
+                    "ferramentas": {
+                        "de": "Mixer, scaffold, drill"
+                    }
+                }
+            },
+            "faq": {
+                "itens": {
+                    "arrumar": {
+                        "p": "Do I need to tidy up the spreadsheet first?"
+                    },
+                    "varios": {
+                        "p": "The quote is in one file and the schedule in another. What then?"
+                    }
+                }
+            }
+        }
     }
 }
