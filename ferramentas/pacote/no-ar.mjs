@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Confere o servidor contra o pacote, arquivo por arquivo: baixa do site no ar (só leitura) tudo o que está no zip e compara o
-// conteúdo. Existe porque o envio de 19/12/2026 deixou 7 páginas em branco no servidor (resposta 200 com 0 letras) sem acusar.
+// Confere o site no ar contra o pacote por uma amostra: baixa (só leitura) até 120 arquivos espalhados pelo zip, um por vez e com
+// intervalo, e compara o conteúdo. Para no primeiro sinal de que a Hostinger está limitando o site (ritmo.mjs, 30/12/2026).
+// O pacote inteiro é conferido antes, sem abrir o site, pelo tamanho de cada arquivo na área de arquivos da Hostinger: foi o envio
+// de 19/12/2026 que deixou 7 páginas em branco no servidor (resposta 200 com 0 letras) sem acusar.
 //
 //   node ferramentas/pacote/no-ar.mjs <site_obrafacil_....zip> [1_arquivos | 2_paginas] [pasta para os que faltam]
 //
@@ -17,6 +19,7 @@ import { SITE } from '../../src/seo/paginas.js';
 import { enderecoDoArquivo } from '../paginas/conferir.mjs';
 import { etapaDe } from './etapas.mjs';
 import { dentroDoProjeto, lerDoZip } from './pacote.mjs';
+import { AMOSTRA, amostra, criarRitmo, eLimite } from './ritmo.mjs';
 
 const codigo = (dados) => createHash('sha256').update(dados).digest('hex');
 
@@ -36,16 +39,19 @@ export function imagemRecomprimida(nome, dados, tamanho) {
     return /\.(png|jpe?g)$/i.test(nome) && dados.length > tamanho * 0.2 && ASSINATURAS.some((a) => a.every((b, i) => dados[i] === b));
 }
 
-async function baixar(url) {
-    for (let vez = 1; ; vez++) {
+// As páginas que entram sempre na amostra: a inicial de cada idioma e as duas páginas novas do pt-BR.
+const SEMPRE = /^([a-z]{2}-[a-z]{2}\/index|pt-br\/ia-para-obra|pt-br\/importar-planilha-de-obra)\.html$/;
+
+async function baixar(url, vez) {
+    for (let tentativa = 1; ; tentativa++) {
+        await vez();
         try {
             const r = await fetch(url, { redirect: 'manual', headers: { 'user-agent': 'conferencia-do-site' } });
             const dados = Buffer.from(await r.arrayBuffer());
-            if ((r.status === 429 || r.status >= 500) && vez < 5) throw new Error(`resposta ${r.status}`);
+            if (r.status >= 500 && tentativa < 3) throw new Error(`resposta ${r.status}`);
             return { status: r.status, dados };
         } catch (erro) {
-            if (vez >= 5) return { status: erro.message, dados: Buffer.alloc(0) };
-            await new Promise((ok) => setTimeout(ok, 2500 * vez));
+            if (tentativa >= 3) return { status: erro.message, dados: Buffer.alloc(0) };
         }
     }
 }
@@ -62,17 +68,20 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         const dela = etapaDe(nome);
         if (url && dela && (!etapa || etapa === dela)) fila.push({ nome, url, tamanho: dados.length, codigo: codigo(dados) });
     });
-    const total = fila.length;
-    const errados = []; let feitos = 0; let recomprimidas = 0;
-    await Promise.all(Array.from({ length: 6 }, async () => {
-        for (let a = fila.shift(); a; a = fila.shift()) {
-            const { status, dados } = await baixar(a.url);
-            const certo = a.nome.startsWith('404/') ? 404 : 200;
-            if (status === certo && codigo(dados) !== a.codigo && imagemRecomprimida(a.nome, dados, a.tamanho)) recomprimidas++;
-            else if (status !== certo || codigo(dados) !== a.codigo) errados.push({ ...a, porque: `HTTP ${status}, ${dados.length} de ${a.tamanho} bytes` });
-            if (++feitos % 1000 === 0) console.log(`${feitos} de ${total}`);
+    const escolhidos = amostra(fila, AMOSTRA, (a) => SEMPRE.test(a.nome));
+    const total = escolhidos.length;
+    const errados = []; let recomprimidas = 0;
+    const vez = criarRitmo();
+    for (const a of escolhidos) {
+        const { status, dados } = await baixar(a.url, vez);
+        if (eLimite(status, a.nome.endsWith('.html') ? dados.toString('utf8') : '')) {
+            console.error(`PAROU: a Hostinger está limitando o site (HTTP ${status} em ${a.nome}). Nada mais foi pedido; espere o limite sair antes de conferir de novo.`);
+            process.exit(3);
         }
-    }));
+        const certo = a.nome.startsWith('404/') ? 404 : 200;
+        if (status === certo && codigo(dados) !== a.codigo && imagemRecomprimida(a.nome, dados, a.tamanho)) recomprimidas++;
+        else if (status !== certo || codigo(dados) !== a.codigo) errados.push({ ...a, porque: `HTTP ${status}, ${dados.length} de ${a.tamanho} bytes` });
+    }
     for (const e of errados.slice(0, 60)) console.error(`  ${e.nome}: ${e.porque}`);
     if (saida && errados.length) {
         const nomes = new Set(errados.map((e) => e.nome));
@@ -85,6 +94,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         });
         console.log(`Gravados para enviar de novo: ${errados.length} arquivo(s) em ${saida}`);
     }
-    console.log(errados.length ? `ERRO: ${errados.length} de ${total} arquivo(s) no ar diferentes do pacote.` : `No ar igual ao pacote: ${total} arquivo(s) conferidos, um por um (${recomprimidas} imagem(ns) recomprimida(s) pelo servidor).`);
+    console.log(errados.length ? `ERRO: ${errados.length} de ${total} arquivo(s) da amostra diferentes do pacote.` : `No ar igual ao pacote: ${total} arquivo(s) conferidos de ${fila.length}, por amostra (${recomprimidas} imagem(ns) recomprimida(s) pelo servidor).`);
     process.exitCode = errados.length ? 1 : 0;
 }

@@ -11,6 +11,7 @@ import {
 } from './pacote.mjs';
 import { etapaDe, separar } from './etapas.mjs';
 import { enderecoNoServidor, imagemRecomprimida } from './no-ar.mjs';
+import { amostra, criarRitmo, eLimite } from './ritmo.mjs';
 import { SITE, absoluto } from '../../src/seo/paginas.js';
 
 test('pacote: CRC-32 do formato zip', () => {
@@ -175,4 +176,43 @@ test('imagem recomprimida pelo servidor não é erro; em branco, cortada ou pág
 test('assets/: guardados por 1 ano (o nome tem o código do conteúdo) e enviados na primeira etapa', () => {
     assert.match(fs.readFileSync(path.join(RAIZ, 'public', 'assets', '.htaccess'), 'utf8'), /Header set Cache-Control "public, max-age=31536000, immutable"/);
     assert.equal(etapaDe('assets/.htaccess'), '1_arquivos');
+});
+
+test('ritmo: um pedido por vez, com intervalo, mesmo com chamadas ao mesmo tempo', async () => {
+    let relogio = 0;
+    const vez = criarRitmo(1500, { agora: () => relogio, esperar: async (ms) => { relogio += ms; } });
+    const horas = [];
+    await Promise.all([1, 2, 3].map(async () => { await vez(); horas.push(relogio); }));
+    assert.deepEqual(horas, [0, 1500, 3000]);
+    relogio = 10000;
+    await vez();
+    assert.equal(relogio, 10000);
+});
+
+test('amostra: no máximo o pedido, espalhada, com as páginas de sempre', () => {
+    const lista = Array.from({ length: 7930 }, (_, i) => `p${i}`);
+    const a = amostra(lista, 120, (x) => x === 'p7' || x === 'p7929');
+    assert.equal(a.length, 120);
+    assert.equal(new Set(a).size, 120);
+    assert.ok(a.includes('p7') && a.includes('p7929'));
+    assert.ok(a.filter((x) => Number(x.slice(1)) > 4000).length > 50);
+    assert.deepEqual(amostra(['a', 'b'], 120), ['a', 'b']);
+});
+
+test('limite da Hostinger: reconhecido pela resposta e pela página de verificação, nunca pela nossa', () => {
+    assert.equal(eLimite(429), true);
+    assert.equal(eLimite(403), true);
+    assert.equal(eLimite(200, '<html><title>Captcha</title>'), true);
+    assert.equal(eLimite(200, '<html><link rel="canonical" href="x"><p>captcha</p>'), false);
+    assert.equal(eLimite(404, '<html>não encontrada'), false);
+    assert.equal(eLimite(200), false);
+});
+
+test('conferências do site no ar: nenhuma abre o site sem o ritmo', () => {
+    for (const f of ['ferramentas/pacote/no-ar.mjs', 'hospedagem/verificar.mjs']) {
+        const texto = fs.readFileSync(path.join(RAIZ, ...f.split('/')), 'utf8');
+        assert.match(texto, /await vez\(\);/, f);
+        assert.match(texto, /eLimite\(/, f);
+        assert.doesNotMatch(texto, /Promise\.all\(Array\.from/, f);
+    }
 });

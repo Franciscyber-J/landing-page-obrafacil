@@ -72,10 +72,13 @@ Token do Gerenciador de Arquivos: gerado pelo conector na hora e gravado em `F\e
 1. **Primeira etapa, só soma arquivos** (ninguém percebe): pôr a pasta `etapas_<commit>\1_arquivos` como
    `F\obrafacil_publicar\dist` (renomear) e a fila `NNNN_hostinger_of-enviar.txt` com `of-enviar`. O
    `F\expertbr_troca\troca_of-enviar.log` termina com `RESULTADO: tudo enviado`. Com falhas: repetir antes de seguir.
-2. Conferir a primeira etapa inteira no ar, arquivo por arquivo (na pasta `D:\Projetos\landing_page_claude`, uns 5 minutos):
+2. Conferir a primeira etapa **sem abrir o site** (30/12/2026): fila com `site-tamanhos-<commit>`, que lê a área de arquivos da
+   Hostinger e compara o tamanho de todos os arquivos do pacote. Depois, a amostra no ar (120 arquivos, um por vez, 3 minutos):
    ```
    node ferramentas/pacote/no-ar.mjs <zip> 1_arquivos F\obrafacil_publicar\faltam_1
    ```
+   **Nunca baixar o site inteiro de uma vez:** em 30/12/2026, 6 pedidos ao mesmo tempo em 7.930 páginas fizeram a Hostinger pôr uma
+   verificação na frente do site por uma hora. Com `PAROU: a Hostinger está limitando o site`, não repetir até o limite sair.
    Tem de terminar com `No ar igual ao pacote`. Se faltar algum, a pasta `faltam_1` sai pronta: enviar só ela (como `dist`) e repetir.
    **Não passar à segunda etapa com arquivo faltando.** `imagem(ns) recomprimida(s) pelo servidor` é normal (PNG da Hostinger).
 3. **Segunda etapa, a troca** (perto de 1 minuto): renomear a `dist` de volta para `1_arquivos`, pôr `2_paginas` como `dist` e a
@@ -87,7 +90,7 @@ Token do Gerenciador de Arquivos: gerado pelo conector na hora e gravado em `F\e
 ## 5. Conferir no ar
 
 1. `node ferramentas/pacote/no-ar.mjs <zip> 2_paginas F\obrafacil_publicar\faltam_2`: `No ar igual ao pacote`. Se faltar página, enviar
-   a pasta `faltam_2` (como `dist`) na hora e repetir. É a conferência que pega página em branco.
+   a pasta `faltam_2` (como `dist`) na hora e repetir. Antes dela, `site-tamanhos-<commit>`: é a que pega página em branco em qualquer das 7.930.
 2. Fila com `of-conferir` (o verificador já é o do site novo: medição só depois do aceite, arquivos das 29 páginas iniciais, cache de
    `assets/`, `/black`, modelos): o `F\expertbr_troca\troca_of-conferir.log` termina com `Tudo certo.`
 3. `node ferramentas/paginas/retrato.mjs no-ar`: `no ar e fora do retrato` só com artigos novos; nenhum `no retrato e fora do ar`.

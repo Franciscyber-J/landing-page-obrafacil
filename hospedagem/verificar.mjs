@@ -8,6 +8,7 @@
 import {
   IDIOMAS, caminhoAjuda, caminhoArtigo, caminhoAssunto, caminhoInicio, caminhoLegal, caminhoPagamento, caminhoPerfil,
 } from '../src/i18n/idiomas.js';
+import { criarRitmo, eLimite } from '../ferramentas/pacote/ritmo.mjs';
 import { idiomaDoConteudo } from '../src/ajuda/idiomas.js';
 import { slugDoModulo } from '../src/ajuda/enderecos.js';
 import { grupoDaPagina } from '../src/atendimento/grupos.js';
@@ -29,12 +30,16 @@ function linha(ok, texto) {
   console.log(`${ok ? 'OK   ' : 'FALHA'}  ${texto}`);
 }
 
-// Respostas de passagem da rede da Hostinger (307 do mesmo arquivo, excesso de pedidos, falha do servidor): em 27/12/2026 um
+// Respostas de passagem da rede da Hostinger (307 do mesmo arquivo, falha do servidor): em 27/12/2026 um
 // arquivo que está no ar respondeu 307 uma vez no meio da conferência e 200 em seguida. O pedido é refeito até 2 vezes; se
 // continuar, é falha.
-const DE_PASSAGEM = new Set([307, 429, 502, 503, 504]);
+const DE_PASSAGEM = new Set([307, 502, 503, 504]);
+
+// Um pedido por vez, com intervalo (a Hostinger limitou o site em 30/12/2026 pelo excesso de pedidos de uma conferência).
+const vez = criarRitmo(1000);
 
 async function pedir(caminho, opcoes = {}, tentativa = 0) {
+  await vez();
   const { idioma, metodo = 'GET' } = opcoes;
   const resposta = await fetch(BASE + caminho, {
     method: metodo,
@@ -46,6 +51,10 @@ async function pedir(caminho, opcoes = {}, tentativa = 0) {
   if (DE_PASSAGEM.has(resposta.status) && tentativa < 2) {
     await new Promise((pronto) => { setTimeout(pronto, 3000 * (tentativa + 1)); });
     return pedir(caminho, opcoes, tentativa + 1);
+  }
+  if (eLimite(resposta.status, corpo)) {
+    console.error(`PAROU: a Hostinger está limitando o site (HTTP ${resposta.status} em ${caminho}). Nada mais foi pedido.`);
+    process.exit(3);
   }
   const destino = resposta.headers.get('location');
   return { status: resposta.status, corpo, cabecalhos: resposta.headers, destino: destino ? new URL(destino, BASE) : null };
